@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="yl-fbg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0D1224"/><stop offset="100%" stop-color="#161E3A"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#yl-fbg)"/><g transform="translate(5,5) scale(0.80)"><defs>
+    <linearGradient id="yl-g1" x1="4" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="46%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="yl-g2" x1="24" y1="20" x2="44" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <path d="M5 10L16.5 7L24 21.5L18.5 31L5 10Z" fill="url(#yl-g1)"/>
+  <path d="M31.5 6L43 3L25.5 41L14 44.5L31.5 6Z" fill="url(#yl-g1)"/>
+  <path d="M35.5 25L43 22.5L35 41L27.5 43.5L35.5 25Z" fill="url(#yl-g2)" opacity="0.92"/></g></svg>
