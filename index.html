@@ -1128,6 +1128,7 @@ html[data-theme=dark]{background:#08080a}
   .yl-world-glow, .yl-world-stars i{animation:none!important}
 }
 </style>
+
 <style id="yl-cool-palette-override">
 /* ====== 现网版本 · 冷色系（蓝 × 青绿 × 紫）纯配色预览（布局与内容零改动） ====== */
 :root{
@@ -1286,6 +1287,244 @@ html[data-theme=dark]{background:#050812!important}
     background:rgba(56,189,248,.18)!important;
     color:#bae6fd!important;
     border-color:rgba(56,189,248,.38)!important;
+  }
+}
+</style>
+
+<style id="yl-capsule-nav">
+/* ===== 译霖科技 · 高透液态玻璃胶囊菜单（Liquid Glass Capsule Nav） ===== */
+@media (min-width: 900px) {
+  .top,
+  [data-theme=dark] .top,
+  [data-theme=dark] body.yl-dim .top {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 60 !important;
+    background: transparent !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 14px 0 6px !important;
+    pointer-events: none;
+  }
+
+  .top .tb {
+    height: auto !important;
+    min-height: 54px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+  }
+
+  .top .brand,
+  .top .tnav,
+  .top .tools {
+    pointer-events: auto;
+  }
+
+  /* 左侧品牌独立微透胶囊 */
+  .top .brand {
+    padding: 6px 16px 6px 10px !important;
+    border-radius: 9999px !important;
+    background: linear-gradient(135deg, rgba(255,255,255,0.54) 0%, rgba(240,249,255,0.34) 100%) !important;
+    backdrop-filter: blur(13px) saturate(205%) brightness(1.06) !important;
+    -webkit-backdrop-filter: blur(13px) saturate(205%) brightness(1.06) !important;
+    border: 1px solid rgba(255,255,255,0.72) !important;
+    box-shadow:
+      0 8px 24px rgba(15, 23, 42, 0.08),
+      inset 0 1.5px 0 rgba(255,255,255,0.88),
+      inset 0 -1px 0 rgba(14, 165, 233, 0.12) !important;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease !important;
+  }
+  [data-theme=dark] .top .brand {
+    background: linear-gradient(135deg, rgba(255,255,255,0.11) 0%, rgba(15,24,42,0.24) 55%, rgba(56,189,248,0.07) 100%) !important;
+    backdrop-filter: blur(13px) saturate(215%) brightness(1.12) !important;
+    -webkit-backdrop-filter: blur(13px) saturate(215%) brightness(1.12) !important;
+    border: 1px solid rgba(255,255,255,0.22) !important;
+    box-shadow:
+      0 10px 28px rgba(2, 8, 23, 0.34),
+      inset 0 1.5px 0 rgba(255,255,255,0.34),
+      inset 0 -1px 0 rgba(56, 189, 248, 0.14) !important;
+  }
+
+  /* 中央核心：高透液态玻璃胶囊菜单 */
+  .top .tnav {
+    height: 50px !important;
+    padding: 5px 6px !important;
+    gap: 3px !important;
+    margin: 0 auto !important;
+    border-radius: 9999px !important;
+    align-items: center !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.54) 0%,
+      rgba(240, 249, 255, 0.34) 50%,
+      rgba(245, 243, 255, 0.44) 100%
+    ) !important;
+    backdrop-filter: blur(13px) saturate(220%) brightness(1.08) !important;
+    -webkit-backdrop-filter: blur(13px) saturate(220%) brightness(1.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.76) !important;
+    box-shadow:
+      0 12px 32px rgba(15, 23, 42, 0.10),
+      0 2px 10px rgba(14, 165, 233, 0.08),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+      inset 0 -1px 0 rgba(14, 165, 233, 0.16) !important;
+  }
+  [data-theme=dark] .top .tnav {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.13) 0%,
+      rgba(14, 24, 44, 0.20) 48%,
+      rgba(56, 189, 248, 0.08) 76%,
+      rgba(167, 139, 250, 0.10) 100%
+    ) !important;
+    backdrop-filter: blur(13px) saturate(225%) brightness(1.14) !important;
+    -webkit-backdrop-filter: blur(13px) saturate(225%) brightness(1.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.26) !important;
+    box-shadow:
+      0 14px 36px rgba(2, 8, 23, 0.38),
+      0 0 26px rgba(56, 189, 248, 0.14),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+      inset 0 -1px 0 rgba(167, 139, 250, 0.22) !important;
+  }
+
+  /* 胶囊顶部极细流光折射高光线 */
+  .top .tnav::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0; left: 12%; right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.78), rgba(125,211,252,0.78), rgba(196,181,253,0.72), transparent);
+    pointer-events: none;
+    opacity: .88;
+  }
+
+  /* 胶囊内菜单项 */
+  .top .tnav a {
+    height: 38px !important;
+    padding: 0 16px !important;
+    border-radius: 9999px !important;
+    font-size: 13.8px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.01em !important;
+    color: rgba(15, 23, 42, 0.88) !important;
+    text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
+    transition: background .22s ease, color .22s ease, box-shadow .22s ease, transform .22s ease !important;
+  }
+  [data-theme=dark] .top .tnav a {
+    color: rgba(226, 238, 252, 0.86) !important;
+    text-shadow: 0 1px 6px rgba(2, 8, 23, 0.45);
+  }
+
+  /* 去掉旧版底部下划线 */
+  .top .tnav a::after,
+  .top .tnav a.on::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .top .tnav a:hover {
+    color: #0F172A !important;
+    background: rgba(255, 255, 255, 0.56) !important;
+  }
+  [data-theme=dark] .top .tnav a:hover {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  }
+
+  /* 选中态：通透极光晶面内胶囊 */
+  .top .tnav a.on {
+    color: #0369A1 !important;
+    font-weight: 600 !important;
+    text-shadow: none;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(224, 242, 254, 0.68) 55%,
+      rgba(237, 233, 254, 0.72) 100%
+    ) !important;
+    border: 1px solid rgba(56, 189, 248, 0.38) !important;
+    box-shadow:
+      0 4px 14px rgba(14, 165, 233, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+  }
+  [data-theme=dark] .top .tnav a.on {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 6px rgba(2, 8, 23, 0.35);
+    background: linear-gradient(
+      135deg,
+      rgba(56, 189, 248, 0.30) 0%,
+      rgba(45, 212, 191, 0.20) 50%,
+      rgba(167, 139, 250, 0.30) 100%
+    ) !important;
+    border: 1px solid rgba(186, 230, 253, 0.45) !important;
+    box-shadow:
+      0 4px 18px rgba(56, 189, 248, 0.26),
+      inset 0 1px 0 rgba(255, 255, 255, 0.50),
+      inset 0 -1px 0 rgba(167, 139, 250, 0.25) !important;
+  }
+
+  /* 右侧工具按钮组：同款高透胶囊容器 */
+  .top .tools {
+    padding: 5px 6px !important;
+    gap: 4px !important;
+    border-radius: 9999px !important;
+    background: linear-gradient(135deg, rgba(255,255,255,0.54) 0%, rgba(240,249,255,0.34) 100%) !important;
+    backdrop-filter: blur(13px) saturate(210%) brightness(1.06) !important;
+    -webkit-backdrop-filter: blur(13px) saturate(210%) brightness(1.06) !important;
+    border: 1px solid rgba(255,255,255,0.72) !important;
+    box-shadow:
+      0 10px 26px rgba(15, 23, 42, 0.08),
+      inset 0 1.5px 0 rgba(255,255,255,0.90) !important;
+  }
+  [data-theme=dark] .top .tools {
+    background: linear-gradient(135deg, rgba(255,255,255,0.11) 0%, rgba(15,24,42,0.22) 60%, rgba(167,139,250,0.08) 100%) !important;
+    backdrop-filter: blur(13px) saturate(220%) brightness(1.12) !important;
+    -webkit-backdrop-filter: blur(13px) saturate(220%) brightness(1.12) !important;
+    border: 1px solid rgba(255,255,255,0.24) !important;
+    box-shadow:
+      0 12px 30px rgba(2, 8, 23, 0.36),
+      inset 0 1.5px 0 rgba(255,255,255,0.34) !important;
+  }
+  .top .tools .ib {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 9999px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .top .tools .ib:hover {
+    background: rgba(255,255,255,0.52) !important;
+    border-color: rgba(56,189,248,0.30) !important;
+  }
+  [data-theme=dark] .top .tools .ib:hover {
+    background: rgba(255,255,255,0.14) !important;
+    border-color: rgba(186,230,253,0.35) !important;
+  }
+}
+
+/* 移动端底部悬浮胶囊同步升级为同款高透液态玻璃（不改变 <900px 布局结构） */
+@media (max-width: 899px) {
+  .dock {
+    background: linear-gradient(135deg, rgba(255,255,255,0.54), rgba(240,249,255,0.36)) !important;
+    backdrop-filter: blur(14px) saturate(220%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(220%) !important;
+    border: 1px solid rgba(255,255,255,0.74) !important;
+    box-shadow: 0 12px 32px rgba(15,23,42,0.12), inset 0 1.5px 0 rgba(255,255,255,0.92) !important;
+  }
+  [data-theme=dark] .dock {
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(14,24,44,0.26) 55%, rgba(56,189,248,0.09)) !important;
+    backdrop-filter: blur(14px) saturate(225%) brightness(1.12) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(225%) brightness(1.12) !important;
+    border: 1px solid rgba(255,255,255,0.26) !important;
+    box-shadow: 0 14px 36px rgba(2,8,23,0.45), inset 0 1.5px 0 rgba(255,255,255,0.36) !important;
   }
 }
 </style>
