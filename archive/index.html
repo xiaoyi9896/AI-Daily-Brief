@@ -1,46 +1,240 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>译霖 AI 日报 · 往期</title>
+<title>译霖 AI 日报 · 往期日报</title>
+<script>
+(function(){
+  var saved = localStorage.getItem("yl-theme");
+  var t = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--text:#1d2233;--muted:#6b7280;--accent:#5b5bf0;--accent2:#9b5bf0;--line:#e8eaf2}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1120;--card:#181b2e;--text:#eef0f8;--muted:#9aa0b8;--accent:#8b8bff;--accent2:#c08bff;--line:#262a42}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.6}
-.hero{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:48px 20px 64px;text-align:center}
-.hero h1{margin:0;font-size:30px;letter-spacing:1px}
-.hero p{margin:8px 0 0;opacity:.9}
-.hero a{color:#fff;display:inline-block;margin-top:18px;padding:8px 20px;border:1px solid rgba(255,255,255,.7);border-radius:999px;text-decoration:none;font-size:14px}
-main{max-width:760px;margin:-36px auto 48px;padding:0 16px}
-ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(20,20,60,.08)}
-li+li{border-top:1px solid var(--line)}
-li a{display:flex;align-items:center;gap:14px;padding:16px 20px;color:inherit;text-decoration:none;transition:background .15s}
-li a:hover{background:rgba(91,91,240,.07)}
-.date{font-weight:700;white-space:nowrap;min-width:150px}
-.date small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.t{flex:1;color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.badge{font-size:12px;color:#fff;background:var(--accent);border-radius:999px;padding:1px 9px}
-.arrow{color:var(--accent)}
-.empty{padding:28px;text-align:center;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 32px}
-@media (max-width:520px){li a{flex-wrap:wrap;gap:6px 10px}.date{min-width:0}.t{flex-basis:100%;order:3}}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  line-height:1.6;
+  background:#f8fafc;
+  color:#0f172a;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 14% -8%, rgba(56,189,248,.16), transparent 60%),
+    radial-gradient(ellipse 56% 42% at 88% 4%, rgba(129,140,248,.14), transparent 58%);
+  transition:background-color .25s ease,color .25s ease;
+}
+[data-theme=dark] body{
+  background-color:#070b14;
+  color:#f8fafc;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 12% -10%, rgba(56,189,248,.16), transparent 60%),
+    radial-gradient(ellipse 58% 44% at 88% 0%, rgba(139,92,246,.15), transparent 58%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(45,212,191,.09), transparent 62%);
+}
+.topbar{
+  position:sticky;top:0;z-index:40;
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  background:rgba(248,250,252,.78);
+  border-bottom:1px solid rgba(15,23,42,.08);
+}
+[data-theme=dark] .topbar{
+  background:rgba(7,11,20,.76);
+  border-bottom:1px solid rgba(148,210,255,.14);
+}
+.topbar-in{
+  max-width:1240px;margin:0 auto;padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit;
+}
+.brand svg{width:28px;height:28px;flex-shrink:0}
+.brand-t{font-weight:700;font-size:15px;letter-spacing:.02em}
+.brand-s{display:block;font-size:11px;color:#64748b}
+[data-theme=dark] .brand-s{color:#94a3b8}
+.actions{display:flex;align-items:center;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:9999px;font-size:13px;font-weight:500;
+  text-decoration:none;cursor:pointer;
+  border:1px solid rgba(15,23,42,.12);
+  background:rgba(255,255,255,.72);color:#0f172a;
+  transition:border-color .2s ease,background .2s ease,transform .2s ease;
+}
+[data-theme=dark] .btn{
+  border:1px solid rgba(148,210,255,.22);
+  background:rgba(15,23,42,.62);color:#e2e8f0;
+}
+.btn:hover{border-color:rgba(56,189,248,.55);transform:translateY(-1px)}
+main{max-width:1240px;margin:0 auto;padding:28px 24px 72px}
+.arch-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:28px;padding:20px 0 24px;margin-bottom:36px;
+  border-bottom:1px solid rgba(15,23,42,.14);
+}
+[data-theme=dark] .arch-head{border-bottom:1px solid rgba(148,210,255,.22)}
+.arch-title{
+  margin:0;
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,serif;
+  font-size:clamp(42px,5vw,66px);font-weight:700;line-height:1.08;letter-spacing:.02em;
+  color:#0f172a;
+}
+[data-theme=dark] .arch-title{color:#f8fafc;text-shadow:0 4px 24px rgba(56,189,248,.14)}
+.arch-desc{
+  margin:0 0 6px;max-width:390px;font-size:14.5px;line-height:1.7;color:#475569;text-align:left;
+}
+[data-theme=dark] .arch-desc{color:#94a3b8}
+.arch-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:26px;align-items:start;padding-bottom:32px;
+}
+.arch-card{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  min-height:368px;padding:26px 26px 24px;border-radius:20px;
+  text-decoration:none;color:inherit;overflow:hidden;
+  border:1px solid rgba(14,165,233,.16);
+  background:linear-gradient(150deg,rgba(255,255,255,.88) 0%,rgba(240,249,255,.72) 55%,rgba(238,242,255,.76) 100%);
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:0 10px 30px rgba(15,23,42,.06),inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease;
+}
+.arch-card[data-tone="1"]{
+  background:linear-gradient(150deg,rgba(255,255,255,.88) 0%,rgba(245,243,255,.74) 58%,rgba(240,253,250,.76) 100%);
+}
+.arch-card[data-tone="2"]{
+  background:linear-gradient(150deg,rgba(255,255,255,.88) 0%,rgba(236,254,255,.72) 55%,rgba(241,245,249,.78) 100%);
+}
+[data-theme=dark] .arch-card{
+  border:1px solid rgba(148,210,255,.18);
+  background:linear-gradient(152deg,rgba(30,44,68,.62) 0%,rgba(16,24,42,.74) 58%,rgba(42,54,82,.56) 100%);
+  box-shadow:0 18px 44px rgba(2,6,18,.48),inset 0 1px 0 rgba(224,242,254,.18);
+}
+[data-theme=dark] .arch-card[data-tone="1"]{
+  background:linear-gradient(152deg,rgba(34,40,62,.60) 0%,rgba(22,24,40,.74) 56%,rgba(64,54,68,.52) 100%);
+}
+[data-theme=dark] .arch-card[data-tone="2"]{
+  background:linear-gradient(152deg,rgba(24,38,56,.62) 0%,rgba(15,22,36,.76) 56%,rgba(36,56,74,.50) 100%);
+}
+@media (min-width:900px){
+  .arch-card:nth-child(3n+2){margin-top:32px}
+  .arch-card:nth-child(3n+3){margin-top:64px}
+}
+.arch-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(56,189,248,.48);
+  box-shadow:0 22px 54px rgba(2,12,34,.24),0 0 28px rgba(56,189,248,.16),inset 0 1px 0 rgba(255,255,255,.35);
+}
+[data-theme=dark] .arch-card:hover{
+  border-color:rgba(125,211,252,.48);
+  box-shadow:0 26px 60px rgba(0,4,16,.62),0 0 32px rgba(56,189,248,.18),inset 0 1px 0 rgba(224,242,254,.32);
+}
+.arch-top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:16px;border-bottom:1px solid rgba(15,23,42,.10);
+}
+[data-theme=dark] .arch-top{border-bottom:1px solid rgba(226,238,252,.16)}
+.arch-brand{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#64748b}
+[data-theme=dark] .arch-brand{color:#cbd5e1}
+.arch-badge{
+  display:inline-flex;align-items:center;padding:4px 12px;border-radius:9999px;
+  font-size:11.5px;font-weight:600;
+  background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;
+  box-shadow:0 4px 14px rgba(56,189,248,.32);
+}
+.arch-tag{font-size:12px;font-weight:500;color:#64748b}
+[data-theme=dark] .arch-tag{color:#94a3b8}
+.arch-mid{margin:auto 0;padding:44px 0 32px}
+.arch-md{
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,serif;
+  font-size:clamp(40px,3.8vw,52px);font-weight:700;line-height:1.08;letter-spacing:-.01em;color:#0f172a;
+}
+[data-theme=dark] .arch-md{color:#f8fafc}
+.arch-yw{
+  margin-top:6px;
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,serif;
+  font-size:clamp(30px,2.8vw,38px);font-weight:700;line-height:1.18;color:#1e293b;
+}
+[data-theme=dark] .arch-yw{color:#e2e8f0}
+.arch-sub{margin-top:16px;font-size:13.5px;color:#64748b}
+[data-theme=dark] .arch-sub{color:#94a3b8}
+.arch-foot{
+  padding-top:16px;border-top:1px solid rgba(15,23,42,.08);
+  display:flex;align-items:center;justify-content:space-between;
+}
+[data-theme=dark] .arch-foot{border-top:1px solid rgba(226,238,252,.12)}
+.arch-cta{
+  font-size:13.5px;font-weight:600;color:#0284c7;
+  display:inline-flex;align-items:center;gap:5px;
+  transition:transform .2s ease,color .2s ease;
+}
+[data-theme=dark] .arch-cta{color:#a78bfa}
+.arch-card:hover .arch-cta{color:#38bdf8;transform:translateX(3px)}
+.arch-empty{color:#94a3b8;padding:40px 0}
+footer{text-align:center;color:#64748b;font-size:12px;padding:12px 16px 36px}
+[data-theme=dark] footer{color:#64748b}
+@media (max-width:899px){
+  .topbar-in{padding:10px 16px}
+  main{padding:18px 16px 48px}
+  .arch-head{flex-direction:column;align-items:flex-start;gap:10px;padding:8px 0 18px;margin-bottom:22px}
+  .arch-title{font-size:36px}
+  .arch-grid{grid-template-columns:1fr;gap:16px}
+  .arch-card{min-height:260px;padding:20px}
+  .arch-mid{padding:24px 0 20px}
+}
 </style>
 </head>
 <body>
-<div class="hero">
-  <h1>译霖 AI 日报 · 往期</h1>
-  <p>共 3 期 · 按日期从新到旧</p>
-  <a href="../">查看最新一期 →</a>
-</div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+        <defs>
+          <linearGradient id="yl-cg1" x1="4" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E0F2FE"/>
+            <stop offset="48%" stop-color="#38BDF8"/>
+            <stop offset="100%" stop-color="#818CF8"/>
+          </linearGradient>
+          <linearGradient id="yl-cg2" x1="24" y1="20" x2="44" y2="42" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#99F6E4"/>
+            <stop offset="100%" stop-color="#38BDF8"/>
+          </linearGradient>
+        </defs>
+        <path d="M5 10L16.5 7L24 21.5L18.5 31L5 10Z" fill="url(#yl-cg1)"/>
+        <path d="M31.5 6L43 3L25.5 41L14 44.5L31.5 6Z" fill="url(#yl-cg1)"/>
+        <path d="M35.5 25L43 22.5L35 41L27.5 43.5L35.5 25Z" fill="url(#yl-cg2)" opacity="0.85"/>
+      </svg>
+      <div>
+        <span class="brand-t">译霖 AI 日报</span>
+        <span class="brand-s">往期归档 · YILIN AI DAILY</span>
+      </div>
+    </a>
+    <div class="actions">
+      <a class="btn" href="../">最新一期 →</a>
+      <button class="btn" type="button" id="themeBtn" aria-label="切换明暗主题">◐</button>
+    </div>
+  </div>
+</header>
 <main>
-<ul>
-<li><a href="2026-12-21.html"><span class="date">2026年12月21日<small>周一</small></span><span class="t">译霖 AI 日报 · 2026-12-21 周一</span><span class="badge">最新</span><span class="arrow">→</span></a></li>
-<li><a href="2026-12-16.html"><span class="date">2026年12月16日<small>周三</small></span><span class="t">译霖 AI 日报 · 2026-12-16 周三</span><span class="arrow">→</span></a></li>
-<li><a href="2026-12-15.html"><span class="date">2026年12月15日<small>周二</small></span><span class="t">译霖 AI 日报 · 2026-12-15 周二</span><span class="arrow">→</span></a></li>
-</ul>
+  <div class="arch-head">
+    <h1 class="arch-title">往期日报</h1>
+    <p class="arch-desc">共 3 期 · 按日期从新到旧。每一期都保留完整新闻、榜单、来源与深读内容。</p>
+  </div>
+  <div class="arch-grid">
+<a class="arch-card" data-tone="0" href="2026-12-21.html"><div class="arch-top"><span class="arch-brand">YILIN AI DAILY</span><span class="arch-badge">最新一期</span></div><div class="arch-mid"><div class="arch-md">12.21</div><div class="arch-yw">2026 / 周一</div><div class="arch-sub">译霖 AI 日报 · 2026-12-21 周一</div></div><div class="arch-foot"><span class="arch-cta">翻开这一期 ↗</span></div></a>
+<a class="arch-card" data-tone="1" href="2026-12-16.html"><div class="arch-top"><span class="arch-brand">YILIN AI DAILY</span><span class="arch-tag">完整报纸</span></div><div class="arch-mid"><div class="arch-md">12.16</div><div class="arch-yw">2026 / 周三</div><div class="arch-sub">译霖 AI 日报 · 2026-12-16 周三</div></div><div class="arch-foot"><span class="arch-cta">翻开这一期 ↗</span></div></a>
+<a class="arch-card" data-tone="2" href="2026-12-15.html"><div class="arch-top"><span class="arch-brand">YILIN AI DAILY</span><span class="arch-tag">完整报纸</span></div><div class="arch-mid"><div class="arch-md">12.15</div><div class="arch-yw">2026 / 周二</div><div class="arch-sub">译霖 AI 日报 · 2026-12-15 周二</div></div><div class="arch-foot"><span class="arch-cta">翻开这一期 ↗</span></div></a>
+  </div>
 </main>
 <footer>译霖科技 · AI 日报</footer>
+<script>
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", cur);
+  localStorage.setItem("yl-theme", cur);
+});
+</script>
 </body>
 </html>
