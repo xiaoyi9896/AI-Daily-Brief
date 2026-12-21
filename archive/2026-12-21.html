@@ -1127,7 +1127,169 @@ html[data-theme=dark]{background:#08080a}
 @media (prefers-reduced-motion: reduce) {
   .yl-world-glow, .yl-world-stars i{animation:none!important}
 }
-</style></head><body><div class="yl-world" aria-hidden="true">
+</style>
+<style id="yl-cool-palette-override">
+/* ====== 现网版本 · 冷色系（蓝 × 青绿 × 紫）纯配色预览（布局与内容零改动） ====== */
+:root{
+  --ac:#0284c7;
+  --ac2:#7c3aed;
+  --ink:#0f172a;
+  --mut:#475569;
+  --ln:rgba(56,110,168,.16);
+}
+[data-theme=dark]{
+  --ac:#38bdf8!important;
+  --ac2:#a78bfa!important;
+  --gold:#2dd4bf!important;
+  --ink:#f1f7ff!important;
+  --mut:#a8bbd4!important;
+  --ln:rgba(148,210,255,.15)!important;
+  --bg:#050812!important;
+  --card:rgba(12,18,34,.82)!important;
+}
+html{background:#f1f5f9}
+html[data-theme=dark]{background:#050812!important}
+
+/* Logo 光刃折面 YL 同步冷色光晕 */
+.yl-logo-mark{
+  filter:hue-rotate(178deg) saturate(1.25) brightness(1.08) drop-shadow(0 0 12px rgba(56,189,248,.48))!important;
+}
+.brand:hover .yl-logo-mark{
+  filter:hue-rotate(178deg) saturate(1.35) brightness(1.14) drop-shadow(0 0 16px rgba(167,139,250,.65))!important;
+}
+
+@media (max-width: 899px) {
+  [data-theme=dark] body{
+    background:
+      radial-gradient(80vw 42vh at 82% 8%, rgba(56,189,248,.18), transparent 65%),
+      radial-gradient(65vw 36vh at 12% 38%, rgba(45,212,191,.12), transparent 65%),
+      radial-gradient(70vw 40vh at 50% 88%, rgba(139,92,246,.14), transparent 65%),
+      #050812!important;
+    color:#f1f7ff!important;
+  }
+  [data-theme=dark] .top{
+    background:rgba(6,10,20,.84)!important;
+    border-bottom:1px solid rgba(148,210,255,.16)!important;
+  }
+  [data-theme=dark] .hero{
+    background:linear-gradient(150deg,rgba(14,22,40,.86),rgba(8,12,24,.92))!important;
+    border:1px solid rgba(148,210,255,.22)!important;
+  }
+  [data-theme=dark] .hero h2{
+    background:linear-gradient(108deg,#ffffff 0%,#e0f2fe 56%,#c4b5fd 100%)!important;
+    -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+  }
+  [data-theme=dark] .hero .sub{color:#5eead4!important}
+  [data-theme=dark] .hero .dek{color:#cbd5e1!important}
+  [data-theme=dark] .hero-img{border:1px solid rgba(56,189,248,.30)!important}
+  [data-theme=dark] .card,[data-theme=dark] .co,[data-theme=dark] .hcard,[data-theme=dark] .nm,[data-theme=dark] .tpc{
+    background:rgba(12,18,34,.84)!important;
+    border-color:rgba(148,210,255,.16)!important;
+  }
+  [data-theme=dark] .hero-facts .hf b{color:#38bdf8!important}
+}
+
+@media (min-width: 900px) {
+  [data-theme=dark]{
+    --g1:rgba(10,16,30,.40)!important;
+    --g1h:rgba(16,24,44,.54)!important;
+    --g1b:rgba(148,210,255,.20)!important;
+    --g2:rgba(12,18,34,.52)!important;
+    --g2b:rgba(148,210,255,.15)!important;
+    --gin:inset 0 1px 0 rgba(214,238,255,.20),inset 0 0 0 1px rgba(125,211,252,.05)!important;
+    --gsh:0 2px 6px rgba(0,4,16,.40),0 18px 46px rgba(0,4,16,.48)!important;
+    --gsh2:0 6px 14px rgba(0,4,16,.50),0 28px 64px rgba(8,20,48,.62)!important;
+    --ginner:rgba(214,238,255,.055)!important;
+    --gline:rgba(148,210,255,.14)!important;
+    --sheen:linear-gradient(124deg,rgba(224,242,254,.09),rgba(255,255,255,.015) 52%,rgba(167,139,250,.06))!important;
+    --spot:rgba(56,189,248,.14)!important;
+    --spot-b:rgba(167,139,250,.48)!important;
+  }
+
+  [data-theme=dark] .yl-world{background:#050812!important}
+
+  /* 暗夜冷色极光背景：冰蓝 × 极光青绿 × 星云紫 */
+  [data-theme=dark] .yl-world-eclipse{
+    background:
+      radial-gradient(52vmax 36vmax at 78% 22%, rgba(56,189,248,.26) 0%, rgba(99,102,241,.14) 38%, transparent 70%),
+      radial-gradient(32vmax 22vmax at 54% 12%, rgba(45,212,191,.18) 0%, rgba(16,185,129,.08) 44%, transparent 72%),
+      radial-gradient(46vmax 32vmax at 14% 20%, rgba(168,85,247,.16) 0%, transparent 64%),
+      radial-gradient(54vmax 36vmax at 84% 88%, rgba(124,58,237,.20) 0%, transparent 64%),
+      radial-gradient(42vmax 28vmax at 24% 82%, rgba(20,184,166,.12) 0%, transparent 64%),
+      linear-gradient(180deg, #050812 0%, #070c1a 48%, #050812 100%)!important;
+  }
+
+  /* 浅色模式也同步冷色冰雾 */
+  .yl-world-eclipse{
+    background:
+      radial-gradient(46vmax 38vmax at 78% 18%,rgba(125,211,252,.36),transparent 62%),
+      radial-gradient(42vmax 36vmax at 16% 24%,rgba(167,243,208,.34),transparent 64%),
+      radial-gradient(44vmax 36vmax at 84% 78%,rgba(196,181,253,.32),transparent 64%),
+      linear-gradient(160deg,#f8fafc 0%,#eff6ff 52%,#f5f3ff 100%)!important;
+  }
+
+  .yl-world-glow{
+    background:
+      radial-gradient(circle at 64% 18%, rgba(45,212,191,.16), transparent 26%),
+      radial-gradient(at 85% 92%, rgba(139,92,246,.18), transparent 55%)!important;
+  }
+  .yl-world-stars i{
+    background:#bae6fd!important;
+    box-shadow:0 0 6px rgba(56,189,248,.75)!important;
+  }
+
+  [data-theme=dark] .top{
+    background:rgba(6,10,22,.42)!important;
+    border-bottom:1px solid rgba(148,210,255,.14)!important;
+  }
+  [data-theme=dark] body.yl-dim .top{
+    background:rgba(6,10,22,.76)!important;
+    border-bottom-color:rgba(148,210,255,.20)!important;
+  }
+
+  .tnav a.on::after{
+    background:linear-gradient(90deg,#2dd4bf,#38bdf8,#a78bfa)!important;
+    box-shadow:0 0 12px rgba(56,189,248,.70)!important;
+  }
+
+  #tab-daily .hero-img{
+    border:1px solid rgba(125,211,252,.30)!important;
+    box-shadow:0 24px 64px rgba(0,4,16,.56),0 0 38px rgba(56,189,248,.14),inset 0 1px 0 rgba(214,238,255,.28)!important;
+  }
+  #tab-daily .hero-k .pill{
+    background:rgba(56,189,248,.14)!important;
+    color:#7dd3fc!important;
+    border:1px solid rgba(56,189,248,.36)!important;
+  }
+  [data-theme=dark] #tab-daily .hero h2{
+    background:linear-gradient(108deg,#ffffff 0%,#e0f2fe 54%,#c4b5fd 100%)!important;
+    -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+  }
+  [data-theme=dark] #tab-daily .hero .sub{
+    background:linear-gradient(105deg,#99f6e4 0%,#7dd3fc 52%,#c4b5fd 100%)!important;
+    -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+  }
+  #tab-daily .hero-facts .hf b{
+    background:linear-gradient(95deg,#5eead4,#38bdf8,#c4b5fd);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  #tab-daily .hero-more summary{
+    color:#7dd3fc!important;
+    border-color:rgba(125,211,252,.28)!important;
+  }
+
+  /* 全站强调色细节统一为冷色（青绿/冰蓝/紫） */
+  .ph h1::before{
+    background:linear-gradient(#2dd4bf,#38bdf8,#a78bfa)!important;
+  }
+  [data-theme=dark] .badge, [data-theme=dark] .tag-on, [data-theme=dark] .seg button.on{
+    background:rgba(56,189,248,.18)!important;
+    color:#bae6fd!important;
+    border-color:rgba(56,189,248,.38)!important;
+  }
+}
+</style>
+</head><body><div class="yl-world" aria-hidden="true">
   <div class="yl-world-cover" id="ylWorldCover"></div>
   <div class="yl-world-eclipse"></div>
   <div class="yl-world-glow"></div>
