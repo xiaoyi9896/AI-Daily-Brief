@@ -3012,7 +3012,7 @@ html[data-theme=dark]{background:#06110b!important}
   filter:drop-shadow(0 0 12px rgba(245,197,99,.42))!important;
 }
 
-/* ====== 森林丁达尔光束 + 柔和树影 + 木漏れ日光斑 ====== */
+/* ====== 纯净深林晨曦大气光源 + 时光推移丁达尔光束 ====== */
 .yl-forest-canopy{
   position:fixed;
   inset:0;
@@ -3028,17 +3028,33 @@ html[data-theme=dark]{background:#06110b!important}
 }
 .yl-canopy-svg *{ stroke:none!important; }
 [data-theme=light] .yl-canopy-svg{
-  opacity:.42;
-  filter:hue-rotate(8deg) brightness(1.15) saturate(1.1);
+  opacity:.38;
+  filter:brightness(1.12) saturate(1.08);
 }
-[data-theme=light] .yl-canopy-far{ fill:#1d6b3f; opacity:.26; }
-[data-theme=light] .yl-leaf-mass{ fill:#247a49; opacity:.30; }
-[data-theme=light] .yl-canopy-sun{ opacity:.42; }
 
-/* 6 束层次丰富的丁达尔斜射阳光 */
+/* 顶部随时间缓慢推移的晨曦太阳核心光晕 */
+.yl-sun-orb{
+  position:absolute;
+  top:-18vh;
+  left:56%;
+  width:52vw;
+  height:42vh;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(255,248,214,.38) 0%, rgba(252,211,106,.18) 38%, rgba(52,211,153,.05) 68%, transparent 100%);
+  filter:blur(36px);
+  mix-blend-mode:screen;
+  will-change:transform, opacity;
+  animation:ylSunDrift 28s ease-in-out infinite;
+}
+[data-theme=light] .yl-sun-orb{
+  mix-blend-mode:normal;
+  background:radial-gradient(ellipse at center, rgba(254,240,138,.48) 0%, rgba(253,224,104,.22) 42%, transparent 74%);
+}
+
+/* 6 束大跨度「时光推移」丁达尔斜射阳光 */
 .yl-beam{
   position:absolute;
-  top:-16vh;
+  top:-22vh;
   transform-origin:top center;
   pointer-events:none;
   mix-blend-mode:screen;
@@ -3047,85 +3063,102 @@ html[data-theme=dark]{background:#06110b!important}
 [data-theme=light] .yl-beam{ mix-blend-mode:normal; }
 
 .yl-beam-1{
-  left:72%; width:230px; height:140vh;
-  transform:rotate(31deg);
-  background:linear-gradient(180deg, rgba(255,244,196,.40) 0%, rgba(247,204,104,.18) 34%, rgba(74,222,128,.05) 68%, transparent 100%);
-  filter:blur(18px);
-  animation:ylBeamSwayA 11s ease-in-out infinite;
+  left:68%; width:260px; height:150vh;
+  background:linear-gradient(180deg, rgba(255,244,196,.42) 0%, rgba(247,204,104,.20) 36%, rgba(74,222,128,.06) 70%, transparent 100%);
+  filter:blur(20px);
+  animation:ylSunSweepA 22s ease-in-out infinite;
 }
 .yl-beam-2{
-  left:61%; width:130px; height:136vh;
-  transform:rotate(29deg);
-  background:linear-gradient(180deg, rgba(255,238,175,.34) 0%, rgba(245,198,98,.14) 38%, rgba(52,211,153,.04) 72%, transparent 100%);
-  filter:blur(12px);
-  animation:ylBeamSwayB 13.5s ease-in-out infinite;
+  left:56%; width:150px; height:146vh;
+  background:linear-gradient(180deg, rgba(255,238,175,.36) 0%, rgba(245,198,98,.16) 40%, rgba(52,211,153,.05) 74%, transparent 100%);
+  filter:blur(14px);
+  animation:ylSunSweepB 26s ease-in-out -6s infinite;
 }
 .yl-beam-3{
-  left:83%; width:110px; height:128vh;
-  transform:rotate(33deg);
-  background:linear-gradient(180deg, rgba(255,247,212,.32) 0%, rgba(251,191,36,.13) 40%, transparent 82%);
-  filter:blur(13px);
-  animation:ylBeamSwayA 9.5s ease-in-out -3s infinite;
+  left:78%; width:130px; height:140vh;
+  background:linear-gradient(180deg, rgba(255,247,212,.34) 0%, rgba(251,191,36,.15) 42%, transparent 84%);
+  filter:blur(14px);
+  animation:ylSunPass 18s linear -3s infinite;
 }
 .yl-beam-4{
-  left:47%; width:165px; height:130vh;
-  transform:rotate(27deg);
-  background:linear-gradient(180deg, rgba(254,242,188,.22) 0%, rgba(167,243,208,.09) 44%, transparent 84%);
-  filter:blur(22px);
-  animation:ylBeamSwayB 15.5s ease-in-out -5s infinite;
+  left:44%; width:190px; height:142vh;
+  background:linear-gradient(180deg, rgba(254,242,188,.26) 0%, rgba(167,243,208,.10) 46%, transparent 86%);
+  filter:blur(24px);
+  animation:ylSunSweepA 30s ease-in-out -13s infinite;
 }
 .yl-beam-5{
-  left:32%; width:95px; height:116vh;
-  transform:rotate(25deg);
-  background:linear-gradient(180deg, rgba(253,230,138,.18) 0%, rgba(74,222,128,.06) 46%, transparent 80%);
+  left:52%; width:110px; height:136vh;
+  background:linear-gradient(180deg, rgba(253,230,138,.26) 0%, rgba(74,222,128,.07) 48%, transparent 82%);
   filter:blur(16px);
-  animation:ylBeamSwayA 12.5s ease-in-out -6s infinite;
+  animation:ylSunPass 24s linear -12s infinite;
 }
 .yl-beam-6{
-  left:68%; width:56px; height:126vh;
-  transform:rotate(30deg);
-  background:linear-gradient(180deg, rgba(255,251,226,.46) 0%, rgba(253,224,138,.16) 36%, transparent 74%);
-  filter:blur(8px);
-  animation:ylBeamSwayB 8.8s ease-in-out -2s infinite;
+  left:64%; width:68px; height:138vh;
+  background:linear-gradient(180deg, rgba(255,251,226,.48) 0%, rgba(253,224,138,.18) 38%, transparent 76%);
+  filter:blur(9px);
+  animation:ylSunPass 15s linear -8s infinite;
 }
 
 /* 浅色模式（林间晴昼）清新暖阳斜射光束 */
 [data-theme=light] .yl-beam-1{
-  background:linear-gradient(180deg, rgba(253,224,104,.44) 0%, rgba(254,240,168,.20) 42%, transparent 84%);
+  background:linear-gradient(180deg, rgba(253,224,104,.46) 0%, rgba(254,240,168,.22) 42%, transparent 84%);
 }
 [data-theme=light] .yl-beam-2{
-  background:linear-gradient(180deg, rgba(251,191,36,.30) 0%, rgba(167,243,208,.16) 48%, transparent 84%);
+  background:linear-gradient(180deg, rgba(251,191,36,.32) 0%, rgba(167,243,208,.17) 48%, transparent 84%);
 }
 [data-theme=light] .yl-beam-3{
-  background:linear-gradient(180deg, rgba(254,240,138,.36) 0%, rgba(251,191,36,.14) 45%, transparent 80%);
+  background:linear-gradient(180deg, rgba(254,240,138,.38) 0%, rgba(251,191,36,.15) 45%, transparent 80%);
 }
 [data-theme=light] .yl-beam-4{
-  background:linear-gradient(180deg, rgba(167,243,208,.28) 0%, rgba(253,230,138,.15) 50%, transparent 85%);
+  background:linear-gradient(180deg, rgba(167,243,208,.30) 0%, rgba(253,230,138,.16) 50%, transparent 85%);
 }
 [data-theme=light] .yl-beam-5{
-  background:linear-gradient(180deg, rgba(253,230,138,.24) 0%, transparent 78%);
+  background:linear-gradient(180deg, rgba(253,230,138,.28) 0%, transparent 78%);
 }
 [data-theme=light] .yl-beam-6{
-  background:linear-gradient(180deg, rgba(255,251,214,.62) 0%, rgba(253,224,138,.22) 38%, transparent 76%);
+  background:linear-gradient(180deg, rgba(255,251,214,.64) 0%, rgba(253,224,138,.24) 38%, transparent 76%);
 }
 
-@keyframes ylBeamSwayA{
-  0%, 100%{ opacity:.84; transform:rotate(31deg) translateX(0px); }
-  50%{ opacity:1; transform:rotate(30.2deg) translateX(14px); }
+/* 日影大幅度推移：倾角随太阳移动缓缓偏转，横向跨度覆盖近半屏 */
+@keyframes ylSunSweepA{
+  0%{ opacity:.62; transform:translateX(14vw) rotate(40deg) scaleX(.92); }
+  50%{ opacity:1; transform:translateX(-16vw) rotate(18deg) scaleX(1.12); }
+  100%{ opacity:.62; transform:translateX(14vw) rotate(40deg) scaleX(.92); }
 }
-@keyframes ylBeamSwayB{
-  0%, 100%{ opacity:.76; transform:rotate(28.5deg) translateX(0px); }
-  50%{ opacity:.98; transform:rotate(29.3deg) translateX(-11px); }
+@keyframes ylSunSweepB{
+  0%{ opacity:.58; transform:translateX(-14vw) rotate(16deg) scaleX(.95); }
+  50%{ opacity:.98; transform:translateX(15vw) rotate(38deg) scaleX(1.10); }
+  100%{ opacity:.58; transform:translateX(-14vw) rotate(16deg) scaleX(.95); }
+}
+/* 单向流淌的时光光带：自右上缓步走过中庭渐隐，呈现持续向前的时光流动感 */
+@keyframes ylSunPass{
+  0%{ opacity:0; transform:translateX(24vw) rotate(42deg) scaleX(.85); }
+  18%{ opacity:.92; }
+  55%{ opacity:1; transform:translateX(-2vw) rotate(26deg) scaleX(1.10); }
+  84%{ opacity:.80; }
+  100%{ opacity:0; transform:translateX(-28vw) rotate(12deg) scaleX(.88); }
+}
+@keyframes ylSunDrift{
+  0%, 100%{ transform:translateX(10vw) scale(1); opacity:.86; }
+  50%{ transform:translateX(-14vw) scale(1.08); opacity:1; }
 }
 
-/* 木漏れ日斑驳光斑 */
-.yl-bokeh{ position:absolute; border-radius:50%; pointer-events:none; filter:blur(30px); }
-.yl-bk-1{ width:300px; height:300px; top:12%; left:60%; background:radial-gradient(circle, rgba(254,236,168,.24), transparent 70%); }
-.yl-bk-2{ width:240px; height:240px; top:40%; left:42%; background:radial-gradient(circle, rgba(245,198,98,.13), rgba(74,222,128,.06) 50%, transparent 72%); }
-.yl-bk-3{ width:360px; height:360px; bottom:6%; left:10%; background:radial-gradient(circle, rgba(16,185,129,.18), transparent 70%); }
-.yl-bk-4{ width:280px; height:280px; bottom:16%; right:10%; background:radial-gradient(circle, rgba(245,180,72,.14), transparent 70%); }
+/* 随阳光缓缓游走的暖阳浮光 */
+.yl-bokeh{ position:absolute; border-radius:50%; pointer-events:none; filter:blur(34px); will-change:transform, opacity; }
+.yl-bk-1{ width:320px; height:320px; top:10%; left:56%; background:radial-gradient(circle, rgba(254,236,168,.24), transparent 70%); animation:ylBokehDriftA 24s ease-in-out infinite; }
+.yl-bk-2{ width:260px; height:260px; top:38%; left:40%; background:radial-gradient(circle, rgba(245,198,98,.14), rgba(74,222,128,.06) 50%, transparent 72%); animation:ylBokehDriftB 28s ease-in-out -7s infinite; }
+.yl-bk-3{ width:360px; height:360px; bottom:6%; left:10%; background:radial-gradient(circle, rgba(16,185,129,.18), transparent 70%); animation:ylBokehDriftA 32s ease-in-out -11s infinite; }
+.yl-bk-4{ width:280px; height:280px; bottom:16%; right:10%; background:radial-gradient(circle, rgba(245,180,72,.14), transparent 70%); animation:ylBokehDriftB 26s ease-in-out -4s infinite; }
 [data-theme=light] .yl-bk-1{ background:radial-gradient(circle, rgba(253,224,71,.28), transparent 70%); }
 [data-theme=light] .yl-bk-3{ background:radial-gradient(circle, rgba(110,231,183,.30), transparent 70%); }
+@keyframes ylBokehDriftA{
+  0%, 100%{ transform:translate(7vw, -2vh) scale(1); opacity:.78; }
+  50%{ transform:translate(-9vw, 3vh) scale(1.12); opacity:1; }
+}
+@keyframes ylBokehDriftB{
+  0%, 100%{ transform:translate(-8vw, 2vh) scale(1.06); opacity:.74; }
+  50%{ transform:translate(8vw, -3vh) scale(.94); opacity:.98; }
+}
 
 @media (min-width: 900px) {
   [data-theme=dark]{
@@ -3341,81 +3374,31 @@ html[data-theme=dark]{background:#06110b!important}
 
 
 <div class="yl-forest-canopy" aria-hidden="true">
-  <!-- Soft Forest Depth & Pine Silhouette Backdrop (无描边柔和林海剪影与晨曦光源) -->
+  <!-- Pure Atmospheric Forest Morning Light (无树叶剪影，纯粹深林晨曦光源与微雾) -->
   <svg class="yl-canopy-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
     <defs>
-      <radialGradient id="ylSunBurst" cx="76%" cy="0%" r="58%">
-        <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.52"/>
-        <stop offset="20%" stop-color="#fcd36a" stop-opacity="0.28"/>
-        <stop offset="50%" stop-color="#34d399" stop-opacity="0.08"/>
+      <radialGradient id="ylSunBurst" cx="72%" cy="-4%" r="62%">
+        <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.54"/>
+        <stop offset="22%" stop-color="#fcd36a" stop-opacity="0.26"/>
+        <stop offset="52%" stop-color="#34d399" stop-opacity="0.08"/>
         <stop offset="100%" stop-color="#05110b" stop-opacity="0"/>
       </radialGradient>
       <linearGradient id="ylMistBottom" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0%" stop-color="#071a11" stop-opacity="0.72"/>
-        <stop offset="45%" stop-color="#0d2c1d" stop-opacity="0.22"/>
+        <stop offset="0%" stop-color="#071a11" stop-opacity="0.68"/>
+        <stop offset="45%" stop-color="#0d2c1d" stop-opacity="0.18"/>
         <stop offset="100%" stop-color="#05110b" stop-opacity="0"/>
       </linearGradient>
-      <linearGradient id="ylTreeGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#04120b" stop-opacity="0.65"/>
-        <stop offset="100%" stop-color="#020a06" stop-opacity="0.92"/>
-      </linearGradient>
-      <filter id="ylSoftBlur" x="-15%" y="-15%" width="130%" height="130%">
-        <feGaussianBlur stdDeviation="13"/>
-      </filter>
-      <filter id="ylCanopyFarBlur" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur stdDeviation="24"/>
-      </filter>
     </defs>
-    <!-- Sun breaking through upper-right canopy -->
-    <rect width="1440" height="900" fill="url(#ylSunBurst)" stroke="none"/>
-    <!-- Distant misty pine ridge silhouettes (soft blurred depth, zero stroke) -->
-    <g fill="url(#ylTreeGrad)" stroke="none" opacity="0.55" filter="url(#ylSoftBlur)">
-      <!-- Left towering conifers -->
-      <path d="M-20,900 L-20,380 L28,280 L58,360 L92,230 L132,340 L165,295 L205,420 L248,370 L295,520 L345,480 L390,900 Z"/>
-      <!-- Right framing pines -->
-      <path d="M1130,900 L1185,510 L1225,555 L1270,385 L1315,445 L1365,270 L1405,345 L1460,220 L1460,900 Z"/>
-      <!-- Subtle upper-left overhanging boughs -->
-      <path d="M-20,0 L460,0 C390,52 310,64 230,95 C150,126 80,170 -20,195 Z" opacity="0.62"/>
-      <path d="M1120,0 L1460,0 L1460,210 C1380,165 1315,120 1245,74 C1195,42 1155,18 1120,0 Z" opacity="0.55"/>
-    </g>
-    <!-- Distant out-of-focus canopy depth (far bokeh shadow, zero sharp edges) -->
-    <g class="yl-canopy-far" fill="#092d1b" stroke="none" opacity="0.56" filter="url(#ylCanopyFarBlur)">
-      <ellipse cx="90" cy="10" rx="230" ry="96"/>
-      <ellipse cx="330" cy="-16" rx="180" ry="74"/>
-      <ellipse cx="1140" cy="-10" rx="210" ry="82"/>
-      <ellipse cx="1385" cy="24" rx="210" ry="118"/>
-      <ellipse cx="-10" cy="215" rx="76" ry="145"/>
-      <ellipse cx="1450" cy="235" rx="82" ry="155"/>
-    </g>
-    <!-- Mid-ground soft-focus canopy foliage clusters (13px Gaussian depth-of-field blur) -->
-    <g class="yl-leaf-mass" fill="#0e4228" stroke="none" opacity="0.52" filter="url(#ylSoftBlur)">
-      <ellipse cx="32" cy="36" rx="108" ry="52" transform="rotate(-14 32 36)"/>
-      <ellipse cx="152" cy="22" rx="92" ry="44" transform="rotate(-8 152 22)"/>
-      <ellipse cx="268" cy="10" rx="76" ry="34" transform="rotate(-18 268 10)"/>
-      <ellipse cx="1055" cy="14" rx="84" ry="36" transform="rotate(14 1055 14)"/>
-      <ellipse cx="1195" cy="28" rx="104" ry="46" transform="rotate(10 1195 28)"/>
-      <ellipse cx="1348" cy="48" rx="116" ry="56" transform="rotate(16 1348 48)"/>
-      <ellipse cx="1430" cy="158" rx="52" ry="88" transform="rotate(8 1430 158)"/>
-      <ellipse cx="8" cy="150" rx="46" ry="84" transform="rotate(-9 8 150)"/>
-    </g>
-    <!-- Subtle sunlit canopy leaf-gap bokeh highlights -->
-    <g class="yl-canopy-sun" stroke="none" opacity="0.28" filter="url(#ylSoftBlur)">
-      <circle cx="965" cy="34" r="34" fill="#fde68a"/>
-      <circle cx="1118" cy="54" r="24" fill="#fef3c7"/>
-      <circle cx="1268" cy="76" r="20" fill="#fde68a"/>
-      <circle cx="205" cy="46" r="22" fill="#86efac"/>
-    </g>
-    <g fill="#145c38" stroke="none" opacity="0.42" filter="url(#ylSoftBlur)">
-      <ellipse cx="70" cy="46" rx="90" ry="48"/>
-      <ellipse cx="180" cy="28" rx="80" ry="40"/>
-      <ellipse cx="1260" cy="36" rx="110" ry="52"/>
-      <ellipse cx="1380" cy="70" rx="90" ry="56"/>
-    </g>
+    <!-- Drifting upper morning sun glow -->
+    <rect class="yl-sun-glow-rect" width="1440" height="900" fill="url(#ylSunBurst)" stroke="none"/>
     <!-- Ground morning mist -->
-    <rect y="540" width="1440" height="360" fill="url(#ylMistBottom)" stroke="none"/>
+    <rect y="560" width="1440" height="340" fill="url(#ylMistBottom)" stroke="none"/>
   </svg>
 
-  <!-- 6 Volumetric Tyndall God-Rays (丁达尔穿透林冠斜射阳光光束) -->
+  <!-- Drifting Sun Core (顶部流动光源，随光束同步推移) -->
+  <div class="yl-sun-orb"></div>
+
+  <!-- 6 Volumetric Tyndall God-Rays (大跨度时光流动斜射阳光光束) -->
   <div class="yl-beam yl-beam-1"></div>
   <div class="yl-beam yl-beam-2"></div>
   <div class="yl-beam yl-beam-3"></div>
@@ -3423,7 +3406,7 @@ html[data-theme=dark]{background:#06110b!important}
   <div class="yl-beam yl-beam-5"></div>
   <div class="yl-beam yl-beam-6"></div>
 
-  <!-- Komorebi Dappled Sun Bokeh (木漏れ日斑驳光斑) -->
+  <!-- Komorebi Dappled Sun Bokeh (缓慢游走的暖阳浮光) -->
   <div class="yl-bokeh yl-bk-1"></div>
   <div class="yl-bokeh yl-bk-2"></div>
   <div class="yl-bokeh yl-bk-3"></div>
