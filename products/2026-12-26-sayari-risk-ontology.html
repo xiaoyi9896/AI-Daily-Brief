@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='%23FAF9F5'%3E%E9%9C%96%3C/text%3E%3C/svg%3E">
+<title>Sayari 风控本体设计洞察：用「置信度分层 + 公开数据溯源」攻克跨境 UBO 与制裁穿透 · 译霖 AI 产品设计洞察</title>
+<style>
+  :root {
+    color-scheme: light only;
+    --paper: #FAF9F5;
+    --paper-2: #F4F2EA;
+    --card: #FFFFFF;
+    --line: #E4E4E7;
+    --line-strong: #D4D4D8;
+    --ink: #18181B;
+    --body: #3F3F46;
+    --muted: #71717A;
+    --p: #B91C1C;
+    --p-soft: #FEF2F2;
+    --p-bd: #FECACA;
+    --s: #334155;
+    --s-soft: #F1F5F9;
+    --s-bd: #CBD5E1;
+    --t: #059669;
+    --t-soft: #ECFDF5;
+    --t-bd: #A7F3D0;
+  }
+  html, body { background: #FAF9F5 !important; color: #18181B; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--p); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 5px;
+    color: var(--ink);
+  }
+
+  /* Masthead */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  .masthead-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .mast-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .back-link {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .back-link:hover { background: var(--p-soft); border-color: var(--p-bd); text-decoration: none; }
+  .vendor-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--p);
+    background: var(--p-soft);
+    border: 1px solid var(--p-bd);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .mast-date { font-size: 12.5px; color: var(--muted); }
+  .sib-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .sib-pill {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 4px 12px;
+    border-radius: 999px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .sib-pill:hover { color: var(--ink); text-decoration: none; background: #FFFFFF; }
+  .sib-pill.active { background: var(--p); color: #FFFFFF; }
+
+  /* Main layout */
+  main { max-width: 1240px; margin: 0 auto; padding: 34px 28px 64px; }
+  .hero {
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 34px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--p);
+    background: var(--p-soft);
+    border: 1px solid var(--p-bd);
+    border-radius: 999px;
+    padding: 4px 14px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-size: 34px;
+    line-height: 1.25;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    font-weight: 800;
+  }
+  .deck {
+    margin: 0 0 18px;
+    max-width: 960px;
+    font-size: 16px;
+    color: var(--body);
+  }
+  .hero-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    background: var(--s-soft);
+    border: 1px solid var(--s-bd);
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 860px) { .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .kpi-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--p);
+    letter-spacing: -0.02em;
+  }
+  .kpi-label { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .b-official { color: #047857; background: #ECFDF5; border: 1px solid #A7F3D0; }
+  .b-self { color: #B45309; background: #FFFBEB; border: 1px solid #FDE68A; }
+  .b-hist { color: #9A3412; background: #FFF7ED; border: 1px solid #FDBA74; }
+  .b-diagram { color: #1D4ED8; background: #EFF6FF; border: 1px solid #BFDBFE; }
+  .b-unverified { color: #B91C1C; background: #FEF2F2; border: 1px solid #FECACA; }
+  .b-analysis { color: #4338CA; background: #EEF2FF; border: 1px solid #C7D2FE; }
+
+  /* Sections */
+  section { margin-bottom: 40px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  h2 {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.35;
+    color: var(--ink);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2::before {
+    content: "";
+    width: 4px;
+    height: 20px;
+    border-radius: 2px;
+    background: var(--p);
+    flex: none;
+  }
+  .sec-sub { font-size: 13px; color: var(--muted); }
+
+  /* Screenshot cards */
+  .shots-stack { display: flex; flex-direction: column; gap: 22px; }
+  .shot-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 3px rgba(24, 24, 27, 0.03);
+  }
+  .shot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .shot-title-wrap { display: flex; align-items: center; gap: 10px; }
+  .shot-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: var(--p);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .shot-head h3 { margin: 0; font-size: 16.5px; color: var(--ink); font-weight: 700; }
+  .shot-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .shot-res { font-size: 11.5px; color: var(--muted); font-family: ui-monospace, monospace; }
+  .shot-note {
+    font-size: 13px;
+    color: var(--body);
+    background: var(--paper);
+    border-left: 3px solid var(--s);
+    padding: 7px 12px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 12px;
+  }
+  .shot-frame {
+    margin: 0 0 14px;
+    background: #F8F8F6;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 6px;
+  }
+  .shot-frame img {
+    display: block;
+    width: 100%;
+    max-height: 540px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #FFFFFF;
+  }
+  .callout-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+  }
+  @media (max-width: 860px) { .callout-grid { grid-template-columns: 1fr; } }
+  .callout-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--body);
+  }
+  .callout-item strong { color: var(--ink); }
+  .callout-num {
+    flex: none;
+    width: 21px;
+    height: 21px;
+    margin-top: 2px;
+    border-radius: 50%;
+    background: var(--p-soft);
+    border: 1px solid var(--p-bd);
+    color: var(--p);
+    font-size: 11.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .shot-foot {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Capability grid */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 960px) { .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .cap-grid { grid-template-columns: 1fr; } }
+  .cap-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--p);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .cap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .cap-head h3 { margin: 0; font-size: 15px; color: var(--ink); font-weight: 700; }
+  .cap-ref {
+    font-size: 11px;
+    font-family: ui-monospace, monospace;
+    color: var(--muted);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .cap-card p { margin: 0; font-size: 13.5px; color: var(--body); line-height: 1.65; }
+
+  /* Diagram + Prose blocks */
+  .viz-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(24, 24, 27, 0.03);
+  }
+  .viz-cap {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    font-size: 13.5px;
+    color: var(--body);
+  }
+  .viz-cap strong { color: var(--ink); }
+  .prose-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 860px) { .prose-grid { grid-template-columns: 1fr; } }
+  .prose-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .prose-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .prose-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--ink); font-weight: 700; }
+  .prose-head h4 { margin-bottom: 0; }
+  .prose-card p { margin: 0; font-size: 13.8px; color: var(--body); line-height: 1.68; }
+
+  /* Tech dual track */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+  }
+  @media (max-width: 900px) { .tech-grid { grid-template-columns: 1fr; } }
+  .tech-col {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .tech-col.col-inf { border-style: dashed; background: #FFFDF9; }
+  .tech-col-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .tech-item {
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    margin-bottom: 10px;
+  }
+  .tech-item:last-child { margin-bottom: 0; }
+  .tech-item.tech-inferred { background: #FFFBF2; border-color: #FDE68A; }
+  .tech-item.tech-unverified { background: #FEF2F2; border-color: #FECACA; }
+  .tech-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .tech-item-head strong { font-size: 14px; color: var(--ink); }
+  .tech-item p { margin: 0; font-size: 13.3px; color: var(--body); line-height: 1.62; }
+
+  /* Takeaways + Pitfalls */
+  .tk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 860px) { .tk-grid { grid-template-columns: 1fr; } }
+  .tk-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px 16px;
+  }
+  .tk-num {
+    flex: none;
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--p);
+    background: var(--p-soft);
+    border: 1px solid var(--p-bd);
+    border-radius: 8px;
+    padding: 3px 8px;
+  }
+  .tk-card h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--ink); font-weight: 700; }
+  .tk-card p { margin: 0; font-size: 13.3px; color: var(--body); line-height: 1.6; }
+  .pitfall-box {
+    background: #FFFBF2;
+    border: 1px solid #FDE68A;
+    border-left: 4px solid #D97706;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+  }
+  .pitfall-box h4 { margin: 0 0 8px; font-size: 14.5px; color: #92400E; font-weight: 800; }
+  .pitfall-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--body); }
+  .pitfall-box li { margin-bottom: 4px; }
+
+  /* Comparison Table */
+  .tbl-wrap {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow-x: auto;
+  }
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 860px;
+  }
+  table.cmp th {
+    text-align: left;
+    padding: 11px 12px;
+    background: var(--paper-2);
+    color: var(--ink);
+    font-weight: 700;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.cmp td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--body);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  table.cmp tr:last-child td { border-bottom: none; }
+  table.cmp tr.cur-row td { background: var(--p-soft); color: var(--ink); }
+  table.cmp td.col-v { white-space: nowrap; }
+  .cur-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: var(--p);
+    padding: 1px 6px;
+    border-radius: 999px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  /* Sources */
+  .src-list {
+    margin: 0;
+    padding: 16px 20px;
+    list-style: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+    font-size: 13px;
+  }
+  @media (max-width: 860px) { .src-list { grid-template-columns: 1fr; } }
+  .src-list li { display: flex; align-items: baseline; gap: 8px; }
+  .src-id {
+    flex: none;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* SVG Base & Pure CSS Animations */
+  svg.fig { display: block; width: 100%; height: auto; }
+  svg text { stroke: none !important; stroke-width: 0 !important; paint-order: fill; font-family: inherit; }
+  .flow-dot { offset-rotate: 0deg; animation: flowMove var(--dur, 2.8s) linear infinite; animation-delay: var(--delay, 0s); }
+  @keyframes flowMove { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  .step-1 { animation: stepGlow 8s infinite 0s; }
+  .step-2 { animation: stepGlow 8s infinite 1.6s; }
+  .step-3 { animation: stepGlow 8s infinite 3.2s; }
+  .step-4 { animation: stepGlow 8s infinite 4.8s; }
+  .step-5 { animation: stepGlow 8s infinite 6.4s; }
+  @keyframes stepGlow {
+    0%, 18% { stroke: var(--p); stroke-width: 2.4; filter: drop-shadow(0 2px 6px rgba(24,24,27,0.08)); }
+    22%, 100% { stroke: #CBD5E1; stroke-width: 1.3; filter: none; }
+  }
+  .pulse-ring { transform-box: fill-box; transform-origin: center; animation: ringPulse 2.6s ease-out infinite; }
+  @keyframes ringPulse {
+    0% { transform: scale(0.95); opacity: 0.75; }
+    70% { transform: scale(1.18); opacity: 0; }
+    100% { transform: scale(1.18); opacity: 0; }
+  }
+  .dash-flow { stroke-dasharray: 6 5; animation: dashMove 1.8s linear infinite; }
+  @keyframes dashMove { to { stroke-dashoffset: -22; } }
+  .layer-1 { animation: layerHi 6s infinite 0s; }
+  .layer-2 { animation: layerHi 6s infinite 2s; }
+  .layer-3 { animation: layerHi 6s infinite 4s; }
+  @keyframes layerHi {
+    0%, 28% { stroke: var(--p); stroke-width: 2.2; }
+    34%, 100% { stroke: #CBD5E1; stroke-width: 1.2; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="mast-left">
+      <a class="back-link" href="https://xiaoyi9896.github.io/AI-Daily-Brief/">← 返回译霖 AI 日报</a>
+      <span class="vendor-pill">Sayari · Sayari Graph / Signal + 全球公开数据本体</span>
+      <span class="mast-date">AI 产品设计洞察 · 2026-12-26</span>
+    </div>
+    <nav class="sib-bar" aria-label="风控本体四厂商切换">
+      <a class="sib-pill" href="./2026-12-26-palantir-risk-ontology.html">Palantir</a><a class="sib-pill" href="./2026-12-26-quantexa-risk-ontology.html">Quantexa</a><a class="sib-pill" href="./2026-12-26-sap-risk-ontology.html">SAP</a><a class="sib-pill active" href="./2026-12-26-sayari-risk-ontology.html">Sayari</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="kicker">AI 产品设计洞察 · 首期风险风控本体专题 · 全球公开情报型 · 股权与贸易穿透本体（One World Model）</div>
+    <h1>Sayari 风控本体设计洞察：用「置信度分层 + 公开数据溯源」攻克跨境 UBO 与制裁穿透</h1>
+    <p class="deck">在跨境反洗钱、OFAC 50% 制裁规则与 UFLPA 供应链排查中，最大的痛点是「同名不同实体误合并」与「离岸多层壳公司穿透无凭证」。Sayari 直接公开机器可读本体 JSON，把实体解析拆成 Identity（确定同一）与 PSA（疑似相同）两层，并让每条股权与贸易边都挂接一手官方登记出处。</p>
+    
+    <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-val">120 亿+</span>
+        <span class="badge b-self">企业自报</span>
+      </div>
+      <div class="kpi-label">一手公开登记记录（250+ 司法辖区，日更 2 次）</div>
+    </div>
+  
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-val">0–10 跳</span>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <div class="kpi-label">Traversal API 单次自动穿透，返回最多 50 条路径</div>
+    </div>
+  
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-val">&lt; 2 分钟</span>
+        <span class="badge b-self">企业自报</span>
+      </div>
+      <div class="kpi-label">Curzon Square 同名制裁告警裁定耗时示例</div>
+    </div>
+  
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-val">3 层风险</span>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <div class="kpi-label">Seed / Network (OFAC 50%) / PSA 独立传播因子</div>
+    </div>
+  </div>
+  </div>
+
+  <section id="sec-01">
+    <div class="sec-head">
+      <h2>01 · 产品界面与模块批注</h2>
+      <span class="sec-sub">全部采用官方一手核验素材 · 编号对应核心 UI 模块</span>
+    </div>
+    <div class="shots-stack">
+      <article class="shot-card">
+        <div class="shot-head">
+          <div class="shot-title-wrap">
+            <span class="shot-code">SY-01</span>
+            <h3>同名制裁告警裁定流程示意（Curzon Square 对照案例）</h3>
+          </div>
+          <div class="shot-badges"><span class="badge b-diagram">官方流程示意图 · 非产品界面</span><span class="badge b-official">2026 官方博客</span><span class="shot-res">936×696</span></div>
+        </div>
+        <div class="shot-note">取自 Sayari 官方 AMLA 告警裁定博客，完整展示了「候选实体左右并列对照裁定」的经典风控产品设计模式。</div>
+        <figure class="shot-frame">
+          <img src="./assets/sayari/sayari-01-alert-adjudication-flow.png" alt="同名制裁告警裁定流程示意（Curzon Square 对照案例）" loading="eager">
+        </figure>
+        <div class="callout-grid">
+      <div class="callout-item">
+        <span class="callout-num">1</span>
+        <div><strong>顶部 ALERT TRIGGERED</strong>：付款对手方「CURZON SQUARE」触发 OFAC SDN / HM Treasury 制裁名单疑似命中告警。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">2</span>
+        <div><strong>SAYARI ENTITY RESOLUTION</strong>：自动交叉比对 11B+ 条公开记录与 250+ 司法辖区登记数据（图示规模为企业自报）。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">3</span>
+        <div><strong>左支：CLEARED 放行结论</strong>：识别为 Curzon Square Building Construction（UK 编号 11263880），地址不同、无制裁、UBO 无 PEP → 放行交易、记录审计，耗时 &lt; 2 分钟。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">4</span>
+        <div><strong>右支：ELEVATED 升级结论</strong>：识别为 Curzon Square Limited（同楼不同套房），命中 HM Treasury 现行制裁且 UBO 关联受制裁俄罗斯寡头 → 升级告警。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">5</span>
+        <div><strong>底部 KEY DIFFERENTIATORS</strong>：显式提炼 4 个决定性区分字段：公司编号、注册地址、UBO 图谱、制裁血缘。</div>
+      </div>
+    </div>
+        <div class="shot-foot">官方出处：<a href="https://sayari.com/resources/blog/alert-adjudication-amla/" target="_blank" rel="noopener noreferrer">Sayari Blog: Alert Adjudication (AMLA, Y10) ↗</a></div>
+      </article>
+    
+      <article class="shot-card">
+        <div class="shot-head">
+          <div class="shot-title-wrap">
+            <span class="shot-code">SY-02</span>
+            <h3>Sayari Graph 搜索结果（ENTITIES 与 RECORDS 双页签分离）</h3>
+          </div>
+          <div class="shot-badges"><span class="badge b-hist">2020 官方文档截图</span><span class="badge b-official">官方 PDF 提取</span><span class="shot-res">1872×917</span></div>
+        </div>
+        <div class="shot-note">提取自 Sayari Graph User Guide (2020) 第 4 页，展示其极具特色的「已解析实体 vs 原始记录」分离呈现。</div>
+        <figure class="shot-frame">
+          <img src="./assets/sayari/sayari-02-graph-search-results.png" alt="Sayari Graph 搜索结果（ENTITIES 与 RECORDS 双页签分离）" loading="eager">
+        </figure>
+        <div class="callout-grid">
+      <div class="callout-item">
+        <span class="callout-num">1</span>
+        <div><strong>顶部多语种搜索栏</strong>：输入关键词「hikvision」，支持跨语言切换与翻译（TRANSLATE）辅助跨国登记检索。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">2</span>
+        <div><strong>ENTITIES (75) / RECORDS (175) 双页签</strong>：明确区分「经实体解析归并后的实体」与「底层一手原始登记记录」，帮助调查员理解解析边界。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">3</span>
+        <div><strong>多维精准筛选器</strong>：按 ENTITY TYPES、COUNTRIES (6)、SOURCES (22) 快速收窄目标，并支持一键「+ ADD TO GRAPH」加入图谱画布。</div>
+      </div>
+    </div>
+        <div class="shot-foot">官方出处：<a href="https://d3bql97l1ytoxn.cloudfront.net/app_resources/298174/documentation/878305_en.pdf" target="_blank" rel="noopener noreferrer">Sayari Graph User Guide (PDF, Y11) ↗</a></div>
+      </article>
+    
+      <article class="shot-card">
+        <div class="shot-head">
+          <div class="shot-title-wrap">
+            <span class="shot-code">SY-03</span>
+            <h3>实体档案 — RELATIONSHIPS 与 POSSIBLY SAME AS 分层页签</h3>
+          </div>
+          <div class="shot-badges"><span class="badge b-hist">2020 官方文档截图</span><span class="badge b-official">官方 PDF 提取</span><span class="shot-res">1872×695</span></div>
+        </div>
+        
+        <figure class="shot-frame">
+          <img src="./assets/sayari/sayari-03-entity-relationships.png" alt="实体档案 — RELATIONSHIPS 与 POSSIBLY SAME AS 分层页签" loading="eager">
+        </figure>
+        <div class="callout-grid">
+      <div class="callout-item">
+        <span class="callout-num">1</span>
+        <div><strong>档案头部与一手来源标注</strong>：展示实体名、状态（Closed）、CNPJ 强标识符、地址与右侧 SOURCES（Brazil Receita Federal, 1）官方出处计数。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">2</span>
+        <div><strong>五大结构化页签</strong>：RELATIONSHIPS / ATTRIBUTES / REFERENCES (1) / EXPLORE / POSSIBLY SAME AS——将「疑似同一实体（PSA）」独立成页签，绝不悄悄强行合并。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">3</span>
+        <div><strong>关系类型快捷筛选</strong>：「Has Manager (2)」「Has Shareholder (2)」一键按控制权或股权过滤关系表。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">4</span>
+        <div><strong>带时间维度的关系表</strong>：逐行记录 Relationship、Entity 与 First Observed 日期（如 2000-03-20），支撑历史股权回溯审计。</div>
+      </div>
+    </div>
+        <div class="shot-foot">官方出处：<a href="https://d3bql97l1ytoxn.cloudfront.net/app_resources/298174/documentation/878305_en.pdf" target="_blank" rel="noopener noreferrer">Sayari Graph User Guide (PDF, Y11) ↗</a></div>
+      </article>
+    
+      <article class="shot-card">
+        <div class="shot-head">
+          <div class="shot-title-wrap">
+            <span class="shot-code">SY-04</span>
+            <h3>官方文档示例 — 有向所有权与任职关系图（Beckham 示例）</h3>
+          </div>
+          <div class="shot-badges"><span class="badge b-official">官方文档图谱示例</span><span class="badge b-diagram">数据模型演示</span><span class="shot-res">918×859</span></div>
+        </div>
+        
+        <figure class="shot-frame">
+          <img src="./assets/sayari/sayari-04-ownership-graph-docs.png" alt="官方文档示例 — 有向所有权与任职关系图（Beckham 示例）" loading="eager">
+        </figure>
+        <div class="callout-grid">
+      <div class="callout-item">
+        <span class="callout-num">1</span>
+        <div><strong>节点类型颜色编码</strong>：个人节点（蓝色：VICTORIA CAROLINE BECKHAM、SIMON ROBERT FULLER）与公司节点（黄色：控股公司及代名机构）视觉清晰区分。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">2</span>
+        <div><strong>有向关系标签</strong>：清晰标注 director of、shareholder of、secretary of 等有向控制/持股边。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">3</span>
+        <div><strong>目标实体外圈高亮</strong>：VICTORIA BECKHAM LIMITED 外圈高亮聚焦，辅助调查员沿控股与代名人（ABOGADO NOMINEES）结构穿透至自然人 UBO。</div>
+      </div>
+    </div>
+        <div class="shot-foot">官方出处：<a href="https://documentation.sayari.com/sayari-library/data-model/data-model" target="_blank" rel="noopener noreferrer">Sayari Docs: Data Model (Y8) ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="sec-02">
+    <div class="sec-head">
+      <h2>02 · 功能介绍与风控核心能力</h2>
+      <span class="sec-sub">面向 BA 与风控调查员的核心业务能力拆解</span>
+    </div>
+    <div class="cap-grid">
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>开放机器可读本体 JSON</h3>
+        <span class="cap-ref">Y6</span>
+      </div>
+      <p>公开定义 Company、Person、Vessel、Aircraft、Shipment、Contract 等实体与属性，提供 GET /api/v1/ontology 机器可读接口。</p>
+    </div>
+  
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>两阶段实体解析（Identity + PSA）</h3>
+        <span class="cap-ref">Y7</span>
+      </div>
+      <p>采用 Blocking → Matching → 连通分量聚类 → 冲突属性 Splitting 流程，显式区分高置信度合并（Identity）与疑似关联（PSA）。</p>
+    </div>
+  
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>三层风险因子传播模型</h3>
+        <span class="cap-ref">T7</span>
+      </div>
+      <p>独立标记 Seed Risk（40+ 权威制裁源直接命中）、Network Risk（含 OFAC 50% 股权累加规则）与 PSA Risk（疑似组传导）。</p>
+    </div>
+  
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>0–10 跳自动穿透 Traversal API</h3>
+        <span class="cap-ref">T8</span>
+      </div>
+      <p>单目标实体自动穿透跨 15 国、20+ 壳公司，返回最多 50 条直接/间接风险路径，并支持审计级 PDF 证据包导出。</p>
+    </div>
+  
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>一手登记溯源与 UBO 核验</h3>
+        <span class="cap-ref">Y4/Y5</span>
+      </div>
+      <p>每条实体与关系均挂载官方登记机构（SOURCES / REFERENCES），用于独立核验客户自报的受益所有人与代名人结构。</p>
+    </div>
+  
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>Sayari Signal 持续监测</h3>
+        <span class="cap-ref">Y2/Y5</span>
+      </div>
+      <p>对名单未直接列出但受制裁方隐蔽控股的实体做持续监控，所有权变动时触发事件驱动 KYC 刷新与告警。</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="sec-03">
+    <div class="sec-head">
+      <h2>03 · 交互流程（动态状态机 / 泳道图）</h2>
+      <span class="sec-sub">告警触发 → 本体调查 → 裁定审批 → 业务写回全链路</span>
+    </div>
+    <div class="viz-card">
+      <svg class="fig" viewBox="0 0 1120 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sayari 同名告警裁定与穿透流程">
+    <defs>
+      <marker id="sy-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#64748B"/>
+      </marker>
+    </defs>
+    <rect x="16" y="14" width="1088" height="292" rx="14" fill="#FAF9F5" stroke="#E4E4E7"/>
+    <circle r="4.5" fill="#B91C1C" class="flow-dot" style="offset-path: path('M 200 167 L 700 167 L 758 228'); --dur: 4.4s;"/>
+    <circle r="4" fill="#059669" class="flow-dot" style="offset-path: path('M 200 167 L 700 167 L 758 104'); --dur: 4.4s; --delay: 2.2s;"/>
+    <text x="34" y="40" font-size="12" font-weight="700" fill="#B91C1C">SAYARI ALERT ADJUDICATION · 同名制裁告警解析、置信度分层与并行裁定闭环（基于 SY-01）</text>
+
+    <!-- Step 1: Trigger -->
+    <rect x="34" y="114" width="166" height="106" rx="12" fill="#FFFFFF" stroke="#CBD5E1" class="step-1"/>
+    <rect x="46" y="126" width="66" height="20" rx="10" fill="#FEF2F2"/>
+    <text x="79" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B91C1C">TRIGGER</text>
+    <text x="46" y="164" font-size="13.5" font-weight="700" fill="#18181B">制裁疑似告警</text>
+    <text x="46" y="184" font-size="11" fill="#52525B">对手方 Curzon Square</text>
+    <text x="46" y="202" font-size="10.5" fill="#71717A">OFAC / HM Treasury</text>
+
+    <path d="M200 167 L238 167" stroke="#64748B" stroke-width="1.8" fill="none" marker-end="url(#sy-arr)"/>
+
+    <!-- Step 2: Two-stage ER -->
+    <rect x="242" y="102" width="212" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" class="step-2"/>
+    <rect x="254" y="114" width="94" height="20" rx="10" fill="#F1F5F9"/>
+    <text x="301" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">TWO-STAGE ER</text>
+    <text x="254" y="152" font-size="13.5" font-weight="700" fill="#18181B">两阶段实体解析</text>
+    <text x="254" y="172" font-size="11" fill="#52525B">Blocking → Matching → Split</text>
+    <text x="254" y="190" font-size="11" font-weight="700" fill="#047857">• Identity：高置信合并</text>
+    <text x="254" y="208" font-size="11" font-weight="700" fill="#B45309">• PSA：疑似关联独立保留</text>
+
+    <path d="M454 167 L492 167" stroke="#64748B" stroke-width="1.8" fill="none" marker-end="url(#sy-arr)"/>
+
+    <!-- Step 3: Traversal -->
+    <rect x="496" y="102" width="204" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" class="step-3"/>
+    <rect x="508" y="114" width="88" height="20" rx="10" fill="#FEF2F2"/>
+    <text x="552" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B91C1C">TRAVERSAL</text>
+    <text x="508" y="152" font-size="13.5" font-weight="700" fill="#18181B">0–10 跳 UBO 穿透</text>
+    <text x="508" y="172" font-size="11" fill="#52525B">叠加 Seed / Network / PSA</text>
+    <text x="508" y="190" font-size="11" fill="#52525B">自动算 OFAC 50% 股权</text>
+    <text x="508" y="208" font-size="10.5" fill="#71717A">每条边带官方登记出处</text>
+
+    <!-- Branch arrows -->
+    <path d="M700 144 L758 104" stroke="#059669" stroke-width="2" fill="none" marker-end="url(#sy-arr)"/>
+    <path d="M700 190 L758 228" stroke="#B91C1C" stroke-width="2" fill="none" marker-end="url(#sy-arr)"/>
+
+    <!-- Branch A: Cleared -->
+    <rect x="762" y="64" width="318" height="86" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" class="step-4"/>
+    <text x="778" y="88" font-size="11" font-weight="800" fill="#047857">分支 A · CLEARED → 放行交易 (&lt; 2 分钟)</text>
+    <text x="778" y="108" font-size="12" font-weight="700" fill="#18181B">Curzon Square Building Construction</text>
+    <text x="778" y="127" font-size="11" fill="#3F3F46">UK #11263880 · 地址不同 · 无制裁/PEP · 留存审计</text>
+
+    <!-- Branch B: Escalated -->
+    <rect x="762" y="176" width="318" height="90" rx="12" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8" class="step-5"/>
+    <text x="778" y="200" font-size="11" font-weight="800" fill="#B91C1C">分支 B · ELEVATED → 升级调查与拦截</text>
+    <text x="778" y="220" font-size="12" font-weight="700" fill="#18181B">Curzon Square Limited（同楼不同套房）</text>
+    <text x="778" y="239" font-size="11" fill="#3F3F46">HM Treasury 现行制裁 · UBO 指向受制裁寡头</text>
+    <text x="778" y="256" font-size="10.5" fill="#B91C1C">导出审计级 PDF 证据包支撑 SAR 叙述</text>
+
+</svg>
+      <div class="viz-cap"><strong>流程解读</strong>：Sayari 将「同名告警排除误报」与「真制裁主体穿透拦截」收口到一次对照视图中。调查员先看到 Identity 与 PSA 分层结果，再用 4 个关键区分字段（公司编号、注册地址、UBO 图谱、制裁血缘）在 2 分钟内完成有据可查的裁定。</div>
+    </div>
+    <div class="prose-grid">
+    <div class="prose-card">
+      <h4>ENTITIES 与 RECORDS 双页签：把「解析黑盒」打开</h4>
+      <p>很多风控人员不敢轻信实体解析结果，是因为看不到背后原始凭证。SY-02 把已解析实体（75）和原始登记记录（175）并列分签，SY-03 又把官方登记机构（如巴西联邦税务局 Receita Federal）和首次观测日期标在每条关系上，大幅提升审计信任度。</p>
+    </div>
+  
+    <div class="prose-card">
+      <h4>POSSIBLY SAME AS（PSA）独立页签防污染</h4>
+      <p>面对跨语种、音译或信息残缺的离岸主体，强行合并会污染合规证据链，完全不连又会漏掉真风险。Sayari 用独立的 PSA 页签与 PSA Risk 标签，把不确定性诚实交给人类调查员判断。</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="sec-04">
+    <div class="sec-head">
+      <h2>04 · 业务逻辑与本体建模</h2>
+      <span class="sec-sub">图讲对象与关系建模机制 · 文讲风控业务场景与边界</span>
+    </div>
+    <div class="viz-card">
+      <svg class="fig" viewBox="0 0 1120 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sayari One World Model 与三层风险传播">
+    <defs>
+      <marker id="syo-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#64748B"/>
+      </marker>
+    </defs>
+    <rect x="16" y="14" width="1088" height="312" rx="14" fill="#FAF9F5" stroke="#E4E4E7"/>
+    <circle r="4.5" fill="#B91C1C" class="flow-dot" style="offset-path: path('M 366 184 L 748 184'); --dur: 3.4s;"/>
+    <text x="34" y="40" font-size="12" font-weight="700" fill="#B91C1C">SAYARI ONE WORLD MODEL · 星型实体本体（entity_id）与三层风险因子传播机制</text>
+
+    <!-- Left: Star Schema -->
+    <rect x="36" y="66" width="330" height="236" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="52" y="90" font-size="12" font-weight="800" fill="#18181B">1. 全球星型本体（机器可读 JSON）</text>
+    <!-- Center entity_id -->
+    <circle cx="201" cy="188" r="34" fill="#334155"/>
+    <text x="201" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">entity_id</text>
+    <text x="201" y="200" text-anchor="middle" font-size="9.5" fill="#E2E8F0">全局主键</text>
+
+    <!-- Surrounding nodes -->
+    <rect x="52" y="106" width="84" height="28" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+    <text x="94" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B91C1C">Company</text>
+    <rect x="266" y="106" width="84" height="28" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="308" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8">Person</text>
+    <rect x="52" y="250" width="84" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="94" y="268" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Shipment</text>
+    <rect x="266" y="250" width="84" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="308" y="268" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Vessel / Tx</text>
+
+    <line x1="136" y1="134" x2="176" y2="164" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="266" y1="134" x2="226" y2="164" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="136" y1="250" x2="176" y2="212" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="266" y1="250" x2="226" y2="212" stroke="#94A3B8" stroke-width="1.5"/>
+
+    <!-- Middle: ER Pipeline -->
+    <path d="M366 184 L404 184" stroke="#64748B" stroke-width="1.8" fill="none" marker-end="url(#syo-arr)"/>
+    <rect x="408" y="66" width="302" height="236" rx="12" fill="#F1F5F9" stroke="#334155" stroke-width="1.6"/>
+    <text x="424" y="90" font-size="12" font-weight="800" fill="#18181B">2. 四步实体解析 + 冲突拆分 [官方]</text>
+    <rect x="424" y="106" width="270" height="36" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="559" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#18181B">Blocking（强 Key 分桶，前 2 轮严格）</text>
+    <rect x="424" y="150" width="270" height="36" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="559" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#18181B">Matching（组内跨语种/登记规则比对）</text>
+    <rect x="424" y="194" width="270" height="36" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="559" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#18181B">Connected Components 连通分量聚类</text>
+    <rect x="424" y="238" width="270" height="48" rx="7" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="559" y="258" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">Splitting（按强 ID / 出生年份冲突拆分）</text>
+    <text x="559" y="275" text-anchor="middle" font-size="10.5" fill="#047857">防止传递性导致的「雪球误合并」</text>
+
+    <!-- Right: 3-tier Risk Factors -->
+    <path d="M710 184 L748 184" stroke="#B91C1C" stroke-width="1.8" fill="none" marker-end="url(#syo-arr)"/>
+    <rect x="752" y="66" width="330" height="236" rx="12" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.6"/>
+    <text x="768" y="90" font-size="12" font-weight="800" fill="#B91C1C">3. 三层风险因子传播模型 [官方]</text>
+    <rect x="768" y="106" width="298" height="54" rx="8" fill="#FEF2F2" stroke="#FECACA"/>
+    <text x="780" y="126" font-size="12" font-weight="800" fill="#B91C1C">Seed Risk（种子风险）</text>
+    <text x="780" y="145" font-size="11" fill="#3F3F46">直接命中 40+ 制裁名单与权威风险源</text>
+
+    <rect x="768" y="170" width="298" height="56" rx="8" fill="#FFF7ED" stroke="#FED7AA"/>
+    <text x="780" y="190" font-size="12" font-weight="800" fill="#C2410C">Network Risk（网络传导风险）</text>
+    <text x="780" y="209" font-size="11" fill="#3F3F46">沿股权/控制/多级贸易传导，自动算 OFAC 50%</text>
+
+    <rect x="768" y="236" width="298" height="52" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+    <text x="780" y="256" font-size="12" font-weight="800" fill="#B45309">PSA Risk（疑似实体传导风险）</text>
+    <text x="780" y="274" font-size="11" fill="#3F3F46">经 Possibly Same As 分组传播，供人工研判</text>
+</svg>
+      <div class="viz-cap"><strong>建模解析</strong>：Sayari 最值得 BA 精读的是「Splitting 冲突拆分」与「三层风险因子分离」——由于图聚类具有传递性，A=B 且 B=C 很容易把两个无关公司误并；通过在聚类后用强标识符和出生年份拆簇，再把确定风险与疑似风险分层传导，才做到合规可审计。</div>
+    </div>
+    <div class="prose-grid">
+    <div class="prose-card">
+      <div class="prose-head">
+        <h4>OFAC 50% 规则与隐蔽控股自动累加</h4>
+        
+      </div>
+      <p>当多个受制裁主体分散持股一家离岸公司、单家均低于 50% 但合计 ≥ 50% 时，传统名单筛查必然漏报。Sayari 在本体图谱上沿多层持股与代名人结构穿透至自然人 UBO 并自动应用 OFAC 50% 规则。</p>
+    </div>
+  
+    <div class="prose-card">
+      <div class="prose-head">
+        <h4>Project Entity 容器化 API 输出</h4>
+        
+      </div>
+      <p>面向企业系统集成，Sayari API 以 Project Entity 作为匹配容器（最多容纳 10 个候选匹配实体并附带 Risk Summary），便于外部风控引擎或 AI Agent 直接消费结构化风险结论。</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="sec-05">
+    <div class="sec-head">
+      <h2>05 · 技术实现分析（官方公开 vs 工程推测双轨对照）</h2>
+      <span class="sec-sub">实线框＝官方公开机制 · 虚线框＝工程推测或未证实边界</span>
+    </div>
+    <div class="viz-card">
+      <svg class="fig" viewBox="0 0 1120 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sayari 技术实现架构图">
+    <rect x="16" y="14" width="1088" height="282" rx="14" fill="#FAF9F5" stroke="#E4E4E7"/>
+    <circle r="4.5" fill="#B91C1C" class="flow-dot" style="offset-path: path('M 354 166 L 784 166'); --dur: 3.4s;"/>
+    <text x="34" y="40" font-size="12" font-weight="700" fill="#B91C1C">SAYARI 技术实现 · 120 亿公开记录日更 2 次与在线多跳穿透（实线＝官方公开 · 虚线＝工程推测）</text>
+
+    <!-- Col 1 -->
+    <rect x="36" y="64" width="318" height="206" rx="12" fill="#FFFFFF" stroke="#CBD5E1" class="layer-1"/>
+    <text x="52" y="88" font-size="12" font-weight="800" fill="#18181B">1. 公开登记采集与三轮 ER</text>
+    <rect x="52" y="102" width="286" height="58" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="64" y="122" font-size="11.5" font-weight="700" fill="#18181B">250+ 辖区 120 亿+ 记录 / 40 亿+ 提单</text>
+    <text x="64" y="140" font-size="10.5" fill="#64748B">日更 2 次 · Identity 迭代 3 轮 [官方公开]</text>
+    <rect x="52" y="172" width="286" height="80" rx="8" fill="#FFFBF2" stroke="#D97706" stroke-dasharray="5 4" stroke-width="1.4"/>
+    <text x="64" y="192" font-size="11.5" font-weight="700" fill="#B45309">跨语种/字符集混合召回 [工程推测]</text>
+    <text x="64" y="210" font-size="10.5" fill="#52525B">推测结合多语言标准化、音译词典与向量/</text>
+    <text x="64" y="227" font-size="10.5" fill="#52525B">编辑距离混合召回，再由辖区专家规则判别。</text>
+
+    <path d="M354 166 L396 166" stroke="#94A3B8" stroke-width="2" fill="none"/>
+
+    <!-- Col 2 -->
+    <rect x="396" y="64" width="346" height="206" rx="12" fill="#FFFBF2" stroke="#D97706" stroke-dasharray="5 4" stroke-width="1.5" class="layer-2"/>
+    <text x="412" y="88" font-size="12" font-weight="800" fill="#B45309">2. 离线风险物化与超级节点剪枝 [工程推测]</text>
+    <rect x="412" y="102" width="314" height="72" rx="8" fill="#FFFFFF" stroke="#FDE68A" stroke-dasharray="4 3"/>
+    <text x="424" y="122" font-size="11.5" font-weight="700" fill="#B45309">OFAC 50% 股权与 Network Risk 预物化</text>
+    <text x="424" y="140" font-size="10.5" fill="#52525B">面对 120 亿记录，多层交叉持股累加大概率在离线</text>
+    <text x="424" y="156" font-size="10.5" fill="#52525B">批处理阶段预计算并物化到图节点/索引。</text>
+    <rect x="412" y="186" width="314" height="66" rx="8" fill="#FFFFFF" stroke="#FDE68A" stroke-dasharray="4 3"/>
+    <text x="424" y="206" font-size="11.5" font-weight="700" fill="#B45309">PSA 独立边 + 时间戳 + 超级节点剪枝</text>
+    <text x="424" y="224" font-size="10.5" fill="#52525B">PSA 存独立边保留不确定性；在线遍历对离岸</text>
+    <text x="424" y="240" font-size="10.5" fill="#52525B">注册代理地址等超级节点做度阈值剪枝。</text>
+
+    <path d="M742 166 L784 166" stroke="#94A3B8" stroke-width="2" fill="none"/>
+
+    <!-- Col 3 -->
+    <rect x="784" y="64" width="296" height="206" rx="12" fill="#FFFFFF" stroke="#CBD5E1" class="layer-3"/>
+    <text x="800" y="88" font-size="12" font-weight="800" fill="#059669">3. 开放 API 与审计交付 [官方公开]</text>
+    <rect x="800" y="102" width="264" height="50" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="812" y="122" font-size="11.5" font-weight="700" fill="#047857">GET /api/v1/ontology</text>
+    <text x="812" y="139" font-size="10.5" fill="#3F3F46">机器可读实体/关系本体 JSON 契约</text>
+    <rect x="800" y="160" width="264" height="50" rx="8" fill="#FEF2F2" stroke="#FECACA"/>
+    <text x="812" y="180" font-size="11.5" font-weight="700" fill="#B91C1C">GET /v1/traversal/:id</text>
+    <text x="812" y="197" font-size="10.5" fill="#3F3F46">0–10 跳自动穿透，最多 50 条路径</text>
+    <rect x="800" y="218" width="264" height="36" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="812" y="240" font-size="11" font-weight="700" fill="#18181B">Project Entity + 审计 PDF 证据包</text>
+</svg>
+      <div class="viz-cap"><strong>架构要点</strong>：Sayari 将核心工程精力投入到「全球多语种公开登记清洗、三轮可拆分的实体解析」与「低延迟多跳风险路径 API」，使其既可作为独立调查工作台（Graph/Signal），也能无缝嵌入银行自有风控引擎或 AI Agent 工作流。</div>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-col">
+        <div class="tech-col-title"><span>官方公开技术机制</span><span class="badge b-official">官方公开</span></div>
+        
+    <div class="tech-item">
+      <div class="tech-item-head">
+        <strong>全球星型本体与机器可读接口</strong>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <p>以 entity_id 为全局主键构建 One World Model，覆盖 250+ 辖区 120 亿+ 一手记录、5.5 亿+ 企业与 40 亿+ 提单，日更 2 次，并通过 /api/v1/ontology 开放 JSON 本体。</p>
+    </div>
+  
+    <div class="tech-item">
+      <div class="tech-item-head">
+        <strong>三轮迭代 + 冲突拆分的实体解析</strong>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <p>采用 Blocking（前两轮仅用强 Blocking Key）→ Matching → 连通分量聚类 → 按强标识符/出生年份 Splitting，拆出高置信 Identity 与疑似分组 PSA。</p>
+    </div>
+  
+    <div class="tech-item">
+      <div class="tech-item-head">
+        <strong>三层风险传播因子</strong>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <p>原生区分 Seed Risk（40+ 制裁/风险源直接命中）、Network Risk（含 OFAC 50% 规则间接传导）与 PSA Risk（疑似组传导）。</p>
+    </div>
+  
+    <div class="tech-item">
+      <div class="tech-item-head">
+        <strong>多跳图遍历 API（Traversal API）</strong>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <p>GET /v1/traversal/:id 自动穿透 0–10 跳中间实体（跨 15 国、20+ 壳公司），返回最多 50 条风险路径，叠加地理风险层并支持审计级 PDF 导出。</p>
+    </div>
+  
+      </div>
+      <div class="tech-col col-inf">
+        <div class="tech-col-title"><span>工程推测与待核验边界</span><span class="badge b-hist">工程推测</span></div>
+        
+    <div class="tech-item tech-inferred">
+      <div class="tech-item-head">
+        <strong>离线风险预物化 + 在线超级节点剪枝</strong>
+        <span class="badge b-hist">工程推测</span>
+      </div>
+      <p>面对 120 亿记录与日更 2 次，OFAC 50% 多层交叉持股累加与 Network Risk 标签大概率在离线批处理预物化；在线 Traversal API 则采用有界广度/双向遍历并对离岸代理地址等超级节点做度阈值剪枝。</p>
+    </div>
+  
+    <div class="tech-item tech-inferred">
+      <div class="tech-item-head">
+        <strong>跨语种混合召回管线</strong>
+        <span class="badge b-hist">工程推测</span>
+      </div>
+      <p>跨语种/跨字符集实体匹配大概率结合了多语言标准化、音译词典与向量/编辑距离混合召回，再交由司法辖区专家规则做精准判别。</p>
+    </div>
+  
+    <div class="tech-item tech-inferred">
+      <div class="tech-item-head">
+        <strong>PSA 独立边与关系时间维度</strong>
+        <span class="badge b-hist">工程推测</span>
+      </div>
+      <p>PSA 关系推测以独立的「可能相同」边存储而非直接合并；关系表带 First Observed 日期，推测保留了时间维度以支持 Signal 增量重算与历史追溯。</p>
+    </div>
+  
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-06">
+    <div class="sec-head">
+      <h2>06 · 给 BA 与产品经理的可借鉴设计 + 四家横向对照</h2>
+      <span class="sec-sub">可直接复用于风控 PRD 与原型设计的交互与架构模式</span>
+    </div>
+    <div class="tk-grid">
+    <div class="tk-card">
+      <span class="tk-num">01</span>
+      <div>
+        <h4>置信度分层展示（Identity vs PSA）</h4>
+        <p>实体解析不要非黑即白：在 UI 上把「高置信度确定同一实体」与「疑似关联（Possibly Same As）」分签展示并独立传导风险标签，防止误合并污染合规审计。</p>
+      </div>
+    </div>
+  
+    <div class="tk-card">
+      <span class="tk-num">02</span>
+      <div>
+        <h4>搜索结果拆分「实体」与「原始记录」</h4>
+        <p>用 ENTITIES / RECORDS 双页签让调查员既能按归并后的实体高效排查，又能一键下钻一手原始登记凭证。</p>
+      </div>
+    </div>
+  
+    <div class="tk-card">
+      <span class="tk-num">03</span>
+      <div>
+        <h4>候选实体左右对照裁定视图</h4>
+        <p>针对同名疑似制裁告警，将两个候选实体的决定性区分字段（注册编号、地址、UBO 图谱、制裁血缘）左右并列，直接沉淀「放行 / 升级」审计记录。</p>
+      </div>
+    </div>
+  
+    <div class="tk-card">
+      <span class="tk-num">04</span>
+      <div>
+        <h4>每条关系强制挂接官方来源与观测日期</h4>
+        <p>在实体档案与关系行级显式标出数据源机构（SOURCES）与 First Observed 日期，使风控结论天然满足监管可追溯要求。</p>
+      </div>
+    </div>
+  </div>
+    <div class="pitfall-box">
+      <h4>落地边界与核验提醒</h4>
+      <ul><li>SY-02、SY-03 截图提取自 2020 年 Sayari Graph 用户指南 PDF，界面样式可能已升级，但双页签与 PSA 分层架构沿用至今。</li><li>SY-01 为官方博客中的流程示意图而非真实产品界面截图，其中「&lt; 2 分钟」与「11B+/12B+ 记录」均属企业自报口径。</li><li>公开登记数据覆盖深度因司法辖区透明度差异较大，离岸避税港的隐名代持仍需结合企业内部交易与客户尽调资料交叉印证。</li></ul>
+    </div>
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>厂商</th>
+            <th>本体范式</th>
+            <th>核心引擎</th>
+            <th>实体解析机制</th>
+            <th>风险传播与评分</th>
+            <th>AI / Agent 结合</th>
+            <th>BA 核心可借鉴点</th>
+          </tr>
+        </thead>
+        <tbody>
+      <tr class="">
+        <td class="col-v"><a href="./2026-12-26-palantir-risk-ontology.html"><strong>Palantir</strong> ↗</a></td>
+        <td>动态操作本体（Data + Logic + Action）</td>
+        <td>OSv2 + Object Data Funnel + OSS</td>
+        <td>上游批/流管道 ML 实体解析</td>
+        <td>对象级评分 + 关系对象化网络传导</td>
+        <td>AIP Logic 沙箱生成 Action Proposal 供人工审批</td>
+        <td>权限与写回隔离：高敏动作一律走 Proposal 审批流</td>
+      </tr>
+    
+      <tr class="">
+        <td class="col-v"><a href="./2026-12-26-quantexa-risk-ontology.html"><strong>Quantexa</strong> ↗</a></td>
+        <td>动态实体解析 + 上下文图谱（本体式建模）</td>
+        <td>Elasticsearch Resolver Indexes + 动态图</td>
+        <td>透明可调优概率/规则混合 ER（Batch/Dynamic/RT）</td>
+        <td>Typology 复合记分卡（Task Scores 层级解释）</td>
+        <td>Q Assist Contextual RAG + MCP Agent Gateway</td>
+        <td>先聚合成实体/团伙上下文再出告警，可解释评分卡</td>
+      </tr>
+    
+      <tr class="">
+        <td class="col-v"><a href="./2026-12-26-sap-risk-ontology.html"><strong>SAP</strong> ↗</a></td>
+        <td>ERP 三层标准化业务本体（RDF / SPARQL）</td>
+        <td>HANA Cloud KGE + BDC Ontology Manager</td>
+        <td>SAP Reltio 实体解析（跨 ERP 与外部源）</td>
+        <td>GRC 可能性×影响热力图与合规矩阵（集成未证实）</td>
+        <td>Joule 语义锚定转 SQL/API + Source 来源标注</td>
+        <td>语义路由与实时明细解耦 + 按场景裁剪领域本体视图</td>
+      </tr>
+    
+      <tr class="cur-row">
+        <td class="col-v"><strong>Sayari</strong> <span class="cur-tag">本篇</span></td>
+        <td>全球公开情报穿透本体（One World Model）</td>
+        <td>星型 Entity-Relationship 图 + Traversal API</td>
+        <td>两阶段 ER：Identity 高置信合并 + PSA 疑似分组</td>
+        <td>Seed / Network（OFAC 50%）/ PSA 三层风险传播</td>
+        <td>机器可读本体 JSON + 结构化风险路径 API 供调用</td>
+        <td>置信度分层（Identity vs PSA）+ 候选实体并列裁定</td>
+      </tr>
+    </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-07">
+    <div class="sec-head">
+      <h2>参考来源（官方一手核验）</h2>
+      <span class="sec-sub">产品与界面整理：姜妩 · 技术架构分析：沈渊 · 统筹出品：凌霜</span>
+    </div>
+    <ul class="src-list">
+    <li>
+      <span class="src-id">Y1</span>
+      <a href="https://sayari.com/platform/graph/" target="_blank" rel="noopener noreferrer">Sayari Graph 产品页 ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">Y2</span>
+      <a href="https://sayari.com/platform/signal/" target="_blank" rel="noopener noreferrer">Sayari Signal 产品页 ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">Y3</span>
+      <a href="https://sayari.com/foundation/ontology/" target="_blank" rel="noopener noreferrer">Sayari Ontology 介绍页 ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">Y6</span>
+      <a href="https://documentation.sayari.com/sayari-library/ontology/overview" target="_blank" rel="noopener noreferrer">Sayari Docs: Ontology Overview ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">Y7</span>
+      <a href="https://documentation.sayari.com/sayari-library/entity-resolution/entity-resolution" target="_blank" rel="noopener noreferrer">Sayari Docs: Entity Resolution (2026-09) ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">Y8</span>
+      <a href="https://documentation.sayari.com/sayari-library/data-model/data-model" target="_blank" rel="noopener noreferrer">Sayari Docs: Data Model ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">Y10</span>
+      <a href="https://sayari.com/resources/blog/alert-adjudication-amla/" target="_blank" rel="noopener noreferrer">Sayari Blog: Alert Adjudication (AMLA) ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">T7</span>
+      <a href="https://documentation.sayari.com/api/api-reference/traversal/traversal" target="_blank" rel="noopener noreferrer">Sayari Docs: Risk Factors &amp; Traversal API (2026-10) ↗</a>
+    </li>
+  </ul>
+  </section>
+
+  <footer>
+    <span>译霖科技 · 霖晨日刊「AI 产品设计洞察」首期专题（2026-12-26）</span>
+    <span>标签约定：官方公开＝一手文档确认 · 工程推测＝基于公开架构推断 · 企业自报＝厂商自述指标 · 未证实＝暂无官方直接说明</span>
+  </footer>
+</main>
+</body>
+</html>

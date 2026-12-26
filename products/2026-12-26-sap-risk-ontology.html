@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='%23FAF9F5'%3E%E9%9C%96%3C/text%3E%3C/svg%3E">
+<title>SAP 风控本体设计洞察：用标准化 ERP 语义图谱与领域视图，为企业 AI 与合规设护栏 · 译霖 AI 产品设计洞察</title>
+<style>
+  :root {
+    color-scheme: light only;
+    --paper: #FAF9F5;
+    --paper-2: #F4F2EA;
+    --card: #FFFFFF;
+    --line: #E4E4E7;
+    --line-strong: #D4D4D8;
+    --ink: #18181B;
+    --body: #3F3F46;
+    --muted: #71717A;
+    --p: #0369A1;
+    --p-soft: #F0F9FF;
+    --p-bd: #BAE6FD;
+    --s: #C2410C;
+    --s-soft: #FFF7ED;
+    --s-bd: #FED7AA;
+    --t: #059669;
+    --t-soft: #ECFDF5;
+    --t-bd: #A7F3D0;
+  }
+  html, body { background: #FAF9F5 !important; color: #18181B; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--p); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 5px;
+    color: var(--ink);
+  }
+
+  /* Masthead */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  .masthead-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .mast-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .back-link {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .back-link:hover { background: var(--p-soft); border-color: var(--p-bd); text-decoration: none; }
+  .vendor-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--p);
+    background: var(--p-soft);
+    border: 1px solid var(--p-bd);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .mast-date { font-size: 12.5px; color: var(--muted); }
+  .sib-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .sib-pill {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 4px 12px;
+    border-radius: 999px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .sib-pill:hover { color: var(--ink); text-decoration: none; background: #FFFFFF; }
+  .sib-pill.active { background: var(--p); color: #FFFFFF; }
+
+  /* Main layout */
+  main { max-width: 1240px; margin: 0 auto; padding: 34px 28px 64px; }
+  .hero {
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 34px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--p);
+    background: var(--p-soft);
+    border: 1px solid var(--p-bd);
+    border-radius: 999px;
+    padding: 4px 14px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-size: 34px;
+    line-height: 1.25;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    font-weight: 800;
+  }
+  .deck {
+    margin: 0 0 18px;
+    max-width: 960px;
+    font-size: 16px;
+    color: var(--body);
+  }
+  .hero-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    background: var(--s-soft);
+    border: 1px solid var(--s-bd);
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 860px) { .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .kpi-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--p);
+    letter-spacing: -0.02em;
+  }
+  .kpi-label { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .b-official { color: #047857; background: #ECFDF5; border: 1px solid #A7F3D0; }
+  .b-self { color: #B45309; background: #FFFBEB; border: 1px solid #FDE68A; }
+  .b-hist { color: #9A3412; background: #FFF7ED; border: 1px solid #FDBA74; }
+  .b-diagram { color: #1D4ED8; background: #EFF6FF; border: 1px solid #BFDBFE; }
+  .b-unverified { color: #B91C1C; background: #FEF2F2; border: 1px solid #FECACA; }
+  .b-analysis { color: #4338CA; background: #EEF2FF; border: 1px solid #C7D2FE; }
+
+  /* Sections */
+  section { margin-bottom: 40px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  h2 {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.35;
+    color: var(--ink);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2::before {
+    content: "";
+    width: 4px;
+    height: 20px;
+    border-radius: 2px;
+    background: var(--p);
+    flex: none;
+  }
+  .sec-sub { font-size: 13px; color: var(--muted); }
+
+  /* Screenshot cards */
+  .shots-stack { display: flex; flex-direction: column; gap: 22px; }
+  .shot-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 3px rgba(24, 24, 27, 0.03);
+  }
+  .shot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .shot-title-wrap { display: flex; align-items: center; gap: 10px; }
+  .shot-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: var(--p);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .shot-head h3 { margin: 0; font-size: 16.5px; color: var(--ink); font-weight: 700; }
+  .shot-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .shot-res { font-size: 11.5px; color: var(--muted); font-family: ui-monospace, monospace; }
+  .shot-note {
+    font-size: 13px;
+    color: var(--body);
+    background: var(--paper);
+    border-left: 3px solid var(--s);
+    padding: 7px 12px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 12px;
+  }
+  .shot-frame {
+    margin: 0 0 14px;
+    background: #F8F8F6;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 6px;
+  }
+  .shot-frame img {
+    display: block;
+    width: 100%;
+    max-height: 540px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #FFFFFF;
+  }
+  .callout-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+  }
+  @media (max-width: 860px) { .callout-grid { grid-template-columns: 1fr; } }
+  .callout-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--body);
+  }
+  .callout-item strong { color: var(--ink); }
+  .callout-num {
+    flex: none;
+    width: 21px;
+    height: 21px;
+    margin-top: 2px;
+    border-radius: 50%;
+    background: var(--p-soft);
+    border: 1px solid var(--p-bd);
+    color: var(--p);
+    font-size: 11.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .shot-foot {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Capability grid */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 960px) { .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .cap-grid { grid-template-columns: 1fr; } }
+  .cap-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--p);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .cap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .cap-head h3 { margin: 0; font-size: 15px; color: var(--ink); font-weight: 700; }
+  .cap-ref {
+    font-size: 11px;
+    font-family: ui-monospace, monospace;
+    color: var(--muted);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .cap-card p { margin: 0; font-size: 13.5px; color: var(--body); line-height: 1.65; }
+
+  /* Diagram + Prose blocks */
+  .viz-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(24, 24, 27, 0.03);
+  }
+  .viz-cap {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    font-size: 13.5px;
+    color: var(--body);
+  }
+  .viz-cap strong { color: var(--ink); }
+  .prose-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 860px) { .prose-grid { grid-template-columns: 1fr; } }
+  .prose-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .prose-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .prose-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--ink); font-weight: 700; }
+  .prose-head h4 { margin-bottom: 0; }
+  .prose-card p { margin: 0; font-size: 13.8px; color: var(--body); line-height: 1.68; }
+
+  /* Tech dual track */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+  }
+  @media (max-width: 900px) { .tech-grid { grid-template-columns: 1fr; } }
+  .tech-col {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .tech-col.col-inf { border-style: dashed; background: #FFFDF9; }
+  .tech-col-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .tech-item {
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    margin-bottom: 10px;
+  }
+  .tech-item:last-child { margin-bottom: 0; }
+  .tech-item.tech-inferred { background: #FFFBF2; border-color: #FDE68A; }
+  .tech-item.tech-unverified { background: #FEF2F2; border-color: #FECACA; }
+  .tech-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .tech-item-head strong { font-size: 14px; color: var(--ink); }
+  .tech-item p { margin: 0; font-size: 13.3px; color: var(--body); line-height: 1.62; }
+
+  /* Takeaways + Pitfalls */
+  .tk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 860px) { .tk-grid { grid-template-columns: 1fr; } }
+  .tk-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px 16px;
+  }
+  .tk-num {
+    flex: none;
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--p);
+    background: var(--p-soft);
+    border: 1px solid var(--p-bd);
+    border-radius: 8px;
+    padding: 3px 8px;
+  }
+  .tk-card h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--ink); font-weight: 700; }
+  .tk-card p { margin: 0; font-size: 13.3px; color: var(--body); line-height: 1.6; }
+  .pitfall-box {
+    background: #FFFBF2;
+    border: 1px solid #FDE68A;
+    border-left: 4px solid #D97706;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+  }
+  .pitfall-box h4 { margin: 0 0 8px; font-size: 14.5px; color: #92400E; font-weight: 800; }
+  .pitfall-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--body); }
+  .pitfall-box li { margin-bottom: 4px; }
+
+  /* Comparison Table */
+  .tbl-wrap {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow-x: auto;
+  }
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 860px;
+  }
+  table.cmp th {
+    text-align: left;
+    padding: 11px 12px;
+    background: var(--paper-2);
+    color: var(--ink);
+    font-weight: 700;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.cmp td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--body);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  table.cmp tr:last-child td { border-bottom: none; }
+  table.cmp tr.cur-row td { background: var(--p-soft); color: var(--ink); }
+  table.cmp td.col-v { white-space: nowrap; }
+  .cur-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: var(--p);
+    padding: 1px 6px;
+    border-radius: 999px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  /* Sources */
+  .src-list {
+    margin: 0;
+    padding: 16px 20px;
+    list-style: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+    font-size: 13px;
+  }
+  @media (max-width: 860px) { .src-list { grid-template-columns: 1fr; } }
+  .src-list li { display: flex; align-items: baseline; gap: 8px; }
+  .src-id {
+    flex: none;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* SVG Base & Pure CSS Animations */
+  svg.fig { display: block; width: 100%; height: auto; }
+  svg text { stroke: none !important; stroke-width: 0 !important; paint-order: fill; font-family: inherit; }
+  .flow-dot { offset-rotate: 0deg; animation: flowMove var(--dur, 2.8s) linear infinite; animation-delay: var(--delay, 0s); }
+  @keyframes flowMove { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  .step-1 { animation: stepGlow 8s infinite 0s; }
+  .step-2 { animation: stepGlow 8s infinite 1.6s; }
+  .step-3 { animation: stepGlow 8s infinite 3.2s; }
+  .step-4 { animation: stepGlow 8s infinite 4.8s; }
+  .step-5 { animation: stepGlow 8s infinite 6.4s; }
+  @keyframes stepGlow {
+    0%, 18% { stroke: var(--p); stroke-width: 2.4; filter: drop-shadow(0 2px 6px rgba(24,24,27,0.08)); }
+    22%, 100% { stroke: #CBD5E1; stroke-width: 1.3; filter: none; }
+  }
+  .pulse-ring { transform-box: fill-box; transform-origin: center; animation: ringPulse 2.6s ease-out infinite; }
+  @keyframes ringPulse {
+    0% { transform: scale(0.95); opacity: 0.75; }
+    70% { transform: scale(1.18); opacity: 0; }
+    100% { transform: scale(1.18); opacity: 0; }
+  }
+  .dash-flow { stroke-dasharray: 6 5; animation: dashMove 1.8s linear infinite; }
+  @keyframes dashMove { to { stroke-dashoffset: -22; } }
+  .layer-1 { animation: layerHi 6s infinite 0s; }
+  .layer-2 { animation: layerHi 6s infinite 2s; }
+  .layer-3 { animation: layerHi 6s infinite 4s; }
+  @keyframes layerHi {
+    0%, 28% { stroke: var(--p); stroke-width: 2.2; }
+    34%, 100% { stroke: #CBD5E1; stroke-width: 1.2; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="mast-left">
+      <a class="back-link" href="https://xiaoyi9896.github.io/AI-Daily-Brief/">← 返回译霖 AI 日报</a>
+      <span class="vendor-pill">SAP · HANA Cloud KGE + BDC Ontology Manager + GRC</span>
+      <span class="mast-date">AI 产品设计洞察 · 2026-12-26</span>
+    </div>
+    <nav class="sib-bar" aria-label="风控本体四厂商切换">
+      <a class="sib-pill" href="./2026-12-26-palantir-risk-ontology.html">Palantir</a><a class="sib-pill" href="./2026-12-26-quantexa-risk-ontology.html">Quantexa</a><a class="sib-pill active" href="./2026-12-26-sap-risk-ontology.html">SAP</a><a class="sib-pill" href="./2026-12-26-sayari-risk-ontology.html">Sayari</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="kicker">AI 产品设计洞察 · 首期风险风控本体专题 · ERP 语义底座型 · 标准化 RDF/SPARQL 业务本体</div>
+    <h1>SAP 风控本体设计洞察：用标准化 ERP 语义图谱与领域视图，为企业 AI 与合规设护栏</h1>
+    <p class="deck">与专注反洗钱调查的厂商不同，SAP 的本体实践扎根在庞大的 ERP 业务语义之上：通过三层 Knowledge Graph（参考图谱 → 客户图谱 → BDC Ontology Manager 领域视图）为 Joule 与 Agent 提供语义锚定，并在 GRC 分析层以热力图与合规矩阵承接企业风险监控。</p>
+    <div class="hero-notice"><span class="badge b-analysis">集成边界 · 未证实</span><span>SAP 的本体能力目前主要体现在数据与 AI 底座（Datasphere / Knowledge Graph / BDC Ontology Manager），而风控可视化界面主要来自 SAP GRC 在 SAP Analytics Cloud 上的仪表盘。两者是否已有官方直接的产品级集成，本次核验未找到官方说明，文中严格并列呈现并标注「未证实」。</span></div>
+    <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-val">10 亿+</span>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <div class="kpi-label">SAP Reference Knowledge Graph 预置企业业务事实</div>
+    </div>
+  
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-val">50 万张</span>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <div class="kpi-label">内置表语义、15,000+ 业务流程与 260,000+ API</div>
+    </div>
+  
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-val">SPARQL 1.1</span>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <div class="kpi-label">HANA Cloud KGE 原生支持 RDF 与跨库联邦查询</div>
+    </div>
+  
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-val">3 层本体</span>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <div class="kpi-label">Reference → Customer → Ontology Manager 领域视图</div>
+    </div>
+  </div>
+  </div>
+
+  <section id="sec-01">
+    <div class="sec-head">
+      <h2>01 · 产品界面与模块批注</h2>
+      <span class="sec-sub">全部采用官方一手核验素材 · 编号对应核心 UI 模块</span>
+    </div>
+    <div class="shots-stack">
+      <article class="shot-card">
+        <div class="shot-head">
+          <div class="shot-title-wrap">
+            <span class="shot-code">SAP-01</span>
+            <h3>SAP Datasphere Graph Builder + Joule 来源标注问答</h3>
+          </div>
+          <div class="shot-badges"><span class="badge b-official">官方产品截图</span><span class="badge b-diagram">真实 UI 界面</span><span class="shot-res">1920×1080</span></div>
+        </div>
+        
+        <figure class="shot-frame">
+          <img src="./assets/sap/sap-01-knowledge-graph-joule.jpg" alt="SAP Datasphere Graph Builder + Joule 来源标注问答" loading="eager">
+        </figure>
+        <div class="callout-grid">
+      <div class="callout-item">
+        <span class="callout-num">1</span>
+        <div><strong>顶部元数据图谱标题栏</strong>：「Graph Builder · Data Unleashed · Datasphere Metadata Model」，直观呈现数据模型与业务实体的语义关联。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">2</span>
+        <div><strong>左侧竖向功能导航</strong>：在主页、数据接入、语义模型与图谱构建器之间快速切换。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">3</span>
+        <div><strong>中央元数据关系画布</strong>：以 View 为中心辐射 Graphical View、SQL View、Connection、Hana Security Details、Agent、Credentials 等节点，边上显式标注 Uses Connection、Data Provisioning Agent 等关系。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">4</span>
+        <div><strong>画布视图控制条</strong>：右上角缩放、居中、全屏及顶部 General / Edit / View 菜单。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">5</span>
+        <div><strong>右侧 Joule 同屏问答面板</strong>：用户自然语言提问后直接返回结构化表格（Campaign Type / Target / Conversion Rate），并在底部以「Source: Harmonized Promotional Campaign」显式标注血缘来源。</div>
+      </div>
+    </div>
+        <div class="shot-foot">官方出处：<a href="https://news.sap.com/2024/03/latest-sap-data-and-analytics-innovations-sap-data-unleashed/" target="_blank" rel="noopener noreferrer">SAP News: SAP Data Unleashed (2024-03, S1) ↗</a></div>
+      </article>
+    
+      <article class="shot-card">
+        <div class="shot-head">
+          <div class="shot-title-wrap">
+            <span class="shot-code">SAP-02</span>
+            <h3>SAP GRC 风险聚合热力图（Risk Aggregation by Risk Category）</h3>
+          </div>
+          <div class="shot-badges"><span class="badge b-official">官方 GRC 截图 (LowRes)</span><span class="badge b-unverified">页面嵌入关系未证实</span><span class="shot-res">3765×1889</span></div>
+        </div>
+        <div class="shot-note">图片来源为 SAP Help Analytics Cloud 文档资源目录，页面 S5 文字描述了此仪表盘，但图片与该页 HTML 的直接嵌入对应关系未证实。</div>
+        <figure class="shot-frame">
+          <img src="./assets/sap/sap-02-grc-risk-aggregation.png" alt="SAP GRC 风险聚合热力图（Risk Aggregation by Risk Category）" loading="eager">
+        </figure>
+        <div class="callout-grid">
+      <div class="callout-item">
+        <span class="callout-num">1</span>
+        <div><strong>顶部标题与状态标识</strong>：「Risk Aggregation by Risk Category | Inherent | Top Risk」，明确当前查看的是固有风险（Inherent）还是残余风险。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">2</span>
+        <div><strong>左上时间与期间筛选</strong>：Default Selection Method（Date）、Period with Year、Show（Year / 2022）与 GO 执行按钮。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">3</span>
+        <div><strong>左侧多级维度树</strong>：Organization 多级组织树 + Risk Category 多级风险类别树，支持逐层下钻汇总。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">4</span>
+        <div><strong>左下分析模式切换</strong>：切换 Inherent / Residual / Residual (planned) 三种评估口径，以及 Top / Underlying Risk 层级。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">5</span>
+        <div><strong>中央 5×5 可能性×影响热力图</strong>：纵轴 001-Rare 至 005-Certain，横轴 01-Insignificant 至 05-Catastrophic，格内展示风险计数并以绿→黄→红映射风险等级，点击可下钻明细。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">6</span>
+        <div><strong>右上组织金额阈值表</strong>：Aspect Organization Risk Thresholds 表将定量金额区间（From / To / Currency）映射为定性影响等级。</div>
+      </div>
+    </div>
+        <div class="shot-foot">官方出处：<a href="https://help.sap.com/docs/SAP_RISK_MANAGEMENT/9e424af03cfc48cfa8ae7c9c678c7fe4" target="_blank" rel="noopener noreferrer">SAP Help: SAC for SAP Risk Management (S5) ↗</a></div>
+      </article>
+    
+      <article class="shot-card">
+        <div class="shot-head">
+          <div class="shot-title-wrap">
+            <span class="shot-code">SAP-03</span>
+            <h3>SAP GRC 合规分析仪表盘（Compliance Analysis By Organization）</h3>
+          </div>
+          <div class="shot-badges"><span class="badge b-official">官方 GRC 截图 (LowRes)</span><span class="badge b-diagram">页面首图已核验</span><span class="shot-res">2540×1114</span></div>
+        </div>
+        
+        <figure class="shot-frame">
+          <img src="./assets/sap/sap-03-grc-compliance-analysis.png" alt="SAP GRC 合规分析仪表盘（Compliance Analysis By Organization）" loading="eager">
+        </figure>
+        <div class="callout-grid">
+      <div class="callout-item">
+        <span class="callout-num">1</span>
+        <div><strong>顶部层级返回与标题</strong>：Landing Page / Back - Organization Details 面包屑导航，便于从集团总览钻取至单个业务单元。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">2</span>
+        <div><strong>期间与指标选择器</strong>：Derived Checking Period 与 Select Measure 动态切换审计检查周期与度量口径。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">3</span>
+        <div><strong>左上组织失败控制树图</strong>：Treemap 用面积和颜色深浅直观对比各组织的失败控制项数量（Number of failed controls per organization）。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">4</span>
+        <div><strong>右上 Top 失败控制条形图</strong>：快速定位发现项（found items）最集中的高频失效控制点。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">5</span>
+        <div><strong>左下/右下双维风险矩阵表</strong>：分别按 Control Risk Level（High / Medium / Unassigned）与 Control Significance（Key / Standard / Unassigned）交叉统计发现项，识别未分配或孤立控制。</div>
+      </div>
+    </div>
+        <div class="shot-foot">官方出处：<a href="https://help.sap.com/docs/PRODUCT_ID/42093f14b43c485fbe3adbbe81eff6c8/ab9f8c6e49cf4201af5d87ea9601ecda.html" target="_blank" rel="noopener noreferrer">SAP Help: SAP Risk and Assurance Management (S6) ↗</a></div>
+      </article>
+    
+      <article class="shot-card">
+        <div class="shot-head">
+          <div class="shot-title-wrap">
+            <span class="shot-code">SAP-04</span>
+            <h3>SAP 面向 AI 的数据与知识图谱底座架构图</h3>
+          </div>
+          <div class="shot-badges"><span class="badge b-diagram">官方架构图 · 非产品界面</span><span class="badge b-official">2026-10 官方发布</span><span class="shot-res">1864×1381</span></div>
+        </div>
+        
+        <figure class="shot-frame">
+          <img src="./assets/sap/sap-04-data-foundation-diagram.png" alt="SAP 面向 AI 的数据与知识图谱底座架构图" loading="eager">
+        </figure>
+        <div class="callout-grid">
+      <div class="callout-item">
+        <span class="callout-num">1</span>
+        <div><strong>顶层 Joule Work &amp; Autonomous Suite</strong>：面向业务用户的对话入口与自主执行套件，下接 SAP Business AI Platform（Build / Govern / Contextualize &amp; Reason）。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">2</span>
+        <div><strong>中层 Business Data Fabric 核心</strong>：明确将 Knowledge Graph（Business ontology, relationships, cross-domain reasoning, actions）与 Data Products（Primary / Unified / Derived）、Enterprise Data Catalog 并列为核心语义底座。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">3</span>
+        <div><strong>底层 Lakehouse 与双源接入</strong>：统一承载 SAP data 与 Non-SAP data，并通过右侧 Connected Ecosystem 对接第三方 BI、数据平台与外部 Agent 生态。</div>
+      </div>
+    </div>
+        <div class="shot-foot">官方出处：<a href="https://news.sap.com/2026/10/sap-lakehouse-new-data-fabric-innovations-sap-bdc-autonomous-enterprise/" target="_blank" rel="noopener noreferrer">SAP News: SAP BDC Lakehouse &amp; Data Fabric (2026-10, S2) ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="sec-02">
+    <div class="sec-head">
+      <h2>02 · 功能介绍与风控核心能力</h2>
+      <span class="sec-sub">面向 BA 与风控调查员的核心业务能力拆解</span>
+    </div>
+    <div class="cap-grid">
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>Datasphere 自动生成本体</h3>
+        <span class="cap-ref">S1</span>
+      </div>
+      <p>数据接入与集成时自动提取 S/4HANA 等应用源中的业务语义生成本体，支持通过本体编辑器扩展并自动映射为知识图谱。</p>
+    </div>
+  
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>BDC Ontology Manager 领域视图</h3>
+        <span class="cap-ref">S2</span>
+      </div>
+      <p>AI 辅助从企业级 Knowledge Graph 裁剪特定场景的子本体（如催收 Agent 所需的客户、发票、付款条件与信用风险视图），并继承顶层治理。</p>
+    </div>
+  
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>SAP Reltio 360° 实体解析</h3>
+        <span class="cap-ref">S2</span>
+      </div>
+      <p>匹配并调和 SAP 与第三方系统中的客户、供应商与产品记录，以受治理的 Data Products 形式供给 Joule 与业务 Agent。</p>
+    </div>
+  
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>Joule 语义锚定与来源溯源</h3>
+        <span class="cap-ref">S1/S3</span>
+      </div>
+      <p>Joule 与 Joule Studio 基于知识图谱语义锚定转译 SQL/API 编排，并在回答结果下方标注数据产品 Source。</p>
+    </div>
+  
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>AI Governance 与 EU AI Act 护栏</h3>
+        <span class="cap-ref">S4</span>
+      </div>
+      <p>AI Governance Assistant 引导完成 AI 风险分级与可审计分类，SAP AI Agent Hub 保障 Agent 可测试、可追溯。</p>
+    </div>
+  
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>GRC 风险热力图与合规分析</h3>
+        <span class="cap-ref">S5/S6</span>
+      </div>
+      <p>在 SAP Analytics Cloud 上按组织、流程、法规三视角监控失败控制与固有/残余风险，支持点对象跳回源应用修正主数据。</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="sec-03">
+    <div class="sec-head">
+      <h2>03 · 交互流程（动态状态机 / 泳道图）</h2>
+      <span class="sec-sub">告警触发 → 本体调查 → 裁定审批 → 业务写回全链路</span>
+    </div>
+    <div class="viz-card">
+      <svg class="fig" viewBox="0 0 1120 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SAP 本体问答与 GRC 分析双轨流程">
+    <defs>
+      <marker id="sap-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#94A3B8"/>
+      </marker>
+    </defs>
+    <rect x="16" y="14" width="1088" height="282" rx="14" fill="#FAF9F5" stroke="#E4E4E7"/>
+    <circle r="4" fill="#0369A1" class="flow-dot" style="offset-path: path('M 262 117 L 832 117'); --dur: 4.2s;"/>
+    <circle r="4" fill="#C2410C" class="flow-dot" style="offset-path: path('M 272 243 L 842 243'); --dur: 4.6s; --delay: 0.8s;"/>
+    <text x="34" y="40" font-size="12" font-weight="700" fill="#0369A1">SAP 双轨交互路径：上轨＝知识图谱 + Joule 语义问答 · 下轨＝GRC 风险热力图与源应用闭环（两轨直连未证实）</text>
+
+    <!-- Upper Track: KG + Joule -->
+    <rect x="34" y="60" width="1052" height="98" rx="10" fill="#F0F9FF" stroke="#BAE6FD"/>
+    <text x="48" y="80" font-size="11" font-weight="700" fill="#0369A1">轨道 A · 数据与 AI 底座（Datasphere / BDC / Joule）</text>
+
+    <rect x="48" y="90" width="214" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" class="step-1"/>
+    <text x="60" y="112" font-size="12.5" font-weight="700" fill="#18181B">1. 浏览元数据图谱</text>
+    <text x="60" y="131" font-size="11" fill="#52525B">Graph Builder 查关系 · SAP-01</text>
+
+    <path d="M262 117 L296 117" stroke="#0369A1" stroke-width="1.8" fill="none" marker-end="url(#sap-arr)"/>
+
+    <rect x="296" y="90" width="234" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" class="step-2"/>
+    <text x="308" y="112" font-size="12.5" font-weight="700" fill="#18181B">2. Ontology Manager 裁剪视图</text>
+    <text x="308" y="131" font-size="11" fill="#52525B">按场景生成领域本体并继承治理</text>
+
+    <path d="M530 117 L564 117" stroke="#0369A1" stroke-width="1.8" fill="none" marker-end="url(#sap-arr)"/>
+
+    <rect x="564" y="90" width="234" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" class="step-3"/>
+    <text x="576" y="112" font-size="12.5" font-weight="700" fill="#18181B">3. Joule 语义锚定问答</text>
+    <text x="576" y="131" font-size="11" fill="#52525B">自然语言 → SQL / Risk API</text>
+
+    <path d="M798 117 L832 117" stroke="#0369A1" stroke-width="1.8" fill="none" marker-end="url(#sap-arr)"/>
+
+    <rect x="832" y="90" width="238" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" class="step-4"/>
+    <text x="844" y="112" font-size="12.5" font-weight="700" fill="#18181B">4. 表格输出 + Source 溯源</text>
+    <text x="844" y="131" font-size="11" fill="#52525B">标注数据产品血缘与治理等级</text>
+
+    <!-- Dashed unverified bridge -->
+    <line x1="560" y1="158" x2="560" y2="184" stroke="#B91C1C" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <rect x="444" y="160" width="232" height="22" rx="11" fill="#FEF2F2" stroke="#FECACA"/>
+    <text x="560" y="175" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B91C1C">KG ↔ GRC 直接产品集成：未证实</text>
+
+    <!-- Lower Track: GRC -->
+    <rect x="34" y="186" width="1052" height="96" rx="10" fill="#FFF7ED" stroke="#FED7AA"/>
+    <text x="48" y="206" font-size="11" font-weight="700" fill="#C2410C">轨道 B · SAP GRC 风控与合规分析（SAP Analytics Cloud）</text>
+
+    <rect x="48" y="216" width="224" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="60" y="238" font-size="12.5" font-weight="700" fill="#18181B">1. 组织 / 风险类别筛选</text>
+    <text x="60" y="257" font-size="11" fill="#52525B">切换固有/残余风险口径 · SAP-02</text>
+
+    <path d="M272 243 L306 243" stroke="#C2410C" stroke-width="1.8" fill="none" marker-end="url(#sap-arr)"/>
+
+    <rect x="306" y="216" width="234" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="318" y="238" font-size="12.5" font-weight="700" fill="#18181B">2. 5×5 热力图点击下钻</text>
+    <text x="318" y="257" font-size="11" fill="#52525B">可能性×影响矩阵 + 金额阈值表</text>
+
+    <path d="M540 243 L574 243" stroke="#C2410C" stroke-width="1.8" fill="none" marker-end="url(#sap-arr)"/>
+
+    <rect x="574" y="216" width="234" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="586" y="238" font-size="12.5" font-weight="700" fill="#18181B">3. 合规矩阵识别失效控制</text>
+    <text x="586" y="257" font-size="11" fill="#52525B">按组织/流程/法规切片 · SAP-03</text>
+
+    <path d="M808 243 L842 243" stroke="#C2410C" stroke-width="1.8" fill="none" marker-end="url(#sap-arr)"/>
+
+    <rect x="842" y="216" width="228" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" class="step-5"/>
+    <text x="854" y="238" font-size="12.5" font-weight="700" fill="#18181B">4. 跳回源应用修正主数据</text>
+    <text x="854" y="257" font-size="11" fill="#52525B">分析 → 行动闭环 · S6</text>
+
+</svg>
+      <div class="viz-cap"><strong>流程解读</strong>：SAP 的界面体验呈现清晰的「双轨」格局——在数据底座侧，通过图谱浏览 + 领域本体裁剪 + Joule 带来源问答降低跨表查数门槛；在 GRC 风控侧，通过热力图与合规矩阵定位高危风险与失效控制，并支持从仪表盘直接跳回 ERP 源应用修正孤立或缺失主数据。</div>
+    </div>
+    <div class="prose-grid">
+    <div class="prose-card">
+      <h4>从「分析仪表盘」直接跳回「源应用改数据」</h4>
+      <p>很多企业 GRC 报表沦为月底才看的死图。SAP Risk and Assurance Management 支持在发现「未分配控制」或「孤立控制数据」后，点击对象直接跳回源应用修复主数据，缩短合规整改周期。</p>
+    </div>
+  
+    <div class="prose-card">
+      <h4>给特定业务 Agent 裁剪「最小够用」领域本体</h4>
+      <p>面对 50 万张 ERP 表，直接把全量图谱塞给 Agent 只会导致上下文爆炸。BDC Ontology Manager 允许按具体场景（如催收 Agent 的客户-发票-付款条件-信用风险）裁剪领域视图，同时自动继承上层治理与权限。</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="sec-04">
+    <div class="sec-head">
+      <h2>04 · 业务逻辑与本体建模</h2>
+      <span class="sec-sub">图讲对象与关系建模机制 · 文讲风控业务场景与边界</span>
+    </div>
+    <div class="viz-card">
+      <svg class="fig" viewBox="0 0 1120 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SAP 三层业务本体架构">
+    <rect x="16" y="14" width="1088" height="302" rx="14" fill="#FAF9F5" stroke="#E4E4E7"/>
+    <circle r="4.5" fill="#0369A1" class="flow-dot" style="offset-path: path('M 350 179 L 762 179'); --dur: 3.4s;"/>
+    <text x="34" y="40" font-size="12" font-weight="700" fill="#0369A1">SAP THREE-LEVEL ONTOLOGY · 从百万级 ERP 参考图谱到场景化领域本体视图（官方公开结构）</text>
+
+    <!-- Level 1 -->
+    <rect x="36" y="68" width="314" height="222" rx="12" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.8" class="layer-1"/>
+    <text x="54" y="94" font-size="11" font-weight="700" fill="#0369A1">LEVEL 1 · 基础参考层</text>
+    <text x="54" y="118" font-size="15" font-weight="800" fill="#18181B">SAP Reference Knowledge Graph</text>
+    <rect x="54" y="134" width="278" height="34" rx="7" fill="#FFFFFF" stroke="#BAE6FD"/>
+    <text x="66" y="155" font-size="11.5" fill="#18181B">预置 10 亿+ 业务事实 &amp; 50 万张表语义</text>
+    <rect x="54" y="176" width="278" height="34" rx="7" fill="#FFFFFF" stroke="#BAE6FD"/>
+    <text x="66" y="197" font-size="11.5" fill="#18181B">15,000+ 标准流程 &amp; 260,000+ API</text>
+    <rect x="54" y="218" width="278" height="54" rx="7" fill="#FFFFFF" stroke="#BAE6FD"/>
+    <text x="66" y="238" font-size="11.5" font-weight="700" fill="#0369A1">价值定位</text>
+    <text x="66" y="256" font-size="11" fill="#52525B">把数十年 ERP 隐性表关联显性化为 RDF 语义</text>
+
+    <path d="M350 179 L396 179" stroke="#0369A1" stroke-width="2" fill="none"/>
+
+    <!-- Level 2 -->
+    <rect x="396" y="68" width="320" height="222" rx="12" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.6" class="layer-2"/>
+    <text x="414" y="94" font-size="11" font-weight="700" fill="#0369A1">LEVEL 2 · 企业专属层</text>
+    <text x="414" y="118" font-size="15" font-weight="800" fill="#18181B">Customer-Specific Graph</text>
+    <rect x="414" y="134" width="284" height="44" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="426" y="153" font-size="11.5" font-weight="700" fill="#18181B">纳入 BDC 托管 &amp; 客户自建 Data Products</text>
+    <text x="426" y="170" font-size="10.5" fill="#64748B">2026 Q4 早期试用 · 计划 2027 Q1 GA</text>
+    <rect x="414" y="188" width="284" height="44" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="426" y="207" font-size="11.5" font-weight="700" fill="#18181B">SAP Reltio 360° 实体解析</text>
+    <text x="426" y="224" font-size="10.5" fill="#64748B">调和 SAP 与非 SAP 客户/供应商主数据</text>
+    <rect x="414" y="242" width="284" height="32" rx="7" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="556" y="262" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">HANA Cloud 原生多租户隔离与加密 (QRC4 2026)</text>
+
+    <path d="M716 179 L762 179" stroke="#C2410C" stroke-width="2" fill="none"/>
+
+    <!-- Level 3 -->
+    <rect x="762" y="68" width="320" height="222" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.8" class="layer-3"/>
+    <text x="780" y="94" font-size="11" font-weight="700" fill="#C2410C">LEVEL 3 · 场景裁剪层</text>
+    <text x="780" y="118" font-size="15" font-weight="800" fill="#18181B">BDC Ontology Manager (Beta)</text>
+    <rect x="780" y="134" width="284" height="60" rx="7" fill="#FFFFFF" stroke="#FED7AA"/>
+    <text x="792" y="154" font-size="11.5" font-weight="700" fill="#C2410C">示例：催收 / 供应商风控领域视图</text>
+    <text x="792" y="172" font-size="11" fill="#52525B">客户 ↔ 发票 ↔ 付款条件 ↔ 信用/敞口风险</text>
+    <text x="792" y="187" font-size="10.5" fill="#71717A">自动继承上层术语定义与访问权限</text>
+    <rect x="780" y="204" width="284" height="68" rx="7" fill="#FFFFFF" stroke="#FED7AA"/>
+    <text x="792" y="224" font-size="11.5" font-weight="700" fill="#18181B">对外服务对象</text>
+    <text x="792" y="242" font-size="11" fill="#52525B">• Joule / Joule Agents（语义锚定）</text>
+    <text x="792" y="259" font-size="11" fill="#52525B">• Ariba Supplier Risk Exposure API</text>
+</svg>
+      <div class="viz-cap"><strong>建模解析</strong>：SAP 走的是「自顶向下标准本体 + 场景子图裁剪」路线。相比从零手写本体，ERP 客户直接继承 10 亿+ 预置业务事实，再通过 Ontology Manager 为不同风控或财务 Agent 划定语义与权限边界。</div>
+    </div>
+    <div class="prose-grid">
+    <div class="prose-card">
+      <div class="prose-head">
+        <h4>固有风险 vs 残余风险的双口径映射</h4>
+        
+      </div>
+      <p>在 SAP GRC（SAP-02）中，同一风险类别必须同时支持固有风险（未加控制前）、残余风险（当前控制后）和计划残余风险对比，并由组织级金额阈值表把定量损失映射为 5 级定性影响等级。</p>
+    </div>
+  
+    <div class="prose-card">
+      <div class="prose-head">
+        <h4>联邦 SPARQL 打破企业内外图谱孤岛</h4>
+        
+      </div>
+      <p>2026 年 12 月（QRC4 2026）HANA Cloud KGE 上线 Smart Data Access 联邦查询（CREATE SPARQL REMOTE SOURCE），可用标准 SERVICE 子句跨查 AWS Neptune、Stardog、GraphDB 中的外部制裁或供应链图谱。</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="sec-05">
+    <div class="sec-head">
+      <h2>05 · 技术实现分析（官方公开 vs 工程推测双轨对照）</h2>
+      <span class="sec-sub">实线框＝官方公开机制 · 虚线框＝工程推测或未证实边界</span>
+    </div>
+    <div class="viz-card">
+      <svg class="fig" viewBox="0 0 1120 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SAP 技术实现架构图">
+    <rect x="16" y="14" width="1088" height="282" rx="14" fill="#FAF9F5" stroke="#E4E4E7"/>
+    <circle r="4.5" fill="#0369A1" class="flow-dot" style="offset-path: path('M 358 166 L 786 166'); --dur: 3.6s;"/>
+    <text x="34" y="40" font-size="12" font-weight="700" fill="#0369A1">SAP HANA CLOUD KGE + BDC + GRC · 语义路由与实时事务解耦架构（实线＝官方公开 · 虚线＝工程推测/未证实）</text>
+
+    <!-- Left: KGE -->
+    <rect x="36" y="64" width="322" height="206" rx="12" fill="#FFFFFF" stroke="#CBD5E1" class="layer-1"/>
+    <text x="52" y="88" font-size="12" font-weight="800" fill="#0369A1">1. HANA Cloud KGE [官方公开]</text>
+    <rect x="52" y="102" width="290" height="58" rx="8" fill="#F0F9FF" stroke="#BAE6FD"/>
+    <text x="64" y="123" font-size="11.5" font-weight="700" fill="#0369A1">W3C RDF + SPARQL 1.1 原生引擎</text>
+    <text x="64" y="141" font-size="10.5" fill="#3F3F46">Tenant ID 自动多租户隔离与加密 (QRC4 2026)</text>
+    <rect x="52" y="172" width="290" height="80" rx="8" fill="#F0F9FF" stroke="#BAE6FD"/>
+    <text x="64" y="193" font-size="11.5" font-weight="700" fill="#0369A1">联邦 SPARQL (Smart Data Access)</text>
+    <text x="64" y="211" font-size="10.5" fill="#3F3F46">CREATE SPARQL REMOTE SOURCE</text>
+    <text x="64" y="229" font-size="10.5" fill="#3F3F46">跨查 AWS Neptune / Stardog / GraphDB</text>
+
+    <path d="M358 166 L402 166" stroke="#94A3B8" stroke-width="2" fill="none"/>
+
+    <!-- Middle: Hybrid Routing (Inferred) -->
+    <rect x="402" y="64" width="340" height="206" rx="12" fill="#FFFBF2" stroke="#D97706" stroke-dasharray="5 4" stroke-width="1.5" class="layer-2"/>
+    <text x="418" y="88" font-size="12" font-weight="800" fill="#B45309">2. 混合执行与自动本体抽取 [工程推测]</text>
+    <rect x="418" y="102" width="308" height="72" rx="8" fill="#FFFFFF" stroke="#FDE68A" stroke-dasharray="4 3"/>
+    <text x="430" y="122" font-size="11.5" font-weight="700" fill="#B45309">SPARQL 语义路由 + SQL/API 事务执行</text>
+    <text x="430" y="140" font-size="10.5" fill="#52525B">先在 KGE 定位跨模块表/流程/实体关系，</text>
+    <text x="430" y="156" font-size="10.5" fill="#52525B">再生成带权限的 HANA SQL 或调 Risk API 取实时明细</text>
+    <rect x="418" y="186" width="308" height="66" rx="8" fill="#FFFFFF" stroke="#FDE68A" stroke-dasharray="4 3"/>
+    <text x="430" y="206" font-size="11.5" font-weight="700" fill="#B45309">CDS 视图注解抽取 + 血缘 Source 标注</text>
+    <text x="430" y="224" font-size="10.5" fill="#52525B">自动本体推测源自 CDS 视图语义；联邦 Join</text>
+    <text x="430" y="240" font-size="10.5" fill="#52525B">大概率依赖 Filter Pushdown 下推优化。</text>
+
+    <path d="M742 166 L786 166" stroke="#94A3B8" stroke-width="2" fill="none"/>
+
+    <!-- Right: Joule + GRC -->
+    <rect x="786" y="64" width="294" height="206" rx="12" fill="#FFFFFF" stroke="#CBD5E1" class="layer-3"/>
+    <text x="802" y="88" font-size="12" font-weight="800" fill="#18181B">3. 应用消费与合规边界</text>
+    <rect x="802" y="102" width="262" height="58" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="814" y="122" font-size="11.5" font-weight="700" fill="#047857">Joule + Ariba Risk API [官方]</text>
+    <text x="814" y="140" font-size="10.5" fill="#3F3F46">语义锚定 + EU AI Act 风险分级治理</text>
+    <rect x="802" y="170" width="262" height="36" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="814" y="192" font-size="11" font-weight="700" fill="#18181B">GRC SAC 仪表盘：OData / BW 查询 [官方]</text>
+    <rect x="802" y="216" width="262" height="38" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-dasharray="4 3"/>
+    <text x="814" y="239" font-size="11" font-weight="700" fill="#B91C1C">KG ↔ GRC 直接集成：暂无官方说明 [未证实]</text>
+</svg>
+      <div class="viz-cap"><strong>架构要点</strong>：SAP 没有试图把海量 ERP 交易流水全部塞进三元组图库，而是以 HANA Cloud KGE 承担「业务术语、权限边界与多跳关系路由」，实时数值仍走受控 SQL / OData / Risk Exposure API。</div>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-col">
+        <div class="tech-col-title"><span>官方公开技术机制</span><span class="badge b-official">官方公开</span></div>
+        
+    <div class="tech-item">
+      <div class="tech-item-head">
+        <strong>三层业务本体体系</strong>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <p>Reference Knowledge Graph（10 亿+ 事实、50 万张表语义）→ Customer-Specific Graph（纳入 BDC 与客户 Data Products）→ BDC Ontology Manager（AI 辅助裁剪领域视图）。</p>
+    </div>
+  
+    <div class="tech-item">
+      <div class="tech-item-head">
+        <strong>HANA Cloud KGE 原生多租户与联邦 SPARQL</strong>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <p>原生支持 W3C RDF 与 SPARQL 1.1；2026-12（QRC4 2026）新增按 Tenant ID 自动隔离加密与 Smart Data Access 联邦 SPARQL（跨查 AWS Neptune、Stardog、GraphDB）。</p>
+    </div>
+  
+    <div class="tech-item">
+      <div class="tech-item-head">
+        <strong>Joule 语义锚定与 Ariba Risk API</strong>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <p>Joule 基于 Knowledge Graph 进行语义锚定与 SQL/API 编排，在 Ariba Supplier Risk 集成 Risk Exposure API，并配合 EU AI Act 风险分级治理框架。</p>
+    </div>
+  
+    <div class="tech-item">
+      <div class="tech-item-head">
+        <strong>GRC 分析数据连接机制</strong>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <p>SAP Risk and Assurance Management 合规分析基于 controls business service 的 OData 服务；Risk Management 仪表盘模型对应 BW 查询（S5/S6）。</p>
+    </div>
+  
+      </div>
+      <div class="tech-col col-inf">
+        <div class="tech-col-title"><span>工程推测与待核验边界</span><span class="badge b-hist">工程推测</span></div>
+        
+    <div class="tech-item tech-inferred">
+      <div class="tech-item-head">
+        <strong>SPARQL 语义路由 + SQL/API 事务执行</strong>
+        <span class="badge b-hist">工程推测</span>
+      </div>
+      <p>多跳风险查询大概率先在 KGE 定位跨模块表结构、流程与实体关系，再生成带行级权限的 HANA SQL 或调用 Risk Exposure API 取实时明细，避免高频流水导致 RDF 图库膨胀。</p>
+    </div>
+  
+    <div class="tech-item tech-inferred">
+      <div class="tech-item-head">
+        <strong>自动本体源自 CDS 视图语义</strong>
+        <span class="badge b-hist">工程推测</span>
+      </div>
+      <p>Datasphere 自动创建的本体推测主要提取自 SAP 应用数据模型已有的 CDS（Core Data Services）视图注解与关联，再由本体编辑器扩展；Joule 的 Source 标注推测来自数据产品血缘。</p>
+    </div>
+  
+    <div class="tech-item tech-inferred">
+      <div class="tech-item-head">
+        <strong>联邦 SPARQL 下推优化</strong>
+        <span class="badge b-hist">工程推测</span>
+      </div>
+      <p>接入外部制裁/供应链图谱时，跨源 Join 性能大概率依赖 Filter Pushdown 查询下推与小结果集驱动，而非拉取全量外部三元组。</p>
+    </div>
+  
+    <div class="tech-item tech-unverified">
+      <div class="tech-item-head">
+        <strong>SAP Knowledge Graph 与 SAP GRC 直接集成</strong>
+        <span class="badge b-unverified">未证实</span>
+      </div>
+      <p>SAP Knowledge Graph 与 SAP GRC 风控应用之间是否已有直接的产品级打通，本次核验未找到任何官方说明，落地选型时需向 SAP 原厂确认路线图。</p>
+    </div>
+  
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-06">
+    <div class="sec-head">
+      <h2>06 · 给 BA 与产品经理的可借鉴设计 + 四家横向对照</h2>
+      <span class="sec-sub">可直接复用于风控 PRD 与原型设计的交互与架构模式</span>
+    </div>
+    <div class="tk-grid">
+    <div class="tk-card">
+      <span class="tk-num">01</span>
+      <div>
+        <h4>语义层与明细层解耦（轻量本体路由）</h4>
+        <p>不必把所有高频交易流水塞进图数据库：用轻量本体/知识图谱负责「业务术语、权限边界与多跳关系路由」，实时明细走受控 SQL 或 Data Product API。</p>
+      </div>
+    </div>
+  
+    <div class="tk-card">
+      <span class="tk-num">02</span>
+      <div>
+        <h4>面向 Agent 裁剪「领域本体视图」</h4>
+        <p>从企业级知识图谱中按具体场景（如催收、供应商准入）裁剪子图视图，同时自动继承顶层定义与权限治理，既防上下文污染又控越权风险。</p>
+      </div>
+    </div>
+  
+    <div class="tk-card">
+      <span class="tk-num">03</span>
+      <div>
+        <h4>图谱 + 自然语言问答同屏并标注 Source</h4>
+        <p>左侧展示结构化实体关系，右侧提供对话问答并返回表格化答案，每条结论下方强制挂接数据产品来源（Source）以提升可信度。</p>
+      </div>
+    </div>
+  
+    <div class="tk-card">
+      <span class="tk-num">04</span>
+      <div>
+        <h4>GRC 风险热力图 + 跳回源应用闭环</h4>
+        <p>采用 5×5 可能性×影响热力图配组织金额阈值表，在合规矩阵中暴露未分配/孤立控制，并允许点击直接跳回源业务系统修正主数据。</p>
+      </div>
+    </div>
+  </div>
+    <div class="pitfall-box">
+      <h4>落地边界与核验提醒</h4>
+      <ul><li>不要默认「买了 SAP BDC Knowledge Graph 就等于自动接通 SAP GRC」——两者直接产品集成目前未获官方证实。</li><li>SAP Customer-Specific Graph 处于 2026 Q4 早期试用（计划 2027 Q1 GA），BDC Ontology Manager 处于 Beta 阶段，做项目排期时需核实正式 GA 节奏。</li><li>SAP-02 风险热力图与 S5 网页的直接嵌入关系未证实；SAP-04 为官方架构图而非产品实际界面。</li></ul>
+    </div>
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>厂商</th>
+            <th>本体范式</th>
+            <th>核心引擎</th>
+            <th>实体解析机制</th>
+            <th>风险传播与评分</th>
+            <th>AI / Agent 结合</th>
+            <th>BA 核心可借鉴点</th>
+          </tr>
+        </thead>
+        <tbody>
+      <tr class="">
+        <td class="col-v"><a href="./2026-12-26-palantir-risk-ontology.html"><strong>Palantir</strong> ↗</a></td>
+        <td>动态操作本体（Data + Logic + Action）</td>
+        <td>OSv2 + Object Data Funnel + OSS</td>
+        <td>上游批/流管道 ML 实体解析</td>
+        <td>对象级评分 + 关系对象化网络传导</td>
+        <td>AIP Logic 沙箱生成 Action Proposal 供人工审批</td>
+        <td>权限与写回隔离：高敏动作一律走 Proposal 审批流</td>
+      </tr>
+    
+      <tr class="">
+        <td class="col-v"><a href="./2026-12-26-quantexa-risk-ontology.html"><strong>Quantexa</strong> ↗</a></td>
+        <td>动态实体解析 + 上下文图谱（本体式建模）</td>
+        <td>Elasticsearch Resolver Indexes + 动态图</td>
+        <td>透明可调优概率/规则混合 ER（Batch/Dynamic/RT）</td>
+        <td>Typology 复合记分卡（Task Scores 层级解释）</td>
+        <td>Q Assist Contextual RAG + MCP Agent Gateway</td>
+        <td>先聚合成实体/团伙上下文再出告警，可解释评分卡</td>
+      </tr>
+    
+      <tr class="cur-row">
+        <td class="col-v"><strong>SAP</strong> <span class="cur-tag">本篇</span></td>
+        <td>ERP 三层标准化业务本体（RDF / SPARQL）</td>
+        <td>HANA Cloud KGE + BDC Ontology Manager</td>
+        <td>SAP Reltio 实体解析（跨 ERP 与外部源）</td>
+        <td>GRC 可能性×影响热力图与合规矩阵（集成未证实）</td>
+        <td>Joule 语义锚定转 SQL/API + Source 来源标注</td>
+        <td>语义路由与实时明细解耦 + 按场景裁剪领域本体视图</td>
+      </tr>
+    
+      <tr class="">
+        <td class="col-v"><a href="./2026-12-26-sayari-risk-ontology.html"><strong>Sayari</strong> ↗</a></td>
+        <td>全球公开情报穿透本体（One World Model）</td>
+        <td>星型 Entity-Relationship 图 + Traversal API</td>
+        <td>两阶段 ER：Identity 高置信合并 + PSA 疑似分组</td>
+        <td>Seed / Network（OFAC 50%）/ PSA 三层风险传播</td>
+        <td>机器可读本体 JSON + 结构化风险路径 API 供调用</td>
+        <td>置信度分层（Identity vs PSA）+ 候选实体并列裁定</td>
+      </tr>
+    </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-07">
+    <div class="sec-head">
+      <h2>参考来源（官方一手核验）</h2>
+      <span class="sec-sub">产品与界面整理：姜妩 · 技术架构分析：沈渊 · 统筹出品：凌霜</span>
+    </div>
+    <ul class="src-list">
+    <li>
+      <span class="src-id">S1</span>
+      <a href="https://news.sap.com/2024/03/latest-sap-data-and-analytics-innovations-sap-data-unleashed/" target="_blank" rel="noopener noreferrer">SAP News: Datasphere Knowledge Graph (2024-03) ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">S2</span>
+      <a href="https://news.sap.com/2026/10/sap-lakehouse-new-data-fabric-innovations-sap-bdc-autonomous-enterprise/" target="_blank" rel="noopener noreferrer">SAP News: SAP BDC Ontology Manager &amp; Reltio (2026-10) ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">S3</span>
+      <a href="https://news.sap.com/2026/10/joule-work-sap-business-ai-platform-power-next-generation-business-ai/" target="_blank" rel="noopener noreferrer">SAP News: Joule Work &amp; Business AI Platform (2026-10) ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">S4</span>
+      <a href="https://news.sap.com/2026/10/sap-teched-shows-how-to-lead-with-ai-governance/" target="_blank" rel="noopener noreferrer">SAP News: How to Lead with AI Governance (2026-10) ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">S5</span>
+      <a href="https://help.sap.com/docs/SAP_RISK_MANAGEMENT/9e424af03cfc48cfa8ae7c9c678c7fe4" target="_blank" rel="noopener noreferrer">SAP Help: SAC for SAP Risk Management Overview ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">S6</span>
+      <a href="https://help.sap.com/docs/PRODUCT_ID/42093f14b43c485fbe3adbbe81eff6c8/ab9f8c6e49cf4201af5d87ea9601ecda.html" target="_blank" rel="noopener noreferrer">SAP Help: SAP Risk and Assurance Management Guide ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">T5</span>
+      <a href="https://architecture.learning.sap.com/docs/ai-native-north-star-architecture/foundation-layer" target="_blank" rel="noopener noreferrer">SAP Architecture Center: Foundation Layer &amp; KG (2026-10) ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">T6</span>
+      <a href="https://community.sap.com/t5/technology-blog-posts-by-sap/what-s-new-in-sap-hana-cloud-december-2026/ba-p/14547252" target="_blank" rel="noopener noreferrer">What's New in SAP HANA Cloud – Dec 2026 (QRC4) ↗</a>
+    </li>
+  </ul>
+  </section>
+
+  <footer>
+    <span>译霖科技 · 霖晨日刊「AI 产品设计洞察」首期专题（2026-12-26）</span>
+    <span>标签约定：官方公开＝一手文档确认 · 工程推测＝基于公开架构推断 · 企业自报＝厂商自述指标 · 未证实＝暂无官方直接说明</span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='%23FAF9F5'%3E%E9%9C%96%3C/text%3E%3C/svg%3E">
+<title>Quantexa 风控产品设计洞察：先做动态实体解析与上下文图谱，再出可解释告警 · 译霖 AI 产品设计洞察</title>
+<style>
+  :root {
+    color-scheme: light only;
+    --paper: #FAF9F5;
+    --paper-2: #F4F2EA;
+    --card: #FFFFFF;
+    --line: #E4E4E7;
+    --line-strong: #D4D4D8;
+    --ink: #18181B;
+    --body: #3F3F46;
+    --muted: #71717A;
+    --p: #4338CA;
+    --p-soft: #EEF2FF;
+    --p-bd: #C7D2FE;
+    --s: #0D9488;
+    --s-soft: #F0FDFA;
+    --s-bd: #99F6E4;
+    --t: #D97706;
+    --t-soft: #FFFBEB;
+    --t-bd: #FDE68A;
+  }
+  html, body { background: #FAF9F5 !important; color: #18181B; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--p); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 5px;
+    color: var(--ink);
+  }
+
+  /* Masthead */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  .masthead-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .mast-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .back-link {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .back-link:hover { background: var(--p-soft); border-color: var(--p-bd); text-decoration: none; }
+  .vendor-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--p);
+    background: var(--p-soft);
+    border: 1px solid var(--p-bd);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .mast-date { font-size: 12.5px; color: var(--muted); }
+  .sib-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .sib-pill {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 4px 12px;
+    border-radius: 999px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .sib-pill:hover { color: var(--ink); text-decoration: none; background: #FFFFFF; }
+  .sib-pill.active { background: var(--p); color: #FFFFFF; }
+
+  /* Main layout */
+  main { max-width: 1240px; margin: 0 auto; padding: 34px 28px 64px; }
+  .hero {
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 34px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--p);
+    background: var(--p-soft);
+    border: 1px solid var(--p-bd);
+    border-radius: 999px;
+    padding: 4px 14px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-size: 34px;
+    line-height: 1.25;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    font-weight: 800;
+  }
+  .deck {
+    margin: 0 0 18px;
+    max-width: 960px;
+    font-size: 16px;
+    color: var(--body);
+  }
+  .hero-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    background: var(--s-soft);
+    border: 1px solid var(--s-bd);
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 860px) { .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .kpi-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--p);
+    letter-spacing: -0.02em;
+  }
+  .kpi-label { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .b-official { color: #047857; background: #ECFDF5; border: 1px solid #A7F3D0; }
+  .b-self { color: #B45309; background: #FFFBEB; border: 1px solid #FDE68A; }
+  .b-hist { color: #9A3412; background: #FFF7ED; border: 1px solid #FDBA74; }
+  .b-diagram { color: #1D4ED8; background: #EFF6FF; border: 1px solid #BFDBFE; }
+  .b-unverified { color: #B91C1C; background: #FEF2F2; border: 1px solid #FECACA; }
+  .b-analysis { color: #4338CA; background: #EEF2FF; border: 1px solid #C7D2FE; }
+
+  /* Sections */
+  section { margin-bottom: 40px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  h2 {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.35;
+    color: var(--ink);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2::before {
+    content: "";
+    width: 4px;
+    height: 20px;
+    border-radius: 2px;
+    background: var(--p);
+    flex: none;
+  }
+  .sec-sub { font-size: 13px; color: var(--muted); }
+
+  /* Screenshot cards */
+  .shots-stack { display: flex; flex-direction: column; gap: 22px; }
+  .shot-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 3px rgba(24, 24, 27, 0.03);
+  }
+  .shot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .shot-title-wrap { display: flex; align-items: center; gap: 10px; }
+  .shot-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: var(--p);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .shot-head h3 { margin: 0; font-size: 16.5px; color: var(--ink); font-weight: 700; }
+  .shot-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .shot-res { font-size: 11.5px; color: var(--muted); font-family: ui-monospace, monospace; }
+  .shot-note {
+    font-size: 13px;
+    color: var(--body);
+    background: var(--paper);
+    border-left: 3px solid var(--s);
+    padding: 7px 12px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 12px;
+  }
+  .shot-frame {
+    margin: 0 0 14px;
+    background: #F8F8F6;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 6px;
+  }
+  .shot-frame img {
+    display: block;
+    width: 100%;
+    max-height: 540px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #FFFFFF;
+  }
+  .callout-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+  }
+  @media (max-width: 860px) { .callout-grid { grid-template-columns: 1fr; } }
+  .callout-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--body);
+  }
+  .callout-item strong { color: var(--ink); }
+  .callout-num {
+    flex: none;
+    width: 21px;
+    height: 21px;
+    margin-top: 2px;
+    border-radius: 50%;
+    background: var(--p-soft);
+    border: 1px solid var(--p-bd);
+    color: var(--p);
+    font-size: 11.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .shot-foot {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Capability grid */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 960px) { .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .cap-grid { grid-template-columns: 1fr; } }
+  .cap-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--p);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .cap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .cap-head h3 { margin: 0; font-size: 15px; color: var(--ink); font-weight: 700; }
+  .cap-ref {
+    font-size: 11px;
+    font-family: ui-monospace, monospace;
+    color: var(--muted);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .cap-card p { margin: 0; font-size: 13.5px; color: var(--body); line-height: 1.65; }
+
+  /* Diagram + Prose blocks */
+  .viz-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(24, 24, 27, 0.03);
+  }
+  .viz-cap {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    font-size: 13.5px;
+    color: var(--body);
+  }
+  .viz-cap strong { color: var(--ink); }
+  .prose-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 860px) { .prose-grid { grid-template-columns: 1fr; } }
+  .prose-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .prose-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .prose-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--ink); font-weight: 700; }
+  .prose-head h4 { margin-bottom: 0; }
+  .prose-card p { margin: 0; font-size: 13.8px; color: var(--body); line-height: 1.68; }
+
+  /* Tech dual track */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+  }
+  @media (max-width: 900px) { .tech-grid { grid-template-columns: 1fr; } }
+  .tech-col {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .tech-col.col-inf { border-style: dashed; background: #FFFDF9; }
+  .tech-col-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .tech-item {
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    margin-bottom: 10px;
+  }
+  .tech-item:last-child { margin-bottom: 0; }
+  .tech-item.tech-inferred { background: #FFFBF2; border-color: #FDE68A; }
+  .tech-item.tech-unverified { background: #FEF2F2; border-color: #FECACA; }
+  .tech-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .tech-item-head strong { font-size: 14px; color: var(--ink); }
+  .tech-item p { margin: 0; font-size: 13.3px; color: var(--body); line-height: 1.62; }
+
+  /* Takeaways + Pitfalls */
+  .tk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 860px) { .tk-grid { grid-template-columns: 1fr; } }
+  .tk-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px 16px;
+  }
+  .tk-num {
+    flex: none;
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--p);
+    background: var(--p-soft);
+    border: 1px solid var(--p-bd);
+    border-radius: 8px;
+    padding: 3px 8px;
+  }
+  .tk-card h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--ink); font-weight: 700; }
+  .tk-card p { margin: 0; font-size: 13.3px; color: var(--body); line-height: 1.6; }
+  .pitfall-box {
+    background: #FFFBF2;
+    border: 1px solid #FDE68A;
+    border-left: 4px solid #D97706;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+  }
+  .pitfall-box h4 { margin: 0 0 8px; font-size: 14.5px; color: #92400E; font-weight: 800; }
+  .pitfall-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--body); }
+  .pitfall-box li { margin-bottom: 4px; }
+
+  /* Comparison Table */
+  .tbl-wrap {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow-x: auto;
+  }
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 860px;
+  }
+  table.cmp th {
+    text-align: left;
+    padding: 11px 12px;
+    background: var(--paper-2);
+    color: var(--ink);
+    font-weight: 700;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.cmp td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--body);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  table.cmp tr:last-child td { border-bottom: none; }
+  table.cmp tr.cur-row td { background: var(--p-soft); color: var(--ink); }
+  table.cmp td.col-v { white-space: nowrap; }
+  .cur-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: var(--p);
+    padding: 1px 6px;
+    border-radius: 999px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  /* Sources */
+  .src-list {
+    margin: 0;
+    padding: 16px 20px;
+    list-style: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+    font-size: 13px;
+  }
+  @media (max-width: 860px) { .src-list { grid-template-columns: 1fr; } }
+  .src-list li { display: flex; align-items: baseline; gap: 8px; }
+  .src-id {
+    flex: none;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* SVG Base & Pure CSS Animations */
+  svg.fig { display: block; width: 100%; height: auto; }
+  svg text { stroke: none !important; stroke-width: 0 !important; paint-order: fill; font-family: inherit; }
+  .flow-dot { offset-rotate: 0deg; animation: flowMove var(--dur, 2.8s) linear infinite; animation-delay: var(--delay, 0s); }
+  @keyframes flowMove { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  .step-1 { animation: stepGlow 8s infinite 0s; }
+  .step-2 { animation: stepGlow 8s infinite 1.6s; }
+  .step-3 { animation: stepGlow 8s infinite 3.2s; }
+  .step-4 { animation: stepGlow 8s infinite 4.8s; }
+  .step-5 { animation: stepGlow 8s infinite 6.4s; }
+  @keyframes stepGlow {
+    0%, 18% { stroke: var(--p); stroke-width: 2.4; filter: drop-shadow(0 2px 6px rgba(24,24,27,0.08)); }
+    22%, 100% { stroke: #CBD5E1; stroke-width: 1.3; filter: none; }
+  }
+  .pulse-ring { transform-box: fill-box; transform-origin: center; animation: ringPulse 2.6s ease-out infinite; }
+  @keyframes ringPulse {
+    0% { transform: scale(0.95); opacity: 0.75; }
+    70% { transform: scale(1.18); opacity: 0; }
+    100% { transform: scale(1.18); opacity: 0; }
+  }
+  .dash-flow { stroke-dasharray: 6 5; animation: dashMove 1.8s linear infinite; }
+  @keyframes dashMove { to { stroke-dashoffset: -22; } }
+  .layer-1 { animation: layerHi 6s infinite 0s; }
+  .layer-2 { animation: layerHi 6s infinite 2s; }
+  .layer-3 { animation: layerHi 6s infinite 4s; }
+  @keyframes layerHi {
+    0%, 28% { stroke: var(--p); stroke-width: 2.2; }
+    34%, 100% { stroke: #CBD5E1; stroke-width: 1.2; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="mast-left">
+      <a class="back-link" href="https://xiaoyi9896.github.io/AI-Daily-Brief/">← 返回译霖 AI 日报</a>
+      <span class="vendor-pill">Quantexa · Decision Intelligence Platform + Q Assist</span>
+      <span class="mast-date">AI 产品设计洞察 · 2026-12-26</span>
+    </div>
+    <nav class="sib-bar" aria-label="风控本体四厂商切换">
+      <a class="sib-pill" href="./2026-12-26-palantir-risk-ontology.html">Palantir</a><a class="sib-pill active" href="./2026-12-26-quantexa-risk-ontology.html">Quantexa</a><a class="sib-pill" href="./2026-12-26-sap-risk-ontology.html">SAP</a><a class="sib-pill" href="./2026-12-26-sayari-risk-ontology.html">Sayari</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="kicker">AI 产品设计洞察 · 首期风险风控本体专题 · 动态实体解析型 · 上下文图谱本体（Contextual Fabric）</div>
+    <h1>Quantexa 风控产品设计洞察：先做动态实体解析与上下文图谱，再出可解释告警</h1>
+    <p class="deck">面对银行反洗钱与团伙欺诈中「单笔交易刷屏、误报居高不下」的顽疾，Quantexa 选择在告警之前先用动态实体解析（Entity Resolution）把碎片记录拼成真实世界上下文图谱（Ego-Graph），再以层级记分卡（Task Scores）和 Q Assist Contextual RAG 把证据链直观摊开给调查员。</p>
+    <div class="hero-notice"><span class="badge b-analysis">本体式建模 · 分析判断</span><span>Quantexa 官方主要使用「Real-World Context」「Contextual Monitoring」「Knowledge Graph」等表述，较少直接使用 Ontology 一词；本报告将其「已解析实体 + 关系 + 动态图谱」的上下文层归为本体式建模实践，特此说明。</span></div>
+    <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-val">-75%</span>
+        <span class="badge b-self">企业自报</span>
+      </div>
+      <div class="kpi-label">AML 误报减少比例，调查耗时减少 80%</div>
+    </div>
+  
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-val">99%</span>
+        <span class="badge b-self">企业自报</span>
+      </div>
+      <div class="kpi-label">实体解析跨源匹配准确率，解析速度 60×</div>
+    </div>
+  
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-val">60:1</span>
+        <span class="badge b-self">企业自报</span>
+      </div>
+      <div class="kpi-label">KYC 触发事件压缩比，75% 字段自动填充</div>
+    </div>
+  
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <span class="kpi-val">MCP</span>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <div class="kpi-label">Agent Gateway 通过 MCP 暴露受控图谱上下文</div>
+    </div>
+  </div>
+  </div>
+
+  <section id="sec-01">
+    <div class="sec-head">
+      <h2>01 · 产品界面与模块批注</h2>
+      <span class="sec-sub">全部采用官方一手核验素材 · 编号对应核心 UI 模块</span>
+    </div>
+    <div class="shots-stack">
+      <article class="shot-card">
+        <div class="shot-head">
+          <div class="shot-title-wrap">
+            <span class="shot-code">QX-01</span>
+            <h3>Q Assist 对话助手 + 资金流向网络（Network of MICHAEL GREENE）</h3>
+          </div>
+          <div class="shot-badges"><span class="badge b-official">官方演示视频帧</span><span class="badge b-diagram">真实 UI 界面</span><span class="shot-res">1920×1275</span></div>
+        </div>
+        <div class="shot-note">提取自 Quantexa 官网 Platform 页内嵌 Mux 演示视频第 20 秒高清帧（展示 Q Assist 与资金环路图谱同屏联动，内容为演示数据）。</div>
+        <figure class="shot-frame">
+          <img src="./assets/quantexa/quantexa-01-qassist-network.png" alt="Q Assist 对话助手 + 资金流向网络（Network of MICHAEL GREENE）" loading="eager">
+        </figure>
+        <div class="callout-grid">
+      <div class="callout-item">
+        <span class="callout-num">1</span>
+        <div><strong>顶部案件页签与全局栏</strong>：「Network of MICHAEL GREENE」独立调查页签，支持多案件并行切换与通知提醒。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">2</span>
+        <div><strong>左上 Q Assist 分类提示词库</strong>：按任务类型分组（Reporting / Screening / Analysis / Writing / Guidance），预置升级报告、名单筛查、案件叙述等一键提示词。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">3</span>
+        <div><strong>Q Assist 输入与合规提示</strong>：底部自然语言输入框 + Prompt Library +「Ask Q Assist」按钮，附 AI 生成内容人工复核免责声明。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">4</span>
+        <div><strong>右侧 Network 实体关系画布</strong>：以 MICHAEL GREENE 为中心展开公司与个人节点，边上直接标注交易金额与笔数（如 $5.5K / 1 txn）。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">5</span>
+        <div><strong>双色资金流向粗箭头</strong>：橙色与绿色方向箭头叠加在网络边上串联成闭合环路，一眼暴露资金回流与多层中转特征。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">6</span>
+        <div><strong>底部多页签数据查看器</strong>：Dynamic Scores / Table / Data Viewer（TRANSACTIONS、TRADES 页签），实现图谱节点与底层交易明细双向联动。</div>
+      </div>
+    </div>
+        <div class="shot-foot">官方出处：<a href="https://www.quantexa.com/platform/" target="_blank" rel="noopener noreferrer">Quantexa Platform 产品页 (Q1) ↗</a></div>
+      </article>
+    
+      <article class="shot-card">
+        <div class="shot-head">
+          <div class="shot-title-wrap">
+            <span class="shot-code">QX-02</span>
+            <h3>AML 调查工作台（Task Scores 可解释评分卡 + 交易网络）</h3>
+          </div>
+          <div class="shot-badges"><span class="badge b-official">官方演示视频帧</span><span class="badge b-diagram">真实 UI 界面</span><span class="shot-res">1920×1098</span></div>
+        </div>
+        <div class="shot-note">提取自 Quantexa 官网 AML 方案页内嵌演示视频高清帧，核心亮点是左栏按关系分组、可展开的风险因子评分卡。</div>
+        <figure class="shot-frame">
+          <img src="./assets/quantexa/quantexa-02-aml-task-scores-network.png" alt="AML 调查工作台（Task Scores 可解释评分卡 + 交易网络）" loading="eager">
+        </figure>
+        <div class="callout-grid">
+      <div class="callout-item">
+        <span class="callout-num">1</span>
+        <div><strong>顶部案件与工作项操作</strong>：案件页签「Silver and Diamond Co.」，右上提供「Create Work Item」「Add to Work Item」快速创建或归并调查任务。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">2</span>
+        <div><strong>左侧视图切换导航</strong>：在 Q Assist（AI 助手）、Task（任务详情）、Task Scores（评分拆解）三个抽屉间无缝切换。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">3</span>
+        <div><strong>左栏 Task Scores 层级记分卡</strong>：按关系分组展示（如 HK2467432 Import | Rubens Jewellery | HKG scorecard = 300），逐条列出分值与文字说明：Relationship Risk Contribution 370、U Turn Trade 150、Trades Within Social Network 150、Third Port Shipment 50 等。</div>
+      </div>
+    
+      <div class="callout-item">
+        <span class="callout-num">4</span>
+        <div><strong>右侧大规模实体交易网络</strong>：同屏渲染关联主体与交易流向箭头，支持右侧竖向工具栏进行局部搜索、过滤与布局重排。</div>
+      </div>
+    </div>
+        <div class="shot-foot">官方出处：<a href="https://www.quantexa.com/solutions/aml/" target="_blank" rel="noopener noreferrer">Quantexa AML 解决方案页 (Q2) ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="sec-02">
+    <div class="sec-head">
+      <h2>02 · 功能介绍与风控核心能力</h2>
+      <span class="sec-sub">面向 BA 与风控调查员的核心业务能力拆解</span>
+    </div>
+    <div class="cap-grid">
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>无模式接入与动态 ER</h3>
+        <span class="cap-ref">Q1/Q6</span>
+      </div>
+      <p>Schema-agnostic 接入内外部交易、工商与名单数据，支持 Batch、Dynamic 与 Real-time 三种实体解析模式，无需预标注清单。</p>
+    </div>
+  
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>动态 Ego-Graph 上下文图谱</h3>
+        <span class="cap-ref">Q7</span>
+      </div>
+      <p>围绕单一实体或案件按需实时装配自中心网络，也可扩展至百万到十亿级节点的人口级（Population-Scale）图分析。</p>
+    </div>
+  
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>类型学复合记分卡</h3>
+        <span class="cap-ref">Q2</span>
+      </div>
+      <p>打破孤立金额阈值，将实体属性、网络拓扑（如 U-Turn 贸易、社交圈内交易）与交易事件组合为可解释的 Task Scores。</p>
+    </div>
+  
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>Data Products 一次建多处用</h3>
+        <span class="cap-ref">Q1</span>
+      </div>
+      <p>将解析后的实体与上下文图谱封装为带权限控制的数据产品，供 AML、KYC、反欺诈与企业级 BI 通过 API/流/批复用。</p>
+    </div>
+  
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>Q Assist Contextual RAG</h3>
+        <span class="cap-ref">Q8</span>
+      </div>
+      <p>LLM 无关的调查助手，仅基于用户有权访问的图谱上下文作答并展示引用数据，官方称满足 EU AI Act 可追溯要求。</p>
+    </div>
+  
+    <div class="cap-card">
+      <div class="cap-head">
+        <h3>Agent Gateway (MCP)</h3>
+        <span class="cap-ref">Q1/Q9</span>
+      </div>
+      <p>通过 MCP 协议向外部任意 Agent 暴露实体与图谱洞察，内置 Retrieve → Contextualize → Action 三层权限、审批与不可变审计。</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="sec-03">
+    <div class="sec-head">
+      <h2>03 · 交互流程（动态状态机 / 泳道图）</h2>
+      <span class="sec-sub">告警触发 → 本体调查 → 裁定审批 → 业务写回全链路</span>
+    </div>
+    <div class="viz-card">
+      <svg class="fig" viewBox="0 0 1120 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quantexa 风控调查交互流程">
+    <defs>
+      <marker id="qx-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#94A3B8"/>
+      </marker>
+    </defs>
+    <rect x="16" y="14" width="1088" height="272" rx="14" fill="#FAF9F5" stroke="#E4E4E7"/>
+    <circle r="4.5" fill="#4338CA" class="flow-dot" style="offset-path: path('M 210 144 L 874 144'); --dur: 4.6s;"/>
+    <text x="34" y="40" font-size="12" font-weight="700" fill="#4338CA">QUANTEXA DECISION INTELLIGENCE · 上下文驱动的 AML 调查交互闭环</text>
+    <text x="1084" y="40" text-anchor="end" font-size="11.5" fill="#71717A">先聚合上下文再出告警 · 图表评分与 AI 同屏联动</text>
+
+    <path d="M210 144 L244 144" stroke="#CBD5E1" stroke-width="2" fill="none" marker-end="url(#qx-arr)"/>
+    <path d="M420 144 L454 144" stroke="#CBD5E1" stroke-width="2" fill="none" marker-end="url(#qx-arr)"/>
+    <path d="M630 144 L664 144" stroke="#CBD5E1" stroke-width="2" fill="none" marker-end="url(#qx-arr)"/>
+    <path d="M840 144 L874 144" stroke="#CBD5E1" stroke-width="2" fill="none" marker-end="url(#qx-arr)"/>
+
+    <!-- 5 steps -->
+    <rect x="34" y="76" width="176" height="136" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" class="step-1"/>
+    <rect x="46" y="88" width="56" height="20" rx="10" fill="#EEF2FF"/>
+    <text x="74" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4338CA">STEP 01</text>
+    <text x="46" y="128" font-size="14" font-weight="700" fill="#18181B">进入实体案件</text>
+    <text x="46" y="148" font-size="11.5" fill="#52525B">按主体/团伙归并告警</text>
+    <text x="46" y="166" font-size="11.5" fill="#52525B">避免单笔流水刷屏</text>
+    <text x="46" y="196" font-size="10.5" fill="#71717A">Work Item · QX-02</text>
+
+    <rect x="244" y="76" width="176" height="136" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" class="step-2"/>
+    <rect x="256" y="88" width="56" height="20" rx="10" fill="#EEF2FF"/>
+    <text x="284" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4338CA">STEP 02</text>
+    <text x="256" y="128" font-size="14" font-weight="700" fill="#18181B">拆解 Task Scores</text>
+    <text x="256" y="148" font-size="11.5" fill="#52525B">总分 → 关系组 → 因子</text>
+    <text x="256" y="166" font-size="11.5" fill="#52525B">U-Turn 150 / 社交 150</text>
+    <text x="256" y="196" font-size="10.5" fill="#71717A">Scorecard · QX-02</text>
+
+    <rect x="454" y="76" width="176" height="136" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" class="step-3"/>
+    <rect x="466" y="88" width="56" height="20" rx="10" fill="#F0FDFA"/>
+    <text x="494" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#0D9488">STEP 03</text>
+    <text x="466" y="128" font-size="14" font-weight="700" fill="#18181B">追踪资金环路</text>
+    <text x="466" y="148" font-size="11.5" fill="#52525B">橙/绿箭头叠加网络</text>
+    <text x="466" y="166" font-size="11.5" fill="#52525B">识别隐蔽回流路径</text>
+    <text x="466" y="196" font-size="10.5" fill="#71717A">Ego-Graph · QX-01</text>
+
+    <rect x="664" y="76" width="176" height="136" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" class="step-4"/>
+    <rect x="676" y="88" width="66" height="20" rx="10" fill="#F0FDFA"/>
+    <text x="709" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#0D9488">AI 协同</text>
+    <text x="676" y="128" font-size="14" font-weight="700" fill="#18181B">Q Assist 研判</text>
+    <text x="676" y="148" font-size="11.5" fill="#52525B">5 类预置任务提示词</text>
+    <text x="676" y="166" font-size="11.5" fill="#52525B">权限内上下文 RAG</text>
+    <text x="676" y="196" font-size="10.5" fill="#71717A">Q Assist · QX-01</text>
+
+    <rect x="874" y="76" width="196" height="136" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" class="step-5"/>
+    <rect x="886" y="88" width="56" height="20" rx="10" fill="#FFFBEB"/>
+    <text x="914" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#D97706">STEP 05</text>
+    <text x="886" y="128" font-size="14" font-weight="700" fill="#18181B">明细核验与归档</text>
+    <text x="886" y="148" font-size="11.5" fill="#52525B">底部 Data Viewer 查流水</text>
+    <text x="886" y="166" font-size="11.5" fill="#52525B">人工复核 → 升级/结案</text>
+    <text x="886" y="196" font-size="10.5" fill="#71717A">Table &amp; Audit · Q1/Q8</text>
+
+    <!-- Bottom sync bar -->
+    <rect x="34" y="232" width="1036" height="36" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="552" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#3730A3">同屏联动底座：左栏 Task Scores / Q Assist  ↔  主画布 Ego-Graph 资金流向  ↔  底部 TRANSACTIONS / TRADES 明细表</text>
+</svg>
+      <div class="viz-cap"><strong>流程解读</strong>：Quantexa 把调查员从「切 5 个系统拼 Excel」解放为单屏闭环：先看 Task Scores 明确为什么报警，再沿橙/绿箭头在图上验证资金环路，借助 Q Assist 一键生成升级报告或案件叙述草稿，最后在底部明细表核对原始信用证/交易凭证并人工拍板。</div>
+    </div>
+    <div class="prose-grid">
+    <div class="prose-card">
+      <h4>把黑盒分数拆成监管可审计的「因子账单」</h4>
+      <p>传统 ML 反洗钱模型最大的落地阻力是监管问「为什么给这家公司打高分」时答不上来。QX-02 的 Task Scores 把总分拆成关系记分卡与具体风险因子（如 U-Turn Trade +150、第三方港口装运 +50），既给调查员指路，也直接作为监管审计证据。</p>
+    </div>
+  
+    <div class="prose-card">
+      <h4>AI 提示词按调查动作分组，降低使用门槛</h4>
+      <p>QX-01 没有只扔给调查员一个空白聊天框，而是把提示词按 Reporting / Screening / Analysis / Writing / Guidance 五大类结构化组织，让初级合规员也能稳定产出符合格式的案件叙述。</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="sec-04">
+    <div class="sec-head">
+      <h2>04 · 业务逻辑与本体建模</h2>
+      <span class="sec-sub">图讲对象与关系建模机制 · 文讲风控业务场景与边界</span>
+    </div>
+    <div class="viz-card">
+      <svg class="fig" viewBox="0 0 1120 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quantexa 本体式上下文图谱建模">
+    <defs>
+      <marker id="qo-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#64748B"/>
+      </marker>
+    </defs>
+    <rect x="16" y="14" width="1088" height="312" rx="14" fill="#FAF9F5" stroke="#E4E4E7"/>
+    <circle r="4.5" fill="#0D9488" class="flow-dot" style="offset-path: path('M 226 180 L 856 180'); --dur: 4.4s;"/>
+    <text x="34" y="40" font-size="12" font-weight="700" fill="#4338CA">QUANTEXA CONTEXTUAL FABRIC · 本体式建模（分析判断）：Document → Resolved Entity → Ego-Graph → Typology</text>
+
+    <!-- Col 1: Raw Documents -->
+    <rect x="36" y="68" width="190" height="226" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="52" y="92" font-size="12" font-weight="800" fill="#18181B">1. 碎片记录 (Documents)</text>
+    <rect x="50" y="108" width="162" height="34" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="131" y="129" text-anchor="middle" font-size="11.5" fill="#3F3F46">银行账户 / 交易流水</text>
+    <rect x="50" y="150" width="162" height="34" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="131" y="171" text-anchor="middle" font-size="11.5" fill="#3F3F46">工商登记 / 贸易单据</text>
+    <rect x="50" y="192" width="162" height="34" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="131" y="213" text-anchor="middle" font-size="11.5" fill="#3F3F46">制裁观察名单 / 舆情</text>
+    <rect x="50" y="234" width="162" height="34" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="131" y="255" text-anchor="middle" font-size="11.5" fill="#3F3F46">设备 / 地址 / 联系方式</text>
+
+    <!-- Arrow -->
+    <path d="M226 180 L268 180" stroke="#4338CA" stroke-width="2" fill="none" marker-end="url(#qo-arr)"/>
+
+    <!-- Col 2: Dynamic ER -->
+    <rect x="272" y="68" width="210" height="226" rx="12" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.8"/>
+    <text x="377" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="#4338CA">2. 动态实体解析 (ER)</text>
+    <text x="377" y="114" text-anchor="middle" font-size="11" fill="#475569">透明概率 + 规则混合匹配</text>
+    <rect x="288" y="130" width="178" height="44" rx="8" fill="#FFFFFF" stroke="#C7D2FE"/>
+    <text x="377" y="149" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181B">Batch / Dynamic / RT</text>
+    <text x="377" y="165" text-anchor="middle" font-size="10.5" fill="#64748B">按风控场景调严/宽阈值</text>
+    <rect x="288" y="186" width="178" height="44" rx="8" fill="#FFFFFF" stroke="#C7D2FE"/>
+    <text x="377" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18181B">Resolved Entity ID</text>
+    <text x="377" y="221" text-anchor="middle" font-size="10.5" fill="#64748B">单一客户/企业/地址视图</text>
+    <rect x="288" y="242" width="178" height="36" rx="8" fill="#4338CA"/>
+    <text x="377" y="264" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Resolver Indexes (ES)</text>
+
+    <!-- Arrow -->
+    <path d="M482 180 L524 180" stroke="#0D9488" stroke-width="2" fill="none" marker-end="url(#qo-arr)"/>
+
+    <!-- Col 3: Ego-Graph -->
+    <rect x="528" y="68" width="286" height="226" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+    <text x="671" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="#0F766E">3. 动态 Ego-Graph 与资金环路</text>
+    <!-- Mini circular network -->
+    <circle cx="671" cy="184" r="24" fill="#4338CA"/>
+    <text x="671" y="181" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">Michael</text>
+    <text x="671" y="193" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">Greene</text>
+
+    <circle cx="585" cy="144" r="18" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+    <text x="585" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#18181B">公司 A</text>
+    <circle cx="757" cy="144" r="18" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+    <text x="757" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#18181B">个人 B</text>
+    <circle cx="671" cy="260" r="18" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+    <text x="671" y="264" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B91C1C">风险 C</text>
+
+    <!-- Loop arrows -->
+    <path d="M603 140 Q671 112 739 140" stroke="#D97706" stroke-width="2.4" fill="none" class="dash-flow"/>
+    <path d="M750 162 Q730 232 690 254" stroke="#059669" stroke-width="2.4" fill="none" class="dash-flow"/>
+    <path d="M652 254 Q612 232 592 162" stroke="#D97706" stroke-width="2.4" fill="none" class="dash-flow"/>
+    <text x="671" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">$5.5K → $6.9K 资金环路</text>
+
+    <!-- Arrow -->
+    <path d="M814 180 L856 180" stroke="#D97706" stroke-width="2" fill="none" marker-end="url(#qo-arr)"/>
+
+    <!-- Col 4: Typology & Reuse -->
+    <rect x="860" y="68" width="224" height="226" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="876" y="92" font-size="12" font-weight="800" fill="#18181B">4. 评分与多场景复用</text>
+    <rect x="874" y="108" width="196" height="52" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+    <text x="886" y="128" font-size="11.5" font-weight="700" fill="#B45309">Typology 复合记分卡</text>
+    <text x="886" y="146" font-size="10.5" fill="#52525B">规则 + ML + 网络拓扑特征</text>
+    <rect x="874" y="170" width="196" height="52" rx="8" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="886" y="190" font-size="11.5" font-weight="700" fill="#3730A3">Data Products 复用</text>
+    <text x="886" y="208" font-size="10.5" fill="#52525B">AML / KYC / Fraud 共享权限</text>
+    <rect x="874" y="232" width="196" height="48" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+    <text x="886" y="252" font-size="11.5" font-weight="700" fill="#0F766E">Q Assist / MCP Gateway</text>
+    <text x="886" y="268" font-size="10.5" fill="#52525B">权限隔离 + 血缘审计</text>
+</svg>
+      <div class="viz-cap"><strong>建模解析</strong>：Quantexa 的核心护城河不在传统 W3C OWL 逻辑推理，而在「把碎片记录实时对齐成真实实体（Entity Resolution），并把关系网络直接变成风险评分特征」，再通过 Data Products 和 MCP Gateway 一次构建、多风控条线复用。</div>
+    </div>
+    <div class="prose-grid">
+    <div class="prose-card">
+      <div class="prose-head">
+        <h4>为什么能大幅削减 AML 误报？</h4>
+        <span class="badge b-analysis">本体式建模 · 分析判断</span>
+      </div>
+      <p>传统交易监控只看单笔流水金额，容易把正常集团内部划转误报成异常，又漏掉拆分到多个关联账户的洗钱团伙。Quantexa 先用 ER 把隐藏关联实体聚成网络，再按类型学（如 U-Turn 贸易、社交圈内高频对倒）出分，从而实现厂商自报的 75% 误报降幅。</p>
+    </div>
+  
+    <div class="prose-card">
+      <div class="prose-head">
+        <h4>Perpetual KYC（事件驱动持续尽调）</h4>
+        
+      </div>
+      <p>当共享上下文图谱中某关联企业或自然人出现新制裁、高风险司法辖区交易或控制权变更时，系统自动触发关联客户的风险分重算，替代传统的固定周期人工 KYC 复审。</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="sec-05">
+    <div class="sec-head">
+      <h2>05 · 技术实现分析（官方公开 vs 工程推测双轨对照）</h2>
+      <span class="sec-sub">实线框＝官方公开机制 · 虚线框＝工程推测或未证实边界</span>
+    </div>
+    <div class="viz-card">
+      <svg class="fig" viewBox="0 0 1120 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quantexa 技术架构图">
+    <rect x="16" y="14" width="1088" height="282" rx="14" fill="#FAF9F5" stroke="#E4E4E7"/>
+    <circle r="4.5" fill="#4338CA" class="flow-dot" style="offset-path: path('M 310 166 L 754 166'); --dur: 3.4s;"/>
+    <text x="34" y="40" font-size="12" font-weight="700" fill="#4338CA">QUANTEXA 技术栈 · 离线批解析与在线动态图装配双轨（实线＝官方公开 · 虚线＝工程推测）</text>
+
+    <!-- Left: Data Lake & Open Source -->
+    <rect x="36" y="64" width="274" height="206" rx="12" fill="#FFFFFF" stroke="#CBD5E1" class="layer-1"/>
+    <text x="52" y="88" font-size="12" font-weight="800" fill="#18181B">1. 多底座接入与分布式计算</text>
+    <rect x="52" y="102" width="242" height="54" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="64" y="123" font-size="11.5" font-weight="700" fill="#18181B">Databricks / Fabric / Snowflake</text>
+    <text x="64" y="141" font-size="10.5" fill="#64748B">Hadoop / Spark / Elastic 本地或云部署 [官方]</text>
+    <rect x="52" y="168" width="242" height="84" rx="8" fill="#FFFBF2" stroke="#D97706" stroke-dasharray="5 4" stroke-width="1.4"/>
+    <text x="64" y="189" font-size="11.5" font-weight="700" fill="#B45309">Spark 分布式 Blocking → Matching</text>
+    <text x="64" y="207" font-size="10.5" fill="#52525B">全量离线 ER 与聚类大概率在 Spark 执行，</text>
+    <text x="64" y="223" font-size="10.5" fill="#52525B">产出实体 ID 写入索引供图谱复用</text>
+    <text x="64" y="242" font-size="10.5" font-weight="700" fill="#B45309">[工程推测]</text>
+
+    <path d="M310 166 L354 166" stroke="#94A3B8" stroke-width="2" fill="none"/>
+
+    <!-- Middle: Resolver Index & Dynamic Graph -->
+    <rect x="354" y="64" width="356" height="206" rx="12" fill="#FFFFFF" stroke="#CBD5E1" class="layer-2"/>
+    <text x="370" y="88" font-size="12" font-weight="800" fill="#4338CA">2. Resolver Indexes + 动态图装配</text>
+    <rect x="370" y="102" width="324" height="58" rx="8" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="382" y="123" font-size="11.5" font-weight="700" fill="#3730A3">Elasticsearch Resolver Indexes [官方公开]</text>
+    <text x="382" y="142" font-size="10.5" fill="#3F3F46">存储标准化关联特征，支持低延迟实体召回与动态 Ego-Graph</text>
+    <rect x="370" y="172" width="324" height="80" rx="8" fill="#FFFBF2" stroke="#D97706" stroke-dasharray="5 4" stroke-width="1.4"/>
+    <text x="382" y="193" font-size="11.5" font-weight="700" fill="#B45309">内存子图拼装 + 层级评分模型 [工程推测]</text>
+    <text x="382" y="211" font-size="10.5" fill="#52525B">在线调查按需从 ES 拉取文档在内存动态拼装 Ego-Graph；</text>
+    <text x="382" y="228" font-size="10.5" fill="#52525B">Task Scores 对应「实体/关系 → 记分卡 → 因子」层级渲染。</text>
+
+    <path d="M710 166 L754 166" stroke="#94A3B8" stroke-width="2" fill="none"/>
+
+    <!-- Right: Q Assist & Agent Gateway -->
+    <rect x="754" y="64" width="326" height="206" rx="12" fill="#FFFFFF" stroke="#CBD5E1" class="layer-3"/>
+    <text x="770" y="88" font-size="12" font-weight="800" fill="#0D9488">3. Contextual AI 与受控网关</text>
+    <rect x="770" y="102" width="294" height="68" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+    <text x="782" y="123" font-size="11.5" font-weight="700" fill="#0F766E">Q Assist 模块化编排 [官方公开]</text>
+    <text x="782" y="141" font-size="10.5" fill="#3F3F46">LLM 无关（OpenAI/Gemini/Mistral）</text>
+    <text x="782" y="157" font-size="10.5" fill="#3F3F46">仅检索用户权限内上下文并展示引用数据</text>
+    <rect x="770" y="182" width="294" height="70" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+    <text x="782" y="203" font-size="11.5" font-weight="700" fill="#0F766E">Agent Gateway (MCP) [官方公开]</text>
+    <text x="782" y="221" font-size="10.5" fill="#3F3F46">Retrieve → Contextualize → Action 三层</text>
+    <text x="782" y="237" font-size="10.5" fill="#3F3F46">权限校验 + 血缘追踪 + 审批 + 不可变审计</text>
+</svg>
+      <div class="viz-cap"><strong>架构要点</strong>：Quantexa 依托开源大数据生态（Hadoop/Spark/Elasticsearch）实现本地或云上弹性部署，既能离线跑十亿级人口级实体解析，也能在线低延迟动态装配单案 Ego-Graph，并通过 MCP 网关向企业外部 Agent 开放受控上下文。</div>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-col">
+        <div class="tech-col-title"><span>官方公开技术机制</span><span class="badge b-official">官方公开</span></div>
+        
+    <div class="tech-item">
+      <div class="tech-item-head">
+        <strong>开源大数据与多云底座协同</strong>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <p>基于 Hadoop、Spark、Elasticsearch 等开源组件，支持本地或云部署，并可直接对接 Databricks、Microsoft Fabric 与 Snowflake。</p>
+    </div>
+  
+    <div class="tech-item">
+      <div class="tech-item-head">
+        <strong>动态实体解析与 Resolver Indexes</strong>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <p>透明可调优的概率/规则混合匹配模型，将清洗特征写入基于 Elasticsearch 的 Resolver Indexes，支持 Batch / Dynamic / Real-time 三种解析模式。</p>
+    </div>
+  
+    <div class="tech-item">
+      <div class="tech-item-head">
+        <strong>动态 Ego-Graph 与人口级图分析</strong>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <p>调查请求触发时按需构建单实体自中心网络，同时支持百万至十亿级节点的全量人口级知识图谱分析与开放 API。</p>
+    </div>
+  
+    <div class="tech-item">
+      <div class="tech-item-head">
+        <strong>Q Assist 与 MCP Agent Gateway</strong>
+        <span class="badge b-official">官方公开</span>
+      </div>
+      <p>Q Assist 为 LLM 无关的模块化 Contextual RAG 编排层；Agent Gateway 通过 MCP 暴露实体与关系，实施权限、审批与不可变审计。</p>
+    </div>
+  
+      </div>
+      <div class="tech-col col-inf">
+        <div class="tech-col-title"><span>工程推测与待核验边界</span><span class="badge b-hist">工程推测</span></div>
+        
+    <div class="tech-item tech-inferred">
+      <div class="tech-item-head">
+        <strong>Spark 离线聚类 + ES 在线拼图分工</strong>
+        <span class="badge b-hist">工程推测</span>
+      </div>
+      <p>离线全量实体解析与 Blocking/聚类大概率在 Spark 分布式执行，在线调查 UI 的低延迟 Ego-Graph 则依赖 ES Resolver Indexes 快速召回关联文档并在内存动态装配子图。</p>
+    </div>
+  
+    <div class="tech-item tech-inferred">
+      <div class="tech-item-head">
+        <strong>强类型领域模型替代 OWL 推理</strong>
+        <span class="badge b-hist">工程推测</span>
+      </div>
+      <p>其本体并非传统 W3C OWL 逻辑推理本体，而是面向金融犯罪预置的强类型「Document → Resolved Entity → Network」模型，以换取高吞吐解析与金融监管强可解释性。</p>
+    </div>
+  
+    <div class="tech-item tech-inferred">
+      <div class="tech-item-head">
+        <strong>Contextual RAG 实体锚定管线</strong>
+        <span class="badge b-hist">工程推测</span>
+      </div>
+      <p>Q Assist 在回答自然语言问题前，推测先将提问映射到已解析的 Entity ID，再检索其关联子图、记分卡与原始文档拼装 Prompt 交由 LLM。</p>
+    </div>
+  
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-06">
+    <div class="sec-head">
+      <h2>06 · 给 BA 与产品经理的可借鉴设计 + 四家横向对照</h2>
+      <span class="sec-sub">可直接复用于风控 PRD 与原型设计的交互与架构模式</span>
+    </div>
+    <div class="tk-grid">
+    <div class="tk-card">
+      <span class="tk-num">01</span>
+      <div>
+        <h4>先聚合实体上下文，再生成告警</h4>
+        <p>不要按单条交易流水给调查员刷屏：把同一主体/团伙的关联告警归并成「实体上下文卡 + 类型学记分卡」，能直接砍掉大量重复误报。</p>
+      </div>
+    </div>
+  
+    <div class="tk-card">
+      <span class="tk-num">02</span>
+      <div>
+        <h4>可展开的层级评分解释面板</h4>
+        <p>采用「总分 → 关系分组 → 单项风险因子（分值 + 人话描述）」结构，让风控模型既对调查员友好，也经得起监管审计追问。</p>
+      </div>
+    </div>
+  
+    <div class="tk-card">
+      <span class="tk-num">03</span>
+      <div>
+        <h4>资金流向箭头直接叠加关系图</h4>
+        <p>在关系网络边上叠加粗细/颜色编码的方向箭头，无需读流水表即可一眼识别资金回流、U-Turn 贸易与多层中转环路。</p>
+      </div>
+    </div>
+  
+    <div class="tk-card">
+      <span class="tk-num">04</span>
+      <div>
+        <h4>左侧分类 AI 助手 + 右侧图谱 + 底部明细表</h4>
+        <p>三区同屏联动，且 AI 提示词按调查任务分类预置，同时在界面显式标注答案所依据的权限内数据来源与免责声明。</p>
+      </div>
+    </div>
+  </div>
+    <div class="pitfall-box">
+      <h4>落地边界与核验提醒</h4>
+      <ul><li>Quantexa 官方不主打「Ontology」术语，将其上下文图谱归为本体式建模属于横向分析判断，对外汇报选型时建议沿用其「实体解析 + 上下文图谱」原话。</li><li>本文 2 张界面素材取自官网内嵌演示视频高清帧，展示内容为官方演示数据，实际生产中图谱规模与评分规则需按银行数据质量调优。</li><li>99% 匹配准确率、75% 误报降幅等均为厂商自报指标，落地前需用本行历史 SAR 样本做离线回测。</li></ul>
+    </div>
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>厂商</th>
+            <th>本体范式</th>
+            <th>核心引擎</th>
+            <th>实体解析机制</th>
+            <th>风险传播与评分</th>
+            <th>AI / Agent 结合</th>
+            <th>BA 核心可借鉴点</th>
+          </tr>
+        </thead>
+        <tbody>
+      <tr class="">
+        <td class="col-v"><a href="./2026-12-26-palantir-risk-ontology.html"><strong>Palantir</strong> ↗</a></td>
+        <td>动态操作本体（Data + Logic + Action）</td>
+        <td>OSv2 + Object Data Funnel + OSS</td>
+        <td>上游批/流管道 ML 实体解析</td>
+        <td>对象级评分 + 关系对象化网络传导</td>
+        <td>AIP Logic 沙箱生成 Action Proposal 供人工审批</td>
+        <td>权限与写回隔离：高敏动作一律走 Proposal 审批流</td>
+      </tr>
+    
+      <tr class="cur-row">
+        <td class="col-v"><strong>Quantexa</strong> <span class="cur-tag">本篇</span></td>
+        <td>动态实体解析 + 上下文图谱（本体式建模）</td>
+        <td>Elasticsearch Resolver Indexes + 动态图</td>
+        <td>透明可调优概率/规则混合 ER（Batch/Dynamic/RT）</td>
+        <td>Typology 复合记分卡（Task Scores 层级解释）</td>
+        <td>Q Assist Contextual RAG + MCP Agent Gateway</td>
+        <td>先聚合成实体/团伙上下文再出告警，可解释评分卡</td>
+      </tr>
+    
+      <tr class="">
+        <td class="col-v"><a href="./2026-12-26-sap-risk-ontology.html"><strong>SAP</strong> ↗</a></td>
+        <td>ERP 三层标准化业务本体（RDF / SPARQL）</td>
+        <td>HANA Cloud KGE + BDC Ontology Manager</td>
+        <td>SAP Reltio 实体解析（跨 ERP 与外部源）</td>
+        <td>GRC 可能性×影响热力图与合规矩阵（集成未证实）</td>
+        <td>Joule 语义锚定转 SQL/API + Source 来源标注</td>
+        <td>语义路由与实时明细解耦 + 按场景裁剪领域本体视图</td>
+      </tr>
+    
+      <tr class="">
+        <td class="col-v"><a href="./2026-12-26-sayari-risk-ontology.html"><strong>Sayari</strong> ↗</a></td>
+        <td>全球公开情报穿透本体（One World Model）</td>
+        <td>星型 Entity-Relationship 图 + Traversal API</td>
+        <td>两阶段 ER：Identity 高置信合并 + PSA 疑似分组</td>
+        <td>Seed / Network（OFAC 50%）/ PSA 三层风险传播</td>
+        <td>机器可读本体 JSON + 结构化风险路径 API 供调用</td>
+        <td>置信度分层（Identity vs PSA）+ 候选实体并列裁定</td>
+      </tr>
+    </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-07">
+    <div class="sec-head">
+      <h2>参考来源（官方一手核验）</h2>
+      <span class="sec-sub">产品与界面整理：姜妩 · 技术架构分析：沈渊 · 统筹出品：凌霜</span>
+    </div>
+    <ul class="src-list">
+    <li>
+      <span class="src-id">Q1</span>
+      <a href="https://www.quantexa.com/platform/" target="_blank" rel="noopener noreferrer">Quantexa Platform 产品页 ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">Q2</span>
+      <a href="https://www.quantexa.com/solutions/aml/" target="_blank" rel="noopener noreferrer">Quantexa AML 解决方案页 ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">Q3</span>
+      <a href="https://www.quantexa.com/solutions/kyc/" target="_blank" rel="noopener noreferrer">Quantexa KYC 解决方案页 ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">Q6</span>
+      <a href="https://www.quantexa.com/platform/entity-resolution-software/" target="_blank" rel="noopener noreferrer">Quantexa Entity Resolution 页 ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">Q7</span>
+      <a href="https://www.quantexa.com/platform/graph-analytics/" target="_blank" rel="noopener noreferrer">Quantexa Graph Analytics 页 ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">Q8</span>
+      <a href="https://www.quantexa.com/platform/q-assist/" target="_blank" rel="noopener noreferrer">Quantexa Q Assist 页 ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">Q9</span>
+      <a href="https://www.quantexa.com/platform/agent-gateway/" target="_blank" rel="noopener noreferrer">Quantexa Agent Gateway 页 ↗</a>
+    </li>
+  
+    <li>
+      <span class="src-id">T4</span>
+      <a href="https://www.quantexa.com/resources/holistic-view-of-financial-crime/" target="_blank" rel="noopener noreferrer">Decision Intelligence Platform &amp; Holistic Financial Crime ↗</a>
+    </li>
+  </ul>
+  </section>
+
+  <footer>
+    <span>译霖科技 · 霖晨日刊「AI 产品设计洞察」首期专题（2026-12-26）</span>
+    <span>标签约定：官方公开＝一手文档确认 · 工程推测＝基于公开架构推断 · 企业自报＝厂商自述指标 · 未证实＝暂无官方直接说明</span>
+  </footer>
+</main>
+</body>
+</html>
