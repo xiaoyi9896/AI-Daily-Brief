@@ -13,7 +13,7 @@
   var t = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
   document.documentElement.setAttribute("data-theme", t);
 })();
-</script>
+document.addEventListener('pointermove',function(e){var c=e.target&&e.target.closest?e.target.closest('.arch-card'):null;if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left).toFixed(1)+'px');c.style.setProperty('--my',(e.clientY-r.top).toFixed(1)+'px');},{passive:true});</script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;min-height:100%}
@@ -190,6 +190,9 @@ footer{text-align:center;color:#4a6f5b;font-size:12px;padding:12px 16px 36px}
   .arch-mid{padding:24px 0 20px}
 }
 
+.arch-card{position:relative;--mx:50%;--my:0%}
+.arch-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;z-index:1;background:radial-gradient(340px circle at var(--mx) var(--my),rgba(253,224,138,.16),rgba(52,211,153,.05) 44%,transparent 72%)}
+.arch-card:hover::after{opacity:1}
 .yl-arch-sunbeams{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .yl-arch-stage{position:absolute;inset:-6vh -6vw;transform-origin:72% 0%;transform:rotate(calc(var(--yl-sp,0)*-4deg)) translate3d(calc(var(--yl-sp,0)*-2.8vw),0,0);transition:transform .14s linear}
 .yl-arch-beam{position:absolute;top:-20vh;transform-origin:top center;mix-blend-mode:screen;will-change:transform,opacity}
@@ -215,7 +218,7 @@ html[data-sun-phase="dusk"] .yl-arch-sunbeams{filter:sepia(.10) saturate(1.14) h
 </head>
 <body>
 <div class="yl-arch-prog" aria-hidden="true"><i></i></div>
-<div class="yl-arch-sunbeams" aria-hidden="true"><div class="yl-arch-stage"><div class="yl-arch-beam yl-ab1"></div><div class="yl-arch-beam yl-ab2"></div><div class="yl-arch-beam yl-ab3"></div></div><span class="yl-arch-mote" style="left:66%;top:18%;width:3px;height:3px;--d:16s;--dl:-2s"></span><span class="yl-arch-mote" style="left:54%;top:32%;width:2.5px;height:2.5px;--d:20s;--dl:-7s"></span><span class="yl-arch-mote" style="left:74%;top:42%;width:3px;height:3px;--d:18s;--dl:-11s"></span><span class="yl-arch-mote" style="left:46%;top:50%;width:2.5px;height:2.5px;--d:22s;--dl:-5s"></span><span class="yl-arch-mote" style="left:62%;top:64%;width:3px;height:3px;--d:19s;--dl:-9s"></span></div>
+<div class="yl-arch-sunbeams" aria-hidden="true"><div class="yl-arch-stage"><div class="yl-arch-beam yl-ab1"></div><div class="yl-arch-beam yl-ab2"></div><div class="yl-arch-beam yl-ab3"></div></div><span class="yl-arch-mote" style="left:74%;top:12%;width:3.6px;height:3.6px;--d:16s;--dl:-2s"></span><span class="yl-arch-mote" style="left:66%;top:18%;width:2.4px;height:2.4px;--d:19s;--dl:-5s"></span><span class="yl-arch-mote" style="left:80%;top:16%;width:4.0px;height:4.0px;--d:18s;--dl:-8s"></span><span class="yl-arch-mote" style="left:58%;top:22%;width:2.8px;height:2.8px;--d:21s;--dl:-3s"></span><span class="yl-arch-mote" style="left:70%;top:28%;width:2.0px;height:2.0px;--d:15s;--dl:-7s"></span><span class="yl-arch-mote" style="left:62%;top:34%;width:3.4px;height:3.4px;--d:20s;--dl:-11s"></span><span class="yl-arch-mote" style="left:78%;top:32%;width:2.6px;height:2.6px;--d:17s;--dl:-4s"></span><span class="yl-arch-mote" style="left:50%;top:28%;width:2.2px;height:2.2px;--d:22s;--dl:-9s"></span><span class="yl-arch-mote" style="left:64%;top:44%;width:3.8px;height:3.8px;--d:23s;--dl:-13s"></span><span class="yl-arch-mote" style="left:72%;top:48%;width:2.2px;height:2.2px;--d:16s;--dl:-6s"></span><span class="yl-arch-mote" style="left:44%;top:38%;width:3.0px;height:3.0px;--d:21s;--dl:-12s"></span><span class="yl-arch-mote" style="left:56%;top:52%;width:2.6px;height:2.6px;--d:19s;--dl:-2s"></span><span class="yl-arch-mote" style="left:68%;top:58%;width:3.2px;height:3.2px;--d:20s;--dl:-8s"></span><span class="yl-arch-mote" style="left:84%;top:44%;width:2.4px;height:2.4px;--d:18s;--dl:-10s"></span><span class="yl-arch-mote" style="left:36%;top:32%;width:2.2px;height:2.2px;--d:23s;--dl:-5s"></span><span class="yl-arch-mote" style="left:48%;top:64%;width:3.4px;height:3.4px;--d:24s;--dl:-14s"></span><span class="yl-arch-mote" style="left:60%;top:70%;width:2.4px;height:2.4px;--d:21s;--dl:-7s"></span><span class="yl-arch-mote" style="left:30%;top:56%;width:2.8px;height:2.8px;--d:25s;--dl:-11s"></span><span class="yl-arch-mote" style="left:76%;top:68%;width:2.0px;height:2.0px;--d:19s;--dl:-3s"></span><span class="yl-arch-mote" style="left:69%;top:21%;width:1.8px;height:1.8px;--d:14s;--dl:-4s"></span><span class="yl-arch-mote" style="left:55%;top:36%;width:1.8px;height:1.8px;--d:15s;--dl:-9s"></span><span class="yl-arch-mote" style="left:63%;top:27%;width:1.8px;height:1.8px;--d:13s;--dl:-1s"></span></div>
 
 <header class="topbar">
   <div class="topbar-in">
