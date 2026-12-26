@@ -2675,6 +2675,12 @@ a.alab-src:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14
 .pdg-svg {
   width: 100%; height: 100%; display: block;
 }
+.pdg-custom-svg {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  background: var(--pdg-bg);
+}
+.pdg-custom-svg svg { width: 100%; height: 100%; display: block; }
+.pdg-custom-svg text { stroke: none !important; }
 .pdg-svg text { stroke: none !important; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; }
 @keyframes pdg-dash-flow { to { stroke-dashoffset: -32; } }
 @keyframes pdg-dash-rev { to { stroke-dashoffset: 28; } }
@@ -3058,18 +3064,64 @@ a.alab-src:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14
 <p class="pd-home-desc">拆解 Foundry for AML 与 AIP 如何将关系对象化（49%/51% 持股节点）与动力学写回（Action Proposal 提案审批）合二为一，打造可审计的风控人机协同闭环。</p>
 </div>
 <a class="pd-home-thumb" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-palantir-risk-ontology.html" rel="noopener" target="_blank" title="点击打开完整动态洞察页">
-<svg aria-label="操作本体风控闭环 · 4 步受控写回" class="pdg-svg" role="img" viewbox="0 0 300 188"><defs>
-<pattern height="16" id="pdg-grid-home-enterprise" patternunits="userSpaceOnUse" width="16">
-<path d="M 16 0 L 0 0 0 16" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
+<svg aria-label="Palantir 操作本体中心枢纽与人工审批写回" class="pdg-svg" role="img" viewbox="0 0 600 352">
+<defs>
+<pattern height="20" id="pdg-grid-home-enterprise" patternunits="userSpaceOnUse" width="20">
+<path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
 </pattern>
-<filter height="180%" id="pdg-glow-home-enterprise" width="180%" x="-40%" y="-40%">
-<fegaussianblur result="b" stddeviation="2.2"></fegaussianblur>
+<filter height="190%" id="pdg-glow-home-enterprise" width="190%" x="-45%" y="-45%">
+<fegaussianblur result="b" stddeviation="2.6"></fegaussianblur>
 <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
 </filter>
 </defs>
-<rect fill="var(--pdg-bg)" height="188" rx="10" width="300" x="0" y="0"></rect>
-<rect fill="url(#pdg-grid-home-enterprise)" height="188" rx="10" width="300" x="0" y="0"></rect>
-<text fill="#38bdf8" font-size="11" font-weight="700" x="14" y="21">Palantir · 动态原理图</text><path class="pdg-dash" d="M 36 52.0 L 36 146.0" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.5"></path><circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-home-enterprise)" r="3.4"><animatemotion dur="3.4s" path="M 36 52.0 L 36 146.0" repeatcount="indefinite"></animatemotion></circle><path class="pdg-dash-rev" d="M 238 146.0 C 276 146.0, 276 52.0, 238 52.0" fill="none" stroke="#2dd4bf" stroke-dasharray="3 4" stroke-opacity="0.72" stroke-width="1.4"></path><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-home-enterprise)" r="2.8"><animatemotion dur="2.8s" path="M 238 146.0 C 276 146.0, 276 52.0, 238 52.0" repeatcount="indefinite"></animatemotion></circle><g class="pdg-node pdg-pulse-seq" style="--d:0.00s"><rect fill="var(--pdg-node-bg)" height="36" rx="8" stroke="#38bdf8" stroke-opacity="0.52" stroke-width="1.1" width="224" x="14" y="34"></rect><rect fill="#38bdf8" height="36" rx="1.5" width="3.5" x="14" y="34"></rect><text fill="#38bdf8" font-size="11" font-weight="800" x="26" y="56">01</text><text fill="var(--pdg-ink)" font-size="11.5" font-weight="700" x="48" y="56">告警队列与 KYC 下钻</text></g><g class="pdg-node pdg-pulse-seq" style="--d:0.80s"><rect fill="var(--pdg-node-bg)" height="36" rx="8" stroke="#38bdf8" stroke-opacity="0.52" stroke-width="1.1" width="224" x="14" y="81"></rect><rect fill="#38bdf8" height="36" rx="1.5" width="3.5" x="14" y="81"></rect><text fill="#38bdf8" font-size="11" font-weight="800" x="26" y="103">02</text><text fill="var(--pdg-ink)" font-size="11.5" font-weight="700" x="48" y="103">操作本体语义穿透</text></g><g class="pdg-node pdg-pulse-gate" style="--d:1.60s"><rect fill="var(--pdg-node-bg)" height="36" rx="8" stroke="#a78bfa" stroke-opacity="0.52" stroke-width="1.1" width="224" x="14" y="128"></rect><rect fill="#a78bfa" height="36" rx="1.5" width="3.5" x="14" y="128"></rect><text fill="#a78bfa" font-size="11" font-weight="800" x="26" y="150">03</text><text fill="var(--pdg-ink)" font-size="11.5" font-weight="700" x="48" y="150">AIP 提案与人工审批门控</text></g></svg>
+<rect fill="var(--pdg-bg)" height="352" width="600" x="0" y="0"></rect>
+<rect fill="url(#pdg-grid-home-enterprise)" height="352" width="600" x="0" y="0"></rect>
+<circle cx="26" cy="24" fill="#38bdf8" r="4"></circle><text fill="#38bdf8" font-size="12.5" font-weight="800" x="37" y="28">操作本体中心枢纽 · 审批门闸闭环</text><rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#38bdf8" stroke-opacity="0.40" stroke-width="1" width="114" x="466" y="13"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Palantir</text>
+<!-- Top workflow rail -->
+<path class="pdg-dash" d="M 135 90 L 295 90 L 455 90" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-home-enterprise)" r="3.8"><animatemotion dur="3.2s" path="M 135 90 L 295 90 L 455 90" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-seq" style="--d:0s">
+<rect fill="var(--pdg-node-bg)" height="54" rx="10" stroke="#38bdf8" stroke-opacity="0.55" width="144" x="24" y="62"></rect>
+<text fill="var(--pdg-ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="96" y="84">告警队列</text>
+<text fill="var(--pdg-sub)" font-size="10.5" text-anchor="middle" x="96" y="103">风险分排序</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:0.7s">
+<rect fill="var(--pdg-node-bg)" height="54" rx="10" stroke="#38bdf8" stroke-opacity="0.55" width="164" x="218" y="62"></rect>
+<text fill="var(--pdg-ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="300" y="84">KYC 下钻与穿透</text>
+<text fill="var(--pdg-sub)" font-size="10.5" text-anchor="middle" x="300" y="103">Vertex 49%/51% 持股</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:1.4s">
+<rect fill="var(--pdg-node-bg)" height="54" rx="10" stroke="#2dd4bf" stroke-opacity="0.55" width="136" x="424" y="62"></rect>
+<text fill="var(--pdg-ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="492" y="84">案件 / SAR</text>
+<text fill="var(--pdg-sub)" font-size="10.5" text-anchor="middle" x="492" y="103">监管报送</text>
+</g>
+<!-- Center glowing Ontology Hub -->
+<path class="pdg-dash" d="M 300 116 L 300 156" fill="none" stroke="#38bdf8" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-home-enterprise)" r="3.4"><animatemotion dur="1.8s" path="M 300 116 L 300 156" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-seq" style="--d:1.0s">
+<rect fill="var(--pdg-node-bg)" height="68" rx="34" stroke="#38bdf8" stroke-width="1.6" width="384" x="108" y="152"></rect>
+<text fill="#38bdf8" font-size="13.5" font-weight="800" text-anchor="middle" x="300" y="180">PALANTIR 操作本体核心层</text>
+<text fill="var(--pdg-sub)" font-size="11" text-anchor="middle" x="300" y="201">Object (客户/告警) · Link (股权/董事) · Action (受控写回)</text>
+</g>
+<!-- Bottom HITL Gate & Atomic Writeback -->
+<path class="pdg-dash" d="M 300 228 L 195 276 L 445 276" fill="none" stroke="#a78bfa" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-home-enterprise)" r="3.8"><animatemotion dur="3.0s" path="M 300 228 L 195 276 L 445 276" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-gate" style="--d:0.4s">
+<rect fill="var(--pdg-node-bg)" height="58" rx="12" stroke="#a78bfa" stroke-width="1.5" width="226" x="46" y="252"></rect>
+<rect fill="#a78bfa" height="58" rx="2" width="4" x="46" y="252"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="12.5" font-weight="800" x="64" y="276">AIP Proposal 人工审批门闸</text>
+<text fill="var(--pdg-sub)" font-size="10.8" x="64" y="296">分析师在 Workshop 批准后才放行</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:2.0s">
+<rect fill="var(--pdg-node-bg)" height="58" rx="12" stroke="#2dd4bf" stroke-width="1.4" width="222" x="316" y="252"></rect>
+<rect fill="#2dd4bf" height="58" rx="2" width="4" x="316" y="252"></rect>
+<text fill="#2dd4bf" font-size="12.5" font-weight="800" x="334" y="276">原子写回 &amp; Action Log</text>
+<text fill="var(--pdg-sub)" font-size="10.8" x="334" y="296">全程留痕可审计 · 回流优化规则</text>
+</g>
+<!-- Return arc -->
+<path class="pdg-dash-rev" d="M 535 276 C 578 276, 578 90, 535 90" fill="none" stroke="#2dd4bf" stroke-dasharray="3 4" stroke-opacity="0.7" stroke-width="1.6"></path>
+<circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-home-enterprise)" r="3.2"><animatemotion dur="3.6s" path="M 535 276 C 578 276, 578 90, 535 90" repeatcount="indefinite"></animatemotion></circle>
+</svg>
 </a>
 </div>
 <div class="pd-home-chips"><a class="pd-home-chip" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-palantir-risk-ontology.html" rel="noopener" target="_blank">Palantir ↗</a><a class="pd-home-chip" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-quantexa-risk-ontology.html" rel="noopener" target="_blank">Quantexa ↗</a><a class="pd-home-chip" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-sap-risk-ontology.html" rel="noopener" target="_blank">SAP ↗</a><a class="pd-home-chip" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-sayari-risk-ontology.html" rel="noopener" target="_blank">Sayari ↗</a></div>
@@ -3089,18 +3141,65 @@ a.alab-src:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14
 <p class="pd-home-desc">解剖 OpenAI ChatGPT 从 2024 显式记事本演进至 2026.06 Dreaming V3 离线后台合成的双轨记忆架构，拆解 Memory Summary 划线纠偏、Sources 溯源、自动防满置前/沉降，以及 Temporary Chat 与 Project-only 的三层隔离设计。</p>
 </div>
 <a class="pd-home-thumb" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-chatgpt-memory-management.html" rel="noopener" target="_blank" title="点击打开完整动态洞察页">
-<svg aria-label="ChatGPT 双轨记忆与 Dreaming V3 架构" class="pdg-svg" role="img" viewbox="0 0 300 188"><defs>
-<pattern height="16" id="pdg-grid-home-product" patternunits="userSpaceOnUse" width="16">
-<path d="M 16 0 L 0 0 0 16" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
+<svg aria-label="ChatGPT 双轨记忆与 Dreaming V3 架构" class="pdg-svg" role="img" viewbox="0 0 600 352">
+<defs>
+<pattern height="20" id="pdg-grid-home-product" patternunits="userSpaceOnUse" width="20">
+<path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
 </pattern>
-<filter height="180%" id="pdg-glow-home-product" width="180%" x="-40%" y="-40%">
-<fegaussianblur result="b" stddeviation="2.2"></fegaussianblur>
+<filter height="190%" id="pdg-glow-home-product" width="190%" x="-45%" y="-45%">
+<fegaussianblur result="b" stddeviation="2.6"></fegaussianblur>
 <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
 </filter>
 </defs>
-<rect fill="var(--pdg-bg)" height="188" rx="10" width="300" x="0" y="0"></rect>
-<rect fill="url(#pdg-grid-home-product)" height="188" rx="10" width="300" x="0" y="0"></rect>
-<text fill="#34d399" font-size="11" font-weight="700" x="14" y="21">OpenAI · 动态原理图</text><path class="pdg-dash" d="M 36 52.0 L 36 146.0" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.5"></path><circle class="pdg-dot" fill="#34d399" filter="url(#pdg-glow-home-product)" r="3.4"><animatemotion dur="3.4s" path="M 36 52.0 L 36 146.0" repeatcount="indefinite"></animatemotion></circle><path class="pdg-dash-rev" d="M 238 146.0 C 276 146.0, 276 52.0, 238 52.0" fill="none" stroke="#a78bfa" stroke-dasharray="3 4" stroke-opacity="0.72" stroke-width="1.4"></path><circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-home-product)" r="2.8"><animatemotion dur="2.8s" path="M 238 146.0 C 276 146.0, 276 52.0, 238 52.0" repeatcount="indefinite"></animatemotion></circle><g class="pdg-node pdg-pulse-seq" style="--d:0.00s"><rect fill="var(--pdg-node-bg)" height="36" rx="8" stroke="#34d399" stroke-opacity="0.52" stroke-width="1.1" width="224" x="14" y="34"></rect><rect fill="#34d399" height="36" rx="1.5" width="3.5" x="14" y="34"></rect><text fill="#34d399" font-size="11" font-weight="800" x="26" y="56">01</text><text fill="var(--pdg-ink)" font-size="11.5" font-weight="700" x="48" y="56">双层总开关与级联入口</text></g><g class="pdg-node pdg-pulse-seq" style="--d:0.80s"><rect fill="var(--pdg-node-bg)" height="36" rx="8" stroke="#34d399" stroke-opacity="0.52" stroke-width="1.1" width="224" x="14" y="81"></rect><rect fill="#34d399" height="36" rx="1.5" width="3.5" x="14" y="81"></rect><text fill="#34d399" font-size="11" font-weight="800" x="26" y="103">02</text><text fill="var(--pdg-ink)" font-size="11.5" font-weight="700" x="48" y="103">显式记事本 Hot Path</text></g><g class="pdg-node pdg-pulse-seq" style="--d:1.60s"><rect fill="var(--pdg-node-bg)" height="36" rx="8" stroke="#34d399" stroke-opacity="0.52" stroke-width="1.1" width="224" x="14" y="128"></rect><rect fill="#34d399" height="36" rx="1.5" width="3.5" x="14" y="128"></rect><text fill="#34d399" font-size="11" font-weight="800" x="26" y="150">03</text><text fill="var(--pdg-ink)" font-size="11.5" font-weight="700" x="48" y="150">Dreaming V3 离线…</text></g></svg>
+<rect fill="var(--pdg-bg)" height="352" width="600" x="0" y="0"></rect>
+<rect fill="url(#pdg-grid-home-product)" height="352" width="600" x="0" y="0"></rect>
+<circle cx="26" cy="24" fill="#34d399" r="4"></circle><text fill="#34d399" font-size="12.5" font-weight="800" x="37" y="28">Hot Path 同步 + Dreaming V3 离线双轨</text><rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#34d399" stroke-opacity="0.40" stroke-width="1" width="114" x="466" y="13"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">OpenAI</text>
+<!-- Top Temporary Chat Bypass -->
+<path class="pdg-dash" d="M 92 126 C 145 50, 445 50, 502 126" fill="none" stroke="#a78bfa" stroke-dasharray="4 4" stroke-width="1.6"></path>
+<circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-home-product)" r="3.2"><animatemotion dur="3.0s" path="M 92 126 C 145 50, 445 50, 502 126" repeatcount="indefinite"></animatemotion></circle>
+<rect fill="var(--pdg-node-bg)" height="22" rx="11" stroke="#a78bfa" stroke-opacity="0.6" width="176" x="210" y="54"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="10.5" font-weight="700" text-anchor="middle" x="298" y="69">Temporary Chat 零摩擦无痕旁路</text>
+<!-- Hot Path Rail -->
+<path class="pdg-dash" d="M 134 148 L 460 148" fill="none" stroke="#34d399" stroke-dasharray="5 4" stroke-width="2.1"></path>
+<circle class="pdg-dot" fill="#34d399" filter="url(#pdg-glow-home-product)" r="4.0"><animatemotion dur="2.4s" path="M 134 148 L 460 148" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-seq" style="--d:0s">
+<rect fill="var(--pdg-node-bg)" height="68" rx="11" stroke="#38bdf8" stroke-width="1.4" width="118" x="24" y="122"></rect>
+<text fill="#38bdf8" font-size="12" font-weight="800" text-anchor="middle" x="83" y="148">实时对话</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="83" y="168">双层总开关级联</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:0.7s">
+<rect fill="var(--pdg-node-bg)" height="68" rx="11" stroke="#34d399" stroke-width="1.6" width="204" x="196" y="114"></rect>
+<rect fill="#34d399" height="68" rx="2" width="4" x="196" y="114"></rect>
+<text fill="#34d399" font-size="12.5" font-weight="800" x="212" y="139">Saved Memories (Hot)</text>
+<text fill="var(--pdg-sub)" font-size="10.5" x="212" y="160">同步写入 · 热度自动置前沉降</text>
+</g>
+<!-- Async Dreaming Rail -->
+<path class="pdg-dash" d="M 92 190 L 92 272 L 460 272 L 460 184" fill="none" stroke="#38bdf8" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-home-product)" r="3.8"><animatemotion dur="4.2s" path="M 92 190 L 92 272 L 460 272 L 460 184" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-seq" style="--d:1.4s">
+<rect fill="var(--pdg-node-bg)" height="72" rx="12" stroke="#38bdf8" stroke-width="1.5" width="150" x="150" y="236"></rect>
+<text fill="#38bdf8" font-size="12.5" font-weight="800" text-anchor="middle" x="225" y="263">Dreaming V3</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="225" y="283">离线蒸馏 · 冲突覆写</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="225" y="298">时间衰减合成</text>
+</g>
+<g class="pdg-pulse-gate" style="--d:2.0s">
+<rect fill="var(--pdg-node-bg)" height="72" rx="12" stroke="#a78bfa" stroke-width="1.4" width="132" x="322" y="236"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="12" font-weight="800" text-anchor="middle" x="388" y="263">Memory Summary</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="388" y="283">透明划线纠偏</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="388" y="298">Sources 溯源胶囊</text>
+</g>
+<!-- Right Isolation Shield -->
+<g class="pdg-pulse-gate">
+<rect fill="var(--pdg-node-bg)" height="194" rx="13" stroke="#2dd4bf" stroke-width="1.6" width="114" x="466" y="114"></rect>
+<text fill="#2dd4bf" font-size="12.5" font-weight="800" text-anchor="middle" x="523" y="148">上下文装配</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="523" y="170">低首字延迟</text>
+<line stroke="rgba(148,163,184,0.22)" x1="480" x2="566" y1="194" y2="194"></line>
+<text fill="var(--pdg-ink)" font-size="11.5" font-weight="700" text-anchor="middle" x="523" y="220">三层隔离护栏</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="523" y="242">全局记忆</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="523" y="262">Project-only</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="523" y="282">Temporary Chat</text>
+</g>
+</svg>
 </a>
 </div>
 <div class="pd-home-chips"><a class="pd-home-chip" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-chatgpt-memory-management.html" rel="noopener" target="_blank">ChatGPT 记忆 ↗</a><a class="pd-home-chip" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-agent-self-evolution.html" rel="noopener" target="_blank">Agent 自进化 ↗</a><a class="pd-home-chip" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-palantir-ontology-product.html" rel="noopener" target="_blank">Palantir ↗</a><a class="pd-home-chip" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-quantexa-ontology-product.html" rel="noopener" target="_blank">Quantexa ↗</a><a class="pd-home-chip" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-sap-ontology-product.html" rel="noopener" target="_blank">SAP ↗</a><a class="pd-home-chip" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-sayari-ontology-product.html" rel="noopener" target="_blank">Sayari ↗</a></div>
@@ -3511,21 +3610,64 @@ a.alab-src:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14
 <div class="pd-track-pane on" data-pane="enterprise" id="pd-pane-enterprise">
 <article class="pd-featured">
 <a class="pd-feat-media" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-palantir-risk-ontology.html" rel="noopener" target="_blank" title="点击打开完整亮白动态洞察页">
-<svg aria-label="操作本体风控闭环 · 4 步受控写回" class="pdg-svg" role="img" viewbox="0 0 600 352"><defs>
+<svg aria-label="Palantir 操作本体中心枢纽与人工审批写回" class="pdg-svg" role="img" viewbox="0 0 600 352">
+<defs>
 <pattern height="20" id="pdg-grid-feat-enterprise" patternunits="userSpaceOnUse" width="20">
 <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
 </pattern>
-<filter height="180%" id="pdg-glow-feat-enterprise" width="180%" x="-40%" y="-40%">
+<filter height="190%" id="pdg-glow-feat-enterprise" width="190%" x="-45%" y="-45%">
 <fegaussianblur result="b" stddeviation="2.6"></fegaussianblur>
 <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
 </filter>
 </defs>
 <rect fill="var(--pdg-bg)" height="352" width="600" x="0" y="0"></rect>
 <rect fill="url(#pdg-grid-feat-enterprise)" height="352" width="600" x="0" y="0"></rect>
-<circle cx="28" cy="24" fill="#38bdf8" r="4"></circle>
-<text fill="#38bdf8" font-size="12.5" font-weight="800" letter-spacing="0.02em" x="39" y="28">操作本体风控闭环 · 4 步受控写回</text>
-<rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1" width="114" x="466" y="13"></rect>
-<text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Palantir</text><path class="pdg-dash" d="M 54 77.0 L 54 299.0" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.8"></path><circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-feat-enterprise)" r="4.2"><animatemotion dur="4.4s" path="M 54 77.0 L 54 299.0" repeatcount="indefinite"></animatemotion></circle><path class="pdg-dash-rev" d="M 488 299.0 C 554 299.0, 554 77.0, 488 77.0" fill="none" stroke="#2dd4bf" stroke-dasharray="3 4" stroke-opacity="0.72" stroke-width="1.7"></path><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-feat-enterprise)" r="3.6"><animatemotion dur="3.1s" path="M 488 299.0 C 554 299.0, 554 77.0, 488 77.0" repeatcount="indefinite"></animatemotion></circle><text fill="#2dd4bf" font-size="11" font-weight="700" text-anchor="middle" x="562" y="183.0">日志回流</text><text fill="#2dd4bf" font-size="11" font-weight="700" text-anchor="middle" x="562" y="199.0">优化规则</text><g class="pdg-node pdg-pulse-seq" style="--d:0.00s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="48"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="48"></rect><circle cx="54" cy="77.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="81.0">01</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="71">告警队列与 KYC 下钻</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="92">Customer · Alert · Transaction 风险分排序</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,113 58,113 54,119"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:0.90s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="122"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="122"></rect><circle cx="54" cy="151.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="155.0">02</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="145">操作本体语义穿透</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="166">Object · Link · Vertex 49%/51% 持股网络</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,187 58,187 54,193"></polygon><g class="pdg-node pdg-pulse-gate" style="--d:1.80s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#a78bfa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="196"></rect><rect fill="#a78bfa" height="58" rx="2" width="4" x="20" y="196"></rect><circle cx="54" cy="225.0" fill="var(--pdg-num-bg)" r="13" stroke="#a78bfa" stroke-width="1.3"></circle><text fill="#a78bfa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="229.0">03</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="219">AIP 提案与人工审批门控</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="240">Action Proposal → Workshop 分析师批准</text><rect fill="rgba(167,139,250,0.18)" height="19" rx="9.5" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1" width="66" x="412" y="206"></rect><text fill="var(--pdg-gate-txt)" font-size="10" font-weight="700" text-anchor="middle" x="445" y="219">关键门控</text></g><polygon fill="#a78bfa" fill-opacity="0.85" points="50,261 58,261 54,267"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:2.70s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#60a5fa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="270"></rect><rect fill="#60a5fa" height="58" rx="2" width="4" x="20" y="270"></rect><circle cx="54" cy="299.0" fill="var(--pdg-num-bg)" r="13" stroke="#60a5fa" stroke-width="1.3"></circle><text fill="#60a5fa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="303.0">04</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="293">原子写回与审计留痕</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="314">Action Log 落盘 → 案件处置 / SAR 报送</text></g></svg>
+<circle cx="26" cy="24" fill="#38bdf8" r="4"></circle><text fill="#38bdf8" font-size="12.5" font-weight="800" x="37" y="28">操作本体中心枢纽 · 审批门闸闭环</text><rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#38bdf8" stroke-opacity="0.40" stroke-width="1" width="114" x="466" y="13"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Palantir</text>
+<!-- Top workflow rail -->
+<path class="pdg-dash" d="M 135 90 L 295 90 L 455 90" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-feat-enterprise)" r="3.8"><animatemotion dur="3.2s" path="M 135 90 L 295 90 L 455 90" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-seq" style="--d:0s">
+<rect fill="var(--pdg-node-bg)" height="54" rx="10" stroke="#38bdf8" stroke-opacity="0.55" width="144" x="24" y="62"></rect>
+<text fill="var(--pdg-ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="96" y="84">告警队列</text>
+<text fill="var(--pdg-sub)" font-size="10.5" text-anchor="middle" x="96" y="103">风险分排序</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:0.7s">
+<rect fill="var(--pdg-node-bg)" height="54" rx="10" stroke="#38bdf8" stroke-opacity="0.55" width="164" x="218" y="62"></rect>
+<text fill="var(--pdg-ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="300" y="84">KYC 下钻与穿透</text>
+<text fill="var(--pdg-sub)" font-size="10.5" text-anchor="middle" x="300" y="103">Vertex 49%/51% 持股</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:1.4s">
+<rect fill="var(--pdg-node-bg)" height="54" rx="10" stroke="#2dd4bf" stroke-opacity="0.55" width="136" x="424" y="62"></rect>
+<text fill="var(--pdg-ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="492" y="84">案件 / SAR</text>
+<text fill="var(--pdg-sub)" font-size="10.5" text-anchor="middle" x="492" y="103">监管报送</text>
+</g>
+<!-- Center glowing Ontology Hub -->
+<path class="pdg-dash" d="M 300 116 L 300 156" fill="none" stroke="#38bdf8" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-feat-enterprise)" r="3.4"><animatemotion dur="1.8s" path="M 300 116 L 300 156" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-seq" style="--d:1.0s">
+<rect fill="var(--pdg-node-bg)" height="68" rx="34" stroke="#38bdf8" stroke-width="1.6" width="384" x="108" y="152"></rect>
+<text fill="#38bdf8" font-size="13.5" font-weight="800" text-anchor="middle" x="300" y="180">PALANTIR 操作本体核心层</text>
+<text fill="var(--pdg-sub)" font-size="11" text-anchor="middle" x="300" y="201">Object (客户/告警) · Link (股权/董事) · Action (受控写回)</text>
+</g>
+<!-- Bottom HITL Gate & Atomic Writeback -->
+<path class="pdg-dash" d="M 300 228 L 195 276 L 445 276" fill="none" stroke="#a78bfa" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-feat-enterprise)" r="3.8"><animatemotion dur="3.0s" path="M 300 228 L 195 276 L 445 276" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-gate" style="--d:0.4s">
+<rect fill="var(--pdg-node-bg)" height="58" rx="12" stroke="#a78bfa" stroke-width="1.5" width="226" x="46" y="252"></rect>
+<rect fill="#a78bfa" height="58" rx="2" width="4" x="46" y="252"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="12.5" font-weight="800" x="64" y="276">AIP Proposal 人工审批门闸</text>
+<text fill="var(--pdg-sub)" font-size="10.8" x="64" y="296">分析师在 Workshop 批准后才放行</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:2.0s">
+<rect fill="var(--pdg-node-bg)" height="58" rx="12" stroke="#2dd4bf" stroke-width="1.4" width="222" x="316" y="252"></rect>
+<rect fill="#2dd4bf" height="58" rx="2" width="4" x="316" y="252"></rect>
+<text fill="#2dd4bf" font-size="12.5" font-weight="800" x="334" y="276">原子写回 &amp; Action Log</text>
+<text fill="var(--pdg-sub)" font-size="10.8" x="334" y="296">全程留痕可审计 · 回流优化规则</text>
+</g>
+<!-- Return arc -->
+<path class="pdg-dash-rev" d="M 535 276 C 578 276, 578 90, 535 90" fill="none" stroke="#2dd4bf" stroke-dasharray="3 4" stroke-opacity="0.7" stroke-width="1.6"></path>
+<circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-feat-enterprise)" r="3.2"><animatemotion dur="3.6s" path="M 535 276 C 578 276, 578 90, 535 90" repeatcount="indefinite"></animatemotion></circle>
+</svg>
 </a>
 <div class="pd-feat-body">
 <div class="pd-feat-kicker">
@@ -3603,21 +3745,64 @@ a.alab-src:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14
 <div class="pd-grid" data-pd-grid="enterprise">
 <article class="pd-card" data-pd-search="palantir 企业 ai 落地 · 风控合规：用操作本体把 aml 调查、制裁穿透与审批写回串成可审计闭环 palantir 拆解 foundry for aml 与 aip 如何将关系对象化（49%/51% 持股节点）与动力学写回（action proposal 提案审批）合二为一，打造可审计的风控人机协同闭环。 本体驱动 风险风控 反洗钱 aml 人工审批 hitl 覆盖业务流：aml 调查 / 制裁筛查与穿透 / kyc 与受益所有权 / 交易监控规则治理 人机协同边界：ai 生成的高风险变更封装为 proposal 提案，分析师在 workshop 审核批准后才原子写回并落 action log。 适用场景：风控合规 · 视觉模板：模板 2 · 双栏彩色活论文" data-pd-tags="本体驱动|风险风控|反洗钱 AML|人工审批 HITL" data-pd-track="enterprise">
 <a class="pd-card-img" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-palantir-risk-ontology.html" rel="noopener" target="_blank" title="点击打开完整亮白动态洞察页">
-<svg aria-label="操作本体风控闭环 · 4 步受控写回" class="pdg-svg" role="img" viewbox="0 0 600 352"><defs>
+<svg aria-label="Palantir 操作本体中心枢纽与人工审批写回" class="pdg-svg" role="img" viewbox="0 0 600 352">
+<defs>
 <pattern height="20" id="pdg-grid-card-enterprise-0" patternunits="userSpaceOnUse" width="20">
 <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
 </pattern>
-<filter height="180%" id="pdg-glow-card-enterprise-0" width="180%" x="-40%" y="-40%">
+<filter height="190%" id="pdg-glow-card-enterprise-0" width="190%" x="-45%" y="-45%">
 <fegaussianblur result="b" stddeviation="2.6"></fegaussianblur>
 <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
 </filter>
 </defs>
 <rect fill="var(--pdg-bg)" height="352" width="600" x="0" y="0"></rect>
 <rect fill="url(#pdg-grid-card-enterprise-0)" height="352" width="600" x="0" y="0"></rect>
-<circle cx="28" cy="24" fill="#38bdf8" r="4"></circle>
-<text fill="#38bdf8" font-size="12.5" font-weight="800" letter-spacing="0.02em" x="39" y="28">操作本体风控闭环 · 4 步受控写回</text>
-<rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1" width="114" x="466" y="13"></rect>
-<text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Palantir</text><path class="pdg-dash" d="M 54 77.0 L 54 299.0" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.8"></path><circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-enterprise-0)" r="4.2"><animatemotion dur="4.4s" path="M 54 77.0 L 54 299.0" repeatcount="indefinite"></animatemotion></circle><path class="pdg-dash-rev" d="M 488 299.0 C 554 299.0, 554 77.0, 488 77.0" fill="none" stroke="#2dd4bf" stroke-dasharray="3 4" stroke-opacity="0.72" stroke-width="1.7"></path><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-enterprise-0)" r="3.6"><animatemotion dur="3.1s" path="M 488 299.0 C 554 299.0, 554 77.0, 488 77.0" repeatcount="indefinite"></animatemotion></circle><text fill="#2dd4bf" font-size="11" font-weight="700" text-anchor="middle" x="562" y="183.0">日志回流</text><text fill="#2dd4bf" font-size="11" font-weight="700" text-anchor="middle" x="562" y="199.0">优化规则</text><g class="pdg-node pdg-pulse-seq" style="--d:0.00s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="48"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="48"></rect><circle cx="54" cy="77.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="81.0">01</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="71">告警队列与 KYC 下钻</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="92">Customer · Alert · Transaction 风险分排序</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,113 58,113 54,119"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:0.90s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="122"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="122"></rect><circle cx="54" cy="151.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="155.0">02</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="145">操作本体语义穿透</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="166">Object · Link · Vertex 49%/51% 持股网络</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,187 58,187 54,193"></polygon><g class="pdg-node pdg-pulse-gate" style="--d:1.80s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#a78bfa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="196"></rect><rect fill="#a78bfa" height="58" rx="2" width="4" x="20" y="196"></rect><circle cx="54" cy="225.0" fill="var(--pdg-num-bg)" r="13" stroke="#a78bfa" stroke-width="1.3"></circle><text fill="#a78bfa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="229.0">03</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="219">AIP 提案与人工审批门控</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="240">Action Proposal → Workshop 分析师批准</text><rect fill="rgba(167,139,250,0.18)" height="19" rx="9.5" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1" width="66" x="412" y="206"></rect><text fill="var(--pdg-gate-txt)" font-size="10" font-weight="700" text-anchor="middle" x="445" y="219">关键门控</text></g><polygon fill="#a78bfa" fill-opacity="0.85" points="50,261 58,261 54,267"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:2.70s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#60a5fa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="270"></rect><rect fill="#60a5fa" height="58" rx="2" width="4" x="20" y="270"></rect><circle cx="54" cy="299.0" fill="var(--pdg-num-bg)" r="13" stroke="#60a5fa" stroke-width="1.3"></circle><text fill="#60a5fa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="303.0">04</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="293">原子写回与审计留痕</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="314">Action Log 落盘 → 案件处置 / SAR 报送</text></g></svg>
+<circle cx="26" cy="24" fill="#38bdf8" r="4"></circle><text fill="#38bdf8" font-size="12.5" font-weight="800" x="37" y="28">操作本体中心枢纽 · 审批门闸闭环</text><rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#38bdf8" stroke-opacity="0.40" stroke-width="1" width="114" x="466" y="13"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Palantir</text>
+<!-- Top workflow rail -->
+<path class="pdg-dash" d="M 135 90 L 295 90 L 455 90" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-enterprise-0)" r="3.8"><animatemotion dur="3.2s" path="M 135 90 L 295 90 L 455 90" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-seq" style="--d:0s">
+<rect fill="var(--pdg-node-bg)" height="54" rx="10" stroke="#38bdf8" stroke-opacity="0.55" width="144" x="24" y="62"></rect>
+<text fill="var(--pdg-ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="96" y="84">告警队列</text>
+<text fill="var(--pdg-sub)" font-size="10.5" text-anchor="middle" x="96" y="103">风险分排序</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:0.7s">
+<rect fill="var(--pdg-node-bg)" height="54" rx="10" stroke="#38bdf8" stroke-opacity="0.55" width="164" x="218" y="62"></rect>
+<text fill="var(--pdg-ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="300" y="84">KYC 下钻与穿透</text>
+<text fill="var(--pdg-sub)" font-size="10.5" text-anchor="middle" x="300" y="103">Vertex 49%/51% 持股</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:1.4s">
+<rect fill="var(--pdg-node-bg)" height="54" rx="10" stroke="#2dd4bf" stroke-opacity="0.55" width="136" x="424" y="62"></rect>
+<text fill="var(--pdg-ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="492" y="84">案件 / SAR</text>
+<text fill="var(--pdg-sub)" font-size="10.5" text-anchor="middle" x="492" y="103">监管报送</text>
+</g>
+<!-- Center glowing Ontology Hub -->
+<path class="pdg-dash" d="M 300 116 L 300 156" fill="none" stroke="#38bdf8" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-enterprise-0)" r="3.4"><animatemotion dur="1.8s" path="M 300 116 L 300 156" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-seq" style="--d:1.0s">
+<rect fill="var(--pdg-node-bg)" height="68" rx="34" stroke="#38bdf8" stroke-width="1.6" width="384" x="108" y="152"></rect>
+<text fill="#38bdf8" font-size="13.5" font-weight="800" text-anchor="middle" x="300" y="180">PALANTIR 操作本体核心层</text>
+<text fill="var(--pdg-sub)" font-size="11" text-anchor="middle" x="300" y="201">Object (客户/告警) · Link (股权/董事) · Action (受控写回)</text>
+</g>
+<!-- Bottom HITL Gate & Atomic Writeback -->
+<path class="pdg-dash" d="M 300 228 L 195 276 L 445 276" fill="none" stroke="#a78bfa" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-card-enterprise-0)" r="3.8"><animatemotion dur="3.0s" path="M 300 228 L 195 276 L 445 276" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-gate" style="--d:0.4s">
+<rect fill="var(--pdg-node-bg)" height="58" rx="12" stroke="#a78bfa" stroke-width="1.5" width="226" x="46" y="252"></rect>
+<rect fill="#a78bfa" height="58" rx="2" width="4" x="46" y="252"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="12.5" font-weight="800" x="64" y="276">AIP Proposal 人工审批门闸</text>
+<text fill="var(--pdg-sub)" font-size="10.8" x="64" y="296">分析师在 Workshop 批准后才放行</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:2.0s">
+<rect fill="var(--pdg-node-bg)" height="58" rx="12" stroke="#2dd4bf" stroke-width="1.4" width="222" x="316" y="252"></rect>
+<rect fill="#2dd4bf" height="58" rx="2" width="4" x="316" y="252"></rect>
+<text fill="#2dd4bf" font-size="12.5" font-weight="800" x="334" y="276">原子写回 &amp; Action Log</text>
+<text fill="var(--pdg-sub)" font-size="10.8" x="334" y="296">全程留痕可审计 · 回流优化规则</text>
+</g>
+<!-- Return arc -->
+<path class="pdg-dash-rev" d="M 535 276 C 578 276, 578 90, 535 90" fill="none" stroke="#2dd4bf" stroke-dasharray="3 4" stroke-opacity="0.7" stroke-width="1.6"></path>
+<circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-enterprise-0)" r="3.2"><animatemotion dur="3.6s" path="M 535 276 C 578 276, 578 90, 535 90" repeatcount="indefinite"></animatemotion></circle>
+</svg>
 </a>
 <div class="pd-card-body">
 <div class="pd-card-meta">
@@ -3635,21 +3820,69 @@ a.alab-src:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14
 </article>
 <article class="pd-card" data-pd-search="quantexa 企业 ai 落地 · 风控合规：先做动态实体解析与上下文图谱，再产出可解释的 aml / kyc 决策 quantexa 拆解 quantexa 如何通过动态实体解析与 ego-graph 资金环路可视化大幅压降误报，并用层级记分卡（task scores）和 q assist contextual rag 让模型分数经得起监管审计。 本体驱动 风险风控 实体解析 反洗钱 aml 覆盖业务流：反洗钱 aml / kyc 与持续尽调 / 金融犯罪与欺诈 / 调查报告与监管申报 人机协同边界：系统自动归并实体、评分并起草报告；调查员在 assess 案件界面复核，裁定升级、关闭误报或监管申报。 适用场景：风控合规 · 视觉模板：模板 5 · 3×2 六宫格数据评测" data-pd-tags="本体驱动|风险风控|实体解析|反洗钱 AML" data-pd-track="enterprise">
 <a class="pd-card-img" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-quantexa-risk-ontology.html" rel="noopener" target="_blank" title="点击打开完整亮白动态洞察页">
-<svg aria-label="动态实体解析 + 上下文图谱风控流" class="pdg-svg" role="img" viewbox="0 0 600 352"><defs>
+<svg aria-label="Quantexa 动态实体解析漏斗与上下文星状图谱" class="pdg-svg" role="img" viewbox="0 0 600 352">
+<defs>
 <pattern height="20" id="pdg-grid-card-enterprise-1" patternunits="userSpaceOnUse" width="20">
 <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
 </pattern>
-<filter height="180%" id="pdg-glow-card-enterprise-1" width="180%" x="-40%" y="-40%">
+<filter height="190%" id="pdg-glow-card-enterprise-1" width="190%" x="-45%" y="-45%">
 <fegaussianblur result="b" stddeviation="2.6"></fegaussianblur>
 <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
 </filter>
 </defs>
 <rect fill="var(--pdg-bg)" height="352" width="600" x="0" y="0"></rect>
 <rect fill="url(#pdg-grid-card-enterprise-1)" height="352" width="600" x="0" y="0"></rect>
-<circle cx="28" cy="24" fill="#38bdf8" r="4"></circle>
-<text fill="#38bdf8" font-size="12.5" font-weight="800" letter-spacing="0.02em" x="39" y="28">动态实体解析 + 上下文图谱风控流</text>
-<rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1" width="114" x="466" y="13"></rect>
-<text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Quantexa</text><path class="pdg-dash" d="M 54 77.0 L 54 299.0" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.8"></path><circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-enterprise-1)" r="4.2"><animatemotion dur="4.4s" path="M 54 77.0 L 54 299.0" repeatcount="indefinite"></animatemotion></circle><path class="pdg-dash-rev" d="M 488 299.0 C 554 299.0, 554 151.0, 488 151.0" fill="none" stroke="#a78bfa" stroke-dasharray="3 4" stroke-opacity="0.72" stroke-width="1.7"></path><circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-card-enterprise-1)" r="3.6"><animatemotion dur="3.1s" path="M 488 299.0 C 554 299.0, 554 151.0, 488 151.0" repeatcount="indefinite"></animatemotion></circle><text fill="#a78bfa" font-size="11" font-weight="700" text-anchor="middle" x="562" y="220.0">驳回血缘</text><text fill="#a78bfa" font-size="11" font-weight="700" text-anchor="middle" x="562" y="236.0">回流调优</text><g class="pdg-node pdg-pulse-seq" style="--d:0.00s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="48"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="48"></rect><circle cx="54" cy="77.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="81.0">01</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="71">多源碎片数据接入</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="92">客户 · 交易 · 外部工商与制裁名单</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,113 58,113 54,119"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:0.90s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="122"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="122"></rect><circle cx="54" cy="151.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="155.0">02</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="145">动态实体解析引擎</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="166">Batch / Dynamic / Real-time 归并统一实体</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,187 58,187 54,193"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:1.80s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#2dd4bf" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="196"></rect><rect fill="#2dd4bf" height="58" rx="2" width="4" x="20" y="196"></rect><circle cx="54" cy="225.0" fill="var(--pdg-num-bg)" r="13" stroke="#2dd4bf" stroke-width="1.3"></circle><text fill="#2dd4bf" font-size="11" font-weight="800" text-anchor="middle" x="54" y="229.0">03</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="219">上下文网络与可解释评分</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="240">Ego-Graph 构图 · Scorecard · Q Assist</text></g><polygon fill="#2dd4bf" fill-opacity="0.85" points="50,261 58,261 54,267"></polygon><g class="pdg-node pdg-pulse-gate" style="--d:2.70s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#a78bfa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="270"></rect><rect fill="#a78bfa" height="58" rx="2" width="4" x="20" y="270"></rect><circle cx="54" cy="299.0" fill="var(--pdg-num-bg)" r="13" stroke="#a78bfa" stroke-width="1.3"></circle><text fill="#a78bfa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="303.0">04</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="293">Assess 案件复核门控</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="314">调查员复核裁定 · 关闭误报 / 监管申报</text><rect fill="rgba(167,139,250,0.18)" height="19" rx="9.5" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1" width="66" x="412" y="280"></rect><text fill="var(--pdg-gate-txt)" font-size="10" font-weight="700" text-anchor="middle" x="445" y="293">关键门控</text></g></svg>
+<circle cx="26" cy="24" fill="#38bdf8" r="4"></circle><text fill="#38bdf8" font-size="12.5" font-weight="800" x="37" y="28">动态解析漏斗 → 上下文图谱 → 评分复核</text><rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#38bdf8" stroke-opacity="0.40" stroke-width="1" width="114" x="466" y="13"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Quantexa</text>
+<!-- Left 3 sources -->
+<g>
+<rect fill="var(--pdg-node-bg)" height="44" rx="9" stroke="#38bdf8" stroke-opacity="0.45" width="102" x="20" y="70"></rect>
+<text fill="var(--pdg-ink)" font-size="11.5" font-weight="700" text-anchor="middle" x="71" y="96">客户档案</text>
+<rect fill="var(--pdg-node-bg)" height="44" rx="9" stroke="#38bdf8" stroke-opacity="0.45" width="102" x="20" y="162"></rect>
+<text fill="var(--pdg-ink)" font-size="11.5" font-weight="700" text-anchor="middle" x="71" y="188">交易流水</text>
+<rect fill="var(--pdg-node-bg)" height="44" rx="9" stroke="#38bdf8" stroke-opacity="0.45" width="102" x="20" y="254"></rect>
+<text fill="var(--pdg-ink)" font-size="11.5" font-weight="700" text-anchor="middle" x="71" y="280">外部工商库</text>
+</g>
+<path class="pdg-dash" d="M 122 92 L 188 184" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<path class="pdg-dash" d="M 122 184 L 188 184" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<path class="pdg-dash" d="M 122 276 L 188 184" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-enterprise-1)" r="3.0"><animatemotion dur="2.4s" path="M 122 92 L 188 184" repeatcount="indefinite"></animatemotion></circle>
+<circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-enterprise-1)" r="3.0"><animatemotion dur="2.0s" path="M 122 184 L 188 184" repeatcount="indefinite"></animatemotion></circle>
+<circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-enterprise-1)" r="3.0"><animatemotion dur="2.6s" path="M 122 276 L 188 184" repeatcount="indefinite"></animatemotion></circle>
+<!-- ER Funnel -->
+<polygon fill="var(--pdg-node-bg)" points="172,130 242,152 242,216 172,238" stroke="#38bdf8" stroke-width="1.5"></polygon>
+<text fill="#38bdf8" font-size="11.5" font-weight="800" text-anchor="middle" x="207" y="179">动态 ER</text>
+<text fill="var(--pdg-sub)" font-size="9.5" text-anchor="middle" x="207" y="197">实体归并</text>
+<path class="pdg-dash" d="M 232 184 L 316 184" fill="none" stroke="#2dd4bf" stroke-dasharray="4 4" stroke-width="1.7"></path>
+<circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-enterprise-1)" r="3.4"><animatemotion dur="2.0s" path="M 232 184 L 316 184" repeatcount="indefinite"></animatemotion></circle>
+<!-- Radial Ego-Graph -->
+<circle cx="346" cy="184" fill="none" r="88" stroke="rgba(56,189,248,0.16)" stroke-dasharray="4 4"></circle>
+<line class="pdg-dash" stroke="#38bdf8" stroke-dasharray="3 3" stroke-opacity="0.45" stroke-width="1.3" x1="346" x2="314" y1="184" y2="114"></line><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-enterprise-1)" r="2.6"><animatemotion dur="2.6s" path="M 346 184 L 314 114" repeatcount="indefinite"></animatemotion></circle><circle cx="314" cy="114" fill="var(--pdg-node-bg)" r="18" stroke="#2dd4bf" stroke-width="1.2"></circle><text fill="var(--pdg-ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="314" y="118">个人</text><line class="pdg-dash" stroke="#38bdf8" stroke-dasharray="3 3" stroke-opacity="0.45" stroke-width="1.3" x1="346" x2="386" y1="184" y2="114"></line><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-enterprise-1)" r="2.6"><animatemotion dur="2.6s" path="M 346 184 L 386 114" repeatcount="indefinite"></animatemotion></circle><circle cx="386" cy="114" fill="var(--pdg-node-bg)" r="18" stroke="#2dd4bf" stroke-width="1.2"></circle><text fill="var(--pdg-ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="386" y="118">机构</text><line class="pdg-dash" stroke="#38bdf8" stroke-dasharray="3 3" stroke-opacity="0.45" stroke-width="1.3" x1="346" x2="404" y1="184" y2="184"></line><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-enterprise-1)" r="2.6"><animatemotion dur="2.6s" path="M 346 184 L 404 184" repeatcount="indefinite"></animatemotion></circle><circle cx="404" cy="184" fill="var(--pdg-node-bg)" r="18" stroke="#2dd4bf" stroke-width="1.2"></circle><text fill="var(--pdg-ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="404" y="188">账户</text><line class="pdg-dash" stroke="#38bdf8" stroke-dasharray="3 3" stroke-opacity="0.45" stroke-width="1.3" x1="346" x2="376" y1="184" y2="254"></line><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-enterprise-1)" r="2.6"><animatemotion dur="2.6s" path="M 346 184 L 376 254" repeatcount="indefinite"></animatemotion></circle><circle cx="376" cy="254" fill="var(--pdg-node-bg)" r="18" stroke="#2dd4bf" stroke-width="1.2"></circle><text fill="var(--pdg-ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="376" y="258">地址</text><line class="pdg-dash" stroke="#38bdf8" stroke-dasharray="3 3" stroke-opacity="0.45" stroke-width="1.3" x1="346" x2="306" y1="184" y2="254"></line><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-enterprise-1)" r="2.6"><animatemotion dur="2.6s" path="M 346 184 L 306 254" repeatcount="indefinite"></animatemotion></circle><circle cx="306" cy="254" fill="var(--pdg-node-bg)" r="18" stroke="#2dd4bf" stroke-width="1.2"></circle><text fill="var(--pdg-ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="306" y="258">交易</text>
+<circle class="pdg-pulse-seq" cx="346" cy="184" fill="var(--pdg-num-bg)" r="28" stroke="#38bdf8" stroke-width="2"></circle>
+<text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="346" y="181">Ego</text>
+<text fill="var(--pdg-ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="346" y="195">Graph</text>
+<!-- Right Scorecard + Assess Gate -->
+<path class="pdg-dash" d="M 392 184 L 444 184" fill="none" stroke="#a78bfa" stroke-dasharray="4 4" stroke-width="1.7"></path>
+<circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-card-enterprise-1)" r="3.4"><animatemotion dur="2.0s" path="M 392 184 L 444 184" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-gate">
+<rect fill="var(--pdg-node-bg)" height="212" rx="13" stroke="#a78bfa" stroke-width="1.5" width="136" x="444" y="84"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="12" font-weight="800" text-anchor="middle" x="512" y="109">可解释评分卡</text>
+<rect fill="rgba(148,163,184,0.18)" height="10" rx="5" width="108" x="458" y="122"></rect>
+<rect fill="#38bdf8" height="10" rx="5" width="84" x="458" y="122"></rect>
+<rect fill="rgba(148,163,184,0.18)" height="10" rx="5" width="108" x="458" y="142"></rect>
+<rect fill="#2dd4bf" height="10" rx="5" width="64" x="458" y="142"></rect>
+<rect fill="rgba(148,163,184,0.18)" height="10" rx="5" width="108" x="458" y="162"></rect>
+<rect fill="#a78bfa" height="10" rx="5" width="94" x="458" y="162"></rect>
+<line stroke="rgba(148,163,184,0.22)" x1="458" x2="566" y1="190" y2="190"></line>
+<text fill="var(--pdg-ink)" font-size="12" font-weight="700" text-anchor="middle" x="512" y="214">Assess 调查复核</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="512" y="234">Q Assist 起草报告</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="512" y="254">误报关闭 / SAR 申报</text>
+<rect fill="rgba(167,139,250,0.18)" height="20" rx="10" stroke="#a78bfa" stroke-opacity="0.6" width="92" x="466" y="266"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="10" font-weight="700" text-anchor="middle" x="512" y="280">人工裁定门控</text>
+</g>
+<path class="pdg-dash-rev" d="M 510 296 C 510 334, 210 334, 210 220" fill="none" stroke="#a78bfa" stroke-dasharray="3 4" stroke-opacity="0.65" stroke-width="1.5"></path>
+<circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-card-enterprise-1)" r="3.0"><animatemotion dur="3.8s" path="M 510 296 C 510 334, 210 334, 210 220" repeatcount="indefinite"></animatemotion></circle>
+<text fill="#a78bfa" font-size="10.5" font-weight="700" text-anchor="middle" x="355" y="330">驳回沿血缘回流调优阈值</text>
+</svg>
 </a>
 <div class="pd-card-body">
 <div class="pd-card-meta">
@@ -3667,21 +3900,66 @@ a.alab-src:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14
 </article>
 <article class="pd-card" data-pd-search="sap 企业 ai 落地 · 风控合规：以 erp 语义知识图谱与领域本体视图，为 grc 风险合规分析与 joule 助手提供可信上下文 sap 拆解 sap 三层业务本体（10 亿+ 事实参考图谱 → bdc ontology manager 领域视图）、joule 来源标注问答，以及 grc 风险热力图与源应用闭环（并诚实标明 kg 与 grc 直接集成未证实）。 本体驱动 风险风控 合规治理 企业语义底座 覆盖业务流：erp 风险聚合分析 / 内控合规分析 / 企业 ai 助手问答 / 面向 agent 的领域视图 人机协同边界：joule 给出异常清单与修复建议；内控负责人按 rbac 复核处置，业务人员跳回源应用修正主数据，治理变更经签核发布。 适用场景：风控合规 · 视觉模板：模板 4 · 工程实战手册" data-pd-tags="本体驱动|风险风控|合规治理|企业语义底座" data-pd-track="enterprise">
 <a class="pd-card-img" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-sap-risk-ontology.html" rel="noopener" target="_blank" title="点击打开完整亮白动态洞察页">
-<svg aria-label="三层 ERP 语义本体与 GRC 整改闭环" class="pdg-svg" role="img" viewbox="0 0 600 352"><defs>
+<svg aria-label="SAP 三层语义图谱底座与角色整改泳道" class="pdg-svg" role="img" viewbox="0 0 600 352">
+<defs>
 <pattern height="20" id="pdg-grid-card-enterprise-2" patternunits="userSpaceOnUse" width="20">
 <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
 </pattern>
-<filter height="180%" id="pdg-glow-card-enterprise-2" width="180%" x="-40%" y="-40%">
+<filter height="190%" id="pdg-glow-card-enterprise-2" width="190%" x="-45%" y="-45%">
 <fegaussianblur result="b" stddeviation="2.6"></fegaussianblur>
 <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
 </filter>
 </defs>
 <rect fill="var(--pdg-bg)" height="352" width="600" x="0" y="0"></rect>
 <rect fill="url(#pdg-grid-card-enterprise-2)" height="352" width="600" x="0" y="0"></rect>
-<circle cx="28" cy="24" fill="#60a5fa" r="4"></circle>
-<text fill="#60a5fa" font-size="12.5" font-weight="800" letter-spacing="0.02em" x="39" y="28">三层 ERP 语义本体与 GRC 整改闭环</text>
-<rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#60a5fa" stroke-opacity="0.38" stroke-width="1" width="114" x="466" y="13"></rect>
-<text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">SAP</text><path class="pdg-dash" d="M 54 77.0 L 54 299.0" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.8"></path><circle class="pdg-dot" fill="#60a5fa" filter="url(#pdg-glow-card-enterprise-2)" r="4.2"><animatemotion dur="4.4s" path="M 54 77.0 L 54 299.0" repeatcount="indefinite"></animatemotion></circle><path class="pdg-dash-rev" d="M 488 299.0 C 554 299.0, 554 151.0, 488 151.0" fill="none" stroke="#2dd4bf" stroke-dasharray="3 4" stroke-opacity="0.72" stroke-width="1.7"></path><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-enterprise-2)" r="3.6"><animatemotion dur="3.1s" path="M 488 299.0 C 554 299.0, 554 151.0, 488 151.0" repeatcount="indefinite"></animatemotion></circle><text fill="#2dd4bf" font-size="11" font-weight="700" text-anchor="middle" x="562" y="220.0">治理签核</text><text fill="#2dd4bf" font-size="11" font-weight="700" text-anchor="middle" x="562" y="236.0">发布更新</text><g class="pdg-node pdg-pulse-seq" style="--d:0.00s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#60a5fa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="48"></rect><rect fill="#60a5fa" height="58" rx="2" width="4" x="20" y="48"></rect><circle cx="54" cy="77.0" fill="var(--pdg-num-bg)" r="13" stroke="#60a5fa" stroke-width="1.3"></circle><text fill="#60a5fa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="81.0">01</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="71">L1 行业基准知识图谱</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="92">Reference KG · 跨模块标准业务语义</text></g><polygon fill="#60a5fa" fill-opacity="0.85" points="50,113 58,113 54,119"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:0.90s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="122"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="122"></rect><circle cx="54" cy="151.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="155.0">02</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="145">L2 客户专属图谱</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="166">BDC + Data Products · 多租户自动隔离</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,187 58,187 54,193"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:1.80s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#2dd4bf" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="196"></rect><rect fill="#2dd4bf" height="58" rx="2" width="4" x="20" y="196"></rect><circle cx="54" cy="225.0" fill="var(--pdg-num-bg)" r="13" stroke="#2dd4bf" stroke-width="1.3"></circle><text fill="#2dd4bf" font-size="11" font-weight="800" text-anchor="middle" x="54" y="229.0">03</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="219">L3 领域本体视图裁剪</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="240">Ontology Manager 面向 Agent 最小上下文</text></g><polygon fill="#2dd4bf" fill-opacity="0.85" points="50,261 58,261 54,267"></polygon><g class="pdg-node pdg-pulse-gate" style="--d:2.70s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#a78bfa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="270"></rect><rect fill="#a78bfa" height="58" rx="2" width="4" x="20" y="270"></rect><circle cx="54" cy="299.0" fill="var(--pdg-num-bg)" r="13" stroke="#a78bfa" stroke-width="1.3"></circle><text fill="#a78bfa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="303.0">04</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="293">Joule 问答与内控复核</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="314">RBAC 复核异常 → 跳回源应用修正主数据</text><rect fill="rgba(167,139,250,0.18)" height="19" rx="9.5" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1" width="66" x="412" y="280"></rect><text fill="var(--pdg-gate-txt)" font-size="10" font-weight="700" text-anchor="middle" x="445" y="293">关键门控</text></g></svg>
+<circle cx="26" cy="24" fill="#60a5fa" r="4"></circle><text fill="#60a5fa" font-size="12.5" font-weight="800" x="37" y="28">三层语义图谱底座 × GRC 角色整改泳道</text><rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#60a5fa" stroke-opacity="0.40" stroke-width="1" width="114" x="466" y="13"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">SAP</text>
+<!-- Left 3-tier pyramid -->
+<text fill="#60a5fa" font-size="11.5" font-weight="800" text-anchor="middle" x="184" y="64">三层共享语义底座</text>
+<path class="pdg-dash" d="M 184 294 L 184 96" fill="none" stroke="#60a5fa" stroke-dasharray="4 4" stroke-width="2"></path>
+<circle class="pdg-dot" fill="#60a5fa" filter="url(#pdg-glow-card-enterprise-2)" r="3.8"><animatemotion dur="3.0s" path="M 184 294 L 184 96" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-seq" style="--d:1.6s">
+<rect fill="var(--pdg-node-bg)" height="60" rx="11" stroke="#2dd4bf" stroke-width="1.5" width="240" x="64" y="78"></rect>
+<text fill="#2dd4bf" font-size="12.5" font-weight="800" text-anchor="middle" x="184" y="102">L3 领域本体视图</text>
+<text fill="var(--pdg-sub)" font-size="10.5" text-anchor="middle" x="184" y="122">Ontology Manager 最小够用裁剪</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:0.8s">
+<rect fill="var(--pdg-node-bg)" height="64" rx="11" stroke="#38bdf8" stroke-width="1.4" width="284" x="42" y="160"></rect>
+<text fill="#38bdf8" font-size="12.5" font-weight="800" text-anchor="middle" x="184" y="186">L2 客户专属图谱</text>
+<text fill="var(--pdg-sub)" font-size="10.5" text-anchor="middle" x="184" y="206">BDC + Data Products · 多租户自动隔离</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:0s">
+<rect fill="var(--pdg-node-bg)" height="68" rx="11" stroke="#60a5fa" stroke-width="1.4" width="328" x="20" y="246"></rect>
+<text fill="#60a5fa" font-size="12.5" font-weight="800" text-anchor="middle" x="184" y="274">L1 行业基准知识图谱 (Reference KG)</text>
+<text fill="var(--pdg-sub)" font-size="10.5" text-anchor="middle" x="184" y="294">跨 ERP 模块标准业务语义与关系锚定</text>
+</g>
+<!-- Bridge to right role handoff -->
+<path class="pdg-dash" d="M 326 106 L 386 106" fill="none" stroke="#2dd4bf" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-enterprise-2)" r="3.4"><animatemotion dur="1.6s" path="M 326 106 L 386 106" repeatcount="indefinite"></animatemotion></circle>
+<!-- Right role handoff swimlane -->
+<text fill="#a78bfa" font-size="11.5" font-weight="800" text-anchor="middle" x="476" y="64">角色交接 · 分析到整改</text>
+<path class="pdg-dash" d="M 476 116 L 476 294" fill="none" stroke="#a78bfa" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-card-enterprise-2)" r="3.6"><animatemotion dur="3.4s" path="M 476 116 L 476 294" repeatcount="indefinite"></animatemotion></circle>
+<g>
+<rect fill="var(--pdg-node-bg)" height="44" rx="9" stroke="#2dd4bf" stroke-opacity="0.6" width="184" x="386" y="80"></rect>
+<text fill="var(--pdg-ink)" font-size="12" font-weight="700" text-anchor="middle" x="478" y="100">Joule AI 助手</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="478" y="116">语义查询 · 输出异常清单</text>
+</g>
+<g>
+<rect fill="var(--pdg-node-bg)" height="44" rx="9" stroke="#38bdf8" stroke-opacity="0.6" width="184" x="386" y="142"></rect>
+<text fill="var(--pdg-ink)" font-size="12" font-weight="700" text-anchor="middle" x="478" y="162">GRC 合规分析师</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="478" y="178">风险热力图 · 合规下钻</text>
+</g>
+<g class="pdg-pulse-gate">
+<rect fill="var(--pdg-node-bg)" height="46" rx="9" stroke="#a78bfa" stroke-width="1.5" width="184" x="386" y="204"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="12" font-weight="800" text-anchor="middle" x="478" y="224">内控负责人 (RBAC)</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="478" y="241">人工复核 · 签核发布</text>
+</g>
+<g>
+<rect fill="var(--pdg-node-bg)" height="46" rx="9" stroke="#60a5fa" stroke-opacity="0.65" width="184" x="386" y="268"></rect>
+<text fill="var(--pdg-ink)" font-size="12" font-weight="700" text-anchor="middle" x="478" y="288">源应用业务负责人</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="478" y="305">跳回源系统修正主数据</text>
+</g>
+</svg>
 </a>
 <div class="pd-card-body">
 <div class="pd-card-meta">
@@ -3699,21 +3977,57 @@ a.alab-src:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14
 </article>
 <article class="pd-card" data-pd-search="sayari 企业 ai 落地 · 风控合规：用公开数据本体、置信度分层解析与来源溯源，支撑跨境 ubo 穿透与制裁告警裁定 sayari 拆解 sayari one world model 如何用 identity 与 psa（possibly same as）两级解析避免误合并污染证据链，并结合三层风险传播与候选实体对照视图实现 2 分钟内同名制裁裁定。 本体驱动 风险风控 股权穿透 实体解析 覆盖业务流：制裁告警裁定 / 金融犯罪与 aml / kyc 与受益所有权 / 第三方与供应链风险筛查 人机协同边界：identity 与 psa 分层呈现，合规专家对照原始凭证裁定放行或升级，例外放行由合规官留痕签批。 适用场景：风控合规 · 视觉模板：模板 3 · 5-kpi 联动工作笔记" data-pd-tags="本体驱动|风险风控|股权穿透|实体解析" data-pd-track="enterprise">
 <a class="pd-card-img" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-sayari-risk-ontology.html" rel="noopener" target="_blank" title="点击打开完整亮白动态洞察页">
-<svg aria-label="公开数据本体 + 置信度分层裁定流" class="pdg-svg" role="img" viewbox="0 0 600 352"><defs>
+<svg aria-label="Sayari 高置信与疑似双轨分叉裁定流" class="pdg-svg" role="img" viewbox="0 0 600 352">
+<defs>
 <pattern height="20" id="pdg-grid-card-enterprise-3" patternunits="userSpaceOnUse" width="20">
 <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
 </pattern>
-<filter height="180%" id="pdg-glow-card-enterprise-3" width="180%" x="-40%" y="-40%">
+<filter height="190%" id="pdg-glow-card-enterprise-3" width="190%" x="-45%" y="-45%">
 <fegaussianblur result="b" stddeviation="2.6"></fegaussianblur>
 <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
 </filter>
 </defs>
 <rect fill="var(--pdg-bg)" height="352" width="600" x="0" y="0"></rect>
 <rect fill="url(#pdg-grid-card-enterprise-3)" height="352" width="600" x="0" y="0"></rect>
-<circle cx="28" cy="24" fill="#38bdf8" r="4"></circle>
-<text fill="#38bdf8" font-size="12.5" font-weight="800" letter-spacing="0.02em" x="39" y="28">公开数据本体 + 置信度分层裁定流</text>
-<rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1" width="114" x="466" y="13"></rect>
-<text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Sayari</text><path class="pdg-dash" d="M 54 77.0 L 54 299.0" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.8"></path><circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-enterprise-3)" r="4.2"><animatemotion dur="4.4s" path="M 54 77.0 L 54 299.0" repeatcount="indefinite"></animatemotion></circle><path class="pdg-dash-rev" d="M 488 299.0 C 554 299.0, 554 77.0, 488 77.0" fill="none" stroke="#2dd4bf" stroke-dasharray="3 4" stroke-opacity="0.72" stroke-width="1.7"></path><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-enterprise-3)" r="3.6"><animatemotion dur="3.1s" path="M 488 299.0 C 554 299.0, 554 77.0, 488 77.0" repeatcount="indefinite"></animatemotion></circle><text fill="#2dd4bf" font-size="11" font-weight="700" text-anchor="middle" x="562" y="183.0">原件凭证</text><text fill="#2dd4bf" font-size="11" font-weight="700" text-anchor="middle" x="562" y="199.0">来源溯源</text><g class="pdg-node pdg-pulse-seq" style="--d:0.00s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="48"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="48"></rect><circle cx="54" cy="77.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="81.0">01</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="71">制裁告警与一手登记源</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="92">250+ 辖区 · 原始凭证 RECORDS 保留出处</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,113 58,113 54,119"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:0.90s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="122"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="122"></rect><circle cx="54" cy="151.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="155.0">02</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="145">两阶段实体解析分层</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="166">Identity 高置信合并 ｜ PSA 疑似分组隔离</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,187 58,187 54,193"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:1.80s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#2dd4bf" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="196"></rect><rect fill="#2dd4bf" height="58" rx="2" width="4" x="20" y="196"></rect><circle cx="54" cy="225.0" fill="var(--pdg-num-bg)" r="13" stroke="#2dd4bf" stroke-width="1.3"></circle><text fill="#2dd4bf" font-size="11" font-weight="800" text-anchor="middle" x="54" y="229.0">03</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="219">星型本体所有权穿透</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="240">Company · Person · Vessel · 跨境 UBO 链</text></g><polygon fill="#2dd4bf" fill-opacity="0.85" points="50,261 58,261 54,267"></polygon><g class="pdg-node pdg-pulse-gate" style="--d:2.70s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#a78bfa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="270"></rect><rect fill="#a78bfa" height="58" rx="2" width="4" x="20" y="270"></rect><circle cx="54" cy="299.0" fill="var(--pdg-num-bg)" r="13" stroke="#a78bfa" stroke-width="1.3"></circle><text fill="#a78bfa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="303.0">04</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="293">合规专家裁定与签批留痕</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="314">对照凭证放行/升级 · 例外由合规官签批</text><rect fill="rgba(167,139,250,0.18)" height="19" rx="9.5" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1" width="66" x="412" y="280"></rect><text fill="var(--pdg-gate-txt)" font-size="10" font-weight="700" text-anchor="middle" x="445" y="293">关键门控</text></g></svg>
+<circle cx="26" cy="24" fill="#38bdf8" r="4"></circle><text fill="#38bdf8" font-size="12.5" font-weight="800" x="37" y="28">置信度双轨分叉：Identity 主链 vs PSA 隔离</text><rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#38bdf8" stroke-opacity="0.40" stroke-width="1" width="114" x="466" y="13"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Sayari</text>
+<!-- Left Trigger -->
+<g class="pdg-pulse-seq" style="--d:0s">
+<rect fill="var(--pdg-node-bg)" height="100" rx="13" stroke="#38bdf8" stroke-width="1.5" width="128" x="20" y="138"></rect>
+<text fill="#38bdf8" font-size="12.5" font-weight="800" text-anchor="middle" x="84" y="168">制裁告警触发</text>
+<text fill="var(--pdg-ink)" font-size="11" text-anchor="middle" x="84" y="190">250+ 辖区</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="84" y="209">RECORDS 原始凭证</text>
+</g>
+<!-- Fork paths -->
+<path d="M 148 188 C 194 188, 194 114, 240 114 L 420 114 C 454 114, 454 188, 470 188" fill="none" stroke="#34d399" stroke-width="2.2"></path>
+<circle class="pdg-dot" fill="#34d399" filter="url(#pdg-glow-card-enterprise-3)" r="4.0"><animatemotion dur="3.2s" path="M 148 188 C 194 188, 194 114, 240 114 L 420 114 C 454 114, 454 188, 470 188" repeatcount="indefinite"></animatemotion></circle>
+<path class="pdg-dash" d="M 148 188 C 194 188, 194 262, 240 262 L 420 262 C 454 262, 454 188, 470 188" fill="none" stroke="#a78bfa" stroke-dasharray="5 5" stroke-width="1.8"></path>
+<circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-card-enterprise-3)" r="3.6"><animatemotion dur="3.8s" path="M 148 188 C 194 188, 194 262, 240 262 L 420 262 C 454 262, 454 188, 470 188" repeatcount="indefinite"></animatemotion></circle>
+<!-- Upper high-confidence track -->
+<g class="pdg-pulse-seq" style="--d:0.8s">
+<rect fill="var(--pdg-node-bg)" height="80" rx="12" stroke="#34d399" stroke-width="1.5" width="212" x="224" y="74"></rect>
+<rect fill="rgba(52,211,153,0.16)" height="22" rx="12" width="212" x="224" y="74"></rect>
+<text fill="#34d399" font-size="10.5" font-weight="800" text-anchor="middle" x="330" y="89">STAGE A · HIGH CONFIDENCE</text>
+<text fill="var(--pdg-ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="330" y="116">Identity 高置信实体合并</text>
+<text fill="var(--pdg-sub)" font-size="10.5" text-anchor="middle" x="330" y="137">穿透跨境 UBO 所有权链</text>
+</g>
+<!-- Lower PSA isolation track -->
+<g class="pdg-pulse-gate" style="--d:1.2s">
+<rect fill="var(--pdg-node-bg)" height="80" rx="12" stroke="#a78bfa" stroke-dasharray="5 3" stroke-width="1.5" width="212" x="224" y="222"></rect>
+<rect fill="rgba(167,139,250,0.16)" height="22" rx="12" width="212" x="224" y="222"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="10.5" font-weight="800" text-anchor="middle" x="330" y="237">STAGE B · UNCERTAINTY ISOLATED</text>
+<text fill="var(--pdg-ink)" font-size="12.5" font-weight="700" text-anchor="middle" x="330" y="264">PSA 疑似分组隔离区</text>
+<text fill="var(--pdg-sub)" font-size="10.5" text-anchor="middle" x="330" y="285">绝不强合并 · 避免污染证据链</text>
+</g>
+<!-- Right Adjudication -->
+<g class="pdg-pulse-gate" style="--d:1.8s">
+<rect fill="var(--pdg-node-bg)" height="128" rx="13" stroke="#38bdf8" stroke-width="1.5" width="114" x="468" y="124"></rect>
+<text fill="#38bdf8" font-size="12.5" font-weight="800" text-anchor="middle" x="525" y="156">合规专家</text>
+<text fill="#38bdf8" font-size="12.5" font-weight="800" text-anchor="middle" x="525" y="176">对照原件裁定</text>
+<line stroke="rgba(148,163,184,0.22)" x1="482" x2="568" y1="192" y2="192"></line>
+<text fill="var(--pdg-ink)" font-size="11" text-anchor="middle" x="525" y="213">放行 / 升级</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="525" y="233">例外签批留痕</text>
+</g>
+</svg>
 </a>
 <div class="pd-card-body">
 <div class="pd-card-meta">
@@ -3733,21 +4047,65 @@ a.alab-src:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14
 <div class="pd-track-pane" data-pane="product" id="pd-pane-product">
 <article class="pd-featured">
 <a class="pd-feat-media" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-chatgpt-memory-management.html" rel="noopener" target="_blank" title="点击打开完整亮白动态洞察页">
-<svg aria-label="ChatGPT 双轨记忆与 Dreaming V3 架构" class="pdg-svg" role="img" viewbox="0 0 600 352"><defs>
+<svg aria-label="ChatGPT 双轨记忆与 Dreaming V3 架构" class="pdg-svg" role="img" viewbox="0 0 600 352">
+<defs>
 <pattern height="20" id="pdg-grid-feat-product" patternunits="userSpaceOnUse" width="20">
 <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
 </pattern>
-<filter height="180%" id="pdg-glow-feat-product" width="180%" x="-40%" y="-40%">
+<filter height="190%" id="pdg-glow-feat-product" width="190%" x="-45%" y="-45%">
 <fegaussianblur result="b" stddeviation="2.6"></fegaussianblur>
 <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
 </filter>
 </defs>
 <rect fill="var(--pdg-bg)" height="352" width="600" x="0" y="0"></rect>
 <rect fill="url(#pdg-grid-feat-product)" height="352" width="600" x="0" y="0"></rect>
-<circle cx="28" cy="24" fill="#34d399" r="4"></circle>
-<text fill="#34d399" font-size="12.5" font-weight="800" letter-spacing="0.02em" x="39" y="28">ChatGPT 双轨记忆与 Dreaming V3 架构</text>
-<rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#34d399" stroke-opacity="0.38" stroke-width="1" width="114" x="466" y="13"></rect>
-<text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">OpenAI</text><path class="pdg-dash" d="M 54 77.0 L 54 299.0" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.8"></path><circle class="pdg-dot" fill="#34d399" filter="url(#pdg-glow-feat-product)" r="4.2"><animatemotion dur="4.4s" path="M 54 77.0 L 54 299.0" repeatcount="indefinite"></animatemotion></circle><path class="pdg-dash-rev" d="M 488 77.0 C 554 77.0, 554 299.0, 488 299.0" fill="none" stroke="#a78bfa" stroke-dasharray="3 4" stroke-opacity="0.72" stroke-width="1.7"></path><circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-feat-product)" r="3.6"><animatemotion dur="3.1s" path="M 488 77.0 C 554 77.0, 554 299.0, 488 299.0" repeatcount="indefinite"></animatemotion></circle><text fill="#a78bfa" font-size="11" font-weight="700" text-anchor="middle" x="562" y="183.0">无痕旁路</text><text fill="#a78bfa" font-size="11" font-weight="700" text-anchor="middle" x="562" y="199.0">三层隔离</text><g class="pdg-node pdg-pulse-seq" style="--d:0.00s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#34d399" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="48"></rect><rect fill="#34d399" height="58" rx="2" width="4" x="20" y="48"></rect><circle cx="54" cy="77.0" fill="var(--pdg-num-bg)" r="13" stroke="#34d399" stroke-width="1.3"></circle><text fill="#34d399" font-size="11" font-weight="800" text-anchor="middle" x="54" y="81.0">01</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="71">双层总开关与级联入口</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="92">Saved Memories 主开关 → Chat History</text></g><polygon fill="#34d399" fill-opacity="0.85" points="50,113 58,113 54,119"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:0.90s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="122"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="122"></rect><circle cx="54" cy="151.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="155.0">02</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="145">显式记事本 Hot Path</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="166">同步写入 · 按频次/时效自动置前沉降防满</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,187 58,187 54,193"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:1.80s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#2dd4bf" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="196"></rect><rect fill="#2dd4bf" height="58" rx="2" width="4" x="20" y="196"></rect><circle cx="54" cy="225.0" fill="var(--pdg-num-bg)" r="13" stroke="#2dd4bf" stroke-width="1.3"></circle><text fill="#2dd4bf" font-size="11" font-weight="800" text-anchor="middle" x="54" y="229.0">03</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="219">Dreaming V3 离线后台蒸馏</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="240">跨会话归纳 · 冲突覆写 · 时间衰减合成</text></g><polygon fill="#2dd4bf" fill-opacity="0.85" points="50,261 58,261 54,267"></polygon><g class="pdg-node pdg-pulse-gate" style="--d:2.70s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#a78bfa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="270"></rect><rect fill="#a78bfa" height="58" rx="2" width="4" x="20" y="270"></rect><circle cx="54" cy="299.0" fill="var(--pdg-num-bg)" r="13" stroke="#a78bfa" stroke-width="1.3"></circle><text fill="#a78bfa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="303.0">04</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="293">透明纠偏与边界护栏</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="314">Memory Summary 划线纠偏 · Project-only</text><rect fill="rgba(167,139,250,0.18)" height="19" rx="9.5" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1" width="66" x="412" y="280"></rect><text fill="var(--pdg-gate-txt)" font-size="10" font-weight="700" text-anchor="middle" x="445" y="293">关键门控</text></g></svg>
+<circle cx="26" cy="24" fill="#34d399" r="4"></circle><text fill="#34d399" font-size="12.5" font-weight="800" x="37" y="28">Hot Path 同步 + Dreaming V3 离线双轨</text><rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#34d399" stroke-opacity="0.40" stroke-width="1" width="114" x="466" y="13"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">OpenAI</text>
+<!-- Top Temporary Chat Bypass -->
+<path class="pdg-dash" d="M 92 126 C 145 50, 445 50, 502 126" fill="none" stroke="#a78bfa" stroke-dasharray="4 4" stroke-width="1.6"></path>
+<circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-feat-product)" r="3.2"><animatemotion dur="3.0s" path="M 92 126 C 145 50, 445 50, 502 126" repeatcount="indefinite"></animatemotion></circle>
+<rect fill="var(--pdg-node-bg)" height="22" rx="11" stroke="#a78bfa" stroke-opacity="0.6" width="176" x="210" y="54"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="10.5" font-weight="700" text-anchor="middle" x="298" y="69">Temporary Chat 零摩擦无痕旁路</text>
+<!-- Hot Path Rail -->
+<path class="pdg-dash" d="M 134 148 L 460 148" fill="none" stroke="#34d399" stroke-dasharray="5 4" stroke-width="2.1"></path>
+<circle class="pdg-dot" fill="#34d399" filter="url(#pdg-glow-feat-product)" r="4.0"><animatemotion dur="2.4s" path="M 134 148 L 460 148" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-seq" style="--d:0s">
+<rect fill="var(--pdg-node-bg)" height="68" rx="11" stroke="#38bdf8" stroke-width="1.4" width="118" x="24" y="122"></rect>
+<text fill="#38bdf8" font-size="12" font-weight="800" text-anchor="middle" x="83" y="148">实时对话</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="83" y="168">双层总开关级联</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:0.7s">
+<rect fill="var(--pdg-node-bg)" height="68" rx="11" stroke="#34d399" stroke-width="1.6" width="204" x="196" y="114"></rect>
+<rect fill="#34d399" height="68" rx="2" width="4" x="196" y="114"></rect>
+<text fill="#34d399" font-size="12.5" font-weight="800" x="212" y="139">Saved Memories (Hot)</text>
+<text fill="var(--pdg-sub)" font-size="10.5" x="212" y="160">同步写入 · 热度自动置前沉降</text>
+</g>
+<!-- Async Dreaming Rail -->
+<path class="pdg-dash" d="M 92 190 L 92 272 L 460 272 L 460 184" fill="none" stroke="#38bdf8" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-feat-product)" r="3.8"><animatemotion dur="4.2s" path="M 92 190 L 92 272 L 460 272 L 460 184" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-seq" style="--d:1.4s">
+<rect fill="var(--pdg-node-bg)" height="72" rx="12" stroke="#38bdf8" stroke-width="1.5" width="150" x="150" y="236"></rect>
+<text fill="#38bdf8" font-size="12.5" font-weight="800" text-anchor="middle" x="225" y="263">Dreaming V3</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="225" y="283">离线蒸馏 · 冲突覆写</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="225" y="298">时间衰减合成</text>
+</g>
+<g class="pdg-pulse-gate" style="--d:2.0s">
+<rect fill="var(--pdg-node-bg)" height="72" rx="12" stroke="#a78bfa" stroke-width="1.4" width="132" x="322" y="236"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="12" font-weight="800" text-anchor="middle" x="388" y="263">Memory Summary</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="388" y="283">透明划线纠偏</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="388" y="298">Sources 溯源胶囊</text>
+</g>
+<!-- Right Isolation Shield -->
+<g class="pdg-pulse-gate">
+<rect fill="var(--pdg-node-bg)" height="194" rx="13" stroke="#2dd4bf" stroke-width="1.6" width="114" x="466" y="114"></rect>
+<text fill="#2dd4bf" font-size="12.5" font-weight="800" text-anchor="middle" x="523" y="148">上下文装配</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="523" y="170">低首字延迟</text>
+<line stroke="rgba(148,163,184,0.22)" x1="480" x2="566" y1="194" y2="194"></line>
+<text fill="var(--pdg-ink)" font-size="11.5" font-weight="700" text-anchor="middle" x="523" y="220">三层隔离护栏</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="523" y="242">全局记忆</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="523" y="262">Project-only</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="523" y="282">Temporary Chat</text>
+</g>
+</svg>
 </a>
 <div class="pd-feat-body">
 <div class="pd-feat-kicker">
@@ -3775,21 +4133,65 @@ a.alab-src:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14
 <div class="pd-grid" data-pd-grid="product">
 <article class="pd-card" data-pd-search="chatgpt 记忆管理：从显式记事本到 dreaming v3 后台记忆合成 openai 解剖 openai chatgpt 从 2024 显式记事本演进至 2026.06 dreaming v3 离线后台合成的双轨记忆架构，拆解 memory summary 划线纠偏、sources 溯源、自动防满置前/沉降，以及 temporary chat 与 project-only 的三层隔离设计。 记忆管理 dreaming v3 隐私隔离 交互设计 同步显式 saved memories + 异步离线 dreaming v3 分层，兼顾首字延迟与跨会话新鲜度 把隐式向量画像投影为可划线纠偏的 memory summary 与回复底部 sources 胶囊，打破黑盒焦虑 提供零摩擦 temporary chat 无痕旁路与共享项目强制 project-only 隔离，防跨客户记忆串味" data-pd-tags="记忆管理|Dreaming V3|隐私隔离|交互设计" data-pd-track="product">
 <a class="pd-card-img" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-chatgpt-memory-management.html" rel="noopener" target="_blank" title="点击打开完整亮白动态洞察页">
-<svg aria-label="ChatGPT 双轨记忆与 Dreaming V3 架构" class="pdg-svg" role="img" viewbox="0 0 600 352"><defs>
+<svg aria-label="ChatGPT 双轨记忆与 Dreaming V3 架构" class="pdg-svg" role="img" viewbox="0 0 600 352">
+<defs>
 <pattern height="20" id="pdg-grid-card-product-0" patternunits="userSpaceOnUse" width="20">
 <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
 </pattern>
-<filter height="180%" id="pdg-glow-card-product-0" width="180%" x="-40%" y="-40%">
+<filter height="190%" id="pdg-glow-card-product-0" width="190%" x="-45%" y="-45%">
 <fegaussianblur result="b" stddeviation="2.6"></fegaussianblur>
 <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
 </filter>
 </defs>
 <rect fill="var(--pdg-bg)" height="352" width="600" x="0" y="0"></rect>
 <rect fill="url(#pdg-grid-card-product-0)" height="352" width="600" x="0" y="0"></rect>
-<circle cx="28" cy="24" fill="#34d399" r="4"></circle>
-<text fill="#34d399" font-size="12.5" font-weight="800" letter-spacing="0.02em" x="39" y="28">ChatGPT 双轨记忆与 Dreaming V3 架构</text>
-<rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#34d399" stroke-opacity="0.38" stroke-width="1" width="114" x="466" y="13"></rect>
-<text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">OpenAI</text><path class="pdg-dash" d="M 54 77.0 L 54 299.0" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.8"></path><circle class="pdg-dot" fill="#34d399" filter="url(#pdg-glow-card-product-0)" r="4.2"><animatemotion dur="4.4s" path="M 54 77.0 L 54 299.0" repeatcount="indefinite"></animatemotion></circle><path class="pdg-dash-rev" d="M 488 77.0 C 554 77.0, 554 299.0, 488 299.0" fill="none" stroke="#a78bfa" stroke-dasharray="3 4" stroke-opacity="0.72" stroke-width="1.7"></path><circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-card-product-0)" r="3.6"><animatemotion dur="3.1s" path="M 488 77.0 C 554 77.0, 554 299.0, 488 299.0" repeatcount="indefinite"></animatemotion></circle><text fill="#a78bfa" font-size="11" font-weight="700" text-anchor="middle" x="562" y="183.0">无痕旁路</text><text fill="#a78bfa" font-size="11" font-weight="700" text-anchor="middle" x="562" y="199.0">三层隔离</text><g class="pdg-node pdg-pulse-seq" style="--d:0.00s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#34d399" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="48"></rect><rect fill="#34d399" height="58" rx="2" width="4" x="20" y="48"></rect><circle cx="54" cy="77.0" fill="var(--pdg-num-bg)" r="13" stroke="#34d399" stroke-width="1.3"></circle><text fill="#34d399" font-size="11" font-weight="800" text-anchor="middle" x="54" y="81.0">01</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="71">双层总开关与级联入口</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="92">Saved Memories 主开关 → Chat History</text></g><polygon fill="#34d399" fill-opacity="0.85" points="50,113 58,113 54,119"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:0.90s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="122"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="122"></rect><circle cx="54" cy="151.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="155.0">02</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="145">显式记事本 Hot Path</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="166">同步写入 · 按频次/时效自动置前沉降防满</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,187 58,187 54,193"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:1.80s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#2dd4bf" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="196"></rect><rect fill="#2dd4bf" height="58" rx="2" width="4" x="20" y="196"></rect><circle cx="54" cy="225.0" fill="var(--pdg-num-bg)" r="13" stroke="#2dd4bf" stroke-width="1.3"></circle><text fill="#2dd4bf" font-size="11" font-weight="800" text-anchor="middle" x="54" y="229.0">03</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="219">Dreaming V3 离线后台蒸馏</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="240">跨会话归纳 · 冲突覆写 · 时间衰减合成</text></g><polygon fill="#2dd4bf" fill-opacity="0.85" points="50,261 58,261 54,267"></polygon><g class="pdg-node pdg-pulse-gate" style="--d:2.70s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#a78bfa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="270"></rect><rect fill="#a78bfa" height="58" rx="2" width="4" x="20" y="270"></rect><circle cx="54" cy="299.0" fill="var(--pdg-num-bg)" r="13" stroke="#a78bfa" stroke-width="1.3"></circle><text fill="#a78bfa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="303.0">04</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="293">透明纠偏与边界护栏</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="314">Memory Summary 划线纠偏 · Project-only</text><rect fill="rgba(167,139,250,0.18)" height="19" rx="9.5" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1" width="66" x="412" y="280"></rect><text fill="var(--pdg-gate-txt)" font-size="10" font-weight="700" text-anchor="middle" x="445" y="293">关键门控</text></g></svg>
+<circle cx="26" cy="24" fill="#34d399" r="4"></circle><text fill="#34d399" font-size="12.5" font-weight="800" x="37" y="28">Hot Path 同步 + Dreaming V3 离线双轨</text><rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#34d399" stroke-opacity="0.40" stroke-width="1" width="114" x="466" y="13"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">OpenAI</text>
+<!-- Top Temporary Chat Bypass -->
+<path class="pdg-dash" d="M 92 126 C 145 50, 445 50, 502 126" fill="none" stroke="#a78bfa" stroke-dasharray="4 4" stroke-width="1.6"></path>
+<circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-card-product-0)" r="3.2"><animatemotion dur="3.0s" path="M 92 126 C 145 50, 445 50, 502 126" repeatcount="indefinite"></animatemotion></circle>
+<rect fill="var(--pdg-node-bg)" height="22" rx="11" stroke="#a78bfa" stroke-opacity="0.6" width="176" x="210" y="54"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="10.5" font-weight="700" text-anchor="middle" x="298" y="69">Temporary Chat 零摩擦无痕旁路</text>
+<!-- Hot Path Rail -->
+<path class="pdg-dash" d="M 134 148 L 460 148" fill="none" stroke="#34d399" stroke-dasharray="5 4" stroke-width="2.1"></path>
+<circle class="pdg-dot" fill="#34d399" filter="url(#pdg-glow-card-product-0)" r="4.0"><animatemotion dur="2.4s" path="M 134 148 L 460 148" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-seq" style="--d:0s">
+<rect fill="var(--pdg-node-bg)" height="68" rx="11" stroke="#38bdf8" stroke-width="1.4" width="118" x="24" y="122"></rect>
+<text fill="#38bdf8" font-size="12" font-weight="800" text-anchor="middle" x="83" y="148">实时对话</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="83" y="168">双层总开关级联</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:0.7s">
+<rect fill="var(--pdg-node-bg)" height="68" rx="11" stroke="#34d399" stroke-width="1.6" width="204" x="196" y="114"></rect>
+<rect fill="#34d399" height="68" rx="2" width="4" x="196" y="114"></rect>
+<text fill="#34d399" font-size="12.5" font-weight="800" x="212" y="139">Saved Memories (Hot)</text>
+<text fill="var(--pdg-sub)" font-size="10.5" x="212" y="160">同步写入 · 热度自动置前沉降</text>
+</g>
+<!-- Async Dreaming Rail -->
+<path class="pdg-dash" d="M 92 190 L 92 272 L 460 272 L 460 184" fill="none" stroke="#38bdf8" stroke-dasharray="4 4" stroke-width="1.8"></path>
+<circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-product-0)" r="3.8"><animatemotion dur="4.2s" path="M 92 190 L 92 272 L 460 272 L 460 184" repeatcount="indefinite"></animatemotion></circle>
+<g class="pdg-pulse-seq" style="--d:1.4s">
+<rect fill="var(--pdg-node-bg)" height="72" rx="12" stroke="#38bdf8" stroke-width="1.5" width="150" x="150" y="236"></rect>
+<text fill="#38bdf8" font-size="12.5" font-weight="800" text-anchor="middle" x="225" y="263">Dreaming V3</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="225" y="283">离线蒸馏 · 冲突覆写</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="225" y="298">时间衰减合成</text>
+</g>
+<g class="pdg-pulse-gate" style="--d:2.0s">
+<rect fill="var(--pdg-node-bg)" height="72" rx="12" stroke="#a78bfa" stroke-width="1.4" width="132" x="322" y="236"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="12" font-weight="800" text-anchor="middle" x="388" y="263">Memory Summary</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="388" y="283">透明划线纠偏</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="388" y="298">Sources 溯源胶囊</text>
+</g>
+<!-- Right Isolation Shield -->
+<g class="pdg-pulse-gate">
+<rect fill="var(--pdg-node-bg)" height="194" rx="13" stroke="#2dd4bf" stroke-width="1.6" width="114" x="466" y="114"></rect>
+<text fill="#2dd4bf" font-size="12.5" font-weight="800" text-anchor="middle" x="523" y="148">上下文装配</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="523" y="170">低首字延迟</text>
+<line stroke="rgba(148,163,184,0.22)" x1="480" x2="566" y1="194" y2="194"></line>
+<text fill="var(--pdg-ink)" font-size="11.5" font-weight="700" text-anchor="middle" x="523" y="220">三层隔离护栏</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="523" y="242">全局记忆</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="523" y="262">Project-only</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="523" y="282">Temporary Chat</text>
+</g>
+</svg>
 </a>
 <div class="pd-card-body">
 <div class="pd-card-meta">
@@ -3807,21 +4209,58 @@ a.alab-src:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14
 </article>
 <article class="pd-card" data-pd-search="agent 如何自进化：从静态脚手架到实证评测门控的演进闭环 multi-vendor / research 结合 what/when/how/where 四维分类学与 darwin gödel machine（swe-bench 20.0%→50.0% 论文自报）、gepa、reflexion、voyager、claude code auto memory 与 cursor rules，拆解「外置资产变异 → 沙箱实证评测门控 → 多分支归档树 → 人类安全阀」的可落地工程闭环。 agent 自进化 eval gate dgm / gepa 安全护栏 2026 生产级自进化应冻结模型权重，聚焦 memory / rules / prompt / skill 外置资产演进 评测门控（eval-gated promotion）与多分支 archive 归档树是防止记忆污染与随机漂移的硬前置 严格区分软记忆上下文（memory.md）与硬拦截护栏（pretooluse hook），按爆炸半径分级人审" data-pd-tags="Agent 自进化|Eval Gate|DGM / GEPA|安全护栏" data-pd-track="product">
 <a class="pd-card-img" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-agent-self-evolution.html" rel="noopener" target="_blank" title="点击打开完整亮白动态洞察页">
-<svg aria-label="冻结权重 · 实证评测门控自进化闭环" class="pdg-svg" role="img" viewbox="0 0 600 352"><defs>
+<svg aria-label="Agent 实证评测门控环形决策电路" class="pdg-svg" role="img" viewbox="0 0 600 352">
+<defs>
 <pattern height="20" id="pdg-grid-card-product-1" patternunits="userSpaceOnUse" width="20">
 <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
 </pattern>
-<filter height="180%" id="pdg-glow-card-product-1" width="180%" x="-40%" y="-40%">
+<filter height="190%" id="pdg-glow-card-product-1" width="190%" x="-45%" y="-45%">
 <fegaussianblur result="b" stddeviation="2.6"></fegaussianblur>
 <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
 </filter>
 </defs>
 <rect fill="var(--pdg-bg)" height="352" width="600" x="0" y="0"></rect>
 <rect fill="url(#pdg-grid-card-product-1)" height="352" width="600" x="0" y="0"></rect>
-<circle cx="28" cy="24" fill="#34d399" r="4"></circle>
-<text fill="#34d399" font-size="12.5" font-weight="800" letter-spacing="0.02em" x="39" y="28">冻结权重 · 实证评测门控自进化闭环</text>
-<rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#34d399" stroke-opacity="0.38" stroke-width="1" width="114" x="466" y="13"></rect>
-<text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Multi-Vendor / Re…</text><path class="pdg-dash" d="M 54 77.0 L 54 299.0" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.8"></path><circle class="pdg-dot" fill="#34d399" filter="url(#pdg-glow-card-product-1)" r="4.2"><animatemotion dur="4.4s" path="M 54 77.0 L 54 299.0" repeatcount="indefinite"></animatemotion></circle><path class="pdg-dash-rev" d="M 488 225.0 C 554 225.0, 554 151.0, 488 151.0" fill="none" stroke="#a78bfa" stroke-dasharray="3 4" stroke-opacity="0.72" stroke-width="1.7"></path><circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-card-product-1)" r="3.6"><animatemotion dur="3.1s" path="M 488 225.0 C 554 225.0, 554 151.0, 488 151.0" repeatcount="indefinite"></animatemotion></circle><text fill="#a78bfa" font-size="11" font-weight="700" text-anchor="middle" x="562" y="183.0">FAIL 淘汰</text><text fill="#a78bfa" font-size="11" font-weight="700" text-anchor="middle" x="562" y="199.0">负样本回流</text><g class="pdg-node pdg-pulse-seq" style="--d:0.00s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#34d399" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="48"></rect><rect fill="#34d399" height="58" rx="2" width="4" x="20" y="48"></rect><circle cx="54" cy="77.0" fill="var(--pdg-num-bg)" r="13" stroke="#34d399" stroke-width="1.3"></circle><text fill="#34d399" font-size="11" font-weight="800" text-anchor="middle" x="54" y="81.0">01</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="71">真实执行与轨迹采集</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="92">捕获工具调用 Trace · 报错日志 · 用户纠偏</text></g><polygon fill="#34d399" fill-opacity="0.85" points="50,113 58,113 54,119"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:0.90s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="122"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="122"></rect><circle cx="54" cy="151.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="155.0">02</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="145">反思与变异器 Mutator</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="166">改写 Memory / Rules / Skill 生成候选补丁</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,187 58,187 54,193"></polygon><g class="pdg-node pdg-pulse-gate" style="--d:1.80s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#a78bfa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="196"></rect><rect fill="#a78bfa" height="58" rx="2" width="4" x="20" y="196"></rect><circle cx="54" cy="225.0" fill="var(--pdg-num-bg)" r="13" stroke="#a78bfa" stroke-width="1.3"></circle><text fill="#a78bfa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="229.0">03</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="219">沙箱实证评测门控 Eval Gate</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="240">离线基准 + 回归测试 · 绝不直改主干</text><rect fill="rgba(167,139,250,0.18)" height="19" rx="9.5" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1" width="66" x="412" y="206"></rect><text fill="var(--pdg-gate-txt)" font-size="10" font-weight="700" text-anchor="middle" x="445" y="219">关键门控</text></g><polygon fill="#a78bfa" fill-opacity="0.85" points="50,261 58,261 54,267"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:2.70s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#60a5fa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="270"></rect><rect fill="#60a5fa" height="58" rx="2" width="4" x="20" y="270"></rect><circle cx="54" cy="299.0" fill="var(--pdg-num-bg)" r="13" stroke="#60a5fa" stroke-width="1.3"></circle><text fill="#60a5fa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="303.0">04</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="293">PASS 晋升与四道安全护栏</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="314">版本化回滚 · 权限隔离 · 防止记忆污染</text></g></svg>
+<circle cx="26" cy="24" fill="#34d399" r="4"></circle><text fill="#34d399" font-size="12.5" font-weight="800" x="37" y="28">冻结权重 · 实证评测门控环形进化电路</text><rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#34d399" stroke-opacity="0.40" stroke-width="1" width="114" x="466" y="13"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Research</text>
+<!-- Outer dashed elliptical circuit -->
+<path class="pdg-dash" d="M 300 72 A 144 114 0 1 1 299.9 72 Z" fill="none" stroke="var(--pdg-line)" stroke-dasharray="5 5" stroke-width="2"></path>
+<circle class="pdg-dot" fill="#34d399" filter="url(#pdg-glow-card-product-1)" r="4.4"><animatemotion dur="6.0s" path="M 300 72 A 144 114 0 1 1 299.9 72 Z" repeatcount="indefinite"></animatemotion></circle>
+<circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-product-1)" r="3.4"><animatemotion dur="6.0s" path="M 300 72 A 144 114 0 1 1 299.9 72 Z" repeatcount="indefinite"></animatemotion></circle>
+<!-- Center Core Ring -->
+<circle class="pdg-pulse-seq" cx="300" cy="186" fill="var(--pdg-num-bg)" r="64" stroke="#34d399" stroke-width="2"></circle>
+<circle cx="300" cy="186" fill="none" r="54" stroke="#34d399" stroke-dasharray="3 3" stroke-opacity="0.35"></circle>
+<text fill="#34d399" font-size="12" font-weight="800" text-anchor="middle" x="300" y="175">EVAL-GATED</text>
+<text fill="var(--pdg-ink)" font-size="12" font-weight="800" text-anchor="middle" x="300" y="193">HARNESS</text>
+<text fill="var(--pdg-sub)" font-size="9.5" text-anchor="middle" x="300" y="211">冻结权重 · 外置进化</text>
+<!-- 4 Quadrant Nodes -->
+<g class="pdg-pulse-seq" style="--d:0s">
+<rect fill="var(--pdg-node-bg)" height="62" rx="11" stroke="#38bdf8" stroke-width="1.4" width="166" x="40" y="76"></rect>
+<text fill="#38bdf8" font-size="12" font-weight="800" x="54" y="100">01 真实执行与轨迹</text>
+<text fill="var(--pdg-sub)" font-size="10.2" x="54" y="121">工具 Trace · 报错 · 纠偏</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:1.2s">
+<rect fill="var(--pdg-node-bg)" height="62" rx="11" stroke="#2dd4bf" stroke-width="1.4" width="166" x="394" y="76"></rect>
+<text fill="#2dd4bf" font-size="12" font-weight="800" x="408" y="100">02 反思变异 Mutator</text>
+<text fill="var(--pdg-sub)" font-size="10.2" x="408" y="121">产候选补丁 · 不改主干</text>
+</g>
+<g class="pdg-pulse-gate" style="--d:2.4s">
+<rect fill="var(--pdg-node-bg)" height="68" rx="11" stroke="#a78bfa" stroke-width="1.6" width="166" x="394" y="238"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="12" font-weight="800" x="408" y="262">03 沙箱 Eval Gate</text>
+<text fill="var(--pdg-sub)" font-size="10.2" x="408" y="282">离线基准 + 回归测试</text>
+<text fill="#34d399" font-size="9.8" font-weight="700" x="408" y="297">PASS 晋升 ｜ FAIL 淘汰</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:3.6s">
+<rect fill="var(--pdg-node-bg)" height="68" rx="11" stroke="#34d399" stroke-width="1.4" width="166" x="40" y="238"></rect>
+<text fill="#34d399" font-size="12" font-weight="800" x="54" y="262">04 晋升与四道护栏</text>
+<text fill="var(--pdg-sub)" font-size="10.2" x="54" y="282">版本回滚 · 权限隔离</text>
+<text fill="var(--pdg-sub)" font-size="9.8" x="54" y="297">防记忆污染与越权</text>
+</g>
+<!-- FAIL Return Branch -->
+<path class="pdg-dash-rev" d="M 480 250 C 570 250, 570 118, 480 118" fill="none" stroke="#f472b6" stroke-dasharray="3 4" stroke-opacity="0.75" stroke-width="1.6"></path>
+<circle class="pdg-dot" fill="#f472b6" filter="url(#pdg-glow-card-product-1)" r="3.2"><animatemotion dur="2.8s" path="M 480 250 C 570 250, 570 118, 480 118" repeatcount="indefinite"></animatemotion></circle>
+<text fill="#f472b6" font-size="10" font-weight="800" text-anchor="middle" x="572" y="182">FAIL</text>
+<text fill="#f472b6" font-size="10" font-weight="700" text-anchor="middle" x="572" y="196">回流</text>
+</svg>
 </a>
 <div class="pd-card-body">
 <div class="pd-card-meta">
@@ -3839,21 +4278,54 @@ a.alab-src:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14
 </article>
 <article class="pd-card" data-pd-search="palantir 本体产品设计洞察：如何把「对象、关系与 action 动作」做成可交互操作层 palantir 剥离行业外壳，纯从产品与交互机制拆解 palantir 如何将 object/link/property 与受控写回 action type 一体封装，实现 workshop 三栏钻取、vertex 关系对象化与 aip proposal 人机审批闭环。 本体产品化 action写回 关系对象化 proposal审批 不把本体当静态数据字典，而是将业务写回抽象为带前置校验与权限的 action type，让人与 ai 共享同一套读写原语 在 vertex 画布中把带比例/生命周期的高价值关系提升为独立中间节点（关系对象化），解决复杂连线可读性难题 通过统一 proposals 提案队列承接规则修改与 ai 写回，把模型幻觉收敛在有限 action 参数空间内" data-pd-tags="本体产品化|Action写回|关系对象化|Proposal审批" data-pd-track="product">
 <a class="pd-card-img" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-palantir-ontology-product.html" rel="noopener" target="_blank" title="点击打开完整亮白动态洞察页">
-<svg aria-label="Palantir 本体四位一体产品交互闭环" class="pdg-svg" role="img" viewbox="0 0 600 352"><defs>
+<svg aria-label="Palantir 本体四象限产品矩阵与双向总线" class="pdg-svg" role="img" viewbox="0 0 600 352">
+<defs>
 <pattern height="20" id="pdg-grid-card-product-2" patternunits="userSpaceOnUse" width="20">
 <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
 </pattern>
-<filter height="180%" id="pdg-glow-card-product-2" width="180%" x="-40%" y="-40%">
+<filter height="190%" id="pdg-glow-card-product-2" width="190%" x="-45%" y="-45%">
 <fegaussianblur result="b" stddeviation="2.6"></fegaussianblur>
 <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
 </filter>
 </defs>
 <rect fill="var(--pdg-bg)" height="352" width="600" x="0" y="0"></rect>
 <rect fill="url(#pdg-grid-card-product-2)" height="352" width="600" x="0" y="0"></rect>
-<circle cx="28" cy="24" fill="#2dd4bf" r="4"></circle>
-<text fill="#2dd4bf" font-size="12.5" font-weight="800" letter-spacing="0.02em" x="39" y="28">Palantir 本体四位一体产品交互闭环</text>
-<rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#2dd4bf" stroke-opacity="0.38" stroke-width="1" width="114" x="466" y="13"></rect>
-<text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Palantir</text><path class="pdg-dash" d="M 54 77.0 L 54 299.0" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.8"></path><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-product-2)" r="4.2"><animatemotion dur="4.4s" path="M 54 77.0 L 54 299.0" repeatcount="indefinite"></animatemotion></circle><path class="pdg-dash-rev" d="M 488 225.0 C 554 225.0, 554 77.0, 488 77.0" fill="none" stroke="#38bdf8" stroke-dasharray="3 4" stroke-opacity="0.72" stroke-width="1.7"></path><circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-product-2)" r="3.6"><animatemotion dur="3.1s" path="M 488 225.0 C 554 225.0, 554 77.0, 488 77.0" repeatcount="indefinite"></animatemotion></circle><text fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle" x="562" y="146.0">写回触发</text><text fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle" x="562" y="162.0">实时订阅</text><g class="pdg-node pdg-pulse-seq" style="--d:0.00s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#2dd4bf" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="48"></rect><rect fill="#2dd4bf" height="58" rx="2" width="4" x="20" y="48"></rect><circle cx="54" cy="77.0" fill="var(--pdg-num-bg)" r="13" stroke="#2dd4bf" stroke-width="1.3"></circle><text fill="#2dd4bf" font-size="11" font-weight="800" text-anchor="middle" x="54" y="81.0">01</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="71">多源底座与并发物化</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="92">OSv2 + Object Data Funnel 主键合并</text></g><polygon fill="#2dd4bf" fill-opacity="0.85" points="50,113 58,113 54,119"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:0.90s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="122"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="122"></rect><circle cx="54" cy="151.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="155.0">02</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="145">OMS 语义层与十亿级检索</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="166">Object · Link · Property · OSS 聚合订阅</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,187 58,187 54,193"></polygon><g class="pdg-node pdg-pulse-gate" style="--d:1.80s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#a78bfa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="196"></rect><rect fill="#a78bfa" height="58" rx="2" width="4" x="20" y="196"></rect><circle cx="54" cy="225.0" fill="var(--pdg-num-bg)" r="13" stroke="#a78bfa" stroke-width="1.3"></circle><text fill="#a78bfa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="229.0">03</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="219">动力学层受控写回</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="240">Action Type 校验 · Proposal 原子事务</text><rect fill="rgba(167,139,250,0.18)" height="19" rx="9.5" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1" width="66" x="412" y="206"></rect><text fill="var(--pdg-gate-txt)" font-size="10" font-weight="700" text-anchor="middle" x="445" y="219">关键门控</text></g><polygon fill="#a78bfa" fill-opacity="0.85" points="50,261 58,261 54,267"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:2.70s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#60a5fa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="270"></rect><rect fill="#60a5fa" height="58" rx="2" width="4" x="20" y="270"></rect><circle cx="54" cy="299.0" fill="var(--pdg-num-bg)" r="13" stroke="#60a5fa" stroke-width="1.3"></circle><text fill="#60a5fa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="303.0">04</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="293">人与 AI 共享操作界面</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="314">Workshop · Vertex · AIP 统一调用动作</text></g></svg>
+<circle cx="26" cy="24" fill="#2dd4bf" r="4"></circle><text fill="#2dd4bf" font-size="12.5" font-weight="800" x="37" y="28">四象限产品矩阵 × 双向读写操作总线</text><rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#2dd4bf" stroke-opacity="0.40" stroke-width="1" width="114" x="466" y="13"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Palantir</text>
+<!-- Cross Bus -->
+<path class="pdg-dash" d="M 164 190 L 436 190" fill="none" stroke="#2dd4bf" stroke-dasharray="4 4" stroke-width="2"></path>
+<path class="pdg-dash" d="M 300 104 L 300 278" fill="none" stroke="#38bdf8" stroke-dasharray="4 4" stroke-width="2"></path>
+<circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-product-2)" r="3.8"><animatemotion dur="2.4s" path="M 164 190 L 436 190" repeatcount="indefinite"></animatemotion></circle>
+<circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-product-2)" r="3.8"><animatemotion dur="2.4s" path="M 300 104 L 300 278" repeatcount="indefinite"></animatemotion></circle>
+<!-- 2x2 Quadrants -->
+<g class="pdg-pulse-seq" style="--d:0s">
+<rect fill="var(--pdg-node-bg)" height="98" rx="13" stroke="#38bdf8" stroke-width="1.4" width="226" x="26" y="64"></rect>
+<text fill="#38bdf8" font-size="11.5" font-weight="800" x="42" y="90">01 / 多源底座与物化</text>
+<text fill="var(--pdg-ink)" font-size="13" font-weight="700" x="42" y="114">OSv2 + Object Funnel</text>
+<text fill="var(--pdg-sub)" font-size="10.5" x="42" y="138">主键合并并发编辑 · 偏移追踪</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:0.8s">
+<rect fill="var(--pdg-node-bg)" height="98" rx="13" stroke="#2dd4bf" stroke-width="1.4" width="226" x="348" y="64"></rect>
+<text fill="#2dd4bf" font-size="11.5" font-weight="800" x="364" y="90">02 / 语义层 (OMS)</text>
+<text fill="var(--pdg-ink)" font-size="13" font-weight="700" x="364" y="114">Object · Link · OSS</text>
+<text fill="var(--pdg-sub)" font-size="10.5" x="364" y="138">十亿级对象过滤聚合与实时订阅</text>
+</g>
+<g class="pdg-pulse-gate" style="--d:1.6s">
+<rect fill="var(--pdg-node-bg)" height="98" rx="13" stroke="#a78bfa" stroke-width="1.5" width="226" x="26" y="220"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="11.5" font-weight="800" x="42" y="246">03 / 动力学受控写回</text>
+<text fill="var(--pdg-ink)" font-size="13" font-weight="700" x="42" y="270">Action Type &amp; Proposal</text>
+<text fill="var(--pdg-sub)" font-size="10.5" x="42" y="294">前置校验规则 · 审批原子事务</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:2.4s">
+<rect fill="var(--pdg-node-bg)" height="98" rx="13" stroke="#34d399" stroke-width="1.4" width="226" x="348" y="220"></rect>
+<text fill="#34d399" font-size="11.5" font-weight="800" x="364" y="246">04 / 人机共享界面</text>
+<text fill="var(--pdg-ink)" font-size="13" font-weight="700" x="364" y="270">Workshop · Vertex · AIP</text>
+<text fill="var(--pdg-sub)" font-size="10.5" x="364" y="294">人与 AI 共享同一套读写原语</text>
+</g>
+<!-- Center Hub Diamond -->
+<polygon fill="var(--pdg-num-bg)" points="300,148 354,190 300,232 246,190" stroke="#2dd4bf" stroke-width="1.8"></polygon>
+<text fill="#2dd4bf" font-size="11.5" font-weight="800" text-anchor="middle" x="300" y="187">双向</text>
+<text fill="var(--pdg-ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="300" y="202">读写总线</text>
+</svg>
 </a>
 <div class="pd-card-body">
 <div class="pd-card-meta">
@@ -3871,21 +4343,48 @@ a.alab-src:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14
 </article>
 <article class="pd-card" data-pd-search="quantexa 本体式建模产品洞察：动态实体解析、上下文图谱与可解释评分卡交互 quantexa 对比传统单表孤立记录 ui 与动态上下文图谱工作台，拆解 quantexa 如何以 dynamic er 绕过静态主数据泥潭，通过 ego-graph、按关系分组的白盒评分卡与分类化 q assist 完成三区联动。 本体产品化 动态实体解析 上下文图谱 白盒评分卡 把实体对齐做成按场景可调阈值的动态中间层（resolver indexes），降低多源脏数据的本体冷启动门槛 图谱画布配套左侧「按关系分组的逐条语义评分卡」与底部原始明细抽屉，彻底消灭黑盒综合分 q assist 按工作流阶段预设分类 prompt 并直接绑定当前画布已解析网络，提升业务采纳率" data-pd-tags="本体产品化|动态实体解析|上下文图谱|白盒评分卡" data-pd-track="product">
 <a class="pd-card-img" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-quantexa-ontology-product.html" rel="noopener" target="_blank" title="点击打开完整亮白动态洞察页">
-<svg aria-label="Quantexa 三阶动态本体建模交互流" class="pdg-svg" role="img" viewbox="0 0 600 352"><defs>
+<svg aria-label="Quantexa 三阶动态本体建模爬坡图" class="pdg-svg" role="img" viewbox="0 0 600 352">
+<defs>
 <pattern height="20" id="pdg-grid-card-product-3" patternunits="userSpaceOnUse" width="20">
 <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
 </pattern>
-<filter height="180%" id="pdg-glow-card-product-3" width="180%" x="-40%" y="-40%">
+<filter height="190%" id="pdg-glow-card-product-3" width="190%" x="-45%" y="-45%">
 <fegaussianblur result="b" stddeviation="2.6"></fegaussianblur>
 <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
 </filter>
 </defs>
 <rect fill="var(--pdg-bg)" height="352" width="600" x="0" y="0"></rect>
 <rect fill="url(#pdg-grid-card-product-3)" height="352" width="600" x="0" y="0"></rect>
-<circle cx="28" cy="24" fill="#2dd4bf" r="4"></circle>
-<text fill="#2dd4bf" font-size="12.5" font-weight="800" letter-spacing="0.02em" x="39" y="28">Quantexa 三阶动态本体建模交互流</text>
-<rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#2dd4bf" stroke-opacity="0.38" stroke-width="1" width="114" x="466" y="13"></rect>
-<text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Quantexa</text><path class="pdg-dash" d="M 54 77.0 L 54 299.0" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.8"></path><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-product-3)" r="4.2"><animatemotion dur="4.4s" path="M 54 77.0 L 54 299.0" repeatcount="indefinite"></animatemotion></circle><path class="pdg-dash-rev" d="M 488 299.0 C 554 299.0, 554 77.0, 488 77.0" fill="none" stroke="#a78bfa" stroke-dasharray="3 4" stroke-opacity="0.72" stroke-width="1.7"></path><circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-card-product-3)" r="3.6"><animatemotion dur="3.1s" path="M 488 299.0 C 554 299.0, 554 77.0, 488 77.0" repeatcount="indefinite"></animatemotion></circle><text fill="#a78bfa" font-size="11" font-weight="700" text-anchor="middle" x="562" y="183.0">人工反馈</text><text fill="#a78bfa" font-size="11" font-weight="700" text-anchor="middle" x="562" y="199.0">调优阈值</text><g class="pdg-node pdg-pulse-seq" style="--d:0.00s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#2dd4bf" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="48"></rect><rect fill="#2dd4bf" height="58" rx="2" width="4" x="20" y="48"></rect><circle cx="54" cy="77.0" fill="var(--pdg-num-bg)" r="13" stroke="#2dd4bf" stroke-width="1.3"></circle><text fill="#2dd4bf" font-size="11" font-weight="800" text-anchor="middle" x="54" y="81.0">01</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="71">无模式接入与弹性索引</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="92">Dynamic ER &amp; Resolver Indexes 特征标准化</text></g><polygon fill="#2dd4bf" fill-opacity="0.85" points="50,113 58,113 54,119"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:0.90s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="122"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="122"></rect><circle cx="54" cy="151.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="155.0">02</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="145">按需上下文构图</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="166">On-Demand Ego-Graph 毫秒级单点展开</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,187 58,187 54,193"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:1.80s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#2dd4bf" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="196"></rect><rect fill="#2dd4bf" height="58" rx="2" width="4" x="20" y="196"></rect><circle cx="54" cy="225.0" fill="var(--pdg-num-bg)" r="13" stroke="#2dd4bf" stroke-width="1.3"></circle><text fill="#2dd4bf" font-size="11" font-weight="800" text-anchor="middle" x="54" y="229.0">03</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="219">可拆解评分卡交互</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="240">拓扑特征 + 业务规则合成透明风险因子</text></g><polygon fill="#2dd4bf" fill-opacity="0.85" points="50,261 58,261 54,267"></polygon><g class="pdg-node pdg-pulse-gate" style="--d:2.70s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#a78bfa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="270"></rect><rect fill="#a78bfa" height="58" rx="2" width="4" x="20" y="270"></rect><circle cx="54" cy="299.0" fill="var(--pdg-num-bg)" r="13" stroke="#a78bfa" stroke-width="1.3"></circle><text fill="#a78bfa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="303.0">04</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="293">Q Assist 与受控数据产品</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="314">Agent Gateway 绑定画布 · 沉淀下游复用</text><rect fill="rgba(167,139,250,0.18)" height="19" rx="9.5" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1" width="66" x="412" y="280"></rect><text fill="var(--pdg-gate-txt)" font-size="10" font-weight="700" text-anchor="middle" x="445" y="293">关键门控</text></g></svg>
+<circle cx="26" cy="24" fill="#2dd4bf" r="4"></circle><text fill="#2dd4bf" font-size="12.5" font-weight="800" x="37" y="28">三阶动态本体建模阶梯 · 阈值闭环</text><rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#2dd4bf" stroke-opacity="0.40" stroke-width="1" width="114" x="466" y="13"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Quantexa</text>
+<!-- Climbing signal path -->
+<path class="pdg-dash" d="M 110 248 L 200 248 L 200 184 L 380 184 L 380 116 L 470 116" fill="none" stroke="#2dd4bf" stroke-dasharray="5 4" stroke-width="2"></path>
+<circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-product-3)" r="4.2"><animatemotion dur="3.8s" path="M 110 248 L 200 248 L 200 184 L 380 184 L 380 116 L 470 116" repeatcount="indefinite"></animatemotion></circle>
+<!-- Stage 01 (Bottom-left) -->
+<g class="pdg-pulse-seq" style="--d:0s">
+<rect fill="var(--pdg-node-bg)" height="72" rx="12" stroke="#38bdf8" stroke-width="1.5" width="186" x="24" y="218"></rect>
+<text fill="#38bdf8" font-size="11" font-weight="800" x="38" y="240">STAGE 01</text>
+<text fill="var(--pdg-ink)" font-size="12.5" font-weight="700" x="38" y="260">无模式接入与弹性索引</text>
+<text fill="var(--pdg-sub)" font-size="10" x="38" y="278">Resolver Indexes · 按场景调阈值</text>
+</g>
+<!-- Stage 02 (Middle) -->
+<g class="pdg-pulse-seq" style="--d:1.1s">
+<rect fill="var(--pdg-node-bg)" height="72" rx="12" stroke="#2dd4bf" stroke-width="1.5" width="188" x="206" y="146"></rect>
+<text fill="#2dd4bf" font-size="11" font-weight="800" x="220" y="168">STAGE 02</text>
+<text fill="var(--pdg-ink)" font-size="12.5" font-weight="700" x="220" y="188">按需上下文构图</text>
+<text fill="var(--pdg-sub)" font-size="10" x="220" y="206">On-Demand Ego-Graph 毫秒展开</text>
+</g>
+<!-- Stage 03 (Top-right) -->
+<g class="pdg-pulse-gate" style="--d:2.2s">
+<rect fill="var(--pdg-node-bg)" height="78" rx="12" stroke="#a78bfa" stroke-width="1.6" width="188" x="388" y="74"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="11" font-weight="800" x="402" y="96">STAGE 03 · 交互编排</text>
+<text fill="var(--pdg-ink)" font-size="12.5" font-weight="700" x="402" y="116">白盒评分卡 + Q Assist</text>
+<text fill="var(--pdg-sub)" font-size="10" x="402" y="136">因子逐条可拆 · 沉淀 Data Products</text>
+</g>
+<!-- Long feedback arc -->
+<path class="pdg-dash-rev" d="M 490 154 C 520 318, 120 332, 108 292" fill="none" stroke="#a78bfa" stroke-dasharray="4 4" stroke-opacity="0.72" stroke-width="1.7"></path>
+<circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-card-product-3)" r="3.4"><animatemotion dur="4.0s" path="M 490 154 C 520 318, 120 332, 108 292" repeatcount="indefinite"></animatemotion></circle>
+<text fill="#a78bfa" font-size="11" font-weight="700" text-anchor="middle" x="342" y="316">人工复核反馈 → 反向调优解析阈值与评分权重</text>
+</svg>
 </a>
 <div class="pd-card-body">
 <div class="pd-card-meta">
@@ -3903,21 +4402,61 @@ a.alab-src:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14
 </article>
 <article class="pd-card" data-pd-search="sap 业务本体产品洞察：三层语义建模、领域视图裁剪与来源可溯问答交互 sap 拆解 sap 如何依托存量 erp 业务对象构建三层语义本体与 hana cloud kge 原生多租户/联邦 sparql 能力，通过 ontology manager 裁剪最小够用领域视图，并在 joule 问答中强制回链 source 数据产品。 本体产品化 三层语义本体 领域视图裁剪 来源可溯问答 用「参考图谱 → 客户数据产品图谱 → 领域裁剪视图」三层架构实现存量 erp 语义升维，避免从零建库 面向特定 agent 裁剪最小够用领域子视图并下沉原生租户权限隔离，兼顾上下文信噪比与安全合规 joule 问答将 source 数据产品出处做成必填结构化槽位，保证 bi 看板与 ai 对话口径一致" data-pd-tags="本体产品化|三层语义本体|领域视图裁剪|来源可溯问答" data-pd-track="product">
 <a class="pd-card-img" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-sap-ontology-product.html" rel="noopener" target="_blank" title="点击打开完整亮白动态洞察页">
-<svg aria-label="SAP 三层本体 + SPARQL/SQL 混合路由" class="pdg-svg" role="img" viewbox="0 0 600 352"><defs>
+<svg aria-label="SAP SPARQL 与 SQL 三路混合查询路由图" class="pdg-svg" role="img" viewbox="0 0 600 352">
+<defs>
 <pattern height="20" id="pdg-grid-card-product-4" patternunits="userSpaceOnUse" width="20">
 <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
 </pattern>
-<filter height="180%" id="pdg-glow-card-product-4" width="180%" x="-40%" y="-40%">
+<filter height="190%" id="pdg-glow-card-product-4" width="190%" x="-45%" y="-45%">
 <fegaussianblur result="b" stddeviation="2.6"></fegaussianblur>
 <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
 </filter>
 </defs>
 <rect fill="var(--pdg-bg)" height="352" width="600" x="0" y="0"></rect>
 <rect fill="url(#pdg-grid-card-product-4)" height="352" width="600" x="0" y="0"></rect>
-<circle cx="28" cy="24" fill="#2dd4bf" r="4"></circle>
-<text fill="#2dd4bf" font-size="12.5" font-weight="800" letter-spacing="0.02em" x="39" y="28">SAP 三层本体 + SPARQL/SQL 混合路由</text>
-<rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#2dd4bf" stroke-opacity="0.38" stroke-width="1" width="114" x="466" y="13"></rect>
-<text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">SAP</text><path class="pdg-dash" d="M 54 77.0 L 54 299.0" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.8"></path><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-product-4)" r="4.2"><animatemotion dur="4.4s" path="M 54 77.0 L 54 299.0" repeatcount="indefinite"></animatemotion></circle><path class="pdg-dash-rev" d="M 488 299.0 C 554 299.0, 554 151.0, 488 151.0" fill="none" stroke="#38bdf8" stroke-dasharray="3 4" stroke-opacity="0.72" stroke-width="1.7"></path><circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-product-4)" r="3.6"><animatemotion dur="3.1s" path="M 488 299.0 C 554 299.0, 554 151.0, 488 151.0" repeatcount="indefinite"></animatemotion></circle><text fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle" x="562" y="220.0">确定性事务</text><text fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle" x="562" y="236.0">回源修正</text><g class="pdg-node pdg-pulse-seq" style="--d:0.00s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#2dd4bf" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="48"></rect><rect fill="#2dd4bf" height="58" rx="2" width="4" x="20" y="48"></rect><circle cx="54" cy="77.0" fill="var(--pdg-num-bg)" r="13" stroke="#2dd4bf" stroke-width="1.3"></circle><text fill="#2dd4bf" font-size="11" font-weight="800" text-anchor="middle" x="54" y="81.0">01</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="71">L1/L2 语义图谱底座</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="92">Reference KG + HANA Tenant 多租户隔离</text></g><polygon fill="#2dd4bf" fill-opacity="0.85" points="50,113 58,113 54,119"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:0.90s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="122"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="122"></rect><circle cx="54" cy="151.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="155.0">02</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="145">L3 领域视图最小裁剪</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="166">BDC Ontology Manager 收敛上下文幻觉面</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,187 58,187 54,193"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:1.80s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#2dd4bf" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="196"></rect><rect fill="#2dd4bf" height="58" rx="2" width="4" x="20" y="196"></rect><circle cx="54" cy="225.0" fill="var(--pdg-num-bg)" r="13" stroke="#2dd4bf" stroke-width="1.3"></circle><text fill="#2dd4bf" font-size="11" font-weight="800" text-anchor="middle" x="54" y="229.0">03</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="219">SPARQL + SQL 混合查询</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="240">W3C 语义锚定 + 联邦外部图库 SERVICE</text></g><polygon fill="#2dd4bf" fill-opacity="0.85" points="50,261 58,261 54,267"></polygon><g class="pdg-node pdg-pulse-gate" style="--d:2.70s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#a78bfa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="270"></rect><rect fill="#a78bfa" height="58" rx="2" width="4" x="20" y="270"></rect><circle cx="54" cy="299.0" fill="var(--pdg-num-bg)" r="13" stroke="#a78bfa" stroke-width="1.3"></circle><text fill="#a78bfa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="303.0">04</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="293">Joule 可溯问答交互</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="314">强制标注 Source 来源 · 点击跳回源应用</text><rect fill="rgba(167,139,250,0.18)" height="19" rx="9.5" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1" width="66" x="412" y="280"></rect><text fill="var(--pdg-gate-txt)" font-size="10" font-weight="700" text-anchor="middle" x="445" y="293">关键门控</text></g></svg>
+<circle cx="26" cy="24" fill="#2dd4bf" r="4"></circle><text fill="#2dd4bf" font-size="12.5" font-weight="800" x="37" y="28">SPARQL + SQL 三路混合查询路由</text><rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#2dd4bf" stroke-opacity="0.40" stroke-width="1" width="114" x="466" y="13"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">SAP</text>
+<!-- 3 parallel rails -->
+<path class="pdg-dash" d="M 140 190 L 218 190 L 266 106 L 444 106 L 486 190" fill="none" stroke="#38bdf8" stroke-dasharray="4 4" stroke-width="1.7"></path>
+<path class="pdg-dash" d="M 140 190 L 218 190 L 266 190 L 444 190 L 486 190" fill="none" stroke="#2dd4bf" stroke-dasharray="4 4" stroke-width="1.7"></path>
+<path class="pdg-dash" d="M 140 190 L 218 190 L 266 274 L 444 274 L 486 190" fill="none" stroke="#a78bfa" stroke-dasharray="4 4" stroke-width="1.7"></path>
+<circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-product-4)" r="3.4"><animatemotion dur="3.2s" path="M 140 190 L 218 190 L 266 106 L 444 106 L 486 190" repeatcount="indefinite"></animatemotion></circle>
+<circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-product-4)" r="3.4"><animatemotion dur="2.8s" path="M 140 190 L 218 190 L 266 190 L 444 190 L 486 190" repeatcount="indefinite"></animatemotion></circle>
+<circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-card-product-4)" r="3.4"><animatemotion dur="3.5s" path="M 140 190 L 218 190 L 266 274 L 444 274 L 486 190" repeatcount="indefinite"></animatemotion></circle>
+<!-- Left Joule input -->
+<g class="pdg-pulse-seq" style="--d:0s">
+<rect fill="var(--pdg-node-bg)" height="84" rx="12" stroke="#38bdf8" stroke-width="1.5" width="122" x="20" y="148"></rect>
+<text fill="#38bdf8" font-size="12.5" font-weight="800" text-anchor="middle" x="81" y="178">Joule 副驾驶</text>
+<text fill="var(--pdg-ink)" font-size="11" text-anchor="middle" x="81" y="198">自然语言提问</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="81" y="216">按角色鉴权</text>
+</g>
+<!-- Center Router Hexagon/Diamond -->
+<polygon fill="var(--pdg-num-bg)" points="218,154 252,190 218,226 184,190" stroke="#2dd4bf" stroke-width="1.8"></polygon>
+<text fill="#2dd4bf" font-size="10.5" font-weight="800" text-anchor="middle" x="218" y="187">混合</text>
+<text fill="var(--pdg-ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="218" y="201">路由</text>
+<!-- 3 Rails -->
+<g class="pdg-pulse-seq" style="--d:0.7s">
+<rect fill="var(--pdg-node-bg)" height="62" rx="10" stroke="#38bdf8" stroke-width="1.4" width="166" x="278" y="74"></rect>
+<text fill="#38bdf8" font-size="12" font-weight="800" text-anchor="middle" x="361" y="99">L3 领域视图语义锚定</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="361" y="119">SPARQL 1.1 · 收敛幻觉面</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:1.3s">
+<rect fill="var(--pdg-node-bg)" height="62" rx="10" stroke="#2dd4bf" stroke-width="1.4" width="166" x="278" y="158"></rect>
+<text fill="#2dd4bf" font-size="12" font-weight="800" text-anchor="middle" x="361" y="183">联邦外部图库通道</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="361" y="203">Neptune / Stardog SERVICE</text>
+</g>
+<g class="pdg-pulse-seq" style="--d:1.9s">
+<rect fill="var(--pdg-node-bg)" height="62" rx="10" stroke="#a78bfa" stroke-width="1.4" width="166" x="278" y="242"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="12" font-weight="800" text-anchor="middle" x="361" y="267">确定性 ERP 事务通道</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="361" y="287">HANA 多租户 SQL 执行</text>
+</g>
+<!-- Right Sourced Output -->
+<g class="pdg-pulse-gate">
+<rect fill="var(--pdg-node-bg)" height="96" rx="12" stroke="#2dd4bf" stroke-width="1.5" width="104" x="478" y="142"></rect>
+<text fill="#2dd4bf" font-size="12" font-weight="800" text-anchor="middle" x="530" y="172">可溯源表格</text>
+<text fill="var(--pdg-ink)" font-size="10.5" text-anchor="middle" x="530" y="194">强制 Source</text>
+<text fill="var(--pdg-sub)" font-size="10" text-anchor="middle" x="530" y="214">点对象回源</text>
+</g>
+</svg>
 </a>
 <div class="pd-card-body">
 <div class="pd-card-meta">
@@ -3935,21 +4474,42 @@ a.alab-src:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.14
 </article>
 <article class="pd-card" data-pd-search="sayari 图谱本体产品洞察：置信度分层标签、实体/记录双页签与并列裁定控件 sayari 拆解 sayari「本体即数据产品」范式如何在界面中诚实表达不确定性：以 identity 与 psa 两级解析隔离疑似实体、entities/records 双页签保留原始证据，并用 4 字段左右对照控件高效消歧。 本体产品化 置信度分层 双页签溯源 并列裁定控件 实体解析严禁非黑即白强行合并：将高置信 identity 与疑似 psa 显式分签隔离，守住证据链纯度 搜索结果常驻 entities 与 records 双页签，每条关系强制附带官方来源与首次观测日期 针对同名/相似冲突设计固定 4 字段左右并列裁定卡，配合绿/红双态收口显著降低人工消歧负荷" data-pd-tags="本体产品化|置信度分层|双页签溯源|并列裁定控件" data-pd-track="product">
 <a class="pd-card-img" href="https://xiaoyi9896.github.io/AI-Daily-Brief/products/2026-12-26-sayari-ontology-product.html" rel="noopener" target="_blank" title="点击打开完整亮白动态洞察页">
-<svg aria-label="Sayari 星型本体与不确定性隔离机制" class="pdg-svg" role="img" viewbox="0 0 600 352"><defs>
+<svg aria-label="Sayari 星型本体与实体记录双页签裁定控件" class="pdg-svg" role="img" viewbox="0 0 600 352">
+<defs>
 <pattern height="20" id="pdg-grid-card-product-5" patternunits="userSpaceOnUse" width="20">
 <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--pdg-grid)" stroke-width="0.7"></path>
 </pattern>
-<filter height="180%" id="pdg-glow-card-product-5" width="180%" x="-40%" y="-40%">
+<filter height="190%" id="pdg-glow-card-product-5" width="190%" x="-45%" y="-45%">
 <fegaussianblur result="b" stddeviation="2.6"></fegaussianblur>
 <femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
 </filter>
 </defs>
 <rect fill="var(--pdg-bg)" height="352" width="600" x="0" y="0"></rect>
 <rect fill="url(#pdg-grid-card-product-5)" height="352" width="600" x="0" y="0"></rect>
-<circle cx="28" cy="24" fill="#2dd4bf" r="4"></circle>
-<text fill="#2dd4bf" font-size="12.5" font-weight="800" letter-spacing="0.02em" x="39" y="28">Sayari 星型本体与不确定性隔离机制</text>
-<rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#2dd4bf" stroke-opacity="0.38" stroke-width="1" width="114" x="466" y="13"></rect>
-<text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Sayari</text><path class="pdg-dash" d="M 54 77.0 L 54 299.0" fill="none" stroke="var(--pdg-line)" stroke-dasharray="4 4" stroke-width="1.8"></path><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-product-5)" r="4.2"><animatemotion dur="4.4s" path="M 54 77.0 L 54 299.0" repeatcount="indefinite"></animatemotion></circle><path class="pdg-dash-rev" d="M 488 225.0 C 554 225.0, 554 299.0, 488 299.0" fill="none" stroke="#a78bfa" stroke-dasharray="3 4" stroke-opacity="0.72" stroke-width="1.7"></path><circle class="pdg-dot" fill="#a78bfa" filter="url(#pdg-glow-card-product-5)" r="3.6"><animatemotion dur="3.1s" path="M 488 225.0 C 554 225.0, 554 299.0, 488 299.0" repeatcount="indefinite"></animatemotion></circle><text fill="#a78bfa" font-size="11" font-weight="700" text-anchor="middle" x="562" y="257.0">隔离疑似</text><text fill="#a78bfa" font-size="11" font-weight="700" text-anchor="middle" x="562" y="273.0">不污染主链</text><g class="pdg-node pdg-pulse-seq" style="--d:0.00s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#2dd4bf" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="48"></rect><rect fill="#2dd4bf" height="58" rx="2" width="4" x="20" y="48"></rect><circle cx="54" cy="77.0" fill="var(--pdg-num-bg)" r="13" stroke="#2dd4bf" stroke-width="1.3"></circle><text fill="#2dd4bf" font-size="11" font-weight="800" text-anchor="middle" x="54" y="81.0">01</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="71">一手公开登记源留存</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="92">RECORDS 保留原件出处 · Blocking Keys 分桶</text></g><polygon fill="#2dd4bf" fill-opacity="0.85" points="50,113 58,113 54,119"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:0.90s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#38bdf8" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="122"></rect><rect fill="#38bdf8" height="58" rx="2" width="4" x="20" y="122"></rect><circle cx="54" cy="151.0" fill="var(--pdg-num-bg)" r="13" stroke="#38bdf8" stroke-width="1.3"></circle><text fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" x="54" y="155.0">02</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="145">Stage A 高置信合并</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="166">Identity Resolution → 统一 entity_id 主档</text></g><polygon fill="#38bdf8" fill-opacity="0.85" points="50,187 58,187 54,193"></polygon><g class="pdg-node pdg-pulse-gate" style="--d:1.80s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#a78bfa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="196"></rect><rect fill="#a78bfa" height="58" rx="2" width="4" x="20" y="196"></rect><circle cx="54" cy="225.0" fill="var(--pdg-num-bg)" r="13" stroke="#a78bfa" stroke-width="1.3"></circle><text fill="#a78bfa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="229.0">03</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="219">Stage B 不确定性隔离</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="240">PSA 疑似重叠不强合并 · 独立传播因子</text><rect fill="rgba(167,139,250,0.18)" height="19" rx="9.5" stroke="#a78bfa" stroke-opacity="0.65" stroke-width="1" width="66" x="412" y="206"></rect><text fill="var(--pdg-gate-txt)" font-size="10" font-weight="700" text-anchor="middle" x="445" y="219">关键门控</text></g><polygon fill="#a78bfa" fill-opacity="0.85" points="50,261 58,261 54,267"></polygon><g class="pdg-node pdg-pulse-seq" style="--d:2.70s"><rect fill="var(--pdg-node-bg)" height="58" rx="11" stroke="#60a5fa" stroke-opacity="0.50" stroke-width="1.2" width="468" x="20" y="270"></rect><rect fill="#60a5fa" height="58" rx="2" width="4" x="20" y="270"></rect><circle cx="54" cy="299.0" fill="var(--pdg-num-bg)" r="13" stroke="#60a5fa" stroke-width="1.3"></circle><text fill="#60a5fa" font-size="11" font-weight="800" text-anchor="middle" x="54" y="303.0">04</text><text fill="var(--pdg-ink)" font-size="13.5" font-weight="700" x="78" y="293">双页签与并列裁定控件</text><text fill="var(--pdg-sub)" font-size="11.2" x="78" y="314">Entities / Records 切换 · 并列比对凭证</text></g></svg>
+<circle cx="26" cy="24" fill="#2dd4bf" r="4"></circle><text fill="#2dd4bf" font-size="12.5" font-weight="800" x="37" y="28">One World 星型本体 × 双页签并列裁定</text><rect fill="var(--pdg-chip-bg)" height="22" rx="11" stroke="#2dd4bf" stroke-opacity="0.40" stroke-width="1" width="114" x="466" y="13"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="523" y="28">Sayari</text>
+<!-- Star Satellites -->
+<line class="pdg-dash" stroke="#38bdf8" stroke-dasharray="4 4" stroke-opacity="0.48" stroke-width="1.5" x1="114" x2="300" y1="102" y2="168"></line><circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-product-5)" r="3.0"><animatemotion dur="2.8s" path="M 114 102 L 300 168" repeatcount="indefinite"></animatemotion></circle><rect fill="var(--pdg-node-bg)" height="34" rx="17" stroke="#38bdf8" stroke-width="1.3" width="92" x="68.0" y="85"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="114" y="106">Company</text><line class="pdg-dash" stroke="#38bdf8" stroke-dasharray="4 4" stroke-opacity="0.48" stroke-width="1.5" x1="486" x2="300" y1="102" y2="168"></line><circle class="pdg-dot" fill="#38bdf8" filter="url(#pdg-glow-card-product-5)" r="3.0"><animatemotion dur="2.8s" path="M 486 102 L 300 168" repeatcount="indefinite"></animatemotion></circle><rect fill="var(--pdg-node-bg)" height="34" rx="17" stroke="#38bdf8" stroke-width="1.3" width="92" x="440.0" y="85"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="486" y="106">Person</text><line class="pdg-dash" stroke="#2dd4bf" stroke-dasharray="4 4" stroke-opacity="0.48" stroke-width="1.5" x1="96" x2="300" y1="198" y2="168"></line><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-product-5)" r="3.0"><animatemotion dur="2.8s" path="M 96 198 L 300 168" repeatcount="indefinite"></animatemotion></circle><rect fill="var(--pdg-node-bg)" height="34" rx="17" stroke="#2dd4bf" stroke-width="1.3" width="92" x="50.0" y="181"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="96" y="202">Vessel</text><line class="pdg-dash" stroke="#2dd4bf" stroke-dasharray="4 4" stroke-opacity="0.48" stroke-width="1.5" x1="504" x2="300" y1="198" y2="168"></line><circle class="pdg-dot" fill="#2dd4bf" filter="url(#pdg-glow-card-product-5)" r="3.0"><animatemotion dur="2.8s" path="M 504 198 L 300 168" repeatcount="indefinite"></animatemotion></circle><rect fill="var(--pdg-node-bg)" height="34" rx="17" stroke="#2dd4bf" stroke-width="1.3" width="92" x="458.0" y="181"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="504" y="202">Address</text><line class="pdg-dash" stroke="#34d399" stroke-dasharray="4 4" stroke-opacity="0.48" stroke-width="1.5" x1="300" x2="300" y1="74" y2="168"></line><circle class="pdg-dot" fill="#34d399" filter="url(#pdg-glow-card-product-5)" r="3.0"><animatemotion dur="2.8s" path="M 300 74 L 300 168" repeatcount="indefinite"></animatemotion></circle><rect fill="var(--pdg-node-bg)" height="34" rx="17" stroke="#34d399" stroke-width="1.3" width="136" x="232.0" y="57"></rect><text fill="var(--pdg-ink)" font-size="11" font-weight="700" text-anchor="middle" x="300" y="78">RECORDS 原始凭证</text>
+<!-- Center Star Hub -->
+<circle class="pdg-pulse-seq" cx="300" cy="168" fill="var(--pdg-num-bg)" r="46" stroke="#2dd4bf" stroke-width="2"></circle>
+<text fill="#2dd4bf" font-size="12" font-weight="800" text-anchor="middle" x="300" y="164">entity_id</text>
+<text fill="var(--pdg-sub)" font-size="9.8" text-anchor="middle" x="300" y="182">One World Model</text>
+<!-- Bottom Dual-Tab Adjudication Dock -->
+<g>
+<rect fill="var(--pdg-node-bg)" height="70" rx="11" stroke="#34d399" stroke-width="1.4" width="168" x="28" y="256"></rect>
+<text fill="#34d399" font-size="12" font-weight="800" text-anchor="middle" x="112" y="282">ENTITIES 主档案</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="112" y="303">Identity 高置信归并</text>
+</g>
+<g>
+<rect fill="var(--pdg-node-bg)" height="70" rx="11" stroke="#38bdf8" stroke-width="1.4" width="168" x="216" y="256"></rect>
+<text fill="#38bdf8" font-size="12" font-weight="800" text-anchor="middle" x="300" y="282">RECORDS 原件页签</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="300" y="303">并列比对 · 首次观测日</text>
+</g>
+<g class="pdg-pulse-gate">
+<rect fill="var(--pdg-node-bg)" height="70" rx="11" stroke="#a78bfa" stroke-dasharray="4 3" stroke-width="1.5" width="168" x="404" y="256"></rect>
+<text fill="var(--pdg-gate-txt)" font-size="12" font-weight="800" text-anchor="middle" x="488" y="282">PSA 疑似隔离页签</text>
+<text fill="var(--pdg-sub)" font-size="10.2" text-anchor="middle" x="488" y="303">独立传播因子 · 零污染</text>
+</g>
+</svg>
 </a>
 <div class="pd-card-body">
 <div class="pd-card-meta">
