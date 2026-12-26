@@ -3389,22 +3389,45 @@ html[data-theme=dark]{background:#06110b!important}
         <stop offset="100%" stop-color="#05110b" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <!-- Drifting upper morning sun glow -->
     <rect class="yl-sun-glow-rect" width="1440" height="900" fill="url(#ylSunBurst)" stroke="none"/>
-    <!-- Ground morning mist -->
     <rect y="560" width="1440" height="340" fill="url(#ylMistBottom)" stroke="none"/>
   </svg>
 
-  <!-- Drifting Sun Core (顶部流动光源，随光束同步推移) -->
-  <div class="yl-sun-orb"></div>
+  <!-- Scroll-linked Parallax Stage (轻度滚动光影视差层) -->
+  <div class="yl-beam-stage">
+    <!-- Drifting Sun Core -->
+    <div class="yl-sun-orb"></div>
 
-  <!-- 6 Volumetric Tyndall God-Rays (大跨度时光流动斜射阳光光束) -->
-  <div class="yl-beam yl-beam-1"></div>
-  <div class="yl-beam yl-beam-2"></div>
-  <div class="yl-beam yl-beam-3"></div>
-  <div class="yl-beam yl-beam-4"></div>
-  <div class="yl-beam yl-beam-5"></div>
-  <div class="yl-beam yl-beam-6"></div>
+    <!-- 6 Volumetric Tyndall God-Rays (大跨度时光流动斜射阳光光束) -->
+    <div class="yl-beam yl-beam-1"></div>
+    <div class="yl-beam yl-beam-2"></div>
+    <div class="yl-beam yl-beam-3"></div>
+    <div class="yl-beam yl-beam-4"></div>
+    <div class="yl-beam yl-beam-5"></div>
+    <div class="yl-beam yl-beam-6"></div>
+  </div>
+
+  <!-- Sunbeam Dust Motes (光柱微光浮尘粒子) -->
+  <div class="yl-motes">
+    <span class="yl-mote" style="left:68%;top:12%;width:3.0px;height:3.0px;--d:14s;--dl:-2s;--op:0.45;"></span>
+    <span class="yl-mote" style="left:74%;top:24%;width:2.5px;height:2.5px;--d:17s;--dl:-6s;--op:0.38;"></span>
+    <span class="yl-mote" style="left:62%;top:18%;width:3.5px;height:3.5px;--d:19s;--dl:-9s;--op:0.5;"></span>
+    <span class="yl-mote" style="left:55%;top:30%;width:2.2px;height:2.2px;--d:15s;--dl:-4s;--op:0.34;"></span>
+    <span class="yl-mote" style="left:80%;top:16%;width:2.8px;height:2.8px;--d:16s;--dl:-11s;--op:0.42;"></span>
+    <span class="yl-mote" style="left:48%;top:22%;width:3.2px;height:3.2px;--d:21s;--dl:-7s;--op:0.36;"></span>
+    <span class="yl-mote" style="left:65%;top:42%;width:2.6px;height:2.6px;--d:18s;--dl:-13s;--op:0.44;"></span>
+    <span class="yl-mote" style="left:72%;top:54%;width:3.4px;height:3.4px;--d:22s;--dl:-5s;--op:0.4;"></span>
+    <span class="yl-mote" style="left:58%;top:48%;width:2.0px;height:2.0px;--d:14s;--dl:-8s;--op:0.32;"></span>
+    <span class="yl-mote" style="left:42%;top:36%;width:2.8px;height:2.8px;--d:20s;--dl:-15s;--op:0.35;"></span>
+    <span class="yl-mote" style="left:77%;top:38%;width:2.4px;height:2.4px;--d:16s;--dl:-3s;--op:0.46;"></span>
+    <span class="yl-mote" style="left:51%;top:60%;width:3.0px;height:3.0px;--d:23s;--dl:-10s;--op:0.34;"></span>
+    <span class="yl-mote" style="left:64%;top:68%;width:2.2px;height:2.2px;--d:19s;--dl:-12s;--op:0.3;"></span>
+    <span class="yl-mote" style="left:36%;top:28%;width:2.6px;height:2.6px;--d:21s;--dl:-6s;--op:0.28;"></span>
+    <span class="yl-mote" style="left:84%;top:30%;width:2.2px;height:2.2px;--d:17s;--dl:-14s;--op:0.36;"></span>
+    <span class="yl-mote" style="left:46%;top:52%;width:3.2px;height:3.2px;--d:24s;--dl:-9s;--op:0.32;"></span>
+    <span class="yl-mote" style="left:60%;top:28%;width:2.6px;height:2.6px;--d:15s;--dl:-1s;--op:0.48;"></span>
+    <span class="yl-mote" style="left:70%;top:46%;width:2.8px;height:2.8px;--d:20s;--dl:-16s;--op:0.4;"></span>
+  </div>
 
   <!-- Komorebi Dappled Sun Bokeh (缓慢游走的暖阳浮光) -->
   <div class="yl-bokeh yl-bk-1"></div>
@@ -6051,4 +6074,212 @@ html[data-theme=dark] #tab-hot h3 a{
   -webkit-text-fill-color:#f4faf4!important;
 }
 </style>
+
+<style id="yl-forest-enhancements">
+/* === 1. 卡片「受光面」暖金玻璃高光边 & 悬停追光 === */
+.card, .hero, .lead, .co, .pd-card, .lab-card, .hcard, .tp-card, .chartcard {
+  position: relative;
+  --mx: 50%;
+  --my: 0%;
+}
+[data-theme=dark] .card,
+[data-theme=dark] .hero,
+[data-theme=dark] .lead,
+[data-theme=dark] .co,
+[data-theme=dark] .pd-card,
+[data-theme=dark] .lab-card,
+[data-theme=dark] .hcard,
+[data-theme=dark] .chartcard {
+  border-top-color: rgba(253, 224, 138, 0.24) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(254, 240, 188, 0.26),
+    inset 0 0 0 1px rgba(110, 231, 183, 0.05),
+    0 10px 32px rgba(2, 10, 6, 0.42);
+}
+[data-theme=light] .card,
+[data-theme=light] .hero,
+[data-theme=light] .lead,
+[data-theme=light] .co,
+[data-theme=light] .pd-card,
+[data-theme=light] .lab-card,
+[data-theme=light] .hcard,
+[data-theme=light] .chartcard {
+  border-top-color: rgba(217, 119, 6, 0.26) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 251, 235, 0.90),
+    0 6px 24px rgba(18, 48, 30, 0.06);
+}
+.card::after, .hero::after, .lead::after, .co::after, .pd-card::after, .lab-card::after, .hcard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(360px circle at var(--mx) var(--my), rgba(253, 224, 138, 0.13), rgba(52, 211, 153, 0.04) 42%, transparent 72%);
+  z-index: 1;
+}
+[data-theme=light] .card::after,
+[data-theme=light] .hero::after,
+[data-theme=light] .lead::after,
+[data-theme=light] .co::after,
+[data-theme=light] .pd-card::after,
+[data-theme=light] .lab-card::after,
+[data-theme=light] .hcard::after {
+  background: radial-gradient(340px circle at var(--mx) var(--my), rgba(251, 191, 36, 0.14), rgba(52, 211, 153, 0.05) 44%, transparent 72%);
+}
+.card:hover::after, .hero:hover::after, .lead:hover::after, .co:hover::after, .pd-card:hover::after, .lab-card:hover::after, .hcard:hover::after {
+  opacity: 1;
+}
+
+/* === 2. 光柱微光浮尘（Sunbeam Motes） === */
+.yl-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.yl-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 220, 0.95) 0%, rgba(251, 191, 36, 0.55) 55%, transparent 100%);
+  box-shadow: 0 0 8px rgba(253, 224, 138, 0.45);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ylMoteFloat var(--d, 18s) ease-in-out var(--dl, 0s) infinite;
+}
+[data-theme=light] .yl-mote {
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.72) 0%, rgba(253, 224, 104, 0.36) 60%, transparent 100%);
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.28);
+}
+@keyframes ylMoteFloat {
+  0%   { opacity: 0; transform: translate3d(26px, -24px, 0) scale(0.75); }
+  20%  { opacity: var(--op, 0.42); }
+  55%  { opacity: calc(var(--op, 0.42) * 1.15); transform: translate3d(-18px, 28px, 0) scale(1.12); }
+  82%  { opacity: calc(var(--op, 0.42) * 0.65); }
+  100% { opacity: 0; transform: translate3d(-52px, 68px, 0) scale(0.7); }
+}
+
+/* === 3. 轻度滚动光影视差 === */
+.yl-beam-stage {
+  position: absolute;
+  inset: -6vh -6vw;
+  pointer-events: none;
+  transform-origin: 72% 0%;
+  will-change: transform;
+  transform: rotate(calc(var(--yl-sp, 0) * -4.5deg)) translate3d(calc(var(--yl-sp, 0) * -3.2vw), calc(var(--yl-sp, 0) * -2vh), 0);
+  transition: transform 0.14s linear;
+}
+
+/* === 4. 顶栏极细晨曦暖金阅读进度线 === */
+.yl-read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 9999;
+  pointer-events: none;
+  background: transparent;
+}
+.yl-read-progress-bar {
+  display: block;
+  height: 100%;
+  width: calc(var(--yl-sp, 0) * 100%);
+  background: linear-gradient(90deg, #10b981 0%, #34d399 42%, #fbbf24 85%, #fef08a 100%);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.65), 0 0 4px rgba(52, 211, 153, 0.45);
+  border-radius: 0 2px 2px 0;
+  transition: width 0.08s linear;
+}
+[data-theme=light] .yl-read-progress-bar {
+  background: linear-gradient(90deg, #059669 0%, #10b981 48%, #d97706 90%, #f59e0b 100%);
+  box-shadow: 0 0 6px rgba(217, 119, 6, 0.35);
+}
+
+/* === 5. 「晨 / 昼 / 暮」真实时段光温微调 === */
+html[data-sun-phase="morning"] .yl-forest-canopy {
+  filter: saturate(1.06) hue-rotate(-3deg);
+}
+html[data-sun-phase="noon"] .yl-forest-canopy {
+  filter: brightness(1.05) saturate(0.96);
+}
+html[data-sun-phase="dusk"] .yl-forest-canopy {
+  filter: sepia(0.10) saturate(1.14) hue-rotate(-6deg);
+}
+
+/* === 6. 热点榜图表与词云光感同频（翡翠绿 → 琥珀暖金） === */
+.hc-unified .bx, .hc-bar .bx, .hbar .bx {
+  background: linear-gradient(90deg, #10b981, #34d399) !important;
+}
+.hc-unified .bnw, .hc-bar .bnw, .hbar .bnw {
+  background: linear-gradient(90deg, #d97706, #fbbf24) !important;
+}
+svg.trend circle {
+  filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.55));
+  animation: ylPeakGlow 3.6s ease-in-out infinite;
+}
+@keyframes ylPeakGlow {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(251, 191, 36, 0.42)); }
+  50% { filter: drop-shadow(0 0 7px rgba(253, 224, 138, 0.85)); }
+}
+.cloud-in {
+  background: radial-gradient(64% 84% at 50% 45%, rgba(52, 211, 153, 0.08), rgba(251, 191, 36, 0.04) 55%, transparent 100%) !important;
+}
+.xkw:hover {
+  text-shadow: 0 0 12px rgba(253, 224, 138, 0.45);
+}
+
+/* === 7. 杂志级数字等宽对齐（tabular-nums） + 护眼降级 === */
+.kpi, .kpi *, .num, .rank, .score, .hc-val, .hc-r, .badge, .ph-sub, .meta, td, th, svg.trend text, .xkw sup {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .yl-beam, .yl-sun-orb, .yl-bokeh, .yl-mote, svg.trend circle {
+    animation: none !important;
+  }
+  .yl-beam-stage {
+    transform: none !important;
+    transition: none !important;
+  }
+  .yl-motes {
+    opacity: 0.35;
+  }
+}
+</style>
+<div class="yl-read-progress" aria-hidden="true"><i class="yl-read-progress-bar"></i></div>
+<script id="yl-forest-motion-js">
+(function(){
+  try {
+    var h = new Date().getHours();
+    var phase = (h >= 5 && h < 11) ? "morning" : (h >= 11 && h < 17) ? "noon" : "dusk";
+    document.documentElement.setAttribute("data-sun-phase", phase);
+  } catch (e) {}
+
+  var root = document.documentElement;
+  var rafId = 0;
+  function updateScroll() {
+    rafId = 0;
+    var max = Math.max(1, root.scrollHeight - window.innerHeight);
+    var p = Math.min(1, Math.max(0, window.scrollY / max));
+    root.style.setProperty("--yl-sp", p.toFixed(4));
+  }
+  function onScroll() {
+    if (!rafId) rafId = requestAnimationFrame(updateScroll);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  updateScroll();
+
+  var cardSel = ".card, .hero, .lead, .co, .pd-card, .lab-card, .hcard";
+  document.addEventListener("pointermove", function(e) {
+    var el = e.target && e.target.closest ? e.target.closest(cardSel) : null;
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
+    el.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+  }, { passive: true });
+})();
+</script>
+
 </body></html>
