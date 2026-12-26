@@ -6198,24 +6198,47 @@ html[data-theme=dark] #tab-hot h3 a{
   box-shadow: 0 0 6px rgba(217, 119, 6, 0.35);
 }
 
-/* === 5. 「晨 / 昼 / 暮」真实时段光温微调（清透晨露 / 明澈晴昼 / 琥珀暮光） === */
+/* === 5. 「晨 / 昼 / 暮」真实时段光温微调（清露翠晨 / 晴空明金 / 琥珀晚照） === */
 html[data-sun-phase="morning"] .yl-forest-canopy {
-  filter: saturate(1.12) hue-rotate(10deg) brightness(1.04);
+  filter: saturate(1.16) hue-rotate(18deg) brightness(1.04);
 }
 html[data-sun-phase="morning"] .yl-sun-orb {
-  background: radial-gradient(ellipse at center, rgba(236, 253, 245, 0.44) 0%, rgba(167, 243, 208, 0.26) 36%, rgba(254, 240, 138, 0.14) 64%, transparent 100%);
+  background: radial-gradient(ellipse at center, rgba(209, 250, 229, 0.50) 0%, rgba(110, 231, 183, 0.30) 36%, rgba(254, 240, 138, 0.16) 66%, transparent 100%) !important;
 }
+html[data-theme=dark][data-sun-phase="morning"] .yl-world-eclipse {
+  background:
+    radial-gradient(58vmax 42vmax at 76% 8%, rgba(167, 243, 208, 0.24) 0%, rgba(52, 211, 153, 0.12) 36%, transparent 68%),
+    radial-gradient(50vmax 36vmax at 48% 20%, rgba(254, 240, 138, 0.15) 0%, rgba(16, 185, 129, 0.08) 46%, transparent 72%),
+    radial-gradient(52vmax 38vmax at 12% 28%, rgba(6, 95, 70, 0.38) 0%, transparent 66%),
+    linear-gradient(180deg, #04120c 0%, #072017 48%, #04100b 100%) !important;
+}
+
 html[data-sun-phase="noon"] .yl-forest-canopy {
-  filter: brightness(1.12) saturate(0.92) contrast(1.03);
+  filter: brightness(1.16) saturate(0.96) contrast(1.04);
 }
 html[data-sun-phase="noon"] .yl-sun-orb {
-  background: radial-gradient(ellipse at center, rgba(255, 253, 240, 0.52) 0%, rgba(254, 249, 195, 0.26) 40%, rgba(110, 231, 183, 0.08) 70%, transparent 100%);
+  background: radial-gradient(ellipse at center, rgba(255, 253, 242, 0.58) 0%, rgba(254, 240, 138, 0.30) 40%, rgba(74, 222, 128, 0.09) 70%, transparent 100%) !important;
 }
+html[data-theme=dark][data-sun-phase="noon"] .yl-world-eclipse {
+  background:
+    radial-gradient(58vmax 42vmax at 78% 8%, rgba(254, 249, 195, 0.30) 0%, rgba(250, 204, 21, 0.14) 36%, transparent 68%),
+    radial-gradient(48vmax 34vmax at 46% 22%, rgba(74, 222, 128, 0.18) 0%, rgba(16, 185, 129, 0.08) 44%, transparent 72%),
+    radial-gradient(52vmax 38vmax at 12% 28%, rgba(20, 83, 45, 0.36) 0%, transparent 66%),
+    linear-gradient(180deg, #06140c 0%, #0a2215 48%, #05110a 100%) !important;
+}
+
 html[data-sun-phase="dusk"] .yl-forest-canopy {
-  filter: sepia(0.24) saturate(1.42) hue-rotate(-14deg) brightness(0.98);
+  filter: sepia(0.32) saturate(1.55) hue-rotate(-22deg) brightness(0.98);
 }
 html[data-sun-phase="dusk"] .yl-sun-orb {
-  background: radial-gradient(ellipse at center, rgba(254, 215, 170, 0.48) 0%, rgba(245, 158, 11, 0.28) 38%, rgba(217, 119, 6, 0.10) 68%, transparent 100%);
+  background: radial-gradient(ellipse at center, rgba(254, 215, 170, 0.54) 0%, rgba(249, 115, 22, 0.30) 38%, rgba(217, 119, 6, 0.12) 68%, transparent 100%) !important;
+}
+html[data-theme=dark][data-sun-phase="dusk"] .yl-world-eclipse {
+  background:
+    radial-gradient(60vmax 42vmax at 78% 10%, rgba(251, 146, 60, 0.30) 0%, rgba(217, 119, 6, 0.16) 36%, transparent 68%),
+    radial-gradient(48vmax 36vmax at 48% 24%, rgba(245, 158, 11, 0.14) 0%, rgba(20, 83, 45, 0.10) 46%, transparent 74%),
+    radial-gradient(54vmax 40vmax at 14% 32%, rgba(16, 68, 42, 0.34) 0%, transparent 66%),
+    linear-gradient(180deg, #0a1009 0%, #111b11 48%, #060e08 100%) !important;
 }
 
 /* === 6. 热点榜图表与词云光感同频（翡翠绿 → 琥珀暖金） === */
