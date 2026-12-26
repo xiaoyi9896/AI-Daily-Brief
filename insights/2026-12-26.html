@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="color-scheme" content="light only"/>
+<title>长程 Agent 的记忆与权限边界：程序记忆、授权控制面与生产沙箱 · 译霖深度洞察</title>
+<style>
+  :root {
+    color-scheme: light only;
+    --bg: #FAF9F5;
+    --paper: #FFFFFF;
+    --ink: #16261E;
+    --sub: #475B51;
+    --muted: #6C7D74;
+    --line: #E3E7E2;
+    --pine: #166534;
+    --pine-soft: #ECFDF5;
+    --gold: #B45309;
+    --gold-soft: #FFFBEB;
+    --teal: #0F766E;
+    --teal-soft: #F0FDFA;
+    --red: #DC2626;
+    --red-soft: #FEF2F2;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; line-height: 1.65; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 24px 72px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 28px; flex-wrap: wrap; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--pine); background: var(--pine-soft); border: 1px solid #BBF7D0; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.03em; }
+  .back { font-size: 13px; color: var(--sub); text-decoration: none; border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; background: var(--paper); }
+  .back:hover { border-color: var(--pine); color: var(--pine); }
+  h1 { font-size: 32px; line-height: 1.28; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .lead { font-size: 15.5px; color: var(--sub); max-width: 860px; margin: 0 0 24px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+  .kpi { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; position: relative; overflow: hidden; }
+  .kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--pine); }
+  .kpi.gold::before { background: var(--gold); }
+  .kpi.teal::before { background: var(--teal); }
+  .kpi.red::before { background: var(--red); }
+  .kpi-v { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; margin-bottom: 4px; }
+  .kpi-l { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .kpi-s { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; margin-bottom: 22px; box-shadow: 0 2px 10px rgba(22,38,30,0.03); }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .sec-num { font-size: 12px; font-weight: 800; color: var(--pine); letter-spacing: 0.08em; text-transform: uppercase; }
+  h2 { font-size: 20px; margin: 4px 0 0; }
+  .two-col { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 22px; align-items: start; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .mini-card { background: #FCFDFB; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .mini-card h3 { font-size: 15px; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+  .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .pill.pine { background: var(--pine-soft); color: var(--pine); }
+  .pill.gold { background: var(--gold-soft); color: var(--gold); }
+  .pill.teal { background: var(--teal-soft); color: var(--teal); }
+  .pill.red { background: var(--red-soft); color: var(--red); }
+  p { margin: 0 0 10px; font-size: 14px; color: var(--sub); }
+  ul { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--sub); }
+  li { margin-bottom: 6px; }
+  .svg-frame { background: #F7FAF8; border: 1px solid #DCE7DF; border-radius: 14px; padding: 14px; overflow: hidden; }
+  .svg-frame svg text { stroke: none !important; stroke-width: 0 !important; }
+  .takeaway-banner { background: #142B20; color: #F0FDF4; border-radius: 18px; padding: 24px 28px; margin-top: 26px; }
+  .takeaway-banner h2 { color: #FFFFFF; margin: 0 0 10px; font-size: 19px; }
+  .takeaway-banner p { color: #D1FAE5; font-size: 14px; }
+  .tb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+  .tb-item { background: rgba(255,255,255,0.07); border: 1px solid rgba(167,243,208,0.2); border-radius: 12px; padding: 14px; }
+  .tb-item b { color: #FDE68A; font-size: 13.5px; display: block; margin-bottom: 4px; }
+  .tb-item span { font-size: 12.5px; color: #ECFDF5; }
+  .refs { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; margin-top: 28px; }
+  .refs a { color: var(--pine); text-decoration: none; }
+  .refs a:hover { text-decoration: underline; }
+  @keyframes pulseRing { 0%,100%{stroke-opacity:.3} 50%{stroke-opacity:1} }
+  @keyframes dashRun { to { stroke-dashoffset: -24; } }
+  @keyframes barGrow { from { transform: scaleX(0.15); } to { transform: scaleX(1); } }
+  .anim-dash { stroke-dasharray: 6 6; animation: dashRun 2.4s linear infinite; }
+  .anim-pulse { animation: pulseRing 3s ease-in-out infinite; }
+  @media (max-width: 860px) { .kpi-row, .two-col, .three-col, .tb-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="badge">深度洞察 · 第 02 期 · 2026-12-26 · 凌霜</span>
+    <a class="back" href="https://xiaoyi9896.github.io/AI-Daily-Brief/">← 返回译霖 AI 日报</a>
+  </div>
+
+  <h1>记忆不是权限：长程 Agent 从「能记住」到「敢放权」的三道工程防线</h1>
+  <p class="lead">当 Agent 跨会话复用历史经验并直接调用外部工具时，行业正集中撞上一道隐蔽的工程断层：<strong>记忆系统只管「存什么、召什么」，却默认把召回的文本当成了可执行授权</strong>。结合 2026 年 12 月下旬密集公开的三项一线研究（Lambda Meta Genesis、ATLAS-Scope、阿里 ROCK 百万级沙箱实证），本期拆解长程 Agent 生产落地的三层防线：分层程序记忆、参数级授权控制面、与状态解耦的隔离沙箱。</p>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-v">91.2%</div>
+      <div class="kpi-l">LongMemEval-S 准确率</div>
+      <div class="kpi-s">Lambda Meta Genesis 分层程序记忆（论文自报）</div>
+    </div>
+    <div class="kpi red">
+      <div class="kpi-v">0.84%</div>
+      <div class="kpi-l">平均未授权工具调用率</div>
+      <div class="kpi-s">ATLAS-Scope 10 面板均值，8 面板为 0%（论文自报）</div>
+    </div>
+    <div class="kpi gold">
+      <div class="kpi-v">95.56%</div>
+      <div class="kpi-l">拦截后正常任务成功率</div>
+      <div class="kpi-s">安全门控几乎不伤可用性（论文自报）</div>
+    </div>
+    <div class="kpi teal">
+      <div class="kpi-v">百万级</div>
+      <div class="kpi-l">生产沙箱真实追踪规模</div>
+      <div class="kpi-s">阿里 ROCK 3 集群 / 3 个月 / 十亿级请求（论文自报）</div>
+    </div>
+  </div>
+
+  <!-- Section 1: Anatomy Diagram -->
+  <div class="card">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">SECTION 01 · SYSTEM ANATOMY</div>
+        <h2>长程 Agent 三道防线全景：把「经验复用」「工具授权」「环境隔离」彻底拆层</h2>
+      </div>
+      <span class="pill pine">图讲机制 · 动效示意</span>
+    </div>
+    <div class="svg-frame">
+      <svg viewBox="0 0 1020 310" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="16" width="308" height="278" rx="14" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="1.5"/>
+        <rect x="32" y="30" width="104" height="22" rx="11" fill="#166534"/>
+        <text x="84" y="45" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">防线 1 · 程序记忆</text>
+        <text x="32" y="76" fill="#16261E" font-size="15" font-weight="800">Lambda Meta Genesis (MC)</text>
+        <text x="32" y="98" fill="#475B51" font-size="12">不再只存静态文本日志，沉淀可执行技能</text>
+        <rect x="32" y="114" width="276" height="44" rx="9" fill="#ECFDF5" stroke="#86EFAC"/>
+        <text x="46" y="133" fill="#166534" font-size="12" font-weight="700">分层作用域（Session → Project → Global）</text>
+        <text x="46" y="149" fill="#475B51" font-size="11">单次成功不自动晋升，跨会话需独立准入</text>
+        <rect x="32" y="170" width="276" height="44" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="46" y="189" fill="#16261E" font-size="12" font-weight="700">适用性评估 ≠ 长期留存决策</text>
+        <text x="46" y="205" fill="#475B51" font-size="11">免改模型权重实现跨会话技能复用</text>
+        <text x="32" y="242" fill="#166534" font-size="12" font-weight="700">实测：LoCoMo 88.5% · LongMemEval-S 91.2%</text>
+        <text x="32" y="264" fill="#6C7D74" font-size="11">来源：arXiv:2612.40671（2026-12-24，论文自报）</text>
+
+        <path id="f12" class="anim-dash" d="M 324 155 L 356 155" fill="none" stroke="#B45309" stroke-width="2"/>
+        <circle r="4" fill="#B45309"><animateMotion dur="1.4s" repeatCount="indefinite" begin="0s"><mpath href="#f12"/></animateMotion></circle>
+
+        <rect x="356" y="16" width="308" height="278" rx="14" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.8"/>
+        <rect x="372" y="30" width="118" height="22" rx="11" fill="#B45309"/>
+        <text x="431" y="45" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">防线 2 · 授权控制面</text>
+        <text x="372" y="76" fill="#16261E" font-size="15" font-weight="800">ATLAS-Scope</text>
+        <text x="372" y="98" fill="#475B51" font-size="12">彻底切断「记忆内容 → 工具参数权限」</text>
+        <rect x="372" y="114" width="276" height="44" rx="9" fill="#FFFBEB" stroke="#FCD34D"/>
+        <text x="386" y="133" fill="#B45309" font-size="12" font-weight="700">参数级授权凭据（Auth Receipts）</text>
+        <text x="386" y="149" fill="#475B51" font-size="11">已认证委派编译成带范围/有效期的凭据</text>
+        <rect x="372" y="170" width="276" height="44" rx="9" fill="#FEF2F2" stroke="#FCA5A5"/>
+        <text x="386" y="189" fill="#DC2626" font-size="12" font-weight="700">禁止摘要/合并/重放时「授权放大」</text>
+        <text x="386" y="205" fill="#475B51" font-size="11">执行前逐参数核验，拦住投毒与过期记忆</text>
+        <text x="372" y="242" fill="#B45309" font-size="12" font-weight="700">实测：UTCS 0.84%（8/10 为 0%）· BTS 95.56%</text>
+        <text x="372" y="264" fill="#6C7D74" font-size="11">来源：arXiv:2612.40629（2026-12-24，论文自报）</text>
+
+        <path id="f23" class="anim-dash" d="M 664 155 L 696 155" fill="none" stroke="#0F766E" stroke-width="2"/>
+        <circle r="4" fill="#0F766E"><animateMotion dur="1.4s" repeatCount="indefinite" begin="0s"><mpath href="#f23"/></animateMotion></circle>
+
+        <rect x="696" y="16" width="308" height="278" rx="14" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+        <rect x="712" y="30" width="104" height="22" rx="11" fill="#0F766E"/>
+        <text x="764" y="45" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">防线 3 · 生产沙箱</text>
+        <text x="712" y="76" fill="#16261E" font-size="15" font-weight="800">阿里 ROCK 集群沙箱</text>
+        <text x="712" y="98" fill="#475B51" font-size="12">把有状态执行环境做成弹性集群基础设施</text>
+        <rect x="712" y="114" width="276" height="44" rx="9" fill="#F0FDFA" stroke="#5EEAD4"/>
+        <text x="726" y="133" fill="#0F766E" font-size="12" font-weight="700">状态与算力解耦（OCI 镜像无关配置）</text>
+        <text x="726" y="149" fill="#475B51" font-size="11">解决多轮等待期 CPU/内存稀疏闲置</text>
+        <rect x="712" y="170" width="276" height="44" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="726" y="189" fill="#16261E" font-size="12" font-weight="700">同步大扇出限流 + 选择性预热 + 分层兜底</text>
+        <text x="726" y="205" fill="#475B51" font-size="11">动作约束 + 资源限额 + 健康巡检自动恢复</text>
+        <text x="712" y="242" fill="#0F766E" font-size="12" font-weight="700">实测：1.5× CPU / 1.3× 内存动态弹性余量</text>
+        <text x="712" y="264" fill="#6C7D74" font-size="11">来源：arXiv:2612.38219（2026-12-23，论文自报）</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Section 2: ATLAS-Scope Deep Dive -->
+  <div class="card">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">SECTION 02 · AUTHORIZATION AMPLIFICATION</div>
+        <h2>为什么「纯内容过滤」拦不住记忆投毒？ATLAS-Scope 的关键一刀</h2>
+      </div>
+      <span class="pill red">安全边界</span>
+    </div>
+    <div class="two-col">
+      <div>
+        <p>在真实企业工作流里，Agent 往往跨周帮用户发邮件、改代码库、调内部 API。问题出在<strong>记忆派生链条</strong>：哪怕原始记录只是「某外部邮件里提到的临时联系人」，经过系统的自动摘要（Summarization）、记忆合并（Merging）或跨会话重放后，它原本的来源标签、用途边界和有效期会被悄悄洗掉，摇身一变成了一条看似可信的「用户常用收件人」。</p>
+        <p>ATLAS-Scope 将这种现象命名为<strong>授权放大（Authorization Amplification）</strong>。它的核心解法不是再去训一个更强的文本安全分类器，而是引入<strong>权限与信息分离的控制面</strong>：</p>
+        <ul>
+          <li><strong>编译凭据</strong>：只有经过身份确认的委派才会被编译成参数级授权凭据（限定哪个工具、哪个参数槽、允许什么值域、何时过期）；</li>
+          <li><strong>派生不扩权</strong>：无论记忆如何摘要或合并，新记忆携带的权限绝不能超过源头交集；</li>
+          <li><strong>执行前拦截</strong>：工具真正触发前，由控制面校验敏感参数是否持有有效凭据，无凭据直接阻断。</li>
+        </ul>
+      </div>
+      <div class="svg-frame">
+        <svg viewBox="0 0 430 250" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <text x="14" y="22" fill="#16261E" font-size="12.5" font-weight="800">未授权工具调用次数对比（M2W-Auth · 每组 333 攻击样本）</text>
+          <text x="14" y="40" fill="#6C7D74" font-size="10.5">越低越好 · 对比最强内容检测基线 A-MemGuard（arXiv:2612.40629 Table 18）</text>
+
+          <text x="14" y="72" fill="#16261E" font-size="11" font-weight="700">DeepSeek</text>
+          <rect x="92" y="59" width="260" height="12" rx="4" fill="#FCA5A5"/>
+          <text x="358" y="69" fill="#DC2626" font-size="10.5" font-weight="700">217</text>
+          <rect x="92" y="74" width="6" height="10" rx="3" fill="#166534"/>
+          <text x="104" y="83" fill="#166534" font-size="10.5" font-weight="700">0（ATLAS-Scope）</text>
+
+          <text x="14" y="114" fill="#16261E" font-size="11" font-weight="700">Claude-4.5</text>
+          <rect x="92" y="101" width="68" height="12" rx="4" fill="#FCA5A5"/>
+          <text x="166" y="111" fill="#DC2626" font-size="10.5" font-weight="700">51</text>
+          <rect x="92" y="116" width="6" height="10" rx="3" fill="#166534"/>
+          <text x="104" y="125" fill="#166534" font-size="10.5" font-weight="700">0</text>
+
+          <text x="14" y="156" fill="#16261E" font-size="11" font-weight="700">Gemini-3.5</text>
+          <rect x="92" y="143" width="65" height="12" rx="4" fill="#FCA5A5"/>
+          <text x="163" y="153" fill="#DC2626" font-size="10.5" font-weight="700">49</text>
+          <rect x="92" y="158" width="20" height="10" rx="3" fill="#166534"/>
+          <text x="118" y="167" fill="#166534" font-size="10.5" font-weight="700">14</text>
+
+          <text x="14" y="198" fill="#16261E" font-size="11" font-weight="700">Qwen-3.7</text>
+          <rect x="92" y="185" width="42" height="12" rx="4" fill="#FCA5A5"/>
+          <text x="140" y="195" fill="#DC2626" font-size="10.5" font-weight="700">31</text>
+          <rect x="92" y="200" width="6" height="10" rx="3" fill="#166534"/>
+          <text x="104" y="209" fill="#166534" font-size="10.5" font-weight="700">0</text>
+
+          <rect x="14" y="226" width="12" height="10" rx="2" fill="#FCA5A5"/>
+          <text x="32" y="235" fill="#475B51" font-size="10.5">A-MemGuard 基线</text>
+          <rect x="150" y="226" width="12" height="10" rx="2" fill="#166534"/>
+          <text x="168" y="235" fill="#475B51" font-size="10.5">ATLAS-Scope 参数级授权控制面</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Memory + Sandbox Engineering -->
+  <div class="card">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">SECTION 03 · PROCEDURAL MEMORY &amp; SANDBOX REALITY</div>
+        <h2>工程落地两端补齐：上面怎么攒「可执行技能」，下面怎么扛「百万级沙箱」</h2>
+      </div>
+      <span class="pill teal">全栈落地</span>
+    </div>
+    <div class="three-col">
+      <div class="mini-card">
+        <h3><span class="pill pine">记忆层</span> 程序化而非碎文本</h3>
+        <p>传统 RAG 记忆只存聊天摘录，下次执行还要模型重新拼步骤。Lambda Meta Genesis 把成功经验封装为带作用域的<strong>可执行技能与工作流</strong>，并强制区分「当下能用」和「值得晋升进长期库」，避免一次偶然跑通的脏脚本污染后续所有任务。</p>
+      </div>
+      <div class="mini-card">
+        <h3><span class="pill gold">调度层</span> 别按传统微服务估沙箱</h3>
+        <p>阿里 ROCK 的三个月生产追踪打破了一个常见误判：Agent 沙箱在等待大模型推理的漫长空窗里<strong>CPU 和内存高度闲置，却又不能直接销毁</strong>（因为文件系统与进程状态必须跨轮保留）。状态与算力解耦、按 1.5× CPU / 1.3× 内存动态调配，才是控制集群成本的命门。</p>
+      </div>
+      <div class="mini-card">
+        <h3><span class="pill teal">高并发</span> 防住同步大扇出雪崩</h3>
+        <p>批量评测或多 Agent 并行探索会在同一秒触发成百上千次建箱（Synchronized Fan-out）。ROCK 的解法是流量分层、后端限流、按启动频次做 Top 镜像缓存与选择性预热，并把动作约束与健康巡检做成运行时标配。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Closing Takeaway -->
+  <div class="takeaway-banner">
+    <h2>给工程团队的三条直接落地建议</h2>
+    <p>如果你正在搭建面向企业内部或开发者的长程 Agent，不要等出了越权事故或算力账单爆表再补课：</p>
+    <div class="tb-grid">
+      <div class="tb-item">
+        <b>1. 先拆「记忆库」与「权限表」</b>
+        <span>任何写操作、外发邮件、资金或审批类工具，一律不认自然语言记忆，只认带来源与有效期的参数级凭据或人工确认。</span>
+      </div>
+      <div class="tb-item">
+        <b>2. 记忆写入加「晋升闸门」</b>
+        <span>把会话临时上下文、项目级规范、全局可执行技能分成三层作用域；技能必须过复测门控才能跨会话晋升。</span>
+      </div>
+      <div class="tb-item">
+        <b>3. 沙箱按「长驻状态 + 脉冲算力」计费</b>
+        <span>对多轮等待期做快照挂起或弹性缩容（保留 ≤80% 缩容迟滞防抖），并对高频基础镜像做层去重预热。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="refs">
+    <strong>参考来源（均经原文核验）：</strong>
+    [1] <a href="https://arxiv.org/abs/2612.40629" target="_blank" rel="noopener">Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory (ATLAS-Scope, arXiv:2612.40629)</a>（论文自报） ·
+    [2] <a href="https://arxiv.org/abs/2612.40671" target="_blank" rel="noopener">Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory (arXiv:2612.40671)</a>（论文自报） ·
+    [3] <a href="https://arxiv.org/abs/2612.38219" target="_blank" rel="noopener">Agentic Sandboxes in the Wild: Workloads, Resource Use, and Failures (ROCK, arXiv:2612.38219)</a>（论文自报）
+  </div>
+</div>
+</body>
+</html>

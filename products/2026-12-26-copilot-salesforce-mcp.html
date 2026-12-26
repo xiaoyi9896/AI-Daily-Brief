@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="color-scheme" content="light only"/>
+<title>Microsoft Copilot × Salesforce 实时联邦插件 · 企业 AI 落地洞察</title>
+<style>
+  :root { color-scheme: light only; --bg:#FAF9F5; --paper:#FFFFFF; --ink:#152238; --sub:#475569; --muted:#64748B; --line:#E2E8F0; --blue:#1D4ED8; --blue-soft:#EFF6FF; --teal:#0F766E; --teal-soft:#F0FDFA; --amber:#B45309; --amber-soft:#FFFBEB; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.65; }
+  .wrap { max-width:1100px; margin:0 auto; padding:34px 24px 68px; }
+  .top { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:16px; margin-bottom:24px; flex-wrap:wrap; gap:10px; }
+  .tag { font-size:12px; font-weight:700; color:var(--blue); background:var(--blue-soft); border:1px solid #BFDBFE; padding:4px 12px; border-radius:999px; }
+  .back { font-size:13px; color:var(--sub); text-decoration:none; border:1px solid var(--line); padding:5px 12px; border-radius:999px; background:#fff; }
+  h1 { font-size:30px; line-height:1.28; margin:0 0 10px; }
+  .lead { font-size:15px; color:var(--sub); max-width:860px; margin:0 0 22px; }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px; }
+  .card { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin-bottom:18px; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:14px; padding:15px 16px; border-top:3px solid var(--blue); }
+  .stat.t { border-top-color:var(--teal); }
+  .stat.a { border-top-color:var(--amber); }
+  .stat b { font-size:24px; display:block; font-variant-numeric:tabular-nums; }
+  .stat span { font-size:12px; color:var(--muted); }
+  .dim { font-size:11.5px; font-weight:800; color:var(--blue); letter-spacing:0.06em; margin-bottom:4px; }
+  h2 { font-size:18px; margin:0 0 10px; }
+  p { margin:0 0 10px; font-size:13.8px; color:var(--sub); }
+  ul { margin:6px 0 0; padding-left:18px; font-size:13.5px; color:var(--sub); }
+  li { margin-bottom:5px; }
+  .svg-box { background:#F8FAFC; border:1px solid #DBEAFE; border-radius:14px; padding:14px; }
+  .svg-box svg text { stroke:none !important; stroke-width:0 !important; }
+  .hitl { background:var(--amber-soft); border:1px solid #FDE68A; border-radius:14px; padding:18px 20px; }
+  .refs { font-size:12px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; margin-top:24px; }
+  .refs a { color:var(--blue); text-decoration:none; }
+  @keyframes dash { to { stroke-dashoffset:-20; } }
+  .run { stroke-dasharray:5 5; animation:dash 2.2s linear infinite; }
+  @media (max-width:860px){ .grid4,.grid2{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="tag">企业 AI 落地 · 销售与客户运营 · 8 维度解剖 · 2026-12-26</span>
+    <a class="back" href="https://xiaoyi9896.github.io/AI-Daily-Brief/">← 返回译霖 AI 日报</a>
+  </div>
+  <h1>Microsoft Copilot × Salesforce 实时联邦插件：零副本 MCP 读取与写操作人工审批的企业落地</h1>
+  <p class="lead">2026 年 12 月下旬，微软与 Salesforce 正式开放 <strong>Salesforce Plugin in Microsoft Copilot（代号 Copilotforce）</strong>公测（MC1603749，预计 2027-01-30 全球 GA）。它给大型企业跨 SaaS 落地 AI 打了个极清晰的样板：<strong>不建第二份数据副本、用标准 MCP 协议做查询时实时联邦、完整继承原系统行/字段级权限，且所有写回强制过人工确认弹窗</strong>。</p>
+
+  <div class="grid4">
+    <div class="stat"><b>38+</b><span>预置销售技能与交互微件（官方公开）</span></div>
+    <div class="stat t"><b>0 副本</b><span>查询时实时拉取，免建独立索引库</span></div>
+    <div class="stat a"><b>100% HITL</b><span>新建/更新/删除均触发人工确认弹窗</span></div>
+    <div class="stat"><b>2027-01-30</b><span>全球 GA 目标日期（当前公测）</span></div>
+  </div>
+
+  <div class="card">
+    <div class="dim">08 · 动态架构示意图（零副本 MCP 联邦桥 + HITL 写回闸门）</div>
+    <h2>跨生态企业 AI 如何既打通办公流、又不破 CRM 安全边界？</h2>
+    <div class="svg-box">
+      <svg viewBox="0 0 980 230" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="24" width="230" height="182" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+        <text x="131" y="50" text-anchor="middle" fill="#1D4ED8" font-size="13" font-weight="800">Microsoft 365 工作面</text>
+        <text x="131" y="74" text-anchor="middle" fill="#475569" font-size="11.5">Copilot Chat / Cowork</text>
+        <text x="131" y="96" text-anchor="middle" fill="#475569" font-size="11.5">Teams · Outlook · Word · PPT</text>
+        <rect x="34" y="118" width="194" height="68" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+        <text x="131" y="140" text-anchor="middle" fill="#152238" font-size="11.5" font-weight="700">38+ 预置销售技能</text>
+        <text x="131" y="158" text-anchor="middle" fill="#64748B" font-size="10.5">Pipeline Review · Deal Review</text>
+        <text x="131" y="174" text-anchor="middle" fill="#64748B" font-size="10.5">Renewal Radar · Call Follow-Up</text>
+
+        <path id="ms-read" class="run" d="M 246 82 L 384 82" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+        <circle r="4" fill="#1D4ED8"><animateMotion dur="1.8s" repeatCount="indefinite" begin="0s"><mpath href="#ms-read"/></animateMotion></circle>
+        <text x="315" y="72" text-anchor="middle" fill="#1D4ED8" font-size="10.5" font-weight="700">OAuth 2.0 个人令牌</text>
+
+        <rect x="384" y="24" width="224" height="182" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>
+        <text x="496" y="50" text-anchor="middle" fill="#B45309" font-size="13" font-weight="800">Salesforce Headless MCP</text>
+        <text x="496" y="72" text-anchor="middle" fill="#64748B" font-size="10">.../mcp/v1/platform/headless-360</text>
+        <rect x="402" y="88" width="188" height="44" rx="8" fill="#FFFFFF" stroke="#FDE68A"/>
+        <text x="496" y="107" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="700">读：零索引副本实时联邦</text>
+        <text x="496" y="123" text-anchor="middle" fill="#64748B" font-size="10">按用户身份实时评估共享规则</text>
+        <rect x="402" y="144" width="188" height="46" rx="8" fill="#FEF2F2" stroke="#FCA5A5"/>
+        <text x="496" y="163" text-anchor="middle" fill="#DC2626" font-size="11" font-weight="700">写：HITL 人工确认弹窗</text>
+        <text x="496" y="179" text-anchor="middle" fill="#64748B" font-size="10">销售逐项核对变更后才落库</text>
+
+        <path id="ms-write" class="run" d="M 608 152 L 734 152" fill="none" stroke="#0F766E" stroke-width="2"/>
+        <circle r="4" fill="#0F766E"><animateMotion dur="1.8s" repeatCount="indefinite" begin="0s"><mpath href="#ms-write"/></animateMotion></circle>
+        <text x="671" y="142" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="700">权限透传 + 审计落盘</text>
+
+        <rect x="734" y="24" width="230" height="182" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.4"/>
+        <text x="849" y="50" text-anchor="middle" fill="#0F766E" font-size="13" font-weight="800">Salesforce Org 权威源</text>
+        <text x="849" y="76" text-anchor="middle" fill="#475569" font-size="11">对象级权限 · 字段级安全</text>
+        <text x="849" y="96" text-anchor="middle" fill="#475569" font-size="11">记录共享规则 · 角色层级 · 区域控制</text>
+        <rect x="752" y="118" width="194" height="68" rx="8" fill="#FFFFFF" stroke="#99F6E4"/>
+        <text x="849" y="142" text-anchor="middle" fill="#152238" font-size="11.5" font-weight="700">真实业务对象 CRUD</text>
+        <text x="849" y="160" text-anchor="middle" fill="#64748B" font-size="10.5">标准/自定义对象实时更新</text>
+        <text x="849" y="176" text-anchor="middle" fill="#0F766E" font-size="10.5" font-weight="700">归因至当前登录人审计日志</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="dim">01 业务背景 &amp; 02 业务场景</div>
+      <h2>销售活在邮件和会议里，CRM 永远滞后半拍</h2>
+      <p>大客户销售每天在 Outlook、Teams、Word、PPT 里推进商机，但 CRM 数据散落在 Salesforce 里。传统做法是把 CRM 全量同步进外部向量库做 RAG，结果立刻撞上两座大山：<strong>数据延迟</strong>与<strong>权限越权泄漏</strong>（高管和普通销售看到同一份索引）。</p>
+      <ul>
+        <li><strong>推进成单</strong>：Pipeline Review 与 Close Planning 直接拉取商机，在 Word/PPT 生成含负责人与里程碑的商务方案；</li>
+        <li><strong>风险预警</strong>：Deal Review、Customer Health、Renewal Radar 在 Outlook/Teams 里主动提示续约与丢单风险；</li>
+        <li><strong>会后跟进</strong>：Call Follow-Up 起草客户纪要，确认后一键回写 CRM 跟进记录。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="dim">03 解决方案 &amp; 04 技术架构</div>
+      <h2>MCP 成为跨厂 SaaS 联邦的事实标准接口</h2>
+      <p>双方没有走旧式 ETL 索引同步，而是直接用 <strong>Salesforce Headless beta MCP Server</strong> 作为无状态联邦桥：</p>
+      <ul>
+        <li>管理员在 Salesforce Go 启用 External Client App（OAuth 2.0），在 M365 管理中心配置 MCP 端点并做灰度人群发布（约 30 分钟可测）；</li>
+        <li>销售首次提问时以本人 Salesforce 账号登录（含 MFA），Copilot 只在查询时实时取数，不在微软侧落盘独立索引副本；</li>
+        <li>完整沿用 Salesforce 既有的对象/字段/共享/角色/区域五层安全模型。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="hitl">
+      <div class="dim">05 人机协同（HITL）</div>
+      <h2>读可以静默联邦，写必须弹窗签字</h2>
+      <p>Copilot 支持对 Salesforce 标准与自定义对象做增删改查，但官方把护栏焊死在交互层：<strong>任何修改 CRM 记录的请求都不会静默执行，而是弹出 Human-in-the-Loop 确认窗</strong>，让销售逐字段审阅确认后才落库，并在 Salesforce 审计日志中明确记到该登录员工名下。</p>
+    </div>
+    <div class="card">
+      <div class="dim">06 落地效果 &amp; 07 借鉴价值</div>
+      <h2>给国内企业自建 Agent 接 ERP / CRM 的三条硬经验</h2>
+      <ul>
+        <li><strong>能联邦就别建副本</strong>：涉及高敏感客户/报价/合同权限的系统，优先用 MCP 做查询时实时代理，彻底省掉权限同步噩梦；</li>
+        <li><strong>技能打包而非裸 API</strong>：38+ 预置销售技能把复杂多表查询封装成场景化动作，比丢给模型 200 个裸接口稳得多；</li>
+        <li><strong>试点先行</strong>：官方明确建议先向小范围 Pilot 组灰度发布，验证权限与合规后再全员放开。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="refs">
+    <strong>官方公开来源：</strong>
+    [1] <a href="https://mc.merill.net/message/MC1603749" target="_blank" rel="noopener">Microsoft 365 Message Center MC1603749（2026-12-23 发布 / 12-24 更新）</a> ·
+    [2] <a href="https://help.salesforce.com/s/articleView?id=release-notes.rn_salesforce_in_m365copilot.htm&language=en&release=264&type=5" target="_blank" rel="noopener">Salesforce Help: Access Salesforce Context Without Leaving Microsoft 365 Copilot (Beta)</a> ·
+    [3] <a href="https://help.salesforce.com/s/articleView?id=platform.m365copilot_connect.htm&language=en&type=5" target="_blank" rel="noopener">Salesforce Help: Connect Microsoft 365 Copilot to the Salesforce MCP Server (Beta)</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="color-scheme" content="light only"/>
+<title>n8n Werk 线程化 Agent 工作空间 · AI 产品设计洞察</title>
+<style>
+  :root { color-scheme: light only; --bg:#FAF9F5; --paper:#FFFFFF; --ink:#1E2022; --sub:#4B5563; --muted:#6B7280; --line:#E5E2DC; --terra:#C2410C; --terra-soft:#FFF7ED; --slate:#1E293B; --pine:#166534; --pine-soft:#ECFDF5; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.65; }
+  .wrap { max-width:1100px; margin:0 auto; padding:34px 24px 68px; }
+  .top { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:16px; margin-bottom:24px; flex-wrap:wrap; gap:10px; }
+  .tag { font-size:12px; font-weight:700; color:var(--terra); background:var(--terra-soft); border:1px solid #FDBA74; padding:4px 12px; border-radius:999px; }
+  .back { font-size:13px; color:var(--sub); text-decoration:none; border:1px solid var(--line); padding:5px 12px; border-radius:999px; background:#fff; }
+  h1 { font-size:30px; line-height:1.28; margin:0 0 10px; }
+  .lead { font-size:15px; color:var(--sub); max-width:860px; margin:0 0 22px; }
+  .ab-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:22px; }
+  .ab-card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 22px; }
+  .ab-card.old { border-top:4px solid #94A3B8; background:#FAFAF9; }
+  .ab-card.new { border-top:4px solid var(--terra); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px 24px; margin-bottom:18px; }
+  .kicker { font-size:11.5px; font-weight:800; color:var(--terra); letter-spacing:0.06em; margin-bottom:4px; }
+  h2 { font-size:18.5px; margin:0 0 10px; }
+  p { margin:0 0 10px; font-size:14px; color:var(--sub); }
+  ul { margin:6px 0 0; padding-left:18px; font-size:13.6px; color:var(--sub); }
+  li { margin-bottom:6px; }
+  .svg-box { background:#FCFBF8; border:1px solid #FED7AA; border-radius:14px; padding:14px; }
+  .svg-box svg text { stroke:none !important; stroke-width:0 !important; }
+  .three { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .pat { background:#FCFBF8; border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .pat b { display:block; font-size:14px; color:var(--ink); margin-bottom:6px; }
+  .banner { background:var(--slate); color:#F8FAFC; border-radius:16px; padding:22px 26px; margin-top:22px; }
+  .banner h2 { color:#FFFFFF; }
+  .banner p { color:#CBD5E1; margin:0; }
+  .refs { font-size:12px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; margin-top:24px; }
+  .refs a { color:var(--terra); text-decoration:none; }
+  @keyframes moveDash { to { stroke-dashoffset:-20; } }
+  .flow { stroke-dasharray:5 5; animation:moveDash 2s linear infinite; }
+  @media (max-width:860px){ .ab-grid,.three{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="tag">AI 产品设计洞察 · 范式迁移 · n8n Labs · 2026-12-26</span>
+    <a class="back" href="https://xiaoyi9896.github.io/AI-Daily-Brief/">← 返回译霖 AI 日报</a>
+  </div>
+  <h1>n8n Werk 线程化 Agent 工作空间：把 Git Worktree、可视化原型与长程记忆做成协作界面</h1>
+  <p class="lead">AI 编程与办公工具正在经历第二次交互跃迁：从「单栏对话流 + 审一堆原始代码 diff」，转向以 <strong>Git Worktree 为隔离骨架、以实时可点原型为评审媒介、以自主 Bot 为后台协作者</strong>的 Agentic Development Environment（ADE）。开源项目 <strong>n8n Werk</strong>（Apache 2.0，已在 n8n 内部自然扩散至 60+ 研发/产品/设计/支持日常使用）给出了一个极具参考价值的界面范本。</p>
+
+  <div class="ab-grid">
+    <div class="ab-card old">
+      <div class="kicker" style="color:#64748B;">OLD PARADIGM · 旧交互范式</div>
+      <h2>单线程聊天框 + 原始 Git Hunk</h2>
+      <ul>
+        <li>多个任务挤在同一个本地分支里来回切，上下文互相污染；</li>
+        <li>产品和设计要读几百行文字说明或代码 diff 才能判断改得对不对；</li>
+        <li>长对话跑满上下文后 Agent 忘掉前期约定，只能手动新开窗口重喂背景；</li>
+        <li>自动化 Bot 和人工对话割裂，跑完任务还得人肉搬运结果。</li>
+      </ul>
+    </div>
+    <div class="ab-card new">
+      <div class="kicker">NEW PARADIGM · n8n Werk 的四维重构</div>
+      <h2>Worktree 线程树 + 画面内点选留评 + 导览式审查</h2>
+      <ul>
+        <li><strong>Worktree 一等公民</strong>：每个分支独立目录，下面挂主线程与子线程，多路并行零冲突；</li>
+        <li><strong>真实组件可视化构建</strong>：直接在线程里渲染可交互架构图与可点原型，点图留评就地改；</li>
+        <li><strong>结构化 Code Review Guide</strong>：把变更打包成逻辑导览，替代干看原始 diff；</li>
+        <li><strong>观测压缩 + 跨会话记忆 + 自主 Bot</strong>：定时/触发器 Bot 可直接向人类线程发消息协作。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">CORE MECHANISM · 核心交互与状态机解剖</div>
+    <h2>从「发消息等回复」到「多分支并行工作台」</h2>
+    <div class="svg-box">
+      <svg viewBox="0 0 980 230" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="18" width="210" height="194" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.4"/>
+        <text x="121" y="42" text-anchor="middle" fill="#C2410C" font-size="12.5" font-weight="800">Git Worktree 一等公民</text>
+        <rect x="30" y="56" width="182" height="40" rx="8" fill="#FFFFFF" stroke="#FED7AA"/>
+        <text x="42" y="73" fill="#1E2022" font-size="11" font-weight="700">wt/feat-auth</text>
+        <text x="42" y="88" fill="#6B7280" font-size="10">主线程 + 2 子线程并行</text>
+        <rect x="30" y="106" width="182" height="40" rx="8" fill="#FFFFFF" stroke="#FED7AA"/>
+        <text x="42" y="123" fill="#1E2022" font-size="11" font-weight="700">wt/ui-canvas</text>
+        <text x="42" y="138" fill="#6B7280" font-size="10">实时组件原型评审</text>
+        <rect x="30" y="156" width="182" height="42" rx="8" fill="#ECFDF5" stroke="#86EFAC"/>
+        <text x="42" y="173" fill="#166534" font-size="11" font-weight="700">Autonomous Bots</text>
+        <text x="42" y="188" fill="#4B5563" font-size="10">触发器/定时任务直连线程</text>
+
+        <path id="w1" class="flow" d="M 226 115 L 280 115" fill="none" stroke="#C2410C" stroke-width="2"/>
+        <circle r="4" fill="#C2410C"><animateMotion dur="1.5s" repeatCount="indefinite" begin="0s"><mpath href="#w1"/></animateMotion></circle>
+
+        <rect x="280" y="18" width="360" height="194" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+        <text x="460" y="42" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="800">所见即所改 · 线程内嵌可视化协作面</text>
+        <rect x="300" y="56" width="150" height="92" rx="9" fill="#F8FAFC" stroke="#94A3B8"/>
+        <text x="375" y="78" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="700">真实组件可点原型</text>
+        <text x="375" y="98" text-anchor="middle" fill="#64748B" font-size="10">架构图 / 页面草稿</text>
+        <circle cx="424" cy="118" r="10" fill="#C2410C"/>
+        <text x="424" y="122" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">评</text>
+        <text x="375" y="138" text-anchor="middle" fill="#C2410C" font-size="10" font-weight="700">直接点图留评 → 就地更新</text>
+
+        <rect x="470" y="56" width="150" height="92" rx="9" fill="#ECFDF5" stroke="#86EFAC"/>
+        <text x="545" y="78" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">Code Review Guide</text>
+        <text x="545" y="98" text-anchor="middle" fill="#475569" font-size="10">按业务逻辑串联改动</text>
+        <text x="545" y="116" text-anchor="middle" fill="#475569" font-size="10">提交前 Agent 预检分支</text>
+        <text x="545" y="136" text-anchor="middle" fill="#166534" font-size="10" font-weight="700">告别枯燥原始 diff</text>
+
+        <rect x="300" y="160" width="320" height="38" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+        <text x="460" y="183" text-anchor="middle" fill="#9A3412" font-size="11" font-weight="700">长线程观测压缩 + 跨会话持久记忆（偏好/规范/历史线程检索）</text>
+
+        <path id="w2" class="flow" d="M 640 115 L 694 115" fill="none" stroke="#166534" stroke-width="2"/>
+        <circle r="4" fill="#166534"><animateMotion dur="1.5s" repeatCount="indefinite" begin="0s"><mpath href="#w2"/></animateMotion></circle>
+
+        <rect x="694" y="18" width="270" height="194" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4"/>
+        <text x="829" y="42" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="800">开放模型与工具生态</text>
+        <text x="829" y="72" text-anchor="middle" fill="#475569" font-size="11">任意模型接入：Claude / OpenAI</text>
+        <text x="829" y="92" text-anchor="middle" fill="#475569" font-size="11">Gemini / 本地模型 / 开源权重</text>
+        <rect x="714" y="108" width="230" height="40" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="829" y="126" text-anchor="middle" fill="#1E2022" font-size="10.5" font-weight="700">MCP + First-Class Tasks</text>
+        <text x="829" y="141" text-anchor="middle" fill="#64748B" font-size="9.8">Linear · Slack · Notion · Todoist</text>
+        <text x="829" y="174" text-anchor="middle" fill="#C2410C" font-size="10.5" font-weight="700">官方自报：Terminal Bench 4.1 领先</text>
+        <text x="829" y="192" text-anchor="middle" fill="#64748B" font-size="9.8">HF Harness Bench 开源权重榜居首</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">TRANSFERABLE PATTERNS · 可直接迁移的产品设计模式</div>
+    <h2>不限于写代码：任何复杂 AI 工作台都能直接抄走的三条交互法则</h2>
+    <div class="three">
+      <div class="pat">
+        <b>1. 把「隔离分支」做成用户可见的物理容器</b>
+        <p>并行跑多路任务时，不要只靠聊天列表区分，给每个工作流配独立状态容器（代码用 Worktree，文档/分析用独立沙箱草稿），让用户一眼敢同时开 5 条线。</p>
+      </div>
+      <div class="pat">
+        <b>2. 把评审对象从「文字描述」换成「可点成品」</b>
+        <p>让 Agent 在线程里直接渲染交互成品，并允许用户像在 Figma 里一样<strong>在画面上直接打点留评</strong>，能把多轮来回解释的文字成本砍掉大半。</p>
+      </div>
+      <div class="pat">
+        <b>3. 护栏与局限要摊在明面</b>
+        <p>n8n Werk 当前明确标注仍处 Research Preview、暂无托管团队版、Windows 端尚属实验性质——对标自研企业产品时，团队协作权限与统一审计仍是必须自己补齐的最后一公里。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="banner">
+    <h2>核心判断</h2>
+    <p>下一代 AI 产品的分水岭不再是「谁家对话框套得更漂亮」，而是谁能把<strong>多路状态隔离（Worktree）、可视化原位反馈（Pin-to-Edit）和结构化审查导览</strong>做成一套顺手的工作台。</p>
+  </div>
+
+  <div class="refs">
+    <strong>官方公开来源：</strong>
+    [1] <a href="https://github.com/n8n-io/werk" target="_blank" rel="noopener">n8n-io/werk GitHub Repository &amp; README (Apache 2.0, n8n Labs)</a>（其中 Terminal Bench 4.1 与 Hugging Face Harness Bench 排名标注为<strong>企业自报</strong>）
+  </div>
+</div>
+</body>
+</html>
