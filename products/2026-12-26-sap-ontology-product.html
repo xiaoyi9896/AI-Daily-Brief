@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='%23FAF9F5'%3E%E9%9C%96%3C/text%3E%3C/svg%3E">
+<title>SAP 业务本体产品洞察：三层语义建模、领域视图裁剪与来源可溯问答交互 · AI 产品设计洞察</title>
+<style>
+  :root {
+    color-scheme: light only;
+    --paper: #FAF9F5;
+    --paper-2: #F3F1E8;
+    --card: #FFFFFF;
+    --line: #E4E4E7;
+    --line-strong: #D4D4D8;
+    --ink: #18181B;
+    --body: #3F3F46;
+    --muted: #71717A;
+    --biz: #0369A1;
+    --biz-soft: #F0F9FF;
+    --biz-bd: #BAE6FD;
+    --clay: #C2410C;
+    --clay-soft: #FFF7ED;
+    --clay-bd: #FED7AA;
+  }
+  html, body { background: #FAF9F5 !important; color: #18181B; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--biz); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    color: var(--ink);
+  }
+  svg text { stroke: none !important; stroke-width: 0 !important; }
+
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(250, 249, 245, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead-in {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 5px 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--card);
+  }
+  .back-link:hover { background: var(--paper-2); text-decoration: none; }
+  .badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--biz-bd);
+    background: var(--biz-soft);
+    color: var(--biz);
+  }
+  .badge-clay {
+    border-color: var(--clay-bd);
+    background: var(--clay-soft);
+    color: var(--clay);
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 24px 72px;
+  }
+
+  /* Template 4: Engineering Field Manual — Shared Semantic Foundation Header */
+  .manual-hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .manual-bar {
+    background: var(--biz);
+    color: #FFFFFF;
+    padding: 10px 26px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .manual-body {
+    padding: 26px 28px;
+  }
+  .manual-body h1 {
+    margin: 0 0 12px;
+    font-size: 27px;
+    line-height: 1.3;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .manual-body p.lead {
+    margin: 0 0 18px;
+    font-size: 15.5px;
+    max-width: 940px;
+  }
+  .base-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .base-cell strong {
+    display: block;
+    font-size: 12px;
+    color: var(--biz);
+    margin-bottom: 3px;
+    letter-spacing: 0.03em;
+  }
+  .base-cell span {
+    font-size: 13.5px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .sec-head h2 { margin: 0; font-size: 19px; color: var(--ink); }
+  .sec-head span { font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  /* 4-Stage Evolution Ladder (Template 4 signature) */
+  .ladder {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+  }
+  .step-card.active {
+    border-color: var(--biz-bd);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
+  }
+  .step-card.clay {
+    border-color: var(--clay-bd);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF7ED 100%);
+  }
+  .step-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--biz);
+    letter-spacing: 0.05em;
+  }
+  .step-card.clay .step-num { color: var(--clay); }
+  .step-card h3 { margin: 0; font-size: 15px; color: var(--ink); }
+  .step-card p { margin: 0; font-size: 13px; line-height: 1.6; }
+  .step-tag {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* Animated SVG Panel */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .svg-frame {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .svg-frame svg { width: 100%; height: auto; display: block; }
+
+  @keyframes sapDash {
+    from { stroke-dashoffset: 32; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes sapGlow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.9; }
+  }
+  .sap-flow-b { stroke-dasharray: 6 5; animation: sapDash 1.9s linear infinite; }
+  .sap-flow-c { stroke-dasharray: 6 5; animation: sapDash 2.3s linear infinite; }
+  .sap-blink { animation: sapGlow 2.4s ease-in-out infinite; }
+
+  /* Dual-Column Semantic <-> UI Mapping (Template 4 signature) */
+  .map-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .shot-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .shot-head {
+    padding: 13px 18px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .shot-head strong { font-size: 14.5px; color: var(--ink); }
+  .shot-head span {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--biz);
+    background: var(--biz-soft);
+    border: 1px solid var(--biz-bd);
+    border-radius: 999px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+  .shot-img {
+    padding: 12px;
+    background: #F7F6F1;
+    border-bottom: 1px solid var(--line);
+  }
+  .shot-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+  }
+  .shot-text {
+    padding: 16px 18px;
+    font-size: 13.5px;
+  }
+  .shot-text ul {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .mini-note {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    background: var(--paper);
+    border-left: 3px solid var(--clay);
+    padding: 6px 10px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* Mapping Table */
+  .map-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .map-table th {
+    background: var(--paper-2);
+    color: var(--ink);
+    text-align: left;
+    padding: 11px 14px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .map-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .map-table tr:last-child td { border-bottom: none; }
+
+  /* Dual Track */
+  .track {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .track.pub { border-top: 3px solid var(--biz); }
+  .track.inf { border-top: 3px solid var(--clay); }
+  .t-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .track.pub .t-pill { background: var(--biz-soft); color: var(--biz); border: 1px solid var(--biz-bd); }
+  .track.inf .t-pill { background: var(--clay-soft); color: var(--clay); border: 1px solid var(--clay-bd); }
+  .track ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 9px; font-size: 14px; }
+
+  /* Bottom Maxim Banner (Template 4 signature) */
+  .maxim {
+    margin-top: 28px;
+    background: var(--ink);
+    color: #FAF9F5;
+    border-radius: 14px;
+    padding: 22px 26px;
+    border-left: 5px solid var(--clay);
+  }
+  .maxim .m-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FDBA74;
+    margin-bottom: 6px;
+  }
+  .maxim p {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.65;
+  }
+
+  .sources {
+    margin-top: 28px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .sources h3 { margin: 0 0 8px; font-size: 14px; color: var(--ink); }
+  .sources ul { margin: 0; padding-left: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; font-size: 13px; }
+  .foot { margin-top: 22px; text-align: center; font-size: 12.5px; color: var(--muted); }
+
+  @media (max-width: 960px) {
+    .ladder, .base-strip, .map-grid, .sources ul { grid-template-columns: 1fr; }
+    .manual-body h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="back-link" href="https://xiaoyi9896.github.io/AI-Daily-Brief/">← 返回译霖 AI 日报</a>
+    <div class="badges">
+      <span class="badge">AI 产品设计洞察 · 本体产品化</span>
+      <span class="badge badge-clay">模板 4 · 工程实战手册</span>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- 共享语义底座导言 -->
+  <section class="manual-hero">
+    <div class="manual-bar">
+      <span>SAP BUSINESS DATA CLOUD · HANA CLOUD KGE · JOULE</span>
+      <span>ENGINEERING FIELD MANUAL · 2026-12-26</span>
+    </div>
+    <div class="manual-body">
+      <h1>SAP 业务本体产品洞察：三层语义建模、领域视图裁剪与来源可溯问答交互</h1>
+      <p class="lead">
+        大型企业已有数十万张 ERP 物理表，让业务或 AI 从零重画一套全新本体既不现实也极易失真。SAP 的产品化路径是典型的<strong>「存量语义升维 + 分层按需裁剪」</strong>：先由官方预置超 10 亿条事实的参考知识图谱，再把客户自建数据产品纳入托管图谱，最后通过 <code>Ontology Manager</code> 为具体业务 Agent 裁剪出「最小够用」的领域子视图——并让 <code>Joule</code> 问答在每次输出时强制回链 <code>Source</code> 数据产品与原生租户权限。
+      </p>
+      <div class="base-strip">
+        <div class="base-cell">
+          <strong>底座引擎（2026-12 QRC4）</strong>
+          <span>HANA Cloud KGE 原生 RDF / SPARQL 1.1 + 多租户自动隔离</span>
+        </div>
+        <div class="base-cell">
+          <strong>核心产品抽象</strong>
+          <span>三层业务本体（参考图谱 → 客户图谱 → 领域裁剪视图）</span>
+        </div>
+        <div class="base-cell">
+          <strong>前端触达方式</strong>
+          <span>Graph Builder 语义画布 + Joule 来源可溯问答 + 维度热力下钻</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 阶段演进阶梯 -->
+  <div class="sec-head">
+    <h2>本体演进四阶段阶梯：从物理表孤岛到联邦语义推理</h2>
+    <span>4-STAGE SEMANTIC EVOLUTION LADDER</span>
+  </div>
+
+  <section class="ladder">
+    <div class="step-card">
+      <div class="step-num">STAGE 01 · 存量基线</div>
+      <h3>物理表与模块孤岛</h3>
+      <p>约 50 万张 ERP 表、15,000+ 业务流程与 260,000+ API 分散在不同应用模块里，LLM 直接写 SQL 极易找错表、算错口径。</p>
+      <div class="step-tag">痛点：有数据，无统一业务语义</div>
+    </div>
+    <div class="step-card active">
+      <div class="step-num">STAGE 02 · L1 参考本体</div>
+      <h3>SAP Reference KG</h3>
+      <p>官方预置超 10 亿条事实，把标准业务对象、流程关系与可调用 API 语义化，免去企业从零手工整理元数据字典。</p>
+      <div class="step-tag">产品化：开箱即用的标准语义底座</div>
+    </div>
+    <div class="step-card active">
+      <div class="step-num">STAGE 03 · L2 客户图谱</div>
+      <h3>Customer-Specific Graph</h3>
+      <p>将 BDC 托管与客户自建的 <code>Data Products</code> 纳入图谱，并自动继承原有组织架构、行级权限与多租户隔离（2026 Q4 早期试用）。</p>
+      <div class="step-tag">产品化：业务扩展不丢治理边界</div>
+    </div>
+    <div class="step-card clay">
+      <div class="step-num">STAGE 04 · L3 领域裁剪 &amp; 联邦</div>
+      <h3>Ontology Manager + 联邦 SPARQL</h3>
+      <p>AI 辅助面向单个 Agent 裁剪最小领域视图，并通过 <code>SERVICE</code> 子句联邦查询 AWS Neptune / Stardog 等外部图库。</p>
+      <div class="step-tag">产品化：控上下文噪声 + 跨库推理</div>
+    </div>
+  </section>
+
+  <!-- 动态架构路由图 -->
+  <div class="sec-head">
+    <h2>混合查询闭环：SPARQL 语义路由 + SQL / API 实时执行</h2>
+    <span>SEMANTIC GROUNDING &amp; FEDERATED QUERY SVG</span>
+  </div>
+
+  <section class="card">
+    <div class="svg-frame">
+      <svg viewBox="0 0 1100 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SAP 三层本体与 SPARQL+SQL 混合路由动态架构图">
+        <defs>
+          <marker id="sArrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369A1"/>
+          </marker>
+          <marker id="sArrC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#C2410C"/>
+          </marker>
+        </defs>
+
+        <!-- Left: User / Joule -->
+        <rect x="20" y="74" width="210" height="152" rx="12" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.6"/>
+        <text x="38" y="102" font-size="11.5" font-weight="700" fill="#0369A1">交互触达层</text>
+        <text x="38" y="124" font-size="15" font-weight="700" fill="#18181B">Joule 副驾驶 / 应用</text>
+        <text x="38" y="148" font-size="12" fill="#3F3F46">• 自然语言业务提问</text>
+        <text x="38" y="168" font-size="12" fill="#3F3F46">• 输出结构化表格</text>
+        <text x="38" y="188" font-size="12" font-weight="700" fill="#C2410C">• 强制标注 Source 来源</text>
+        <text x="38" y="208" font-size="11.5" fill="#71717A">• 点对象跳回源应用修正</text>
+
+        <!-- Middle: Three-Level Ontology & KGE -->
+        <rect x="292" y="20" width="380" height="260" rx="14" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.6"/>
+        <text x="312" y="46" font-size="12" font-weight="700" fill="#0369A1">SAP Business Data Cloud · 三层语义本体 + HANA Cloud KGE</text>
+
+        <rect x="312" y="60" width="340" height="52" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.4"/>
+        <text x="326" y="82" font-size="13" font-weight="700" fill="#C2410C">L3 · BDC Ontology Manager（最小够用领域视图裁剪）</text>
+        <text x="326" y="100" font-size="11.5" fill="#3F3F46">为特定 Agent 屏蔽无关表，收敛上下文与幻觉面</text>
+
+        <rect x="312" y="124" width="340" height="52" rx="8" fill="#FFFFFF" stroke="#BAE6FD"/>
+        <text x="326" y="146" font-size="13" font-weight="700" fill="#18181B">L2 · Customer-Specific Graph（托管/自建数据产品）</text>
+        <text x="326" y="164" font-size="11.5" fill="#71717A">HANA Tenant ID 自动多租户隔离与加密，无需改写查询</text>
+
+        <rect x="312" y="188" width="340" height="52" rx="8" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.2"/>
+        <text x="326" y="210" font-size="13" font-weight="700" fill="#0369A1">L1 · Reference KG（10亿+事实 / 1.5万流程 / 26万API）</text>
+        <text x="326" y="228" font-size="11.5" fill="#3F3F46">W3C RDF / SPARQL 1.1 语义锚定（Semantic Grounding）</text>
+
+        <circle cx="640" cy="86" r="5" fill="#C2410C" class="sap-blink"/>
+
+        <!-- Right Top: Federated SPARQL -->
+        <rect x="740" y="26" width="336" height="106" rx="12" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.5"/>
+        <text x="758" y="52" font-size="11.5" font-weight="700" fill="#C2410C">联邦图谱通道（2026-12 新增）</text>
+        <text x="758" y="74" font-size="14" font-weight="700" fill="#18181B">Federated SPARQL SERVICE</text>
+        <text x="758" y="96" font-size="12" fill="#3F3F46">Smart Data Access 跨查 AWS Neptune /</text>
+        <text x="758" y="114" font-size="12" fill="#71717A">Stardog / Ontotext GraphDB 外部鉴权图库</text>
+
+        <!-- Right Bottom: HANA SQL / Live APIs -->
+        <rect x="740" y="160" width="336" height="114" rx="12" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.5"/>
+        <text x="758" y="186" font-size="11.5" font-weight="700" fill="#0369A1">确定性事务执行通道</text>
+        <text x="758" y="208" font-size="14" font-weight="700" fill="#18181B">HANA SQL + 业务 API 执行</text>
+        <text x="758" y="230" font-size="12" fill="#3F3F46">先由 KGE 定位跨模块表与口径，再下发带</text>
+        <text x="758" y="248" font-size="12" fill="#3F3F46">行级权限的 SQL / API 拉取实时明细，不把</text>
+        <text x="758" y="264" font-size="12" fill="#71717A">高频流水塞进三元组库</text>
+
+        <!-- Animated Connectors -->
+        <path d="M 230 130 L 292 130" stroke="#0369A1" stroke-width="2.2" fill="none" class="sap-flow-b" marker-end="url(#sArrB)"/>
+        <path d="M 292 178 L 230 178" stroke="#C2410C" stroke-width="2" fill="none" class="sap-flow-c" marker-end="url(#sArrC)"/>
+        <path d="M 672 96 L 740 78" stroke="#C2410C" stroke-width="2.2" fill="none" class="sap-flow-c" marker-end="url(#sArrC)"/>
+        <path d="M 672 212 L 740 212" stroke="#0369A1" stroke-width="2.2" fill="none" class="sap-flow-b" marker-end="url(#sArrB)"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 核验界面标本与语义映射 -->
+  <div class="sec-head">
+    <h2>核心界面解剖：语义图谱、来源可溯问答与多维对象下钻</h2>
+    <span>SEMANTIC LAYER ↔ PRODUCT CONTROLS</span>
+  </div>
+
+  <section class="map-grid">
+    <article class="shot-box">
+      <div class="shot-head">
+        <strong>标本 A · Datasphere Graph Builder + Joule 问答</strong>
+        <span>语义锚定 + Source 溯源</span>
+      </div>
+      <div class="shot-img">
+        <img src="./assets/sap/sap-01-knowledge-graph-joule.jpg" alt="SAP Datasphere Graph Builder 与 Joule 来源可溯问答界面">
+      </div>
+      <div class="shot-text">
+        <ul>
+          <li><strong>中央语义画布：</strong>以核心业务对象 <code>View</code> 为中心向外展开 <code>SQL View / Connection / Agent / Security Details</code>，每条边清晰标注语义动词（<code>Uses Connection</code>、<code>Has Input Parameter</code>）。</li>
+          <li><strong>右侧 Joule 强制落盘来源：</strong>业务提问后不只返回一段模糊文本，而是给出结构化指标表，并在底部显式打印 <code>Source: Harmonized Promotional Campaign</code>——把「数据产品溯源」做成聊天 UI 的标配控件。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="shot-box">
+      <div class="shot-head">
+        <strong>标本 B · Business Data Fabric 本体底座蓝图</strong>
+        <span>图谱 + 数据产品 + 目录联动</span>
+      </div>
+      <div class="shot-img">
+        <img src="./assets/sap/sap-04-data-foundation-diagram.png" alt="SAP Business Data Fabric 面向 AI 的知识图谱与数据底座架构图">
+      </div>
+      <div class="shot-text">
+        <ul>
+          <li><strong>Knowledge Graph 与 Data Products 并列共生：</strong>SAP 没有把知识图谱做成独立烟囱，而是将 <code>Business ontology / relationships / cross-domain reasoning / actions</code> 紧贴 <code>Primary / Unified / Derived Data Products</code> 放置。</li>
+          <li><strong>统一向上供给：</strong>同一层语义同时服务 <code>Joule Work</code>、<code>Platform Agents</code> 与 <code>Analytics &amp; Simulations</code>，保证 BI 看板口径与 AI 回答口径绝对一致。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="shot-box">
+      <div class="shot-head">
+        <strong>标本 C · 多维语义聚合热力图（通用对象聚合标本）</strong>
+        <span>层级维度树 + 阈值矩阵</span>
+      </div>
+      <div class="shot-img">
+        <img src="./assets/sap/sap-02-grc-risk-aggregation.png" alt="SAP 多维对象聚合热力图与组织阈值表界面">
+      </div>
+      <div class="shot-text">
+        <p class="mini-note">去场景视角：该截图来自 SAP Analytics Cloud 分析页，剥离业务文案后，是把本体里的「组织层级树 + 分类层级树 + 量化阈值表」投影成交互矩阵的经典控件。</p>
+        <ul>
+          <li><strong>左侧双语义树筛选：</strong><code>Organization</code> 多级组织树与分类树联动，直接沿本体层级做上卷聚合（Roll-up）与下钻。</li>
+          <li><strong>右上阈值定义卡：</strong>把评判标准（金额区间与币种）透明地摆在矩阵旁边，避免指标口径藏在后台脚本里。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="shot-box">
+      <div class="shot-head">
+        <strong>标本 D · 矩阵下钻与回源修正（通用治理闭环标本）</strong>
+        <span>Treemap + 双矩阵 + 回源</span>
+      </div>
+      <div class="shot-img">
+        <img src="./assets/sap/sap-03-grc-compliance-analysis.png" alt="SAP 树图与多维度矩阵下钻分析界面">
+      </div>
+      <div class="shot-text">
+        <p class="mini-note">去场景视角：展示语义聚合层如何通过「树图面积定位异常 → 双交叉矩阵定级 → 点击对象跳回源应用修正主数据」完成读改衔接。</p>
+        <ul>
+          <li><strong>四象限同屏联动：</strong>左上树图按组织定位异常密度，右上条形图排 Top 项，下方两张矩阵按重要度与等级交叉拆解，降低跨屏切换。</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- 双栏映射表 -->
+  <div class="sec-head">
+    <h2>双栏映射：SAP 本体语义层 ↔ 产品交互设计</h2>
+    <span>SEMANTIC CONCEPT TO UI CONTROL MAPPING</span>
+  </div>
+
+  <table class="map-table">
+    <thead>
+      <tr>
+        <th style="width:28%">本体层机制</th>
+        <th style="width:36%">前端产品交互呈现</th>
+        <th style="width:36%">给通用业务系统的设计启示</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>L1/L2/L3 分层语义本体</strong></td>
+        <td>Ontology Manager 按业务域裁剪子视图，Agent 仅加载相关对象与关系</td>
+        <td>不要把全公司几百个对象一股脑塞给一个 Agent，先做「最小够用领域视图」裁剪</td>
+      </tr>
+      <tr>
+        <td><strong>Data Product 血缘与元数据</strong></td>
+        <td>Joule 回答底部强制挂载 <code>Source: &lt;Data Product&gt;</code> 标签</td>
+        <td>任何企业级 AI 问答界面都应把「引用数据产品/表口径」做成必填结构化槽位</td>
+      </tr>
+      <tr>
+        <td><strong>原生多租户与 RBAC 继承</strong></td>
+        <td>按登录租户自动隔离可见图谱节点，无需前端或 Prompt 额外拼过滤条件</td>
+        <td>权限必须下沉到本体引擎层执行，绝不能靠在 Prompt 里写「请不要泄露其他部门数据」兜底</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 官方公开 vs 工程推测 -->
+  <div class="sec-head">
+    <h2>技术实现与权衡：官方公开 vs 工程推测</h2>
+    <span>VERIFIED OFFICIAL VS ENGINEERING INFERENCE</span>
+  </div>
+
+  <section class="map-grid">
+    <div class="track pub">
+      <span class="t-pill">官方公开 · Verified Official</span>
+      <ul>
+        <li><strong>三层业务本体体系：</strong>SAP Reference KG（10 亿+ 事实、15,000+ 流程、260,000+ API、约 50 万张表语义）→ Customer-Specific Graph（2026 Q4 早期试用，计划 2027 Q1 GA）→ BDC Ontology Manager（Beta，AI 辅助裁剪领域本体）。</li>
+        <li><strong>HANA Cloud KGE（2026-12 QRC4）：</strong>原生支持 W3C RDF 与 SPARQL 1.1；按 HANA Cloud Tenant ID 自动实现多租户隔离与加密；新增基于 Smart Data Access（<code>CREATE SPARQL REMOTE SOURCE</code>）的联邦 SPARQL <code>SERVICE</code> 跨库查询。</li>
+        <li><strong>Joule 语义锚定与治理护栏：</strong>Joule 依托 Knowledge Graph 将自然语言稳定转译为 SQL / API 编排，并受 BDC 数据产品授权模型与 EU AI Act 分级治理框架约束。</li>
+      </ul>
+    </div>
+    <div class="track inf">
+      <span class="t-pill">工程推测 · Engineering Inference</span>
+      <ul>
+        <li><strong>「SPARQL 语义路由 + SQL/API 执行」混合模式（工程推测）：</strong>多跳跨模块查询大概率先在 KGE 里定位实体、流程与物理表映射，再下发带行级权限的 HANA SQL 或业务 API 拉取实时明细，避免高频交易流水灌入 RDF 三元组库造成存储膨胀。</li>
+        <li><strong>联邦 SPARQL 的下推优化（工程推测）：</strong>通过 <code>SERVICE</code> 跨查外部图库时，性能大概率依赖 Filter Pushdown（条件过滤下推）与小结果集驱动 Join，而非将外部全量图谱拉回 HANA 内存。</li>
+        <li><strong>跨异构生态的摩擦边界（工程推测）：</strong>SAP 路线的最大红利在于零摩擦复用存量 ERP 语义与权限；但若企业核心流程大量散落在非 SAP 自研系统，跨源本体对齐与增量同步的维护成本会显著抬升。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 模板 4 底部工程格言横幅 -->
+  <section class="maxim">
+    <div class="m-label">ENGINEERING MAXIM · 实战手册收口判断</div>
+    <p>「给存量巨头做本体，赢点不在另起炉灶重写数据库，而在<strong>把已有业务对象的语义、口径与权限无损升维成可裁剪的图谱视图</strong>——让 BI 看板与 AI 副驾驶共用同一套数据产品血缘，且每一句 AI 回答都能指认出处。」</p>
+  </section>
+
+  <section class="sources">
+    <h3>参考来源（官方一手文档）</h3>
+    <ul>
+      <li><a href="https://architecture.learning.sap.com/docs/ai-native-north-star-architecture/foundation-layer" target="_blank" rel="noopener">Foundation Layer: AI, Data &amp; Knowledge Graph • SAP Architecture Center</a>（2026-10-23）</li>
+      <li><a href="https://community.sap.com/t5/data-and-ai-professionals-blog-posts/what-sap-knowledge-graph-adds-to-sap-business-data-cloud/ba-p/14516204" target="_blank" rel="noopener">What SAP Knowledge Graph Adds to SAP Business Data Cloud • SAP Community</a>（2026-11-04）</li>
+      <li><a href="https://community.sap.com/t5/technology-blog-posts-by-sap/what-s-new-in-sap-hana-cloud-december-2026/ba-p/14547252" target="_blank" rel="noopener">What's New in SAP HANA Cloud – December 2026 • SAP Community</a>（2026-12-23）</li>
+      <li><a href="https://news.sap.com/2026/10/sap-lakehouse-new-data-fabric-innovations-sap-bdc-autonomous-enterprise/" target="_blank" rel="noopener">Lakehouse and Data Fabric Innovations in SAP BDC • SAP News</a>（2026-10）</li>
+    </ul>
+  </section>
+
+  <footer class="foot">译霖科技 · 霖晨日刊 · AI 产品设计洞察（本体产品化系列）· 2026-12-26</footer>
+</main>
+</body>
+</html>

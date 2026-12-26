@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='%23FAF9F5'%3E%E9%9C%96%3C/text%3E%3C/svg%3E">
+<title>Palantir 本体产品设计洞察：如何把「对象、关系与 Action 动作」做成可交互操作层 · AI 产品设计洞察</title>
+<style>
+  :root {
+    color-scheme: light only;
+    --paper: #FAF9F5;
+    --paper-2: #F3F1E8;
+    --card: #FFFFFF;
+    --line: #E4E4E7;
+    --line-strong: #D4D4D8;
+    --ink: #18181B;
+    --body: #3F3F46;
+    --muted: #71717A;
+    --cobalt: #1D4ED8;
+    --cobalt-soft: #EFF6FF;
+    --cobalt-bd: #BFDBFE;
+    --amber: #D97706;
+    --amber-soft: #FFFBEB;
+    --amber-bd: #FDE68A;
+  }
+  html, body { background: #FAF9F5 !important; color: #18181B; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cobalt); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    color: var(--ink);
+  }
+  svg text { stroke: none !important; stroke-width: 0 !important; }
+
+  /* Masthead */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(250, 249, 245, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead-in {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 5px 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--card);
+  }
+  .back-link:hover { background: var(--paper-2); text-decoration: none; }
+  .badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--cobalt-bd);
+    background: var(--cobalt-soft);
+    color: var(--cobalt);
+  }
+  .badge-amber {
+    border-color: var(--amber-bd);
+    background: var(--amber-soft);
+    color: #B45309;
+  }
+
+  /* Page container — Template 1 One-Page Engineering Infographic */
+  .page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 24px 72px;
+  }
+
+  /* Hero Infographic Banner */
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--cobalt);
+    border-radius: 16px;
+    padding: 30px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 10px rgba(24, 24, 27, 0.03);
+  }
+  .hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cobalt);
+    margin-bottom: 10px;
+  }
+  .hero-kicker span.sep { color: var(--line-strong); }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: 28px;
+    line-height: 1.28;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .hero-lead {
+    margin: 0 0 20px;
+    font-size: 15.5px;
+    color: var(--body);
+    max-width: 920px;
+  }
+  .thesis-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line-strong);
+  }
+  .thesis-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .thesis-box .t-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--cobalt);
+    margin-bottom: 4px;
+  }
+  .thesis-box.amber .t-label { color: #B45309; }
+  .thesis-box .t-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* Section Header */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 19px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .sec-head .sec-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  /* Infographic Card */
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 6px rgba(24, 24, 27, 0.025);
+  }
+  .info-card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--cobalt);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .pill-num.amber { background: var(--amber); }
+
+  /* Multi-panel Infographic Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .span-2 { grid-column: span 2; }
+
+  /* Diagram container */
+  .svg-wrap {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    overflow: hidden;
+  }
+  .svg-wrap svg { width: 100%; height: auto; display: block; }
+
+  /* Pure CSS SVG animations */
+  @keyframes flowDash {
+    from { stroke-dashoffset: 36; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes pulseNode {
+    0%, 100% { opacity: 0.25; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.06); }
+  }
+  @keyframes floatDot {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
+  .anim-flow {
+    stroke-dasharray: 7 5;
+    animation: flowDash 1.8s linear infinite;
+  }
+  .anim-flow-slow {
+    stroke-dasharray: 6 6;
+    animation: flowDash 2.8s linear infinite;
+  }
+  .anim-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulseNode 2.6s ease-in-out infinite;
+  }
+  .anim-dot {
+    animation: floatDot 2s ease-in-out infinite;
+  }
+
+  /* Screenshot Specimen Cards */
+  .specimen {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .specimen-top {
+    padding: 14px 18px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .specimen-top .s-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .specimen-top .s-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--cobalt);
+    background: var(--cobalt-soft);
+    border: 1px solid var(--cobalt-bd);
+    border-radius: 999px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+  .specimen-img-box {
+    padding: 12px;
+    background: #F8F7F3;
+    border-bottom: 1px solid var(--line);
+  }
+  .specimen-img-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+  }
+  .specimen-body {
+    padding: 16px 18px 18px;
+  }
+  .specimen-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 10px;
+    padding: 7px 10px;
+    background: var(--paper);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 6px 6px 0;
+  }
+  .callout-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .callout-list li {
+    display: flex;
+    gap: 9px;
+    font-size: 13.5px;
+    line-height: 1.58;
+  }
+  .c-idx {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--cobalt);
+    color: #FFF;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .c-idx.amber { background: var(--amber); }
+
+  /* Dual Track Official vs Inference */
+  .track-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .track-card.official { border-top: 3px solid var(--cobalt); }
+  .track-card.inferred { border-top: 3px solid var(--amber); }
+  .track-label {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .track-card.official .track-label { background: var(--cobalt-soft); color: var(--cobalt); border: 1px solid var(--cobalt-bd); }
+  .track-card.inferred .track-label { background: var(--amber-soft); color: #B45309; border: 1px solid var(--amber-bd); }
+  .track-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .track-list strong { color: var(--ink); }
+
+  /* Pattern Cards */
+  .pattern-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pattern-card .p-head {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .pattern-card .p-desc {
+    font-size: 13.5px;
+    margin: 0;
+    color: var(--body);
+  }
+  .pattern-card .p-bound {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.5px;
+    color: #92400E;
+  }
+
+  /* Sources */
+  .sources {
+    margin-top: 36px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 22px;
+  }
+  .sources h3 { margin: 0 0 10px; font-size: 14.5px; color: var(--ink); }
+  .sources ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 20px;
+    font-size: 13px;
+  }
+  .foot {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .thesis-strip, .grid-2, .grid-3, .sources ul { grid-template-columns: 1fr; }
+    .span-2 { grid-column: span 1; }
+    .hero h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="back-link" href="https://xiaoyi9896.github.io/AI-Daily-Brief/">← 返回译霖 AI 日报</a>
+    <div class="badges">
+      <span class="badge">AI 产品设计洞察 · 本体产品化</span>
+      <span class="badge badge-amber">模板 1 · 一页式工程信息图</span>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- 1. 核心命题与范式判断 -->
+  <section class="hero">
+    <div class="hero-kicker">
+      <span>PALANTIR ONTOLOGY / AIP</span>
+      <span class="sep">/</span>
+      <span>2026-12-26</span>
+      <span class="sep">/</span>
+      <span>去行业场景 · 纯产品与交互机制拆解</span>
+    </div>
+    <h1>Palantir 本体产品设计洞察：如何把「对象、关系与 Action 动作」做成可交互操作层</h1>
+    <p class="hero-lead">
+      绝大多数企业建本体只停留在「只读数据字典」或「展示型知识图谱」，业务人员看完图还得切回旧 ERP/CRM 表单手工录入。Palantir Foundry Ontology 最反直觉的产品设计判断在于：<strong>它把本体直接做成了「业务操作层（Operational Layer）」</strong>——不仅定义静态的 <code>Object Type</code>（对象）与 <code>Link Type</code>（关系），更把每一次业务写回抽象为强类型、带前置校验与细粒度权限的 <code>Action Type</code>，让前端界面（Workshop）、图谱工作台（Vertex）与 AI Agent（AIP Logic）共享同一套读写原语。
+    </p>
+    <div class="thesis-strip">
+      <div class="thesis-box">
+        <div class="t-label">核心产品抽象</div>
+        <div class="t-val">语义层（Object / Link / Property）+ 动力学层（Action / Function）+ 安全层一体封装</div>
+      </div>
+      <div class="thesis-box">
+        <div class="t-label">交互范式跃迁</div>
+        <div class="t-val">从「查表后再找系统填单」升级为「选中对象即触发受控 Action」，甚至把「关系」本身对象化</div>
+      </div>
+      <div class="thesis-box amber">
+        <div class="t-label">AI 安全护栏</div>
+        <div class="t-val">AI 禁止自由拼 SQL 改库；所有修改被收敛进有限的 Action 参数空间，并以 Proposal 提案交由人工审批</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 一页式总览信息图：四位一体操作本体 + 动态交互闭环 -->
+  <div class="sec-head">
+    <h2>核心机制总览：静态数据字典 vs Palantir 可交互操作本体</h2>
+    <span class="sec-sub">KINETIC ONTOLOGY LOOP · PURE CSS SVG</span>
+  </div>
+
+  <section class="info-card">
+    <div class="svg-wrap">
+      <svg viewBox="0 0 1120 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Palantir 本体四位一体产品交互闭环图">
+        <defs>
+          <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+          </marker>
+          <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+          </marker>
+        </defs>
+
+        <!-- Layer Backgrounds -->
+        <rect x="16" y="18" width="230" height="304" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.5"/>
+        <rect x="282" y="18" width="286" height="304" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+        <rect x="604" y="18" width="248" height="304" rx="12" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+        <rect x="888" y="18" width="216" height="304" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.5"/>
+
+        <!-- Column Headers -->
+        <text x="34" y="44" font-size="11" font-weight="700" fill="#71717A">01 / 多源底座与物化</text>
+        <text x="34" y="64" font-size="15" font-weight="700" fill="#18181B">OSv2 + Object Funnel</text>
+
+        <text x="300" y="44" font-size="11" font-weight="700" fill="#1D4ED8">02 / 语义层（OMS 统一定义）</text>
+        <text x="300" y="64" font-size="15" font-weight="700" fill="#18181B">Object · Link · Property</text>
+
+        <text x="622" y="44" font-size="11" font-weight="700" fill="#B45309">03 / 动力学层（受控写回）</text>
+        <text x="622" y="64" font-size="15" font-weight="700" fill="#18181B">Action Type &amp; Proposal</text>
+
+        <text x="906" y="44" font-size="11" font-weight="700" fill="#71717A">04 / 人与 AI 共享界面</text>
+        <text x="906" y="64" font-size="15" font-weight="700" fill="#18181B">Workshop · Vertex · AIP</text>
+
+        <!-- Col 1 Boxes -->
+        <rect x="34" y="88" width="194" height="54" rx="8" fill="#FAF9F5" stroke="#D4D4D8"/>
+        <text x="48" y="110" font-size="13" font-weight="700" fill="#18181B">批 / 流数据源</text>
+        <text x="48" y="129" font-size="11.5" fill="#71717A">ERP / CRM / 外部库 / 日志</text>
+
+        <rect x="34" y="160" width="194" height="62" rx="8" fill="#FAF9F5" stroke="#D4D4D8"/>
+        <text x="48" y="183" font-size="13" font-weight="700" fill="#18181B">Object Data Funnel</text>
+        <text x="48" y="202" font-size="11.5" fill="#71717A">按主键合并并发编辑 + 偏移追踪</text>
+
+        <rect x="34" y="240" width="194" height="62" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.2"/>
+        <text x="48" y="263" font-size="13" font-weight="700" fill="#1D4ED8">Object Set Service (OSS)</text>
+        <text x="48" y="282" font-size="11.5" fill="#3F3F46">十亿级对象过滤、聚合与实时订阅</text>
+
+        <!-- Col 2 Ontology Graph -->
+        <rect x="304" y="90" width="112" height="50" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+        <text x="360" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1D4ED8">Object A</text>
+        <text x="360" y="129" text-anchor="middle" font-size="11" fill="#71717A">实体 / 工单 / 资产</text>
+
+        <rect x="436" y="90" width="112" height="50" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+        <text x="492" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1D4ED8">Object B</text>
+        <text x="492" y="129" text-anchor="middle" font-size="11" fill="#71717A">组织 / 人员 / 事件</text>
+
+        <!-- Link Reified Node -->
+        <circle cx="426" cy="186" r="24" fill="#DBEAFE" class="anim-pulse"/>
+        <rect x="346" y="164" width="160" height="44" rx="22" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+        <text x="426" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#18181B">关系对象化 (Link Node)</text>
+        <text x="426" y="199" text-anchor="middle" font-size="10.5" fill="#1D4ED8">带比例 / 有效期 / 来源属性</text>
+
+        <path d="M 360 140 L 395 164" stroke="#1D4ED8" stroke-width="1.5" fill="none"/>
+        <path d="M 492 140 L 457 164" stroke="#1D4ED8" stroke-width="1.5" fill="none"/>
+
+        <rect x="304" y="232" width="244" height="70" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+        <text x="318" y="254" font-size="12.5" font-weight="700" fill="#18181B">Security Layer（行/字段/密级）</text>
+        <text x="318" y="274" font-size="11.5" fill="#3F3F46">Role + Marking 随对象自动继承</text>
+        <text x="318" y="291" font-size="11.5" fill="#71717A">同一份权限同时约束前端与 LLM</text>
+
+        <!-- Col 3 Kinetic Action -->
+        <rect x="622" y="90" width="212" height="62" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+        <text x="636" y="113" font-size="13" font-weight="700" fill="#B45309">Action Type 原子事务</text>
+        <text x="636" y="132" font-size="11.5" fill="#3F3F46">参数校验 → 逻辑函数 → 多对象写回</text>
+
+        <rect x="622" y="170" width="212" height="58" rx="8" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+        <text x="636" y="193" font-size="13" font-weight="700" fill="#18181B">Proposal 提案审批队列</text>
+        <text x="636" y="212" font-size="11.5" fill="#71717A">AI 生成草案 → 人工微调 / 批准</text>
+
+        <rect x="622" y="246" width="212" height="56" rx="8" fill="#FFFFFF" stroke="#E4E4E7"/>
+        <text x="636" y="268" font-size="12.5" font-weight="700" fill="#18181B">Action Log + Webhook 写回</text>
+        <text x="636" y="287" font-size="11.5" fill="#71717A">全链路审计 + 同步外部核心系统</text>
+
+        <!-- Col 4 UI & AI -->
+        <rect x="906" y="90" width="180" height="56" rx="8" fill="#FAF9F5" stroke="#D4D4D8"/>
+        <text x="920" y="113" font-size="13" font-weight="700" fill="#18181B">Workshop 工作台</text>
+        <text x="920" y="132" font-size="11.5" fill="#71717A">三栏对象钻取 + 动作菜单</text>
+
+        <rect x="906" y="162" width="180" height="56" rx="8" fill="#FAF9F5" stroke="#D4D4D8"/>
+        <text x="920" y="185" font-size="13" font-weight="700" fill="#18181B">Vertex 关系画布</text>
+        <text x="920" y="204" font-size="11.5" fill="#71717A">图层分色 + 推演模拟抽屉</text>
+
+        <rect x="906" y="234" width="180" height="68" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.2"/>
+        <text x="920" y="257" font-size="13" font-weight="700" fill="#1D4ED8">AIP Logic / Agent</text>
+        <text x="920" y="276" font-size="11.5" fill="#3F3F46">按强类型对象读上下文，</text>
+        <text x="920" y="292" font-size="11.5" fill="#3F3F46">仅能调用授权 Action Type</text>
+
+        <!-- Animated Connectors -->
+        <path d="M 228 190 L 282 190" stroke="#1D4ED8" stroke-width="2" fill="none" class="anim-flow" marker-end="url(#arrBlue)"/>
+        <path d="M 568 122 L 622 122" stroke="#1D4ED8" stroke-width="2" fill="none" class="anim-flow" marker-end="url(#arrBlue)"/>
+        <path d="M 834 122 L 906 122" stroke="#D97706" stroke-width="2" fill="none" class="anim-flow" marker-end="url(#arrAmber)"/>
+        <path d="M 906 268 L 834 200" stroke="#D97706" stroke-width="1.8" fill="none" class="anim-flow-slow" marker-end="url(#arrAmber)"/>
+        <!-- Writeback loop bottom -->
+        <path d="M 622 276 C 480 318, 320 318, 228 272" stroke="#D97706" stroke-width="1.8" fill="none" class="anim-flow-slow" marker-end="url(#arrAmber)"/>
+        <text x="426" y="314" text-anchor="middle" font-size="11" font-weight="600" fill="#B45309">Staged Writes + Funnel 回流，形成「读→判→写→再读」闭环</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 3. 核心交互解剖：把官方界面当成「通用本体 UI 控件标本」拆解 -->
+  <div class="sec-head">
+    <h2>本体产品化交互解剖：对象、关系与规则在界面中如何落地</h2>
+    <span class="sec-sub">UI SPECIMENS · DECOUPLED FROM SPECIFIC VERTICALS</span>
+  </div>
+
+  <section class="grid-2">
+    <!-- Specimen 1 -->
+    <article class="specimen span-2">
+      <div class="specimen-top">
+        <span class="s-title">标本 A · Workshop 三栏对象工作台：筛选器、对象列表与原地动作入口</span>
+        <span class="s-tag">对象读 + Action 写回</span>
+      </div>
+      <div class="specimen-img-box">
+        <img src="./assets/palantir/palantir-01-sanctions-alerts.png" alt="Palantir Workshop 三栏对象工作台界面标本">
+      </div>
+      <div class="specimen-body">
+        <p class="specimen-note">
+          <strong>去场景视角说明：</strong>官方示例取自合规告警工单界面，但剥离业务文案后，这是一套高度通用的<strong>「对象集合筛选 → 排序列表 → 单对象全息钻取 + 原地写回」</strong>三栏模式，可直接迁移至供应链异常、客诉工单或资产运维系统。
+        </p>
+        <div class="grid-2">
+          <ul class="callout-list">
+            <li><span class="c-idx">1</span><div><strong>左栏分面筛选器（Facet Filters）直接映射 Object 属性与密级：</strong>不仅支持关键词与唯一编号，还把 <code>SEGMENT</code>（枚举分布条）与 <code>CONFIDENTIALITY</code>（数据密级 Marking）做成一级过滤控件，说明安全标签是本体的一等公民。</div></li>
+            <li><span class="c-idx">2</span><div><strong>中栏聚合对象卡片：</strong>每行不是一张孤立数据库记录，而是把主对象、关联标签与 <code>+3 more</code> 关系计数压进同一列表项，先给优先级再给细节。</div></li>
+          </ul>
+          <ul class="callout-list">
+            <li><span class="c-idx">3</span><div><strong>右栏多页签对象档案（Drill Down）：</strong>将基础属性键值（Properties）、状态指标卡与关联子对象（多页签）收敛在单一抽屉中，用户无需跨表跳转。</div></li>
+            <li><span class="c-idx amber">4</span><div><strong>底部与顶部原地 Action 按钮：</strong><code>Add Beneficial Ownership</code>、<code>Add Board Membership</code> 与右上角 <code>Alert Actions / Customer Actions</code> 下拉菜单，本质是把 <code>Action Type</code> 直接挂在对象实例上——看清关系缺口就能当场补录并原子落盘。</div></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Specimen 2 -->
+    <article class="specimen">
+      <div class="specimen-top">
+        <span class="s-title">标本 B · Vertex 图谱画布：「关系对象化」与图层控制</span>
+        <span class="s-tag">Link Reification</span>
+      </div>
+      <div class="specimen-img-box">
+        <img src="./assets/palantir/palantir-02-vertex-network.png" alt="Palantir Vertex 关系网络图谱与对象化关系节点">
+      </div>
+      <div class="specimen-body">
+        <ul class="callout-list">
+          <li><span class="c-idx">1</span><div><strong>左侧图例即本体 Schema 导航：</strong><code>NODES</code> 与 <code>EDGES</code> 面板直接按 <code>Object Type</code> 和 <code>Link Type</code> 分组着色并显示计数，业务人员看到的不是晦涩表名，而是语义图层。</div></li>
+          <li><span class="c-idx amber">2</span><div><strong>最值得借鉴的「关系对象化」设计：</strong>画布中 <code>49% Ownership</code>、<code>51% Ownership</code> 并没有被压成一条细线上的文字，而是被提升为独立节点——当一段关系本身需要承载比例、生效时间、证据附件或多人审批时，把它做成中间 Object 节点远比堆砌边属性清晰。</div></li>
+          <li><span class="c-idx">3</span><div><strong>右侧 <code>Node Config / Simulation</code> 抽屉：</strong>图谱不只是静态排查工具，还预留了参数推演入口，支持在沙箱里模拟节点状态变更后的级联影响。</div></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Specimen 3 -->
+    <article class="specimen">
+      <div class="specimen-top">
+        <span class="s-title">标本 C · Scenario Manager：基于对象的无代码规则与提案审批</span>
+        <span class="s-tag">Proposal-Based HITL</span>
+      </div>
+      <div class="specimen-img-box">
+        <img src="./assets/palantir/palantir-03-scenario-manager.png" alt="Palantir Scenario Manager 基于对象属性的规则构建与 Proposals 审批">
+      </div>
+      <div class="specimen-body">
+        <ul class="callout-list">
+          <li><span class="c-idx">1</span><div><strong>按对象而非按物理表配规则：</strong>条件构建区先选定业务对象（如 <code>Transaction</code>），再选受控属性列做 <code>COLUMN FILTER</code>，并支持 <code>Preview results</code> 即时试跑与 <code>Open in Object Explorer</code> 一键反查命中对象。</div></li>
+          <li><span class="c-idx amber">2</span><div><strong>顶部 <code>Proposals</code> 页签 + 右上 <code>Submit changes</code>：</strong>规则修改并不直接覆盖生产逻辑，而是进入「提案审批」队列——这与 AIP Logic 中 AI 生成 <code>Proposal</code> 交由人类批准共用同一套治理心智，实现了人机统一变更管控。</div></li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- 4. 关键权衡：官方公开 vs 工程推测 + 写回与权限护栏 -->
+  <div class="sec-head">
+    <h2>技术实现与工程权衡：官方公开 vs 工程推测</h2>
+    <span class="sec-sub">VERIFIED OFFICIAL VS ENGINEERING INFERENCE</span>
+  </div>
+
+  <section class="grid-2">
+    <div class="track-card official">
+      <span class="track-label">官方公开 · Verified Official</span>
+      <ul class="track-list">
+        <li><strong>四位一体操作本体（OMS）：</strong>Ontology Metadata Service 统一注册 <code>Object Type</code>、<code>Link Type</code>、<code>Action Type</code> 与 Role/Marking 权限，面向前端应用与 AI Agent 暴露同一套契约。</li>
+        <li><strong>读写分离引擎（OSv2 + Funnel + OSS）：</strong>Object Storage v2 取代旧版 Phonograph；Object Data Funnel 通过带偏移量追踪（offset tracking）的队列按主键合并批/流数据与人工/AI 编辑；Object Set Service 承接十亿级对象过滤、聚合与实时订阅。</li>
+        <li><strong>动力学层原子事务与 Staged Writes：</strong>单个 Action Type 在一个事务内完成读取、参数校验、TypeScript/Python/AIP Logic 函数计算与多对象写回，执行期内可立即读到自身写入结果（Staged writes），并通过 Webhook / Connector 同步外部系统，全程落盘 <code>Action Log</code>。</li>
+        <li><strong>提案式人工审批与评估（Proposal + AIP Evals）：</strong>AI Agent 被锁定在 Action Type 权限与校验边界内，默认产出 Proposal 供业务专家审核微调，并配合 AIP Evals 量化多模型输出方差。</li>
+      </ul>
+    </div>
+
+    <div class="track-card inferred">
+      <span class="track-label">工程推测 · Engineering Inference</span>
+      <ul class="track-list">
+        <li><strong>OSv2 混合索引结构（工程推测）：</strong>要在十亿级对象上同时支撑多维分面筛选、全文检索与多跳 Link 聚合，OSv2 底层大概率融合了分布式倒排搜索索引（类 Lucene/Elasticsearch）与列式存储/缓存，而非单一关系型数据库或纯图库。</li>
+        <li><strong>实体解析前置物化（工程推测）：</strong>跨源实体对齐大概率在 Pipeline Builder 上游批/流作业中预先产出标准 Object 与 Link，再经 Funnel 增量物化进 OSv2，以换取交互工作台的毫秒级响应，避免查询期临时重算全量图谱。</li>
+        <li><strong>核心设计取舍（工程推测）：</strong>用强类型对象模型与受控 Action 接口取代自由 SQL / 直接改库，本质是用前期较高的 Schema 建模成本，换取规模化引入 AI Agent 后的确定性与零越权风险——把模型幻觉牢牢锁在有限的 Action 参数空间里。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. 可迁移的本体设计模式与适用边界 -->
+  <div class="sec-head">
+    <h2>给 BA / 产品经理的可迁移设计模式与适用边界</h2>
+    <span class="sec-sub">REUSABLE ONTOLOGY PATTERNS FOR GENERAL SYSTEMS</span>
+  </div>
+
+  <section class="grid-3">
+    <div class="pattern-card">
+      <div class="p-head"><span class="pill-num">1</span> 把「写操作」升级为一等 Action 对象</div>
+      <p class="p-desc">设计任意业务中台或 AI Copilot 时，不要只建只读指标卡。把每个高频业务动作（审批、派单、补录关系、状态流转）定义成带输入校验、权限边界与审计日志的 <code>Action</code>，同时挂到 UI 按钮和 AI Tool Calling 上。</p>
+      <div class="p-bound"><strong>适用边界：</strong>适合多系统协同、强合规留痕场景；纯分析型 BI 看板无需引入写回复杂度。</div>
+    </div>
+    <div class="pattern-card">
+      <div class="p-head"><span class="pill-num">2</span> 关键关系需要审批或属性时，直接「关系对象化」</div>
+      <p class="p-desc">当两类实体之间的连接承载权重、有效期、责任人或证据文档（如「股权比例」「项目授权」「供应配额」），在界面与模型中将其提升为独立中间节点，避免边标签堆叠成不可读的毛线团。</p>
+      <div class="p-bound"><strong>适用边界：</strong>仅对高价值、带生命周期的核心关系使用，避免把普通外键都对象化导致图谱膨胀。</div>
+    </div>
+    <div class="pattern-card">
+      <div class="p-head"><span class="pill-num amber">3</span> 用「Proposal 提案层」承接 AI 写回</div>
+      <p class="p-desc">与其让 AI 直接执行写库或只给一段聊天文本，不如在产品里设计统一的 <code>Proposals</code> 暂存队列：AI 提交结构化变更草案（附引用对象与理由），人类一键微调或批复，批复记录反向沉淀为评测集。</p>
+      <div class="p-bound"><strong>适用边界：</strong>高风险/不可逆变更必须走 Proposal；低风险草稿生成或个人笔记可直接生效。</div>
+    </div>
+  </section>
+
+  <!-- 参考来源 -->
+  <section class="sources">
+    <h3>参考来源（官方一手文档）</h3>
+    <ul>
+      <li><a href="https://palantir.com/docs/foundry/architecture-center/ontology-system/" target="_blank" rel="noopener">The Ontology system • Palantir Docs</a>（2026-12-17）</li>
+      <li><a href="https://palantir.com/docs/foundry/object-backend/overview/" target="_blank" rel="noopener">Ontology architecture (OSv2 &amp; Funnel) • Palantir Docs</a>（2026-12-17）</li>
+      <li><a href="https://palantir.com/docs/foundry/architecture-center/aip-architecture/" target="_blank" rel="noopener">AIP architecture overview • Palantir Docs</a>（2026-12-17）</li>
+      <li><a href="https://palantir.com/docs/foundry/action-types/consistency-guarantees/" target="_blank" rel="noopener">Action types: Consistency and isolation • Palantir Docs</a>（2026-12-16）</li>
+      <li><a href="https://www.palantir.com/docs/foundry/workshop/overview/" target="_blank" rel="noopener">Workshop &amp; Object Explorer Overview • Palantir Docs</a></li>
+      <li><a href="https://www.palantir.com/docs/foundry/logic/overview/" target="_blank" rel="noopener">AIP Logic Documentation • Palantir Docs</a></li>
+    </ul>
+  </section>
+
+  <footer class="foot">译霖科技 · 霖晨日刊 · AI 产品设计洞察（本体产品化系列）· 2026-12-26</footer>
+</main>
+</body>
+</html>

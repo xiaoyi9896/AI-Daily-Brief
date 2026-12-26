@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='%23FAF9F5'%3E%E9%9C%96%3C/text%3E%3C/svg%3E">
+<title>Sayari 图谱本体产品洞察：置信度分层标签、实体/记录双页签与并列裁定控件 · AI 产品设计洞察</title>
+<style>
+  :root {
+    color-scheme: light only;
+    --paper: #FAF9F5;
+    --paper-2: #F2F1EC;
+    --card: #FFFFFF;
+    --line: #E4E4E7;
+    --line-strong: #18181B;
+    --ink: #18181B;
+    --body: #3F3F46;
+    --muted: #71717A;
+    /* Template 3: Monochrome Working Notebook + strictly 2 semantic accents */
+    --crimson: #B91C1C;
+    --crimson-soft: #FEF2F2;
+    --crimson-bd: #FECACA;
+    --emerald: #047857;
+    --emerald-soft: #ECFDF5;
+    --emerald-bd: #A7F3D0;
+  }
+  html, body { background: #FAF9F5 !important; color: #18181B; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--emerald); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: var(--ink);
+  }
+  svg text { stroke: none !important; stroke-width: 0 !important; }
+
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(250, 249, 245, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .masthead-in {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 11px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 4px 11px;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    background: var(--card);
+  }
+  .back-link:hover { background: var(--ink); color: #FAF9F5; }
+  .badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--ink);
+    background: var(--card);
+    color: var(--ink);
+  }
+  .badge.em { border-color: var(--emerald-bd); background: var(--emerald-soft); color: var(--emerald); }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 26px 24px 72px;
+  }
+
+  /* Notebook Header */
+  .nb-head {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+  }
+  .nb-kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  .nb-head h1 {
+    margin: 0 0 10px;
+    font-size: 27px;
+    line-height: 1.28;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .nb-head p {
+    margin: 0;
+    font-size: 15px;
+    max-width: 940px;
+  }
+
+  /* Template 3 Signature: 5-KPI Linked Strip */
+  .kpi-hint {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin: 0 0 8px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .kpi-btn {
+    text-align: left;
+    cursor: pointer;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 13px 14px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+    font-family: inherit;
+  }
+  .kpi-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+  .kpi-btn.active {
+    border-color: var(--ink);
+    box-shadow: 0 3px 0 var(--ink);
+    background: #FFFFFF;
+  }
+  .kpi-btn.sem-em.active { border-color: var(--emerald); box-shadow: 0 3px 0 var(--emerald); }
+  .kpi-btn.sem-cr.active { border-color: var(--crimson); box-shadow: 0 3px 0 var(--crimson); }
+  .kpi-k {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .kpi-v {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .kpi-btn.sem-em .kpi-v { color: var(--emerald); }
+  .kpi-btn.sem-cr .kpi-v { color: var(--crimson); }
+  .kpi-s {
+    font-size: 11.5px;
+    color: var(--body);
+    line-height: 1.4;
+  }
+
+  /* Scan-highlight state when linked KPI is selected */
+  @keyframes scanPulse {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .linkable {
+    transition: border-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  }
+  .linkable.dimmed { opacity: 0.48; }
+  .linkable.highlighted {
+    border-color: var(--ink) !important;
+    box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.14);
+  }
+  .linkable.highlighted.em-hl {
+    border-color: var(--emerald) !important;
+    box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.16);
+  }
+  .linkable.highlighted.cr-hl {
+    border-color: var(--crimson) !important;
+    box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.16);
+  }
+
+  .sec-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 32px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .sec-bar h2 { margin: 0; font-size: 18px; color: var(--ink); }
+  .sec-bar span { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; color: var(--muted); }
+
+  /* SVG Box */
+  .nb-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .svg-pad {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .svg-pad svg { width: 100%; height: auto; display: block; }
+
+  @keyframes nbFlow {
+    from { stroke-dashoffset: 32; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes nbScan {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 0.95; }
+  }
+  .flow-ink { stroke-dasharray: 6 5; animation: nbFlow 2s linear infinite; }
+  .flow-em { stroke-dasharray: 6 5; animation: nbFlow 1.8s linear infinite; }
+  .flow-cr { stroke-dasharray: 5 5; animation: nbFlow 2.2s linear infinite; }
+  .scan-dot { animation: nbScan 2s ease-in-out infinite; }
+
+  /* 2x2 Specimen Grid */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .spec-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .spec-top {
+    padding: 11px 16px;
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .spec-top strong { font-size: 14px; color: var(--ink); }
+  .sem-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .sem-pill.em { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-bd); }
+  .sem-pill.cr { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson-bd); }
+  .sem-pill.mono { background: #FFFFFF; color: var(--ink); border: 1px solid var(--line); }
+
+  .spec-img {
+    padding: 10px;
+    background: #F6F5F0;
+    border-bottom: 1px solid var(--line);
+  }
+  .spec-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+    border: 1px solid #D4D4D8;
+  }
+  .spec-body {
+    padding: 14px 16px 16px;
+    font-size: 13.5px;
+  }
+  .spec-body ul {
+    margin: 0;
+    padding-left: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Matrix Table */
+  .matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+  }
+  .matrix th {
+    background: var(--ink);
+    color: #FAF9F5;
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .matrix td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .matrix tr:last-child td { border-bottom: none; }
+  .tag-pub {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border: 1px solid var(--emerald-bd);
+  }
+  .tag-inf {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--crimson-soft);
+    color: var(--crimson);
+    border: 1px solid var(--crimson-bd);
+  }
+
+  /* Transferable Patterns */
+  .pat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .pat-box {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .pat-box h3 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .pat-box p { margin: 0 0 8px; font-size: 13.5px; }
+  .pat-box .bound {
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 7px;
+  }
+
+  .sources {
+    margin-top: 28px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .sources h3 { margin: 0 0 8px; font-size: 14px; color: var(--ink); }
+  .sources ul { margin: 0; padding-left: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; font-size: 13px; }
+  .foot { margin-top: 22px; text-align: center; font-size: 12.5px; color: var(--muted); }
+
+  @media (max-width: 960px) {
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    .spec-grid, .pat-grid, .sources ul { grid-template-columns: 1fr; }
+    .nb-head h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="back-link" href="https://xiaoyi9896.github.io/AI-Daily-Brief/">← 返回译霖 AI 日报</a>
+    <div class="badges">
+      <span class="badge">AI 产品设计洞察 · 本体产品化</span>
+      <span class="badge em">模板 3 · 5-KPI 联动工作笔记</span>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="nb-head">
+    <div class="nb-kicker">WORKING NOTEBOOK · SAYARI ONE WORLD MODEL · 2026-12-26 · 去行业场景产品设计拆解</div>
+    <h1>Sayari 图谱本体产品洞察：置信度分层标签、实体/记录双页签与并列裁定控件</h1>
+    <p>
+      前三种本体路线都需要客户参与建模或对接内部系统，而 Sayari 走的是第四条路——<strong>「本体即数据产品（Ontology-as-a-Data-Product）」</strong>。它由厂商预构建全球标准化星型本体（<code>One World Model</code>）并开放机器可读 Schema，而在前端交互上最值得所有产品经理反复抄作业的，是它对「不确定性」的极致克制：<strong>绝不强行把疑似实体合并污染证据链</strong>，而是用 <code>Identity</code>（高置信合并）与 <code>PSA</code>（疑似关联）两级标签、<code>ENTITIES / RECORDS</code> 双页签以及「候选实体左右对照裁定」控件，把图谱的可信度透明地交给用户掌控。
+    </p>
+  </section>
+
+  <!-- 5-KPI 联动条 -->
+  <div class="kpi-hint">
+    <span>点击任意 KPI 卡片，联动高亮下方对应组件与矩阵行（再次点击取消筛选）</span>
+    <span id="kpiStatus">当前视图：全部 5 项机制</span>
+  </div>
+  <section class="kpi-strip" id="kpiStrip">
+    <button type="button" class="kpi-btn" data-kpi="star">
+      <div class="kpi-k">KPI 01 · 预建星型本体</div>
+      <div class="kpi-v">One World</div>
+      <div class="kpi-s">entity_id 全局主键 + 开放 JSON 本体接口</div>
+    </button>
+    <button type="button" class="kpi-btn sem-cr" data-kpi="psa">
+      <div class="kpi-k">KPI 02 · 两级置信度解析</div>
+      <div class="kpi-v">ID vs PSA</div>
+      <div class="kpi-s">高置信合并与疑似关联显式分签，严禁误合并</div>
+    </button>
+    <button type="button" class="kpi-btn sem-em" data-kpi="dual">
+      <div class="kpi-k">KPI 03 · 证据双页签</div>
+      <div class="kpi-v">Entity / Rec</div>
+      <div class="kpi-s">已解析实体与一手原始记录分离，逐条标日期</div>
+    </button>
+    <button type="button" class="kpi-btn sem-em" data-kpi="adjudicate">
+      <div class="kpi-k">KPI 04 · 并列裁定控件</div>
+      <div class="kpi-v">Side-by-Side</div>
+      <div class="kpi-s">4 关键区分字段左右对照，同名冲突秒级放行/升级</div>
+    </button>
+    <button type="button" class="kpi-btn" data-kpi="traversal">
+      <div class="kpi-k">KPI 05 · 多跳嵌入 API</div>
+      <div class="kpi-v">0–10 Hops</div>
+      <div class="kpi-s">Traversal API 返回最多 50 条穿透路径嵌入业务流</div>
+    </button>
+  </section>
+
+  <!-- 动态本体机制 SVG -->
+  <div class="sec-bar">
+    <h2>核心运行机制：星型预建本体 × 两阶段解析 × 多跳遍历</h2>
+    <span>ONE WORLD MODEL · TWO-STAGE ER · TRAVERSAL API</span>
+  </div>
+
+  <section class="nb-card linkable" data-tags="star psa traversal">
+    <div class="svg-pad">
+      <svg viewBox="0 0 1100 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sayari 星型本体与两阶段实体解析动态机制图">
+        <defs>
+          <marker id="yArrK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#18181B"/>
+          </marker>
+          <marker id="yArrE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+          </marker>
+          <marker id="yArrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+          </marker>
+        </defs>
+
+        <!-- Col 1: Raw Public Records -->
+        <rect x="18" y="34" width="214" height="222" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+        <text x="34" y="60" font-size="11" font-weight="700" fill="#71717A">01 / 一手公开登记源</text>
+        <text x="34" y="80" font-size="14" font-weight="800" fill="#18181B">250+ 辖区 · 120亿+ 记录</text>
+        <rect x="34" y="96" width="182" height="36" rx="6" fill="#FAF9F5" stroke="#D4D4D8"/>
+        <text x="44" y="118" font-size="12" fill="#18181B">原始记录保留完整出处 (RECORDS)</text>
+        <rect x="34" y="144" width="182" height="36" rx="6" fill="#FAF9F5" stroke="#D4D4D8"/>
+        <text x="44" y="166" font-size="12" fill="#18181B">Blocking Keys 分桶降维</text>
+        <rect x="34" y="192" width="182" height="44" rx="6" fill="#FAF9F5" stroke="#D4D4D8"/>
+        <text x="44" y="211" font-size="11.5" fill="#3F3F46">每日刷新 2 次（12–24h）</text>
+        <text x="44" y="227" font-size="11.5" fill="#71717A">保留首次观测日期 First Observed</text>
+
+        <!-- Col 2: Two-Stage ER Split -->
+        <rect x="288" y="26" width="268" height="106" rx="10" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+        <text x="304" y="50" font-size="11" font-weight="800" fill="#047857">STAGE A · HIGH CONFIDENCE</text>
+        <text x="304" y="72" font-size="14" font-weight="800" fill="#18181B">Identity Resolution（高置信合并）</text>
+        <text x="304" y="94" font-size="12" fill="#3F3F46">登记编号/跨源强一致 → 归入同一 entity_id</text>
+        <text x="304" y="113" font-size="11.5" fill="#047857">进入主实体档案（ENTITIES）</text>
+
+        <rect x="288" y="156" width="268" height="106" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
+        <text x="304" y="180" font-size="11" font-weight="800" fill="#B91C1C">STAGE B · UNCERTAINTY ISOLATION</text>
+        <text x="304" y="202" font-size="14" font-weight="800" fill="#18181B">PSA（Possibly Same As）</text>
+        <text x="304" y="224" font-size="12" fill="#3F3F46">名称/地址疑似重叠但不强行合并，保留独立节点</text>
+        <text x="304" y="243" font-size="11.5" fill="#B91C1C">隔离至独立页签与独立传播因子，不污染证据链</text>
+
+        <!-- Col 3: One World Model Star Graph -->
+        <rect x="614" y="26" width="218" height="236" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>
+        <text x="630" y="50" font-size="11" font-weight="700" fill="#71717A">03 / 标准化星型本体</text>
+        <text x="630" y="70" font-size="14" font-weight="800" fill="#18181B">One World Model</text>
+        <circle cx="723" cy="148" r="28" fill="#18181B"/>
+        <text x="723" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF9F5">entity_id</text>
+        <text x="723" y="160" text-anchor="middle" font-size="9.5" fill="#D4D4D8">全局主键</text>
+        <circle cx="654" cy="108" r="14" fill="#FAF9F5" stroke="#18181B"/>
+        <text x="654" y="112" text-anchor="middle" font-size="9.5" fill="#18181B">公司</text>
+        <circle cx="792" cy="108" r="14" fill="#FAF9F5" stroke="#18181B"/>
+        <text x="792" y="112" text-anchor="middle" font-size="9.5" fill="#18181B">人员</text>
+        <circle cx="654" cy="192" r="14" fill="#FAF9F5" stroke="#18181B"/>
+        <text x="654" y="196" text-anchor="middle" font-size="9.5" fill="#18181B">资产</text>
+        <circle cx="792" cy="192" r="14" fill="#FAF9F5" stroke="#18181B"/>
+        <text x="792" y="196" text-anchor="middle" font-size="9.5" fill="#18181B">单据</text>
+        <line x1="666" y1="116" x2="699" y2="134" stroke="#18181B" stroke-width="1.3"/>
+        <line x1="780" y1="116" x2="747" y2="134" stroke="#18181B" stroke-width="1.3"/>
+        <line x1="666" y1="184" x2="699" y2="164" stroke="#18181B" stroke-width="1.3"/>
+        <line x1="780" y1="184" x2="747" y2="164" stroke="#18181B" stroke-width="1.3"/>
+        <text x="723" y="236" text-anchor="middle" font-size="11" fill="#3F3F46">开放 /api/v1/ontology JSON</text>
+        <circle cx="812" cy="46" r="4.5" fill="#047857" class="scan-dot"/>
+
+        <!-- Col 4: Product Surface & API -->
+        <rect x="884" y="26" width="198" height="236" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+        <text x="898" y="50" font-size="11" font-weight="700" fill="#71717A">04 / 产品交互与嵌入</text>
+        <text x="898" y="70" font-size="14" font-weight="800" fill="#18181B">UI 控件 + Traversal API</text>
+        <rect x="898" y="88" width="170" height="44" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+        <text x="908" y="108" font-size="12" font-weight="700" fill="#047857">左右对照裁定视图</text>
+        <text x="908" y="124" font-size="11" fill="#3F3F46">4 核心字段消除同名歧义</text>
+        <rect x="898" y="144" width="170" height="44" rx="6" fill="#FAF9F5" stroke="#D4D4D8"/>
+        <text x="908" y="164" font-size="12" font-weight="700" fill="#18181B">GET /v1/traversal/:id</text>
+        <text x="908" y="180" font-size="11" fill="#71717A">0–10 跳 · 最多 50 条路径</text>
+        <rect x="898" y="200" width="170" height="44" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+        <text x="908" y="220" font-size="12" font-weight="700" fill="#B91C1C">三层因子分层展示</text>
+        <text x="908" y="236" font-size="11" fill="#3F3F46">直接 / 网络传导 / PSA 疑似</text>
+
+        <!-- Connectors -->
+        <path d="M 232 110 L 288 80" stroke="#047857" stroke-width="2" fill="none" class="flow-em" marker-end="url(#yArrE)"/>
+        <path d="M 232 178 L 288 206" stroke="#B91C1C" stroke-width="2" fill="none" class="flow-cr" marker-end="url(#yArrR)"/>
+        <path d="M 556 80 L 614 118" stroke="#047857" stroke-width="2" fill="none" class="flow-em" marker-end="url(#yArrE)"/>
+        <path d="M 556 206 L 614 176" stroke="#B91C1C" stroke-width="2" fill="none" class="flow-cr" marker-end="url(#yArrR)"/>
+        <path d="M 832 148 L 884 148" stroke="#18181B" stroke-width="2" fill="none" class="flow-ink" marker-end="url(#yArrK)"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 4 大界面控件解剖 -->
+  <div class="sec-bar">
+    <h2>核心界面控件解剖：如何把图谱「确定性与不确定性」同时画清楚</h2>
+    <span>4 VERIFIED UI &amp; MODEL SPECIMENS</span>
+  </div>
+
+  <section class="spec-grid">
+    <article class="spec-card linkable em-hl" data-tags="dual star">
+      <div class="spec-top">
+        <strong>控件 A · 搜索结果 <code>ENTITIES / RECORDS</code> 双页签</strong>
+        <span class="sem-pill em">证据透明</span>
+      </div>
+      <div class="spec-img">
+        <img src="./assets/sayari/sayari-02-graph-search-results.png" alt="Sayari Graph 搜索结果 ENTITIES 与 RECORDS 双页签界面">
+      </div>
+      <div class="spec-body">
+        <ul>
+          <li><strong>顶层双页签分离「抽象层」与「原始层」：</strong>左侧 <code>ENTITIES (75)</code> 展示已解析聚类的实体，右侧 <code>RECORDS (175)</code> 直达一手原始登记条目，用户随时可核验归并是否合理。</li>
+          <li><strong>多语种卡片 + 一键入图：</strong>同卡并列展示原文名、英文译名、统一登记号、来源数与连接数，底部提供 <code>+ ADD TO GRAPH</code> 按需装入画布，避免搜索即炸出整张大图。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="spec-card linkable cr-hl" data-tags="psa dual">
+      <div class="spec-top">
+        <strong>控件 B · 实体档案 <code>POSSIBLY SAME AS</code> 独立页签</strong>
+        <span class="sem-pill cr">置信度隔离</span>
+      </div>
+      <div class="spec-img">
+        <img src="./assets/sayari/sayari-03-entity-relationships.png" alt="Sayari 实体档案 Relationships 与 Possibly Same As 页签界面">
+      </div>
+      <div class="spec-body">
+        <ul>
+          <li><strong>把不确定性做成一级导航：</strong>档案页签依次为 <code>RELATIONSHIPS / ATTRIBUTES / REFERENCES / EXPLORE / POSSIBLY SAME AS</code>——疑似同一实体被显式隔离在专属页签，而非偷偷合并进主档案。</li>
+          <li><strong>每条关系强制带时间戳与官方来源：</strong>按关系类型（<code>Has Manager</code>、<code>Has Shareholder</code>）胶囊筛选，每行标注 <code>First Observed</code> 首次观测日期与右上角 <code>SOURCES</code> 来源机构。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="spec-card linkable" data-tags="star traversal">
+      <div class="spec-top">
+        <strong>控件 C · 标准化星型节点与有向语义边</strong>
+        <span class="sem-pill mono">One World Schema</span>
+      </div>
+      <div class="spec-img">
+        <img src="./assets/sayari/sayari-04-ownership-graph-docs.png" alt="Sayari 文档示例所有权与任职有向关系图">
+      </div>
+      <div class="spec-body">
+        <ul>
+          <li><strong>克制的视觉编码：</strong>不同实体类型用高区分度底色（个人/机构）区分，目标聚焦节点加外圈高亮，有向边直接标出标准语义动词（<code>director of</code>、<code>shareholder of</code>、<code>secretary of</code>）。</li>
+          <li><strong>Schema 开放给工程侧：</strong>本体实体类型（Account / Company / Person / Property / Shipment / Vessel 等）通过 <code>/api/v1/ontology</code> JSON 机器可读接口暴露，方便外部系统做强类型映射。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="spec-card linkable em-hl" data-tags="adjudicate psa">
+      <div class="spec-top">
+        <strong>控件 D · 候选实体左右并列裁定模式</strong>
+        <span class="sem-pill em">同名消歧控件</span>
+      </div>
+      <div class="spec-img">
+        <img src="./assets/sayari/sayari-01-alert-adjudication-flow.png" alt="Sayari 同名实体左右并列裁定流程示意">
+      </div>
+      <div class="spec-body">
+        <ul>
+          <li><strong>用「左右对照」替代「单表逐条点开」：</strong>面对高度相似名称（如仅差后缀或同楼不同套房的两个实体），将候选实体左右并列展示，底部锁定 <code>KEY DIFFERENTIATORS</code> 4 个关键鉴别字段（编号、地址、关联图谱、血缘）。</li>
+          <li><strong>明确双态收口：</strong>左列绿色确认独立放行（<code>CLEARED</code>），右列红色标记升级（<code>ELEVATED</code>），并自动写入审计记录——这套消歧控件可平移到任意主数据去重或客户合并界面。</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- 官方公开 vs 工程推测 扫描矩阵 -->
+  <div class="sec-bar">
+    <h2>技术实现与工程权衡矩阵：官方公开 vs 工程推测</h2>
+    <span>VERIFIED OFFICIAL VS ENGINEERING INFERENCE MATRIX</span>
+  </div>
+
+  <table class="matrix">
+    <thead>
+      <tr>
+        <th style="width:18%">模块维度</th>
+        <th style="width:12%">证据口径</th>
+        <th style="width:70%">核心机制与工程权衡说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="linkable" data-tags="star">
+        <td><strong>One World Model 星型本体</strong></td>
+        <td><span class="tag-pub">官方公开</span></td>
+        <td>以 <code>entity_id</code> 为全局主键，整合 250+ 司法辖区 120 亿+ 一手公开登记记录与 5.5 亿+ 已解析实体，每日刷新 2 次，并提供机器可读 <code>/api/v1/ontology</code> JSON Schema。</td>
+      </tr>
+      <tr class="linkable cr-hl" data-tags="psa">
+        <td><strong>两阶段解析与三层因子</strong></td>
+        <td><span class="tag-pub">官方公开</span></td>
+        <td>通过 Blocking 分桶 + 跨语种规则匹配，显式拆分 <code>Identity Resolution</code>（高置信合并）与 <code>PSA</code>（疑似分组）；传播因子也原生拆为直接命中、多跳网络传导与 PSA 疑似三层。</td>
+      </tr>
+      <tr class="linkable" data-tags="traversal">
+        <td><strong>多跳图遍历 API</strong></td>
+        <td><span class="tag-pub">官方公开</span></td>
+        <td><code>GET /v1/traversal/:id</code> 支持从单实体自动穿透 0–10 跳、返回最多 50 条直接/间接路径，并支持导出审计级证据包直接嵌入客户自有审批流。</td>
+      </tr>
+      <tr class="linkable cr-hl" data-tags="traversal psa">
+        <td><strong>离线物化与超级节点剪枝</strong></td>
+        <td><span class="tag-inf">工程推测</span></td>
+        <td>面对 120 亿记录与日更 2 次，多层交叉关联累加与网络标签大概率在离线批处理阶段预先物化到节点索引；在线 Traversal API 则采用有界广度/双向遍历，并对超级节点（如共享注册代理地址）做度阈值剪枝。</td>
+      </tr>
+      <tr class="linkable" data-tags="star dual">
+        <td><strong>私有业务融合边界</strong></td>
+        <td><span class="tag-inf">工程推测</span></td>
+        <td>预构建外部本体大幅降低冷启动成本，但本质是「只读外部世界数据产品」；若需融入企业私有内部订单、员工与审批写回流程，仍需在客户侧做二次对象映射与写回编排。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 可迁移设计模式 -->
+  <div class="sec-bar">
+    <h2>给 BA / 产品经理的可迁移设计模式与适用边界</h2>
+    <span>TRANSFERABLE PATTERNS FOR GENERAL PRODUCTS</span>
+  </div>
+
+  <section class="pat-grid">
+    <div class="pat-box linkable cr-hl" data-tags="psa">
+      <h3>1. 绝不做「非黑即白」的激进合并</h3>
+      <p>任何涉及主数据归并、用户画像打通或 AI 实体抽取的产品，都应设计「高置信自动合并 + 低置信独立待核验页签（PSA 模式）」，宁可多一次点击，也不污染核心对象。</p>
+      <div class="bound">适用边界：高容错营销推荐可自动合并；强审计、财务、客户主数据必须分层。</div>
+    </div>
+    <div class="pat-box linkable em-hl" data-tags="dual">
+      <h3>2. 搜索结果常驻「实体 / 原始记录」双页签</h3>
+      <p>当系统替用户做了数据聚合或 AI 摘要，务必在结果顶栏保留一键切回原始记录的入口，并给每条关系标明来源与首次观测时间，用户才敢真正信任本体。</p>
+      <div class="bound">适用边界：多源聚合型产品必备；单一表单 CRUD 应用无需双页签。</div>
+    </div>
+    <div class="pat-box linkable em-hl" data-tags="adjudicate">
+      <h3>3. 同名/相似冲突必用「固定字段并列裁定卡」</h3>
+      <p>需要人工裁定「是不是同一个对象」时，不要让用户来回切标签页记忆字段——抽 3–5 个核心鉴别字段做左右并列对照，并配明确的绿/红双态决策按钮。</p>
+      <div class="bound">适用边界：人工复核、去重合并、AI 提案对比场景均高度适用。</div>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h3>参考来源（官方一手文档）</h3>
+    <ul>
+      <li><a href="https://documentation.sayari.com/sayari-library/ontology/overview" target="_blank" rel="noopener">Ontology Overview &amp; Entities • Sayari Docs</a></li>
+      <li><a href="https://documentation.sayari.com/sayari-library/entity-resolution/entity-resolution" target="_blank" rel="noopener">Entity Resolution (Identity &amp; PSA) • Sayari Docs</a>（2026-09-29）</li>
+      <li><a href="https://documentation.sayari.com/api/api-reference/traversal/traversal" target="_blank" rel="noopener">Traversal API • Sayari Docs</a>（2026-10-28）</li>
+      <li><a href="https://documentation.sayari.com/sayari-library/data-model/data-model" target="_blank" rel="noopener">Data Model • Sayari Docs</a></li>
+    </ul>
+  </section>
+
+  <footer class="foot">译霖科技 · 霖晨日刊 · AI 产品设计洞察（本体产品化系列）· 2026-12-26</footer>
+</main>
+
+<script>
+(function () {
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.kpi-btn'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.linkable'));
+  var status = document.getElementById('kpiStatus');
+  var activeKey = null;
+
+  function applyFilter(key, label) {
+    activeKey = key;
+    btns.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-kpi') === key);
+    });
+    if (!key) {
+      items.forEach(function (el) {
+        el.classList.remove('dimmed', 'highlighted');
+      });
+      if (status) status.textContent = '当前视图：全部 5 项机制';
+      return;
+    }
+    items.forEach(function (el) {
+      var tags = (el.getAttribute('data-tags') || '').split(' ');
+      var hit = tags.indexOf(key) !== -1;
+      el.classList.toggle('highlighted', hit);
+      el.classList.toggle('dimmed', !hit);
+    });
+    if (status) status.textContent = '联动聚焦：' + label;
+  }
+
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-kpi');
+      var label = btn.querySelector('.kpi-k').textContent;
+      if (activeKey === key) {
+        applyFilter(null, '');
+      } else {
+        applyFilter(key, label);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

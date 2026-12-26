@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='%23FAF9F5'%3E%E9%9C%96%3C/text%3E%3C/svg%3E">
+<title>Agent 如何自进化：从静态脚手架到实证评测门控的演进闭环 · 译霖 AI 产品设计洞察</title>
+<style>
+  :root {
+    color-scheme: light only;
+    --paper: #FAF9F5;
+    --paper-2: #F4F3EE;
+    --card: #FFFFFF;
+    --line: #E4E4E7;
+    --line-strong: #D4D4D8;
+    --ink: #18181B;
+    --body: #3F3F46;
+    --muted: #71717A;
+    /* Template 8 monochrome editorial + 2 semantic accent colors: Cobalt Blue & Emerald */
+    --co: #2563EB;
+    --co-soft: #EFF6FF;
+    --co-bd: #BFDBFE;
+    --em: #059669;
+    --em-soft: #ECFDF5;
+    --em-bd: #A7F3D0;
+  }
+  html, body {
+    background: #FAF9F5 !important;
+    color: #18181B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--co); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    color: var(--ink);
+  }
+  svg text { stroke: none !important; stroke-width: 0 !important; }
+
+  /* Masthead */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(250, 249, 245, 0.94);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+  }
+  .masthead-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 11px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .mast-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .back-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: var(--card);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .back-link:hover { background: var(--co-soft); border-color: var(--co-bd); text-decoration: none; }
+  .track-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--co);
+    background: var(--co-soft);
+    border: 1px solid var(--co-bd);
+    padding: 3px 11px;
+    border-radius: 999px;
+  }
+  .tpl-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--paper-2);
+    border: 1px solid var(--line-strong);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .mast-date { font-size: 12.5px; color: var(--muted); }
+  .sib-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .sib-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 4px 12px;
+    border-radius: 999px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .sib-pill:hover { color: var(--ink); text-decoration: none; background: var(--card); }
+  .sib-pill.active { background: var(--ink); color: #FFFFFF; }
+
+  /* Main Container */
+  main { max-width: 1240px; margin: 0 auto; padding: 34px 28px 72px; }
+
+  /* Hero */
+  .hero {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+  }
+  .kicker-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 3px 13px;
+  }
+  .kicker-note { font-size: 12.5px; color: var(--muted); }
+  h1 {
+    margin: 0 0 12px;
+    font-size: 34px;
+    line-height: 1.24;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  .deck {
+    margin: 0 0 18px;
+    max-width: 980px;
+    font-size: 15.8px;
+    color: var(--body);
+  }
+  .thesis-bar {
+    display: grid;
+    grid-template-columns: 155px 1fr;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    border-left: 4px solid var(--co);
+    border-radius: 10px;
+  }
+  @media (max-width: 720px) { .thesis-bar { grid-template-columns: 1fr; gap: 6px; } }
+  .thesis-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--co);
+    text-transform: uppercase;
+    padding-top: 2px;
+  }
+  .thesis-bar p { margin: 0; font-size: 14.5px; color: var(--ink); }
+
+  /* Template 8 Signature: Giant Centered Circular Circuit Stage */
+  .ring-stage {
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 36px;
+    box-shadow: 0 8px 28px rgba(24, 24, 27, 0.05);
+  }
+  .ring-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 22px;
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--line);
+  }
+  .ring-topbar strong {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  .ring-legend {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: -1px;
+  }
+  .ring-svg-wrap {
+    padding: 18px 20px 8px;
+    background: radial-gradient(circle at 50% 48%, #FFFFFF 0%, #FAF9F5 82%);
+  }
+  .ring-svg-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Synchronized Evolution Progress Bar */
+  .evo-bar {
+    padding: 14px 20px 18px;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+  }
+  .evo-track {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 900px) { .evo-track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .evo-btn {
+    cursor: pointer;
+    text-align: left;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: inherit;
+    transition: border-color 0.16s, background 0.16s, transform 0.16s;
+  }
+  .evo-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+  .evo-btn.is-active {
+    border-color: var(--co);
+    background: var(--co-soft);
+  }
+  .evo-btn[data-tone="em"].is-active {
+    border-color: var(--em);
+    background: var(--em-soft);
+  }
+  .evo-step-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .evo-btn.is-active .evo-step-tag { color: var(--co); }
+  .evo-btn[data-tone="em"].is-active .evo-step-tag { color: var(--em); }
+  .evo-btn strong { display: block; font-size: 13px; color: var(--ink); }
+  .evo-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--body);
+  }
+  .evo-detail b { color: var(--ink); }
+  .evo-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--em-soft);
+    color: var(--em);
+    border: 1px solid var(--em-bd);
+    white-space: nowrap;
+  }
+
+  /* Pure CSS SVG Animations */
+  @keyframes dashMove {
+    from { stroke-dashoffset: 36; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes chipPulse {
+    0%, 100% { opacity: 0.35; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.04); }
+  }
+  @keyframes orbitDot {
+    0% { offset-distance: 0%; opacity: 0; }
+    8% { opacity: 1; }
+    92% { opacity: 1; }
+    100% { offset-distance: 100%; opacity: 0; }
+  }
+  .dash-co { stroke-dasharray: 7 6; animation: dashMove 1.8s linear infinite; }
+  .dash-em { stroke-dasharray: 6 5; animation: dashMove 1.4s linear infinite; }
+  .dash-rej { stroke-dasharray: 4 5; animation: dashMove 2.8s linear infinite; }
+  .orbit-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: slowSpin 42s linear infinite;
+  }
+  .chip-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: chipPulse 3s ease-in-out infinite;
+  }
+  .dot-move {
+    offset-rotate: 0deg;
+    animation: orbitDot var(--dur, 4.5s) linear infinite;
+  }
+  .ring-node { transition: opacity 0.2s ease; }
+  .ring-stage.has-focus .ring-node { opacity: 0.35; }
+  .ring-stage.has-focus .ring-node.is-focused { opacity: 1; }
+
+  /* Section Headings */
+  section { margin-bottom: 40px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 20.5px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .sec-sub { font-size: 13px; color: var(--muted); }
+
+  /* Template 8 Signature: Two-Column Deep Dive */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .card:last-child { margin-bottom: 0; }
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .card p { margin: 0 0 10px; font-size: 14px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* 4W Taxonomy Grid */
+  .tax-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  @media (max-width: 560px) { .tax-grid { grid-template-columns: 1fr; } }
+  .tax-item {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .tax-item strong {
+    display: block;
+    font-size: 13px;
+    color: var(--co);
+    margin-bottom: 3px;
+  }
+  .tax-item span { font-size: 12.8px; color: var(--body); line-height: 1.5; }
+
+  /* Benchmark Cards */
+  .bench-list { list-style: none; padding: 0; margin: 0; }
+  .bench-list li {
+    padding: 11px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.8px;
+  }
+  .bench-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .bench-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .bench-head strong { color: var(--ink); font-size: 14.2px; }
+  .metric-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--em-soft);
+    color: var(--em);
+    border: 1px solid var(--em-bd);
+  }
+  .metric-pill.co {
+    background: var(--co-soft);
+    color: var(--co);
+    border-color: var(--co-bd);
+  }
+
+  /* Code Blocks */
+  .code-panel {
+    background: #18181B;
+    color: #F4F4F5;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 1px solid #27272A;
+  }
+  .code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 14px;
+    background: #27272A;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: #D4D4D8;
+  }
+  .code-head span.tag {
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: rgba(5, 150, 105, 0.22);
+    color: #6EE7B7;
+  }
+  .code-panel pre {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.2px;
+    line-height: 1.58;
+    color: #E4E4E7;
+  }
+  .c-k { color: #93C5FD; }
+  .c-s { color: #6EE7B7; }
+  .c-c { color: #A1A1AA; }
+
+  /* Compact 4-Row Cost/Benefit Table */
+  .tbl-wrap {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    background: var(--paper-2);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .gate-em { color: var(--em); font-weight: 700; }
+  .gate-co { color: var(--co); font-weight: 700; }
+
+  /* Dual Track: Official vs Inference + Safety */
+  .dual-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 860px) { .dual-grid { grid-template-columns: 1fr; } }
+  .track-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .track-card.official { border-top: 3px solid var(--em); }
+  .track-card.infer { border-top: 3px solid var(--co); }
+  .badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: 10px;
+  }
+  .badge.em { color: var(--em); background: var(--em-soft); border: 1px solid var(--em-bd); }
+  .badge.co { color: var(--co); background: var(--co-soft); border: 1px solid var(--co-bd); }
+  .track-card h3 { margin: 0 0 10px; font-size: 16px; color: var(--ink); }
+  .track-card ul { margin: 0; padding-left: 18px; }
+  .track-card li { margin-bottom: 9px; font-size: 13.8px; color: var(--body); }
+  .track-card li:last-child { margin-bottom: 0; }
+  .track-card li strong { color: var(--ink); }
+
+  /* Safety 4-Card Strip */
+  .safe-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 900px) { .safe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .safe-grid { grid-template-columns: 1fr; } }
+  .safe-card {
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 14px 15px;
+  }
+  .safe-card strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 5px; }
+  .safe-card p { margin: 0; font-size: 12.8px; color: var(--body); line-height: 1.55; }
+
+  /* Patterns Grid */
+  .pat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 900px) { .pat-grid { grid-template-columns: 1fr; } }
+  .pat-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .pat-num {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--co);
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .pat-card h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--ink); }
+  .pat-card p { margin: 0; font-size: 13.8px; color: var(--body); }
+
+  .boundary-box {
+    background: var(--paper-2);
+    border: 1px solid var(--line-strong);
+    border-left: 4px solid var(--ink);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .boundary-box h3 { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
+  .boundary-box ul { margin: 0; padding-left: 18px; font-size: 13.8px; color: var(--body); }
+  .boundary-box li { margin-bottom: 5px; }
+
+  /* Sources & Footer */
+  .src-list {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 20px;
+    list-style: none;
+    margin: 0;
+  }
+  .src-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.3px;
+  }
+  .src-list li:last-child { border-bottom: none; }
+  .src-meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="mast-left">
+      <a class="back-link" href="https://xiaoyi9896.github.io/AI-Daily-Brief/">← 返回译霖 AI 日报</a>
+      <span class="track-pill">AI 产品设计洞察</span>
+      <span class="tpl-pill">模板 8 · 巨幅环形主图 + 双栏精讲</span>
+      <span class="mast-date">2026-12-26 · 凌霜 × 沈渊</span>
+    </div>
+    <nav class="sib-bar" aria-label="同轨洞察切换">
+      <a class="sib-pill" href="./2026-12-26-chatgpt-memory-management.html">ChatGPT 记忆管理</a>
+      <a class="sib-pill active" href="./2026-12-26-agent-self-evolution.html">Agent 如何自进化</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="kicker-row">
+      <span class="kicker">Self-Evolving Agent · Eval-Gated Harness</span>
+      <span class="kicker-note">纯机制与产品闭环拆解 · 覆盖 DGM / GEPA / Reflexion / Voyager / Claude Code / Cursor</span>
+    </div>
+    <h1>Agent 如何自进化：从静态脚手架到实证评测门控的演进闭环</h1>
+    <p class="deck">
+      大多数团队把「Agent 自进化」误解为「让模型自己改 Prompt 或不停往记忆库里写反思」。没有独立 Verifier 与版本归档树的自我修改，跑三轮就会退化成<strong>记忆污染与随机漂移</strong>。真正可落地的自进化，是一套<strong>「变异生成 → 沙箱实证评测门控 → 多分支归档树 → 人类安全阀」</strong>的工程闭环。
+    </p>
+    <div class="thesis-bar">
+      <div class="thesis-label">核心范式判断</div>
+      <p>
+        <strong>2026 年可生产落地的 Agent 自进化，冻结底层模型权重，只进化「外置资产」（Memory / Rules / Prompt / Skill / Harness），并用独立不可篡改的 Eval Gate 把「变异建议」与「线上晋升」彻底拆开。</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- TEMPLATE 8 TOP ~45%: GIANT CENTERED CIRCULAR CIRCUIT -->
+  <div class="ring-stage" id="ringStage">
+    <div class="ring-topbar">
+      <strong>CIRCUIT VIII · AGENT SELF-EVOLUTION DUAL-LOOP ARCHITECTURE</strong>
+      <div class="ring-legend">
+        <span><i class="dot" style="background:#2563EB;"></i>演进主环 &amp; 胜出晋升路径</span>
+        <span><i class="dot" style="background:#059669;"></i>沙箱实证评测门控（Eval Gate）</span>
+        <span><i class="dot" style="background:#71717A;"></i>淘汰回滚与负样本回流</span>
+      </div>
+    </div>
+
+    <div class="ring-svg-wrap">
+      <svg viewBox="0 0 1160 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agent 自进化双闭环环形决策电路图">
+        <defs>
+          <marker id="m-co" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#2563EB"/>
+          </marker>
+          <marker id="m-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#059669"/>
+          </marker>
+          <marker id="m-sl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#71717A"/>
+          </marker>
+        </defs>
+
+        <!-- Background technical grid hairlines -->
+        <rect x="12" y="10" width="1136" height="470" rx="14" fill="#FAF9F5" stroke="#E4E4E7"/>
+        <circle cx="580" cy="245" r="204" fill="none" stroke="#E4E4E7" stroke-width="1.2"/>
+        <circle cx="580" cy="245" r="168" fill="none" stroke="#BFDBFE" stroke-width="1.5" stroke-dasharray="6 6" class="orbit-ring"/>
+        <circle cx="580" cy="245" r="102" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+        <circle cx="580" cy="245" r="88" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" class="chip-glow"/>
+
+        <!-- Center Core Chip -->
+        <rect x="520" y="205" width="120" height="80" rx="12" fill="#18181B"/>
+        <text x="580" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="#93C5FD">EVAL-GATED</text>
+        <text x="580" y="251" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">HARNESS CORE</text>
+        <text x="580" y="270" text-anchor="middle" font-size="10.5" fill="#A7F3D0">冻结权重 · 外置进化</text>
+
+        <!-- Circuit Flows (Pure CSS) -->
+        <!-- 1 -> 2 (Top Left to Top Right) -->
+        <path d="M 326 116 C 460 54, 700 54, 834 116" fill="none" stroke="#2563EB" stroke-width="2.2" class="dash-co" marker-end="url(#m-co)"/>
+        <circle r="4.5" fill="#2563EB" class="dot-move" style="offset-path: path('M 326 116 C 460 54, 700 54, 834 116'); --dur: 3.6s;"/>
+
+        <!-- 2 -> 3 (Top Right to Bottom Right Eval Gate) -->
+        <path d="M 964 166 C 1018 220, 1018 282, 964 334" fill="none" stroke="#059669" stroke-width="2.4" class="dash-em" marker-end="url(#m-em)"/>
+        <circle r="4.5" fill="#059669" class="dot-move" style="offset-path: path('M 964 166 C 1018 220, 1018 282, 964 334'); --dur: 2.8s;"/>
+
+        <!-- 3 -> 4 (Eval Gate Pass -> Bottom Center Archive) -->
+        <path d="M 834 388 L 718 402" fill="none" stroke="#059669" stroke-width="2.4" class="dash-em" marker-end="url(#m-em)"/>
+        <text x="778" y="384" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">PASS 晋升</text>
+
+        <!-- 4 -> 5 (Archive -> Bottom Left HITL Safety Valve) -->
+        <path d="M 442 402 L 326 388" fill="none" stroke="#2563EB" stroke-width="2.2" class="dash-co" marker-end="url(#m-co)"/>
+
+        <!-- 5 -> 1 (HITL -> Execution Loop Close) -->
+        <path d="M 196 334 C 142 282, 142 220, 196 166" fill="none" stroke="#2563EB" stroke-width="2.2" class="dash-co" marker-end="url(#m-co)"/>
+        <circle r="4.2" fill="#2563EB" class="dot-move" style="offset-path: path('M 196 334 C 142 282, 142 220, 196 166'); --dur: 3.2s;"/>
+
+        <!-- Reject / Rollback Inner Feedback (3 -> 2 dashed slate) -->
+        <path d="M 834 352 C 742 308, 742 198, 834 152" fill="none" stroke="#71717A" stroke-width="1.6" class="dash-rej" marker-end="url(#m-sl)"/>
+        <text x="748" y="252" text-anchor="middle" font-size="10.5" font-weight="700" fill="#71717A">FAIL 淘汰</text>
+        <text x="748" y="267" text-anchor="middle" font-size="10" fill="#71717A">负样本回流</text>
+
+        <!-- NODE 01: Top Left -->
+        <g class="ring-node" data-node="1">
+          <rect x="44" y="62" width="282" height="104" rx="12" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+          <rect x="58" y="75" width="44" height="20" rx="10" fill="#18181B"/>
+          <text x="80" y="89" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">01</text>
+          <text x="112" y="89" font-size="13.5" font-weight="800" fill="#18181B">真实执行与轨迹采集</text>
+          <text x="58" y="114" font-size="11.5" fill="#3F3F46">• 捕获工具调用链、报错日志与用户纠偏</text>
+          <text x="58" y="133" font-size="11.5" fill="#3F3F46">• 区分单次偶发失误 vs 重复模式缺陷</text>
+          <text x="58" y="152" font-size="11" fill="#71717A">产物：结构化 Trace &amp; 失败切片样本</text>
+        </g>
+
+        <!-- NODE 02: Top Right -->
+        <g class="ring-node" data-node="2">
+          <rect x="834" y="62" width="282" height="104" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+          <rect x="848" y="75" width="44" height="20" rx="10" fill="#2563EB"/>
+          <text x="870" y="89" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">02</text>
+          <text x="902" y="89" font-size="13.5" font-weight="800" fill="#18181B">反思与变异器（Mutator）</text>
+          <text x="848" y="114" font-size="11.5" fill="#3F3F46">• 改写 Memory / Rules / Prompt / Skill 代码</text>
+          <text x="848" y="133" font-size="11.5" fill="#3F3F46">• 文本梯度（TextGrad）或反思进化（GEPA）</text>
+          <text x="848" y="152" font-size="11" fill="#2563EB">绝不直接覆盖线上主干，只产候选补丁</text>
+        </g>
+
+        <!-- NODE 03: Bottom Right (Eval Gate - Emerald Highlight) -->
+        <g class="ring-node" data-node="3">
+          <rect x="834" y="334" width="282" height="110" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2.2"/>
+          <rect x="848" y="347" width="44" height="20" rx="10" fill="#059669"/>
+          <text x="870" y="361" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">03</text>
+          <text x="902" y="361" font-size="13.5" font-weight="800" fill="#064E3B">沙箱实证评测门控（Eval Gate）</text>
+          <text x="848" y="386" font-size="11.5" fill="#065F46">• 隔离沙箱跑回归基准 + 隐藏保留集</text>
+          <text x="848" y="405" font-size="11.5" fill="#065F46">• 独立不可篡改 Verifier，防奖励黑客</text>
+          <text x="848" y="426" font-size="11" font-weight="700" fill="#059669">无客观 Verifier 的进化 = 随机漂移</text>
+        </g>
+
+        <!-- NODE 04: Bottom Center (Multi-Branch Archive) -->
+        <g class="ring-node" data-node="4">
+          <rect x="442" y="364" width="276" height="96" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+          <rect x="456" y="376" width="44" height="20" rx="10" fill="#2563EB"/>
+          <text x="478" y="390" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">04</text>
+          <text x="510" y="390" font-size="13.5" font-weight="800" fill="#1E3A8A">多分支归档树（Archive）</text>
+          <text x="456" y="414" font-size="11.5" fill="#1E40AF">• 像 DGM/GEPA 保留 Pareto 前沿版本</text>
+          <text x="456" y="433" font-size="11.5" fill="#1E40AF">• 防局部最优，天然具备秒级回滚安全网</text>
+        </g>
+
+        <!-- NODE 05: Bottom Left (Human Safety Valve) -->
+        <g class="ring-node" data-node="5">
+          <rect x="44" y="334" width="282" height="110" rx="12" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+          <rect x="58" y="347" width="44" height="20" rx="10" fill="#18181B"/>
+          <text x="80" y="361" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">05</text>
+          <text x="112" y="361" font-size="13.5" font-weight="800" fill="#18181B">人类安全阀 &amp; 漂移熔断</text>
+          <text x="58" y="386" font-size="11.5" fill="#3F3F46">• 记忆/偏好自动微调；核心工具走 Diff 审批</text>
+          <text x="58" y="405" font-size="11.5" fill="#3F3F46">• 硬护栏靠 PreToolUse Hook，不靠软提示</text>
+          <text x="58" y="426" font-size="11" fill="#71717A">指标异常自动回滚至 Archive 稳定节点</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Synchronized 5-Stage Evolution Progress Bar -->
+    <div class="evo-bar">
+      <div class="evo-track" role="tablist" aria-label="自进化闭环 5 阶段切换">
+        <button class="evo-btn is-active" data-stage="1" data-tone="co" type="button">
+          <span class="evo-step-tag">STAGE 01</span>
+          <strong>轨迹与失败采集</strong>
+        </button>
+        <button class="evo-btn" data-stage="2" data-tone="co" type="button">
+          <span class="evo-step-tag">STAGE 02</span>
+          <strong>候选变异生成</strong>
+        </button>
+        <button class="evo-btn" data-stage="3" data-tone="em" type="button">
+          <span class="evo-step-tag">STAGE 03 · GATE</span>
+          <strong>沙箱实证评测</strong>
+        </button>
+        <button class="evo-btn" data-stage="4" data-tone="co" type="button">
+          <span class="evo-step-tag">STAGE 04</span>
+          <strong>多分支归档晋升</strong>
+        </button>
+        <button class="evo-btn" data-stage="5" data-tone="em" type="button">
+          <span class="evo-step-tag">STAGE 05 · HITL</span>
+          <strong>安全阀与回滚</strong>
+        </button>
+      </div>
+      <div class="evo-detail" id="evoDetail">
+        <span><b>当前聚焦 · Stage 01 轨迹采集：</b>捕获真实执行中的工具报错、多轮重试与人工纠偏，只把可复现的结构性短板送入变异器，过滤单次偶发噪声。</span>
+        <span class="evo-pill">输入门控：去噪与归因</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEMPLATE 8 TWO-COLUMN DEEP DIVE -->
+  <section aria-labelledby="sec-deep">
+    <div class="sec-head">
+      <h2 id="sec-deep">01 · 双栏精讲：四维分类学、真实标杆体系与工程实现骨架</h2>
+      <span class="sec-sub">左栏看演进谱系与实测标杆 · 右栏看评测门控伪代码、分层权限配置与 4 层成本/收益矩阵</span>
+    </div>
+
+    <div class="two-col">
+      <!-- LEFT COLUMN -->
+      <div>
+        <div class="card">
+          <h3>四维演进分类学（arXiv:2507.21046 框架）</h3>
+          <p>规划任何自进化能力前，先沿着 <strong>What / When / How / Where</strong> 四个正交维度钉死边界，避免把「加个记忆库」和「改写运行时代码」混为一谈：</p>
+          <div class="tax-grid">
+            <div class="tax-item">
+              <strong>What · 进化什么资产？</strong>
+              <span>底层模型权重（重）→ 外部记忆/规则 → Prompt 与工作流拓扑 → 可执行 Skill 与 Harness 工具代码。</span>
+            </div>
+            <div class="tax-item">
+              <strong>When · 什么时候进化？</strong>
+              <span>推理期即时反思（Intra-test-time，如 Reflexion）vs 跨任务离线批处理进化（Inter-test-time，如 GEPA/DGM）。</span>
+            </div>
+            <div class="tax-item">
+              <strong>How · 靠什么信号驱动？</strong>
+              <span>客观测试/奖励信号驱动、成功轨迹模仿蒸馏、文本梯度（TextGrad）或 Pareto 群体进化搜索。</span>
+            </div>
+            <div class="tax-item">
+              <strong>Where · 作用在哪个层级？</strong>
+              <span>单 Agent 内部提示/工具自改 vs 多 Agent 协作拓扑、分工路由与共享记忆演进。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>工业产品与学术前沿标杆矩阵（全部一手核验）</h3>
+          <ul class="bench-list">
+            <li>
+              <div class="bench-head">
+                <strong>Claude Code · CLAUDE.md + Auto Memory + PreToolUse</strong>
+                <span class="metric-pill co">工业落地标杆</span>
+              </div>
+              人工维护的 <code>CLAUDE.md</code> / <code>.claude/rules/</code> 与 Agent 自动沉淀的 <code>MEMORY.md</code>（每会话加载前 200 行或 25KB，子 Agent 可维护独立自动记忆）双轨并行；官方明确声明<strong>记忆只是软上下文，强制拦截必须走 <code>PreToolUse</code> Hook</strong>。
+            </li>
+            <li>
+              <div class="bench-head">
+                <strong>Cursor · .cursor/rules/*.mdc 路径作用域规则</strong>
+                <span class="metric-pill co">规则版本化</span>
+              </div>
+              把项目约定写成带元数据（<code>description</code> / <code>globs</code> / <code>alwaysApply</code>）的 <code>.mdc</code> 文件随 Git 版本化，按文件路径或相关性动态注入上下文，避免全局 Prompt 膨胀。
+            </li>
+            <li>
+              <div class="bench-head">
+                <strong>Darwin Gödel Machine（DGM · arXiv:2505.22954）</strong>
+                <span class="metric-pill">SWE-bench 20.0% → 50.0%（论文自报）</span>
+              </div>
+              冻结大模型权重，让 Agent 直接改写自身 Python 脚手架（编辑工具、长上下文管理、同行评审机制），放弃形式化数学证明，改用沙箱代码基准实证评测 + 达尔文式多分支 <code>Archive</code> 归档树；Polyglot 亦从 14.2% 升至 30.7%（论文自报）。
+            </li>
+            <li>
+              <div class="bench-head">
+                <strong>GEPA（arXiv:2507.19457）&amp; DSPy MIPROv2 / TextGrad</strong>
+                <span class="metric-pill">较 GRPO +6% / Rollout 降 35×</span>
+              </div>
+              GEPA（Genetic-Pareto）基于执行轨迹做自然语言反思并维护 Pareto 前沿候选池，较 MIPROv2 提升超 10%；TextGrad（<code>2406.07496</code>）则把 LLM 诊断反馈作为「文本梯度」沿计算图反向传播。
+            </li>
+            <li>
+              <div class="bench-head">
+                <strong>Reflexion（2303.11366）&amp; Voyager（2305.16291）</strong>
+                <span class="metric-pill">HumanEval 80% → 91%</span>
+              </div>
+              Reflexion 将口头自我批评写入情景记忆驱动下次重试；Voyager 则把经环境验证的 Minecraft 操作沉淀为可按向量检索复用的 JavaScript 可执行技能库（Skill Library）。
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+        <div class="code-panel">
+          <div class="code-head">
+            <span>eval_gated_evolution.py · 评测门控闭环骨架</span>
+            <span class="tag">DGM / GEPA 范式伪代码</span>
+          </div>
+          <pre><span class="c-c"># 核心原则：变异生成 与 线上晋升 彻底解耦</span>
+<span class="c-k">def</span> evolve_step(archive, failed_traces, eval_suite):
+    <span class="c-c"># 1. 从多分支归档树采样父代（保留高分与特色垫脚石）</span>
+    parent = sample_pareto_parent(archive)
+
+    <span class="c-c"># 2. 变异器基于失败轨迹生成候选补丁（不碰线上主干）</span>
+    patch = mutator.propose(parent, traces=failed_traces)
+    candidate = apply_in_sandbox(parent, patch)
+
+    <span class="c-c"># 3. 隔离沙箱 + 独立不可篡改 Verifier 实证回归</span>
+    report = verifier.run(candidate, eval_suite.regression + eval_suite.holdout)
+
+    <span class="c-k">if</span> report.passed <span class="c-k">and</span> report.score &gt; parent.score:
+        <span class="c-k">if</span> patch.risk_level == <span class="c-s">"HIGH"</span>:   <span class="c-c"># 工具/权限改动</span>
+            <span class="c-k">return</span> request_human_diff_approval(parent, candidate, report)
+        archive.add_branch(candidate, metrics=report)
+        <span class="c-k">return</span> canary_rollout(candidate, rollback_to=parent)
+    <span class="c-k">else</span>:
+        record_negative_trace(patch, report.failures)
+        <span class="c-k">return</span> <span class="c-s">"REJECTED_AND_KEPT_PARENT"</span></pre>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-head">
+            <span>分层权限护栏示例 · 软记忆 vs 硬 Hook</span>
+            <span class="tag">Claude Code / Cursor 实践</span>
+          </div>
+          <pre><span class="c-c"># 软上下文（自动沉淀，可被模型忽略）</span>
+.claude/MEMORY.md         <span class="c-c"># ≤200行/25KB，沉淀编码偏好与排错经验</span>
+.cursor/rules/api.mdc     <span class="c-c"># globs: ["src/api/**"]，按路径按需注入</span>
+
+<span class="c-c"># 硬安全阀（不可绕过，写死在运行时 Hook）</span>
+PreToolUse Hook:
+  block_commands: [<span class="c-s">"rm -rf"</span>, <span class="c-s">"git push --force"</span>, <span class="c-s">"DROP TABLE"</span>]
+  require_diff_approval: [<span class="c-s">"tools/*.py"</span>, <span class="c-s">"harness/policy.yaml"</span>]</pre>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>演进层级</th>
+                <th>典型载体</th>
+                <th>验证门槛</th>
+                <th>人工审批与回滚</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>L1 偏好与记忆</strong></td>
+                <td><code>MEMORY.md</code> / 摘要</td>
+                <td>格式与长度检查</td>
+                <td><span class="gate-em">异步自动生效</span>，支持单条删除</td>
+              </tr>
+              <tr>
+                <td><strong>L2 规则与 Prompt</strong></td>
+                <td><code>.mdc</code> / GEPA 候选池</td>
+                <td>离线 Eval 回归集</td>
+                <td><span class="gate-co">灰度 + 指标对比</span>，一键回退</td>
+              </tr>
+              <tr>
+                <td><strong>L3 技能与工具</strong></td>
+                <td>Voyager Skill / 脚本</td>
+                <td>沙箱单测 + 保留集</td>
+                <td><strong>强制人工 Diff 审批</strong>后合入</td>
+              </tr>
+              <tr>
+                <td><strong>L4 脚手架与权重</strong></td>
+                <td>DGM Harness / RL</td>
+                <td>多基准实证 + 红队</td>
+                <td><strong>严格离线沙箱</strong>，禁无监上线</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: OFFICIAL VS INFERENCE + SAFETY GUARDRAILS -->
+  <section aria-labelledby="sec-safety">
+    <div class="sec-head">
+      <h2 id="sec-safety">02 · 官方公开与工程推测对照 · 自进化四道安全护栏</h2>
+      <span class="sec-sub">吸收 arXiv:2610.00093《Safety in Self-Evolving Agents》最新风险框架</span>
+    </div>
+
+    <div class="dual-grid">
+      <div class="track-card official">
+        <span class="badge em">一手研究与官方文档 · Verified</span>
+        <h3>已验证的论文与产品机制事实</h3>
+        <ul>
+          <li><strong>实证评测替代数学证明（DGM, 2026-03）：</strong>自改代码无需昂贵的形式化验证，通过沙箱基准实证 + 多分支 Archive 即可实现开放式能力跃升，且全程运行在隔离容器与人类监督之下。</li>
+          <li><strong>反思进化显著省算力（GEPA, 2025-07）：</strong>相比纯标量奖励的强化学习（GRPO），把执行轨迹交给大模型做自然语言反思并维护 Pareto 候选池，可用最高少 35× 的 rollout 获得更高精度。</li>
+          <li><strong>软记忆与硬拦截分离（Claude Code Docs）：</strong>官方明确提示 <code>CLAUDE.md</code> 与 Auto Memory 属于上下文提示而非强制配置，安全红线必须由运行时 <code>PreToolUse</code> Hook 执行。</li>
+        </ul>
+      </div>
+
+      <div class="track-card infer">
+        <span class="badge co">工程落地推测 · Inference</span>
+        <h3>面向企业与个人产品的落地判断</h3>
+        <ul>
+          <li><strong>外置资产演进是 2026 最优 ROI 路径：</strong>绝大多数团队不应触碰底层权重微调，而应把真实业务失败轨迹沉淀为「可版本化的 Skill / Prompt 补丁 / 路由规则」，以极低成本复用前沿基础模型红利。</li>
+          <li><strong>必须拆分「进化建议」与「自动生效」：</strong>产品 UI 应把 Agent 的自省产出做成「待审核 PR / 规则变更草案」，让业务或研发看到回归分 Diff 后再点批准，防止一次幻觉反思污染后续所有会话。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="safe-grid">
+      <div class="safe-card">
+        <strong>① 防奖励黑客（Reward Hacking）</strong>
+        <p>评测脚本与 Verifier 必须与 Agent 隔离且只读，防止自改代码的 Agent 偷偷修改测试用例或绕过断言来「刷高分」。</p>
+      </div>
+      <div class="safe-card">
+        <strong>② 防评测过拟合（Overfitting）</strong>
+        <p>拆分「开发回归集」与「盲测保留集（Holdout）」，并对过期用例做周期轮换，避免 Prompt 进化成只背题库。</p>
+      </div>
+      <div class="safe-card">
+        <strong>③ 防记忆污染（Poisoning）</strong>
+        <p>对自动写入的经验设 TTL 衰减、来源置信度与冲突覆盖机制，严禁把未经验证的外部网页指令直接固化为长期规则。</p>
+      </div>
+      <div class="safe-card">
+        <strong>④ 防权限漂移（Drift &amp; Escalation）</strong>
+        <p>把工具白名单、外发审批与费用上限写死在 Harness 之外的策略层；一旦线上成功率跌破阈值立即熔断回滚至 Archive。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TRANSFERABLE DESIGN PATTERNS & BOUNDARIES -->
+  <section aria-labelledby="sec-patterns">
+    <div class="sec-head">
+      <h2 id="sec-patterns">03 · 可迁移的产品设计模式与适用边界（给 BA / 产品经理）</h2>
+      <span class="sec-sub">如何把「自进化」做成用户敢用、可控、越用越稳的产品功能</span>
+    </div>
+
+    <div class="pat-grid">
+      <div class="pat-card">
+        <div class="pat-num">PATTERN 01 · 门控先行</div>
+        <h3>先建评测集，再开自进化</h3>
+        <p>产品立项顺序必须倒过来：先把高频失败场景沉淀成 30–50 条客观回归用例（Eval Gate），再允许 Agent 生成 Prompt/Skill 变异。没有标尺的自动化只会放大噪声。</p>
+      </div>
+      <div class="pat-card">
+        <div class="pat-num">PATTERN 02 · 归档树思维</div>
+        <h3>保留多分支 Archive，拒绝单线覆写</h3>
+        <p>借鉴 DGM 与 GEPA 的多版本归档树：把每次通过评测的规则/技能版本像 Git 分支一样留存，既方便针对不同子任务路由专精版本，也天然提供秒级回滚按钮。</p>
+      </div>
+      <div class="pat-card">
+        <div class="pat-num">PATTERN 03 · 权限分级</div>
+        <h3>按爆炸半径切分自动 vs 人审</h3>
+        <p>个人输出偏好（L1）可静默异步沉淀；团队共享规则与 Prompt（L2）走评测报告 + 一键采纳；涉及外部 API 写操作或工具代码改动（L3/L4）一律强制人工 Diff 签核。</p>
+      </div>
+    </div>
+
+    <div class="boundary-box">
+      <h3>适用边界：什么时候「绝不要」开启自动进化？</h3>
+      <ul>
+        <li><strong>缺乏客观真值信号的主观任务：</strong>例如纯创意审美或无反馈闭环的一次性咨询，缺乏 Verifier 容易导致风格漂移。</li>
+        <li><strong>强监管/不可逆资金与合规操作：</strong>任何会直接改写账务、触发交易或对外发函的动作，禁止 Agent 自行放宽校验规则或新增未审批工具。</li>
+        <li><strong>冷启动低频工作流：</strong>样本量不足几十次时，人工写好一份清晰的 <code>CLAUDE.md</code> / 规则表远比搭一套自动进化管线性价比高。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section aria-labelledby="sec-src">
+    <div class="sec-head">
+      <h2 id="sec-src">04 · 已核验一手参考来源</h2>
+      <span class="sec-sub">涵盖 arXiv 一手论文与 Claude Code / Cursor 官方工程文档</span>
+    </div>
+    <ul class="src-list">
+      <li>
+        <a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents (arXiv:2505.22954)</a>
+        <span class="src-meta">2026-03-12 · Sakana AI / UBC</span>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2507.21046" target="_blank" rel="noopener">A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve (arXiv:2507.21046)</a>
+        <span class="src-meta">2026-01-16 · 综述框架</span>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2610.00093" target="_blank" rel="noopener">Safety in Self-Evolving Agents (arXiv:2610.00093)</a>
+        <span class="src-meta">2026-09-30 · 安全边界研究</span>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener">GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning (arXiv:2507.19457)</a>
+        <span class="src-meta">2025-07 · 反思进化优化</span>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2406.07496" target="_blank" rel="noopener">TextGrad: Automatic "Differentiation" via Text (arXiv:2406.07496)</a>
+        <span class="src-meta">2024-06 · 文本梯度</span>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2303.11366" target="_blank" rel="noopener">Reflexion: Language Agents with Verbal Reinforcement Learning (arXiv:2303.11366)</a>
+        <span class="src-meta">2023-03 · 情景记忆反思</span>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2305.16291" target="_blank" rel="noopener">Voyager: An Open-Ended Embodied Agent with Large Language Models (arXiv:2305.16291)</a>
+        <span class="src-meta">2023-05 · 可执行技能库</span>
+      </li>
+      <li>
+        <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">How Claude remembers your project (CLAUDE.md &amp; Auto Memory) · Claude Code Docs</a>
+        <span class="src-meta">官方文档</span>
+      </li>
+      <li>
+        <a href="https://docs.cursor.com/context/rules" target="_blank" rel="noopener">Cursor Rules (.cursor/rules/*.mdc) · Cursor Docs</a>
+        <span class="src-meta">官方文档</span>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2508.07407" target="_blank" rel="noopener">A Comprehensive Survey of Self-Evolving AI Agents (arXiv:2508.07407) &amp; arXiv:2607.13104</a>
+        <span class="src-meta">2025-08 / 2026-07 · 综述</span>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>译霖科技 · 霖晨日刊 · AI 产品设计洞察（<code>track: product</code>）</span>
+    <span>主笔：凌霜 · 技术底座：沈渊 · 永久亮白纸面规范（Plan A）</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var stage = document.getElementById("ringStage");
+  var detail = document.getElementById("evoDetail");
+  if (!stage || !detail) return;
+  var btns = stage.querySelectorAll(".evo-btn");
+  var nodes = stage.querySelectorAll(".ring-node");
+
+  var copy = {
+    "1": ["<b>当前聚焦 · Stage 01 轨迹采集：</b>捕获真实执行中的工具报错、多轮重试与人工纠偏，只把可复现的结构性短板送入变异器，过滤单次偶发噪声。", "输入门控：去噪与归因"],
+    "2": ["<b>当前聚焦 · Stage 02 变异生成：</b>以 TextGrad 文本梯度或 GEPA 轨迹反思改写 Memory / Rules / Prompt / Skill 代码，只产出隔离候选补丁，绝不直写主干。", "资产边界：冻结模型权重"],
+    "3": ["<b>当前聚焦 · Stage 03 沙箱评测门控：</b>在隔离容器内由独立不可篡改 Verifier 运行回归基准 + 盲测保留集，未过门控的变异直接淘汰并记录负样本。", "核心防线：Eval-Gated"],
+    "4": ["<b>当前聚焦 · Stage 04 多分支归档树：</b>效仿 DGM / GEPA 维护 Pareto 前沿版本树，保留高分与特色垫脚石版本，防止局部最优并支持按需灰度。", "版本安全网：可随时回滚"],
+    "5": ["<b>当前聚焦 · Stage 05 人类安全阀：</b>低风险偏好可异步微调，涉及工具与权限的高风险补丁强制走人工 Diff 审批；安全红线由 PreToolUse 硬 Hook 兜底。", "治理原则：按半径分级"]
+  };
+
+  function selectStage(id) {
+    stage.classList.add("has-focus");
+    btns.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-stage") === id); });
+    nodes.forEach(function (n) { n.classList.toggle("is-focused", n.getAttribute("data-node") === id); });
+    var info = copy[id];
+    if (info) {
+      detail.innerHTML = "<span>" + info[0] + "</span><span class='evo-pill'>" + info[1] + "</span>";
+    }
+  }
+
+  btns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-stage");
+      if (btn.classList.contains("is-active") && stage.classList.contains("has-focus")) {
+        stage.classList.remove("has-focus");
+        nodes.forEach(function (n) { n.classList.remove("is-focused"); });
+      } else {
+        selectStage(id);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

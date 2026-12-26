@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='%23FAF9F5'%3E%E9%9C%96%3C/text%3E%3C/svg%3E">
+<title>ChatGPT 记忆管理：从显式记事本到 Dreaming V3 后台记忆合成 · 译霖 AI 产品设计洞察</title>
+<style>
+  :root {
+    color-scheme: light only;
+    --paper: #FAF9F5;
+    --paper-2: #F3F0E6;
+    --paper-3: #EAE5D6;
+    --card: #FFFFFF;
+    --line: #E4E2D8;
+    --line-strong: #D0CCBE;
+    --ink: #18181B;
+    --body: #3F3F46;
+    --muted: #71717A;
+    /* Restrained semantic palette: Indigo / Amber / Emerald */
+    --ind: #3730A3;
+    --ind-soft: #EEF2FF;
+    --ind-bd: #C7D2FE;
+    --amb: #B45309;
+    --amb-soft: #FFFBEB;
+    --amb-bd: #FDE68A;
+    --em: #047857;
+    --em-soft: #ECFDF5;
+    --em-bd: #A7F3D0;
+    --slate-dark: #1E1B4B;
+  }
+  html, body {
+    background: #FAF9F5 !important;
+    color: #18181B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--ind); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    color: var(--ink);
+  }
+  svg text { stroke: none !important; stroke-width: 0 !important; }
+
+  /* Masthead */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(250, 249, 245, 0.94);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+  }
+  .masthead-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 11px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .mast-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .back-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: var(--card);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .back-link:hover { background: var(--ind-soft); border-color: var(--ind-bd); text-decoration: none; }
+  .track-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ind);
+    background: var(--ind-soft);
+    border: 1px solid var(--ind-bd);
+    padding: 3px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+  .tpl-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--amb);
+    background: var(--amb-soft);
+    border: 1px solid var(--amb-bd);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .mast-date { font-size: 12.5px; color: var(--muted); }
+  .sib-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .sib-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 4px 12px;
+    border-radius: 999px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .sib-pill:hover { color: var(--ink); text-decoration: none; background: var(--card); }
+  .sib-pill.active { background: var(--ind); color: #FFFFFF; }
+
+  /* Main Container */
+  main { max-width: 1240px; margin: 0 auto; padding: 34px 28px 72px; }
+
+  /* Hero */
+  .hero {
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 34px;
+  }
+  .kicker-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ind);
+    background: var(--ind-soft);
+    border: 1px solid var(--ind-bd);
+    border-radius: 999px;
+    padding: 4px 13px;
+  }
+  .kicker-note { font-size: 12.5px; color: var(--muted); }
+  h1 {
+    margin: 0 0 12px;
+    font-size: 34px;
+    line-height: 1.24;
+    color: var(--ink);
+    letter-spacing: -0.018em;
+    font-weight: 800;
+  }
+  .deck {
+    margin: 0 0 20px;
+    max-width: 960px;
+    font-size: 16px;
+    color: var(--body);
+  }
+  .thesis-box {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--ind);
+    border-radius: 10px;
+  }
+  @media (max-width: 720px) { .thesis-box { grid-template-columns: 1fr; gap: 6px; } }
+  .thesis-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ind);
+    text-transform: uppercase;
+    padding-top: 2px;
+  }
+  .thesis-text { font-size: 14.5px; color: var(--ink); margin: 0; }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .kpi-num {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .kpi-num.ind { color: var(--ind); }
+  .kpi-num.amb { color: var(--amb); }
+  .kpi-num.em { color: var(--em); }
+  .kpi-cap { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+  /* Section Headings */
+  section { margin-bottom: 42px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .sec-sub { font-size: 13px; color: var(--muted); }
+
+  /* Template 6 Signature: Natural History Anatomy Plate */
+  .anatomy-plate {
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(24, 24, 27, 0.04);
+  }
+  .plate-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 22px;
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--line);
+  }
+  .plate-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+  .plate-legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: -1px;
+  }
+  .plate-svg-wrap {
+    padding: 18px 20px 10px;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FAF9F5 78%);
+  }
+  .plate-svg-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* 5-Step Synchronized Progress Cards */
+  .step-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px 20px 18px;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 980px) { .step-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .step-strip { grid-template-columns: 1fr; } }
+  .step-card {
+    cursor: pointer;
+    text-align: left;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 13px;
+    transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s, background 0.18s;
+    font-family: inherit;
+  }
+  .step-card:hover {
+    border-color: var(--ind-bd);
+    transform: translateY(-1px);
+  }
+  .step-card.is-active {
+    border-color: var(--ind);
+    background: var(--ind-soft);
+    box-shadow: 0 4px 14px rgba(55, 48, 163, 0.10);
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: var(--muted);
+    margin-bottom: 6px;
+  }
+  .step-card.is-active .step-num { background: var(--ind); }
+  .step-card[data-accent="amb"].is-active { border-color: var(--amb); background: var(--amb-soft); }
+  .step-card[data-accent="amb"].is-active .step-num { background: var(--amb); }
+  .step-card[data-accent="em"].is-active { border-color: var(--em); background: var(--em-soft); }
+  .step-card[data-accent="em"].is-active .step-num { background: var(--em); }
+  .step-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 4px;
+    line-height: 1.35;
+  }
+  .step-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.48;
+  }
+
+  /* Bottom Dark Mechanism Ribbon (Template 6 signature) */
+  .plate-ribbon {
+    background: var(--slate-dark);
+    color: #E0E7FF;
+    padding: 15px 22px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 860px) { .plate-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .rib-item strong {
+    display: block;
+    font-size: 14px;
+    color: #FFFFFF;
+    margin-bottom: 2px;
+  }
+  .rib-item span { font-size: 12px; color: #C7D2FE; }
+
+  /* SVG Pure CSS Animations */
+  @keyframes dashFlow {
+    from { stroke-dashoffset: 32; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes pulseRing {
+    0%, 100% { opacity: 0.32; transform: scale(1); }
+    50% { opacity: 0.78; transform: scale(1.03); }
+  }
+  @keyframes travelDot {
+    0% { offset-distance: 0%; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { offset-distance: 100%; opacity: 0; }
+  }
+  .dash-flow {
+    stroke-dasharray: 6 6;
+    animation: dashFlow 1.6s linear infinite;
+  }
+  .dash-slow {
+    stroke-dasharray: 5 5;
+    animation: dashFlow 2.6s linear infinite;
+  }
+  .pulse-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulseRing 3.2s ease-in-out infinite;
+  }
+  .flow-dot {
+    offset-rotate: 0deg;
+    animation: travelDot var(--dur, 4s) linear infinite;
+  }
+  .anat-zone { transition: opacity 0.2s ease, filter 0.2s ease; }
+  .anatomy-plate.has-focus .anat-zone { opacity: 0.36; }
+  .anatomy-plate.has-focus .anat-zone.is-focused { opacity: 1; }
+
+  /* Evolution 4-Stage Strip */
+  .evo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 920px) { .evo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .evo-grid { grid-template-columns: 1fr; } }
+  .evo-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    position: relative;
+  }
+  .evo-card.latest { border-color: var(--ind-bd); background: linear-gradient(180deg, #FFFFFF 0%, #F5F7FF 100%); }
+  .evo-date {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ind);
+    background: var(--ind-soft);
+    border-radius: 999px;
+    padding: 2px 9px;
+    margin-bottom: 8px;
+  }
+  .evo-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--ink); }
+  .evo-card p { margin: 0; font-size: 13.5px; color: var(--body); line-height: 1.58; }
+
+  /* UI Wireframe Dual Grid */
+  .wire-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 900px) { .wire-grid { grid-template-columns: 1fr; } }
+  .wire-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .wire-head {
+    padding: 12px 16px;
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .wire-head strong { font-size: 13.5px; color: var(--ink); }
+  .wire-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px 9px;
+  }
+  .wire-body { padding: 14px 16px 16px; }
+  .wire-body svg { display: block; width: 100%; height: auto; }
+  .wire-cap {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--body);
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+
+  /* Dual Track: Official vs Inference */
+  .dual-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 860px) { .dual-grid { grid-template-columns: 1fr; } }
+  .track-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .track-card.official { border-top: 3px solid var(--em); }
+  .track-card.infer { border-top: 3px solid var(--amb); }
+  .badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: 10px;
+  }
+  .badge.em { color: var(--em); background: var(--em-soft); border: 1px solid var(--em-bd); }
+  .badge.amb { color: var(--amb); background: var(--amb-soft); border: 1px solid var(--amb-bd); }
+  .badge.ind { color: var(--ind); background: var(--ind-soft); border: 1px solid var(--ind-bd); }
+  .track-card h3 { margin: 0 0 10px; font-size: 16.5px; color: var(--ink); }
+  .track-card ul { margin: 0; padding-left: 18px; }
+  .track-card li { margin-bottom: 10px; font-size: 14px; color: var(--body); }
+  .track-card li:last-child { margin-bottom: 0; }
+  .track-card li strong { color: var(--ink); }
+
+  /* Boundary / Control Matrix Table */
+  .tbl-wrap {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow-x: auto;
+    margin-top: 18px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    background: var(--paper-2);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .pill-ok { color: var(--em); font-weight: 700; }
+  .pill-no { color: var(--amb); font-weight: 700; }
+
+  /* Transferable Design Patterns */
+  .pat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 900px) { .pat-grid { grid-template-columns: 1fr; } }
+  .pat-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .pat-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ind);
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .pat-card h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--ink); }
+  .pat-card p { margin: 0; font-size: 13.8px; color: var(--body); }
+
+  .guard-box {
+    background: var(--amb-soft);
+    border: 1px solid var(--amb-bd);
+    border-radius: 14px;
+    padding: 16px 20px;
+  }
+  .guard-box h3 { margin: 0 0 8px; font-size: 15px; color: var(--amb); }
+  .guard-box ul { margin: 0; padding-left: 18px; font-size: 13.8px; color: var(--ink); }
+  .guard-box li { margin-bottom: 5px; }
+
+  /* Sources & Footer */
+  .src-list {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 20px;
+    list-style: none;
+    margin: 0;
+  }
+  .src-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .src-list li:last-child { border-bottom: none; }
+  .src-meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="mast-left">
+      <a class="back-link" href="https://xiaoyi9896.github.io/AI-Daily-Brief/">← 返回译霖 AI 日报</a>
+      <span class="track-pill">AI 产品设计洞察</span>
+      <span class="tpl-pill">模板 6 · 拟物博物学解剖图谱</span>
+      <span class="mast-date">2026-12-26 · 凌霜 × 沈渊</span>
+    </div>
+    <nav class="sib-bar" aria-label="同轨洞察切换">
+      <a class="sib-pill active" href="./2026-12-26-chatgpt-memory-management.html">ChatGPT 记忆管理</a>
+      <a class="sib-pill" href="./2026-12-26-agent-self-evolution.html">Agent 如何自进化</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="kicker-row">
+      <span class="kicker">OpenAI · ChatGPT Memory Architecture</span>
+      <span class="kicker-note">不绑行业场景 · 聚焦跨会话记忆产品交互、隔离边界与 Dreaming V3 合成机制</span>
+    </div>
+    <h1>ChatGPT 记忆管理：从显式记事本到 Dreaming V3 后台记忆合成</h1>
+    <p class="deck">
+      把「记住用户」做成真正好用的消费级产品，核心难点从来不是多存几条向量，而是在<strong>不拖慢首字延迟、不让旧事实污染新对话、又不触发用户被暗中画像的失控感</strong>之间找到产品与工程的平衡点。OpenAI 用两年时间把记忆从同步记事本演进到 <code>Dreaming V3</code> 离线合成 + 可编辑 <code>Memory Summary</code>，是当前最具参考价值的标杆范式。
+    </p>
+    <div class="thesis-box">
+      <div class="thesis-label">核心范式判断</div>
+      <p class="thesis-text">
+        <strong>好记忆 = 同步显式锚点（Saved Memories）+ 异步后台蒸馏（Dreaming）+ 可审查可纠偏的自然语言视图（Memory Summary）+ 零摩擦隔离舱（Temporary Chat / Project-only）。</strong>缺了异步合成会迅速陈旧，缺了可编辑视图会让用户失控，缺了隔离边界则根本没人敢在敏感场景打开它。
+      </p>
+    </div>
+    <div class="kpi-strip">
+      <div class="kpi">
+        <div class="kpi-num ind">3 代演进</div>
+        <div class="kpi-cap">2024.04 显式记事 → 2025.04 Dreaming V0 → 2026.06 Dreaming V3 后台合成</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num amb">2 级总开关</div>
+        <div class="kpi-cap"><code>Reference saved memories</code> 与 <code>Reference chat history</code> 级联解耦控制</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num em">30 天清理窗口</div>
+        <div class="kpi-cap">关闭聊天历史引用后，派生记忆计划 30 天内异步删除且保留原对话</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num">3 层隔离边界</div>
+        <div class="kpi-cap">全局记忆 / Project-only 项目隔离 / Temporary Chat 无痕旁路</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: TEMPLATE 6 ANATOMY PLATE -->
+  <section aria-labelledby="sec-anatomy">
+    <div class="sec-head">
+      <h2 id="sec-anatomy">01 · 记忆系统博物学解剖图谱：双轨流转与 Dreaming V3 合成机制</h2>
+      <span class="sec-sub">点击下方 01–05 解剖卡同步聚光高亮对应结构 · 纯 CSS 动画呈现热路径与离线做梦管线</span>
+    </div>
+
+    <div class="anatomy-plate" id="anatomyPlate">
+      <div class="plate-header">
+        <span class="plate-title">PLATE VI · CHATGPT 双轨记忆解剖与隔离旁路（Hot Path vs Dreaming Async Pipeline）</span>
+        <div class="plate-legend">
+          <span><i class="leg-dot" style="background:#3730A3;"></i>Dreaming V3 异步合成</span>
+          <span><i class="leg-dot" style="background:#B45309;"></i>显式 Saved Memories &amp; 人工控制</span>
+          <span><i class="leg-dot" style="background:#047857;"></i>无痕 / 项目隔离边界</span>
+        </div>
+      </div>
+
+      <div class="plate-svg-wrap">
+        <svg viewBox="0 0 1160 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ChatGPT 记忆系统博物学解剖图谱">
+          <defs>
+            <marker id="arr-ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#3730A3"/>
+            </marker>
+            <marker id="arr-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#B45309"/>
+            </marker>
+            <marker id="arr-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#047857"/>
+            </marker>
+          </defs>
+
+          <!-- Specimen grid frame -->
+          <rect x="12" y="10" width="1136" height="480" rx="14" fill="#FAF9F5" stroke="#E4E2D8"/>
+          <line x1="580" y1="36" x2="580" y2="372" stroke="#EAE5D6" stroke-dasharray="4 4"/>
+
+          <!-- Center Specimen Core Metaphor (Brain + Ledger Concentric Anatomy) -->
+          <g class="anat-zone" data-zone="3">
+            <circle cx="580" cy="206" r="142" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <circle cx="580" cy="206" r="110" fill="#EEF2FF" stroke="#3730A3" stroke-width="2" class="pulse-node"/>
+            <!-- Upper Hemisphere: Explicit Saved Memories -->
+            <path d="M 470 206 A 110 110 0 0 1 690 206 Z" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+            <!-- Lower Hemisphere: Dreaming V3 Async Synthesis -->
+            <path d="M 470 206 A 110 110 0 0 0 690 206 Z" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.8"/>
+            <line x1="470" y1="206" x2="690" y2="206" stroke="#18181B" stroke-width="1.5"/>
+
+            <!-- Core labels -->
+            <text x="580" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">上层 · 显式记事本（Hot Path）</text>
+            <text x="580" y="164" text-anchor="middle" font-size="15" font-weight="800" fill="#18181B">Saved Memories</text>
+            <text x="580" y="183" text-anchor="middle" font-size="11.5" fill="#71717A">同步写入 · 热度自动置前 / 沉降防满</text>
+
+            <text x="580" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#3730A3">下层 · 离线后台蒸馏（Async）</text>
+            <text x="580" y="257" text-anchor="middle" font-size="15" font-weight="800" fill="#18181B">Dreaming V3 合成器</text>
+            <text x="580" y="276" text-anchor="middle" font-size="11.5" fill="#4338CA">跨会话归纳 · 冲突覆写 · 时间衰减</text>
+
+            <!-- Center Assembler Chip -->
+            <rect x="514" y="191" width="132" height="30" rx="15" fill="#18181B"/>
+            <text x="580" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FAF9F5">在线上下文装配器</text>
+          </g>
+
+          <!-- Animated flow paths & pulses -->
+          <!-- Path 1: Left input -> Center Assembler -->
+          <path d="M 278 118 C 365 118, 395 190, 468 220" fill="none" stroke="#B45309" stroke-width="2" class="dash-flow" marker-end="url(#arr-amb)"/>
+          <circle r="4.2" fill="#B45309" class="flow-dot" style="offset-path: path('M 278 118 C 365 118, 395 190, 468 220'); --dur: 3.4s;"/>
+
+          <!-- Path 2: Left Saved trigger -> Upper Hemisphere -->
+          <path d="M 278 242 C 350 242, 385 178, 476 178" fill="none" stroke="#B45309" stroke-width="1.8" class="dash-slow" marker-end="url(#arr-amb)"/>
+
+          <!-- Path 3: Dreaming Loop -> Memory Summary (Right Top) -->
+          <path d="M 684 268 C 760 268, 795 128, 882 128" fill="none" stroke="#3730A3" stroke-width="2.2" class="dash-flow" marker-end="url(#arr-ind)"/>
+          <circle r="4.5" fill="#3730A3" class="flow-dot" style="offset-path: path('M 684 268 C 760 268, 795 128, 882 128'); --dur: 3.8s;"/>
+
+          <!-- Path 4: Memory Summary correction feedback -> Core -->
+          <path d="M 882 162 C 805 162, 775 210, 696 222" fill="none" stroke="#3730A3" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arr-ind)"/>
+
+          <!-- Path 5: Temporary Chat / Project Isolation Bypass (Bottom Emerald) -->
+          <path d="M 278 424 L 440 424" fill="none" stroke="#047857" stroke-width="2.2" class="dash-flow" marker-end="url(#arr-em)"/>
+          <path d="M 720 424 L 880 424" fill="none" stroke="#047857" stroke-width="2.2" class="dash-flow" marker-end="url(#arr-em)"/>
+          <circle r="4.2" fill="#047857" class="flow-dot" style="offset-path: path('M 278 424 L 440 424'); --dur: 2.2s;"/>
+          <circle r="4.2" fill="#047857" class="flow-dot" style="offset-path: path('M 720 424 L 880 424'); --dur: 2.2s;"/>
+
+          <!-- CALLOUT 01: Left Top (Dual Toggle & Entry) -->
+          <g class="anat-zone" data-zone="1">
+            <rect x="34" y="64" width="244" height="106" rx="12" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+            <circle cx="54" cy="86" r="11" fill="#B45309"/>
+            <text x="54" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">01</text>
+            <text x="74" y="90" font-size="13.5" font-weight="700" fill="#18181B">双层总开关与级联入口</text>
+            <text x="46" y="114" font-size="11.5" fill="#3F3F46">• Reference saved memories（主开关）</text>
+            <text x="46" y="133" font-size="11.5" fill="#3F3F46">• Reference chat history（依赖前者）</text>
+            <text x="46" y="152" font-size="11.5" fill="#71717A">关闭主开关同步关闭历史引用</text>
+          </g>
+
+          <!-- CALLOUT 02: Left Mid (Explicit Saved Memories) -->
+          <g class="anat-zone" data-zone="2">
+            <rect x="34" y="192" width="244" height="114" rx="12" fill="#FFFFFF" stroke="#D0CCBE" stroke-width="1.5"/>
+            <circle cx="54" cy="214" r="11" fill="#B45309"/>
+            <text x="54" y="218" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">02</text>
+            <text x="74" y="218" font-size="13.5" font-weight="700" fill="#18181B">显式记忆与自动防满</text>
+            <text x="46" y="242" font-size="11.5" fill="#3F3F46">• 对话内显式「记住…」同步写库</text>
+            <text x="46" y="261" font-size="11.5" fill="#3F3F46">• 独立于聊天记录，删对话不删条目</text>
+            <text x="46" y="280" font-size="11.5" fill="#B45309">• 2025.10 起按频次/时效自动置前沉降</text>
+            <text x="46" y="296" font-size="11" fill="#71717A">支持搜索、排序与历史版本恢复</text>
+          </g>
+
+          <!-- CALLOUT 04: Right Top (Memory Summary & Sources) -->
+          <g class="anat-zone" data-zone="4">
+            <rect x="882" y="64" width="244" height="132" rx="12" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.6"/>
+            <circle cx="902" cy="86" r="11" fill="#3730A3"/>
+            <text x="902" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">04</text>
+            <text x="922" y="90" font-size="13.5" font-weight="700" fill="#18181B">Memory Summary &amp; 溯源</text>
+            <text x="894" y="114" font-size="11.5" fill="#3F3F46">• 后台蒸馏结果转为自然语言画像页</text>
+            <text x="894" y="133" font-size="11.5" fill="#3F3F46">• 支持划线纠偏 &amp;「别再提及此事」</text>
+            <text x="894" y="152" font-size="11.5" fill="#3730A3">• 回答底部 Sources 标注引用来源</text>
+            <text x="894" y="171" font-size="11.5" fill="#3F3F46">• 可定义「某话题何时主动提起」</text>
+            <text x="894" y="187" font-size="11" fill="#71717A">打破隐式画像的黑盒焦虑</text>
+          </g>
+
+          <!-- CALLOUT 03 Annotation Box: Right Mid (Dreaming Pipeline Details) -->
+          <g class="anat-zone" data-zone="3">
+            <rect x="882" y="216" width="244" height="104" rx="12" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/>
+            <circle cx="902" cy="238" r="11" fill="#3730A3"/>
+            <text x="902" y="242" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">03</text>
+            <text x="922" y="242" font-size="13.5" font-weight="700" fill="#1E1B4B">Dreaming V3 后台管线</text>
+            <text x="894" y="265" font-size="11.5" fill="#312E81">• 离线消费跨会话日志 / 库文件 / 应用</text>
+            <text x="894" y="284" font-size="11.5" fill="#312E81">• 新偏好覆盖旧约束，降低记忆陈旧</text>
+            <text x="894" y="303" font-size="11" fill="#4338CA">关闭后 30 天异步清理派生状态</text>
+          </g>
+
+          <!-- CALLOUT 05: Bottom Isolation Conduit -->
+          <g class="anat-zone" data-zone="5">
+            <rect x="34" y="382" width="244" height="84" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="1.6"/>
+            <circle cx="54" cy="404" r="11" fill="#047857"/>
+            <text x="54" y="408" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">05</text>
+            <text x="74" y="408" font-size="13.5" font-weight="700" fill="#064E3B">无痕旁路 &amp; 项目隔离舱</text>
+            <text x="46" y="431" font-size="11.5" fill="#065F46">• Temporary Chat：零读取、零写入</text>
+            <text x="46" y="450" font-size="11.5" fill="#065F46">• Project-only：仅限当前项目内引用</text>
+
+            <rect x="442" y="404" width="276" height="40" rx="20" fill="#FFFFFF" stroke="#047857" stroke-width="1.5"/>
+            <text x="580" y="428" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">隔离通道：彻底绕过全局记忆读写</text>
+
+            <rect x="882" y="382" width="244" height="84" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+            <text x="896" y="407" font-size="12.5" font-weight="700" fill="#064E3B">隔离态输出（无污染）</text>
+            <text x="896" y="430" font-size="11.5" fill="#065F46">共享项目强制启用 Project-only，</text>
+            <text x="896" y="449" font-size="11.5" fill="#065F46">防止个人隐私泄漏给协作成员。</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 5 Synchronized Progress Cards -->
+      <div class="step-strip" role="tablist" aria-label="解剖节点聚光切换">
+        <button class="step-card is-active" data-step="1" data-accent="amb" type="button">
+          <span class="step-num">01</span>
+          <p class="step-title">双层总开关入口</p>
+          <p class="step-desc">显式记忆为主控，历史引用作从控；单向级联避免配置歧义。</p>
+        </button>
+        <button class="step-card" data-step="2" data-accent="amb" type="button">
+          <span class="step-num">02</span>
+          <p class="step-title">显式记事与自动防满</p>
+          <p class="step-desc">独立于对话存储；按频次与时效自动置前/沉降，消除「已满」打断。</p>
+        </button>
+        <button class="step-card" data-step="3" data-accent="ind" type="button">
+          <span class="step-num">03</span>
+          <p class="step-title">Dreaming V3 异步合成</p>
+          <p class="step-desc">把跨会话归纳移至离线后台，解决记忆陈旧与在线首字延迟。</p>
+        </button>
+        <button class="step-card" data-step="4" data-accent="ind" type="button">
+          <span class="step-num">04</span>
+          <p class="step-title">摘要审查与来源溯源</p>
+          <p class="step-desc">Memory Summary 划线纠偏 + Sources 浮层，把隐式画像变透明。</p>
+        </button>
+        <button class="step-card" data-step="5" data-accent="em" type="button">
+          <span class="step-num">05</span>
+          <p class="step-title">无痕与项目隔离舱</p>
+          <p class="step-desc">Temporary Chat 零读写；共享项目强制 Project-only 防隐私外溢。</p>
+        </button>
+      </div>
+
+      <!-- Template 6 Bottom Dark Mechanism Ribbon -->
+      <div class="plate-ribbon">
+        <div class="rib-item">
+          <strong>热路径 vs 冷合成解耦</strong>
+          <span>推理前仅注入高优条目与摘要，高成本归纳交给 Dreaming 离线跑</span>
+        </div>
+        <div class="rib-item">
+          <strong>删除≠自动连坐</strong>
+          <span>删原对话不删 Saved Memory；删记忆也不改写历史聊天文本</span>
+        </div>
+        <div class="rib-item">
+          <strong>Don't mention 软屏蔽</strong>
+          <span>降低未来主动提及概率，但不破坏原始聊天、文件或邮件信源</span>
+        </div>
+        <div class="rib-item">
+          <strong>多源统一汇入</strong>
+          <span>按套餐覆盖历史对话、显式条目、自定义指令、库文件与连接应用</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: EVOLUTION TIMELINE + UI WIREFRAME ANATOMY -->
+  <section aria-labelledby="sec-ux">
+    <div class="sec-head">
+      <h2 id="sec-ux">02 · 产品演进脉络与关键交互界面结构解剖</h2>
+      <span class="sec-sub">为什么 2024 年的「记事本模式」撑不住真实高频使用，以及 OpenAI 如何分四步补齐交互控制面</span>
+    </div>
+
+    <div class="evo-grid" style="margin-bottom:22px;">
+      <div class="evo-card">
+        <span class="evo-date">2024.04</span>
+        <h3>Saved Memories 记事本</h3>
+        <p>仅在对话中同步触发写入，依赖「记住我……」显式指令；痛点是条数迅速触顶且旧事实无人清理、越用越陈旧。</p>
+      </div>
+      <div class="evo-card">
+        <span class="evo-date">2025.04 — 06</span>
+        <h3>Dreaming V0 历史引用</h3>
+        <p>上线 <code>Reference chat history</code>，后台开始跨会话提炼偏好；6 月向免费用户下放轻量短期连续记忆，Plus/Pro 享长期画像。</p>
+      </div>
+      <div class="evo-card">
+        <span class="evo-date">2025.10</span>
+        <h3>自动管理防满与检索</h3>
+        <p>Plus/Pro Web 端推出自动置前与沉降，按近期度与提及频次动态排布记忆，新增搜索、排序、手动置顶与版本恢复。</p>
+      </div>
+      <div class="evo-card latest">
+        <span class="evo-date">2026.06</span>
+        <h3>Dreaming V3 + 摘要页</h3>
+        <p>计算效率更高的新一代后台合成架构，并推出可审查、可划线纠偏、可定触发规则的 <code>Memory Summary</code> 面板。</p>
+      </div>
+    </div>
+
+    <div class="wire-grid">
+      <!-- Wireframe 1 -->
+      <div class="wire-card">
+        <div class="wire-head">
+          <strong>界面解剖 A · Settings → Personalization → Memory 控制面</strong>
+          <span class="wire-tag">产品界面结构示意（据 OpenAI 2026 官方文档还原）</span>
+        </div>
+        <div class="wire-body">
+          <svg viewBox="0 0 540 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ChatGPT 记忆设置控制面结构示意">
+            <rect x="6" y="6" width="528" height="258" rx="12" fill="#FAF9F5" stroke="#D0CCBE"/>
+            <text x="24" y="32" font-size="13" font-weight="800" fill="#18181B">Personalization · Memory</text>
+            <rect x="406" y="16" width="110" height="24" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
+            <text x="461" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#3730A3">Manage (搜索/排序)</text>
+
+            <!-- Toggle 1 -->
+            <rect x="22" y="50" width="496" height="58" rx="10" fill="#FFFFFF" stroke="#E4E2D8"/>
+            <text x="36" y="73" font-size="12.5" font-weight="700" fill="#18181B">Reference saved memories</text>
+            <text x="36" y="93" font-size="11" fill="#71717A">允许保存并引用显式记忆条目（总闸；关闭会同步停用下方历史引用）</text>
+            <rect x="462" y="67" width="40" height="22" rx="11" fill="#3730A3"/>
+            <circle cx="491" cy="78" r="8" fill="#FFFFFF"/>
+
+            <!-- Toggle 2 -->
+            <rect x="22" y="118" width="496" height="58" rx="10" fill="#FFFFFF" stroke="#E4E2D8"/>
+            <text x="36" y="141" font-size="12.5" font-weight="700" fill="#18181B">Reference chat history</text>
+            <text x="36" y="161" font-size="11" fill="#71717A">允许 Dreaming 从历史对话合成上下文（关闭后 30 天内清理派生记忆）</text>
+            <rect x="462" y="135" width="40" height="22" rx="11" fill="#3730A3"/>
+            <circle cx="491" cy="146" r="8" fill="#FFFFFF"/>
+
+            <!-- Auto manage bar -->
+            <rect x="22" y="188" width="496" height="62" rx="10" fill="#FFFBEB" stroke="#FDE68A"/>
+            <text x="36" y="210" font-size="12" font-weight="700" fill="#B45309">自动容量管理（Auto-Prioritization）</text>
+            <text x="36" y="230" font-size="11" fill="#3F3F46">高频/近期条目置前 · 低频沉降后台 · 支持手动置顶、排序与版本回溯</text>
+          </svg>
+          <p class="wire-cap">
+            <strong>设计亮点：</strong>用「主从级联双开关」把复杂底层存储收敛成两个人类能听懂的问题——<em>「能不能替我记笔记」</em>与<em>「能不能翻我旧聊天」</em>，再把容量焦虑交给自动置前/沉降消化。
+          </p>
+        </div>
+      </div>
+
+      <!-- Wireframe 2 -->
+      <div class="wire-card">
+        <div class="wire-head">
+          <strong>界面解剖 B · Memory Summary 审查面板 &amp; Sources 溯源</strong>
+          <span class="wire-tag">产品界面结构示意（据 OpenAI 2026 官方文档还原）</span>
+        </div>
+        <div class="wire-body">
+          <svg viewBox="0 0 540 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Memory Summary 与 Sources 溯源结构示意">
+            <rect x="6" y="6" width="528" height="258" rx="12" fill="#FAF9F5" stroke="#D0CCBE"/>
+            <text x="24" y="32" font-size="13" font-weight="800" fill="#18181B">Memory Summary（可编辑记忆画像）</text>
+            <rect x="380" y="16" width="136" height="24" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+            <text x="448" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">Temporary Chat 旁路</text>
+
+            <!-- Summary prose card -->
+            <rect x="22" y="48" width="496" height="106" rx="10" fill="#FFFFFF" stroke="#C7D2FE"/>
+            <text x="36" y="70" font-size="11.5" font-weight="700" fill="#3730A3">Dreaming V3 合成摘要</text>
+            <text x="36" y="92" font-size="11.5" fill="#3F3F46">• 工作偏好：关注企业级 AI 架构，偏好结构化表格与先结论后细节</text>
+            <rect x="36" y="102" width="234" height="19" rx="4" fill="#FEF3C7"/>
+            <text x="40" y="116" font-size="11.5" fill="#92400E">• 近期项目：Q3 迁移方案（划线可纠错）</text>
+            <rect x="282" y="100" width="118" height="22" rx="6" fill="#18181B"/>
+            <text x="341" y="115" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Don't mention again</text>
+            <text x="36" y="140" font-size="11" fill="#71717A">底部输入框：直接输入更正，或声明「仅在写周报时提起 XX 约束」</text>
+
+            <!-- Sources strip -->
+            <rect x="22" y="166" width="496" height="84" rx="10" fill="#FFFFFF" stroke="#E4E2D8"/>
+            <text x="36" y="188" font-size="12" font-weight="700" fill="#18181B">回复底部 · Sources 个人上下文溯源</text>
+            <rect x="36" y="200" width="106" height="24" rx="6" fill="#EEF2FF" stroke="#C7D2FE"/>
+            <text x="89" y="216" text-anchor="middle" font-size="11" fill="#3730A3">Past Chat 引用</text>
+            <rect x="150" y="200" width="110" height="24" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+            <text x="205" y="216" text-anchor="middle" font-size="11" fill="#B45309">Saved Memory</text>
+            <rect x="268" y="200" width="112" height="24" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+            <text x="324" y="216" text-anchor="middle" font-size="11" fill="#047857">Library / Email</text>
+            <text x="36" y="241" font-size="10.5" fill="#71717A">可点开核查、标记不相关或直达删除；通过分享链接发给他人时自动剥离 Sources。</text>
+          </svg>
+          <p class="wire-cap">
+            <strong>设计亮点：</strong>把「为什么 AI 知道这件事」从黑盒变成可点击的 <code>Sources</code> 胶囊，并把纠偏做成划线评论而非逼用户去几百条碎片里大海捞针。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: OFFICIAL PUBLIC VS ENGINEERING INFERENCE + ISOLATION MATRIX -->
+  <section aria-labelledby="sec-tech">
+    <div class="sec-head">
+      <h2 id="sec-tech">03 · 底层机制拆解：官方公开事实 vs 工程推测与隔离矩阵</h2>
+      <span class="sec-sub">严格区分 OpenAI 一手披露与底层工程实现推测，不混淆营销话术与可验证机制</span>
+    </div>
+
+    <div class="dual-grid">
+      <div class="track-card official">
+        <span class="badge em">官方公开 · Verified</span>
+        <h3>OpenAI 明确披露的产品与架构事实</h3>
+        <ul>
+          <li><strong>Dreaming V3 后台合成（2026-06-04）：</strong>由后台进程跨多轮对话自动提炼与更新记忆状态，解决显式记事本遗漏自然上下文及随时间陈旧的问题，并显著提升计算效率。</li>
+          <li><strong>可审查的 Memory Summary：</strong>合成状态对外投影为高层次自然语言摘要页，支持文本补充、划线纠错、设定主动提及条件及一键「Delete and turn off memory」。</li>
+          <li><strong>多源输入与分享脱敏：</strong>按套餐与地区可引用历史对话、显式条目、自定义指令、Library/Space 文件及 Gmail 等连接应用；通过公开链接分享对话时，<code>Memory Sources</code> 不会随链暴露。</li>
+          <li><strong>项目与临时会话隔离：</strong><code>Temporary Chat</code> 完全不读写记忆；开启 <code>Project-only memory</code> 后，项目内仅互相引用且不读取全局 Saved Memories，<strong>共享项目默认强制 Project-only</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="track-card infer">
+        <span class="badge amb">工程推测 · Inference</span>
+        <h3>未公开的底层存储、排序与回收推测</h3>
+        <ul>
+          <li><strong>双轨热冷存储（Hot Path + Async Pipeline）：</strong>在线推理前仅注入固定 Token 预算内的高优 Saved Memories 与编译好的 Memory Summary，避免阻塞首字延迟（TTFT）；跨会话去重、冲突消解（新偏好覆盖旧事实）与主题聚类全留在离线 Dreaming 批处理管线完成。</li>
+          <li><strong>混合热度打分防满：</strong>2025.10 上线的自动置前/沉降机制，本质是 <code>Recency Decay × Frequency × Semantic Relevance</code> 的混合排序，把超出热窗的低频条目降级到冷层而非硬报错。</li>
+          <li><strong>分表存储与 Tombstone 异步回收：</strong>官方文档注明「删聊天不自动删 Saved Memory」以及「关闭历史引用后 30 天内清理派生记忆」，侧面印证派生记忆索引与原始对话表解耦，关闭开关触发异步 Tombstone 回收任务（同时留存最长 30 天安全与排障日志）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>场景 / 控制模式</th>
+            <th>读取全局记忆</th>
+            <th>写入新记忆</th>
+            <th>读取同项目对话</th>
+            <th>典型产品边界与风险防线</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>常规对话（双开关全开）</strong></td>
+            <td class="pill-ok">是（高优条目+摘要）</td>
+            <td class="pill-ok">是（同步+Dreaming）</td>
+            <td>按需关联</td>
+            <td>主力日常体验；依赖 Sources 溯源与划线纠错防止错误画像固化</td>
+          </tr>
+          <tr>
+            <td><strong>仅开 Saved / 关 Chat History</strong></td>
+            <td class="pill-ok">仅显式条目</td>
+            <td class="pill-ok">仅显式触发</td>
+            <td class="pill-no">否</td>
+            <td>适合强可控偏好用户；关闭历史引用后派生记忆 30 天内异步清除</td>
+          </tr>
+          <tr>
+            <td><strong>Project-only Memory</strong></td>
+            <td class="pill-no">否（完全隔离）</td>
+            <td>仅限本项目内</td>
+            <td class="pill-ok">是</td>
+            <td>多客户/多课题工作流刚需；<strong>共享项目强制开启</strong>，防个人隐私串味</td>
+          </tr>
+          <tr>
+            <td><strong>Temporary Chat（临时对话）</strong></td>
+            <td class="pill-no">否</td>
+            <td class="pill-no">否</td>
+            <td class="pill-no">否</td>
+            <td>零摩擦无痕模式；用于敏感咨询、一次性测验或不希望污染画像的提问</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: REUSABLE DESIGN PATTERNS & BOUNDARIES -->
+  <section aria-labelledby="sec-ba">
+    <div class="sec-head">
+      <h2 id="sec-ba">04 · 可迁移的产品设计模式与适用边界（给 BA / 产品经理）</h2>
+      <span class="sec-sub">做企业级 Copilot 或个人 Agent 记忆模块时，哪些机制该直接抄、哪些坑必须绕开</span>
+    </div>
+
+    <div class="pat-grid">
+      <div class="pat-card">
+        <div class="pat-num">PATTERN 01 · 读写分离</div>
+        <h3>同步记事 + 离线「做梦」分层</h3>
+        <p>不要在每次用户发完消息后同步调用大模型做全量画像归并。只把明确指令同步写进短清单，把跨会话总结、冲突覆盖与衰减降权全部交给离线异步管线，兼顾 TTFT 与长期新鲜度。</p>
+      </div>
+      <div class="pat-card">
+        <div class="pat-num">PATTERN 02 · 玻璃箱可控</div>
+        <h3>把隐式向量投影为自然语言摘要页</h3>
+        <p>普通用户看不懂 embedding，也懒得维护 300 条零碎记录。把底层合成态定期编译成一页可读、可划线纠偏、可设「别再提」的 <code>Memory Summary</code>，并在回复下方挂 <code>Sources</code> 胶囊，是消除隐私焦虑的最优解。</p>
+      </div>
+      <div class="pat-card">
+        <div class="pat-num">PATTERN 03 · 作用域隔离</div>
+        <h3>工作区级隔离 + 一键无痕旁路</h3>
+        <p>只要产品存在「个人偏好」与「多项目/团队协作」共存，就必须提供类似 <code>Project-only</code> 的硬边界（且共享场景默认隔离），否则一次跨客户记忆串台就会直接击穿企业信任。</p>
+      </div>
+    </div>
+
+    <div class="guard-box">
+      <h3>适用边界与反模式警示（何时不要照搬）</h3>
+      <ul>
+        <li><strong>强审计/合规决策场景禁用隐式画像自动生效：</strong>Dreaming 属于概率性归纳，适合风格与偏好个性化；涉及审批权限、合同条款、风控阈值的事实必须走结构化权威库，不能靠聊天历史猜。</li>
+        <li><strong>切忌做成「删除原对话即以为万事大吉」的误导交互：</strong>若产品把显式记忆与对话分表存储，必须在删除弹窗明确提示清理路径（对话、摘要、连接文件三处联动），避免合规纠纷。</li>
+        <li><strong>警惕安全边界误解：</strong>OpenAI 在帮助文档中明确说明，关闭个性化记忆并不关闭极少数高风险安全/防滥用场景下的有限上下文使用；B 端产品同样需在隐私协议里把「个性化记忆」与「安全审计日志」说清边界。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section aria-labelledby="sec-src">
+    <div class="sec-head">
+      <h2 id="sec-src">05 · 已核验一手参考来源</h2>
+      <span class="sec-sub">全部链接均经实测核验（HTTP 200），日期以官方发布/更新为准</span>
+    </div>
+    <ul class="src-list">
+      <li>
+        <a href="https://openai.com/index/chatgpt-memory-dreaming/" target="_blank" rel="noopener">Dreaming: Better memory for a more helpful ChatGPT · OpenAI</a>
+        <span class="src-meta">2026-06-04 · 官方技术博客</span>
+      </li>
+      <li>
+        <a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt" target="_blank" rel="noopener">Memory in ChatGPT · OpenAI Help Center</a>
+        <span class="src-meta">2026-12 更新 · 官方帮助文档</span>
+      </li>
+      <li>
+        <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener">Projects in ChatGPT (Project-only memory) · OpenAI Help Center</a>
+        <span class="src-meta">官方帮助文档</span>
+      </li>
+      <li>
+        <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/" target="_blank" rel="noopener">Memory and new controls for ChatGPT (含 2025.04 / 2025.06 更新) · OpenAI</a>
+        <span class="src-meta">2024-02 / 2025-06 更新</span>
+      </li>
+      <li>
+        <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">ChatGPT Release Notes (2025-10-15 Automatic Memory Management) · OpenAI</a>
+        <span class="src-meta">2025-10-15 · 官方更新日志</span>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>译霖科技 · 霖晨日刊 · AI 产品设计洞察（<code>track: product</code>）</span>
+    <span>主笔：凌霜 · 技术底座：沈渊 · 永久亮白纸面规范（Plan A）</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var plate = document.getElementById("anatomyPlate");
+  if (!plate) return;
+  var cards = plate.querySelectorAll(".step-card");
+  var zones = plate.querySelectorAll(".anat-zone");
+
+  function setActive(step) {
+    plate.classList.add("has-focus");
+    cards.forEach(function (c) {
+      c.classList.toggle("is-active", c.getAttribute("data-step") === step);
+    });
+    zones.forEach(function (z) {
+      z.classList.toggle("is-focused", z.getAttribute("data-zone") === step);
+    });
+  }
+
+  cards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      var step = card.getAttribute("data-step");
+      if (card.classList.contains("is-active") && plate.classList.contains("has-focus")) {
+        plate.classList.remove("has-focus");
+        zones.forEach(function (z) { z.classList.remove("is-focused"); });
+      } else {
+        setActive(step);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
