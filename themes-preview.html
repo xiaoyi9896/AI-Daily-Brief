@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>译霖 AI 日报 · 14 境动态光效皮肤实验室</title>
+<title>译霖 AI 日报 · 14 境动态光效皮肤实验室 v2</title>
 <style>
   :root {
-    --bg0: #05120c; --bg1: #0a2217; --bg2: #06160e;
-    --accent: #4ade80; --accent2: #fbbf24;
-    --accent-rgb: 74,222,128; --gold-rgb: 251,191,36;
-    --card-bg: rgba(10, 31, 21, 0.62); --card-bd: rgba(74, 222, 128, 0.22);
-    --rim: rgba(253, 224, 138, 0.45);
-    --text: #edf7f1; --muted: #9cb9a8;
+    --bg0: #04110b; --bg1: #0b271a; --bg2: #06160e;
+    --accent: #4ade80; --accent2: #fde047;
+    --accent-rgb: 74,222,128; --gold-rgb: 253,224,71;
+    --card-bg: rgba(9, 28, 19, 0.54); --card-bd: rgba(74, 222, 128, 0.24);
+    --kpi-bg: rgba(8, 22, 16, 0.62);
+    --rim: rgba(253, 224, 138, 0.48);
+    --text: #effaf3; --muted: #a1bfb0;
+    --scroll-p: 0;
     --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
     --font-serif: "Songti SC", "Noto Serif SC", Georgia, serif;
   }
@@ -25,14 +27,33 @@
     transition: background .65s ease, color .45s ease;
   }
 
-  /* ===== 背景动态光效舞台 ===== */
+  /* 顶部 2px 皮肤联动阅读进度条（对齐主站森林晨光标配） */
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60;
+    background: rgba(var(--accent-rgb), .12);
+    pointer-events: none;
+  }
+  .scroll-progress-bar {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    box-shadow: 0 0 12px rgba(var(--gold-rgb), .75);
+    transition: width .08s linear;
+  }
+
+  /* ===== 背景纯光影动态舞台（带滚动视差位移） ===== */
   .stage-bg {
     position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
     background:
-      radial-gradient(ellipse 95% 75% at 62% -10%, var(--bg1), transparent 70%),
-      radial-gradient(ellipse 80% 70% at 15% 105%, var(--bg2), transparent 68%),
+      radial-gradient(ellipse 95% 78% at 60% -12%, var(--bg1), transparent 72%),
+      radial-gradient(ellipse 84% 72% at 15% 108%, var(--bg2), transparent 68%),
       var(--bg0);
     transition: background .65s ease;
+  }
+  .parallax-wrap {
+    position: absolute; inset: -6%;
+    transform: translate3d(calc(var(--scroll-p) * -28px), calc(var(--scroll-p) * -18px), 0);
+    transition: transform .18s ease-out;
+    will-change: transform;
   }
   .fx-layer {
     position: absolute; inset: 0; opacity: 0;
@@ -40,299 +61,331 @@
   }
   .fx-layer.active { opacity: 1; }
 
-  /* 01 森林晨光 */
+  /* 浅色模式统一使用通透 normal 柔光（绝不用 multiply 防止发灰发脏） */
+  [data-mode="light"] .fx-layer * { mix-blend-mode: normal !important; }
+
+  /* 01 森林晨光（大跨度时光推移基准） */
   .fx-forest .beam {
-    position: absolute; top: -22%; width: 17%; height: 155%;
+    position: absolute; top: -24%; width: 19%; height: 162%;
     transform-origin: top center;
-    background: linear-gradient(180deg, rgba(254,243,199,.38) 0%, rgba(134,239,172,.16) 44%, transparent 88%);
-    filter: blur(22px);
-    mix-blend-mode: screen;
-    animation: forestSweep 16s ease-in-out infinite alternate;
+    background: linear-gradient(180deg, rgba(254,243,199,.46) 0%, rgba(134,239,172,.20) 44%, transparent 88%);
+    filter: blur(22px); mix-blend-mode: screen;
+    animation: forestSweep 15s ease-in-out infinite alternate;
   }
-  [data-mode="light"] .fx-forest .beam { mix-blend-mode: multiply; background: linear-gradient(180deg, rgba(217,119,6,.18) 0%, rgba(22,163,74,.10) 48%, transparent 85%); }
-  .fx-forest .b1 { left: 6%; animation-delay: 0s; width: 14%; }
-  .fx-forest .b2 { left: 26%; animation-delay: -3.5s; width: 20%; }
-  .fx-forest .b3 { left: 50%; animation-delay: -7s; width: 16%; }
-  .fx-forest .b4 { left: 72%; animation-delay: -11s; width: 19%; }
+  [data-mode="light"] .fx-forest .beam { background: linear-gradient(180deg, rgba(253,224,71,.34) 0%, rgba(74,222,128,.16) 46%, transparent 85%); }
+  .fx-forest .b1 { left: 4%; width: 16%; animation-delay: 0s; }
+  .fx-forest .b2 { left: 25%; width: 22%; animation-delay: -3.2s; }
+  .fx-forest .b3 { left: 49%; width: 18%; animation-delay: -6.8s; }
+  .fx-forest .b4 { left: 72%; width: 21%; animation-delay: -10.4s; }
   @keyframes forestSweep {
-    0% { transform: translateX(-7vw) rotate(-22deg) scaleY(1); opacity: .62; }
-    50% { transform: translateX(4vw) rotate(-13deg) scaleY(1.06); opacity: .92; }
-    100% { transform: translateX(12vw) rotate(-6deg) scaleY(1.02); opacity: .72; }
+    0% { transform: translateX(-11vw) rotate(-28deg) scaleY(1); opacity: .66; }
+    50% { transform: translateX(4vw) rotate(-14deg) scaleY(1.08); opacity: .96; }
+    100% { transform: translateX(16vw) rotate(-3deg) scaleY(1.02); opacity: .76; }
   }
 
-  /* 02 澄澈海光 */
+  /* 02 澄澈海光（贴海面波光焦散 + 大摆幅 6 道透亮水下光柱） */
   .fx-ocean .surface-band {
-    position: absolute; top: -40px; left: -10%; right: -10%; height: 170px;
-    background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(224,247,255,.72), rgba(56,189,248,.32) 48%, transparent 78%);
+    position: absolute; top: -36px; left: -12%; right: -12%; height: 190px;
+    background: radial-gradient(ellipse 65% 85% at 50% 0%, rgba(224,247,255,.86), rgba(56,189,248,.38) 48%, transparent 80%);
     filter: blur(18px);
-    animation: causticsWave 9s ease-in-out infinite alternate;
+    animation: causticsWave 8.5s ease-in-out infinite alternate;
   }
   .fx-ocean .ray {
-    position: absolute; top: -15%; width: 14%; height: 140%;
-    background: linear-gradient(180deg, rgba(224,247,255,.52) 0%, rgba(56,189,248,.22) 42%, transparent 85%);
+    position: absolute; top: -18%; width: 16%; height: 150%;
+    transform-origin: top center;
+    background: linear-gradient(180deg, rgba(224,247,255,.60) 0%, rgba(56,189,248,.26) 44%, transparent 86%);
     filter: blur(16px); mix-blend-mode: screen;
-    animation: oceanRay 12s ease-in-out infinite alternate;
+    animation: oceanRay 11s ease-in-out infinite alternate;
   }
-  [data-mode="light"] .fx-ocean .ray { mix-blend-mode: normal; opacity: .55; }
-  .fx-ocean .r1 { left: 8%; animation-delay: 0s; }
-  .fx-ocean .r2 { left: 24%; animation-delay: -2.2s; width: 17%; }
-  .fx-ocean .r3 { left: 42%; animation-delay: -4.8s; }
-  .fx-ocean .r4 { left: 60%; animation-delay: -6.5s; width: 18%; }
-  .fx-ocean .r5 { left: 78%; animation-delay: -9s; }
+  [data-mode="light"] .fx-ocean .ray { background: linear-gradient(180deg, rgba(56,189,248,.28) 0%, rgba(125,211,252,.14) 48%, transparent 86%); }
+  .fx-ocean .r1 { left: 5%; animation-delay: 0s; }
+  .fx-ocean .r2 { left: 21%; animation-delay: -2s; width: 18%; }
+  .fx-ocean .r3 { left: 38%; animation-delay: -4.2s; }
+  .fx-ocean .r4 { left: 54%; animation-delay: -6.1s; width: 19%; }
+  .fx-ocean .r5 { left: 71%; animation-delay: -8s; }
+  .fx-ocean .r6 { left: 85%; animation-delay: -9.5s; width: 14%; }
   @keyframes causticsWave {
-    0% { transform: translateX(-4%) scaleX(1); opacity: .82; }
-    100% { transform: translateX(4%) scaleX(1.08); opacity: 1; }
+    0% { transform: translateX(-7%) scaleX(0.96); opacity: .82; }
+    100% { transform: translateX(7%) scaleX(1.10); opacity: 1; }
   }
   @keyframes oceanRay {
-    0% { transform: translateX(-3vw) rotate(-14deg); opacity: .55; }
-    100% { transform: translateX(4vw) rotate(-6deg); opacity: .95; }
+    0% { transform: translateX(-8vw) rotate(-22deg); opacity: .60; }
+    100% { transform: translateX(9vw) rotate(-4deg); opacity: .98; }
   }
 
-  /* 03 日照金山 */
-  .fx-peak .ridge-glow {
-    position: absolute; left: -12%; right: -12%; top: 18%; height: 55%;
-    background: radial-gradient(ellipse 68% 48% at 58% 36%, rgba(254,240,138,.48) 0%, rgba(249,115,22,.34) 32%, rgba(244,63,94,.16) 58%, transparent 78%);
-    filter: blur(36px); mix-blend-mode: screen;
-    animation: peakSunrise 15s ease-in-out infinite alternate;
-  }
-  [data-mode="light"] .fx-peak .ridge-glow { mix-blend-mode: multiply; opacity: .5; }
-  .fx-peak .ridge-line {
-    position: absolute; left: -5%; right: -5%; top: 34%; height: 220px;
-    background: linear-gradient(108deg, transparent 8%, rgba(254,215,170,.24) 38%, rgba(251,146,60,.42) 56%, rgba(254,240,138,.28) 70%, transparent 92%);
-    clip-path: polygon(0% 85%, 24% 48%, 42% 62%, 62% 24%, 78% 50%, 100% 28%, 100% 100%, 0% 100%);
-    filter: blur(22px);
-    animation: peakCrest 14s ease-in-out infinite alternate;
-  }
-  @keyframes peakSunrise {
-    0% { transform: translate(-8%, 6%) scale(0.95); opacity: .68; }
-    100% { transform: translate(8%, -6%) scale(1.12); opacity: 1; }
-  }
-  @keyframes peakCrest {
-    0% { opacity: .55; transform: translateX(-3%); }
-    100% { opacity: .95; transform: translateX(3%); }
-  }
-
-  /* 04 木星流云 */
-  .fx-jupiter .band {
-    position: absolute; left: -20%; width: 140%; border-radius: 999px;
-    filter: blur(28px); mix-blend-mode: screen;
-    animation: jupiterFlow 18s ease-in-out infinite alternate;
-  }
-  [data-mode="light"] .fx-jupiter .band { mix-blend-mode: multiply; opacity: .35; }
-  .fx-jupiter .jb1 { top: 8%; height: 110px; background: linear-gradient(90deg, transparent, rgba(253,230,138,.28), rgba(245,158,11,.36), rgba(194,65,12,.22), transparent); animation-duration: 16s; }
-  .fx-jupiter .jb2 { top: 30%; height: 140px; background: linear-gradient(90deg, transparent, rgba(217,119,6,.32), rgba(254,215,170,.38), rgba(154,52,18,.28), transparent); animation-duration: 21s; animation-direction: alternate-reverse; }
-  .fx-jupiter .jb3 { top: 56%; height: 120px; background: linear-gradient(90deg, transparent, rgba(251,146,60,.30), rgba(253,230,138,.26), rgba(180,83,9,.28), transparent); animation-duration: 19s; }
-  .fx-jupiter .great-spot {
-    position: absolute; right: 10%; top: 34%; width: 340px; height: 190px; border-radius: 50%;
-    background: radial-gradient(ellipse at center, rgba(251,146,60,.45) 0%, rgba(194,65,12,.28) 45%, transparent 74%);
-    filter: blur(24px);
-    animation: spotPulse 11s ease-in-out infinite alternate;
-  }
-  @keyframes jupiterFlow {
-    0% { transform: translateX(-8%) skewY(-2deg); }
-    100% { transform: translateX(8%) skewY(2deg); }
-  }
-  @keyframes spotPulse {
-    0% { transform: scale(0.92) rotate(-6deg); opacity: .7; }
-    100% { transform: scale(1.12) rotate(6deg); opacity: 1; }
-  }
-
-  /* 05 极地极光 */
-  .fx-aurora .curtain {
-    position: absolute; top: -15%; left: -10%; width: 120%; height: 78%;
+  /* 03 日照金山（零锯齿剪影！纯玄靛雪峰夜底 × 斜向炽烈熔金晨光大跨度扫掠） */
+  .fx-peak .gold-sweep {
+    position: absolute; left: -18%; top: -18%; width: 136%; height: 110%;
+    background:
+      linear-gradient(124deg, transparent 16%, rgba(254,240,138,.46) 36%, rgba(251,146,60,.36) 49%, rgba(245,158,11,.16) 62%, transparent 78%);
     filter: blur(34px); mix-blend-mode: screen;
-    animation: auroraWave 14s ease-in-out infinite alternate;
+    animation: peakSweep 14s ease-in-out infinite alternate;
   }
-  [data-mode="light"] .fx-aurora .curtain { mix-blend-mode: multiply; opacity: .35; }
-  .fx-aurora .c1 {
-    background: radial-gradient(ellipse 46% 62% at 32% 35%, rgba(52,211,153,.46), rgba(56,189,248,.22) 52%, transparent 78%);
+  .fx-peak .horizon-bloom {
+    position: absolute; left: -10%; right: -10%; top: 22%; height: 52%;
+    background: radial-gradient(ellipse 68% 42% at 62% 38%, rgba(254,249,195,.46), rgba(249,115,22,.28) 42%, transparent 76%);
+    filter: blur(44px); mix-blend-mode: screen;
+    animation: peakBloom 12s ease-in-out infinite alternate;
   }
-  .fx-aurora .c2 {
-    background: radial-gradient(ellipse 50% 54% at 68% 28%, rgba(129,140,248,.42), rgba(45,212,191,.28) 48%, transparent 78%);
-    animation-delay: -5s; animation-duration: 18s;
+  [data-mode="light"] .fx-peak .gold-sweep { background: linear-gradient(124deg, transparent 18%, rgba(253,224,71,.30) 38%, rgba(251,146,60,.20) 54%, transparent 76%); }
+  @keyframes peakSweep {
+    0% { transform: translate(-12vw, 6vh) rotate(-6deg); opacity: .65; }
+    100% { transform: translate(12vw, -6vh) rotate(6deg); opacity: 1; }
   }
+  @keyframes peakBloom {
+    0% { transform: translateX(-9vw) scale(0.94); opacity: .72; }
+    100% { transform: translateX(9vw) scale(1.12); opacity: 1; }
+  }
+
+  /* 04 木星流云（高辨识度奶油象牙白 × 赤陶赭红 × 淡金多层横向流体条带大幅剪切） */
+  .fx-jupiter .band {
+    position: absolute; left: -28%; width: 156%; border-radius: 999px;
+    filter: blur(22px); mix-blend-mode: screen;
+    animation: jupiterFlow 15s ease-in-out infinite alternate;
+  }
+  [data-mode="light"] .fx-jupiter .band { opacity: .45; }
+  .fx-jupiter .jb1 { top: 6%; height: 96px; background: linear-gradient(90deg, transparent, rgba(255,247,237,.36), rgba(253,186,116,.44), rgba(194,65,12,.30), transparent); animation-duration: 14s; }
+  .fx-jupiter .jb2 { top: 24%; height: 128px; background: linear-gradient(90deg, transparent, rgba(234,88,12,.36), rgba(255,251,235,.46), rgba(180,83,9,.34), transparent); animation-duration: 18s; animation-direction: alternate-reverse; }
+  .fx-jupiter .jb3 { top: 48%; height: 112px; background: linear-gradient(90deg, transparent, rgba(254,215,170,.38), rgba(234,88,12,.32), rgba(254,243,199,.34), transparent); animation-duration: 16s; }
+  .fx-jupiter .jb4 { top: 72%; height: 100px; background: linear-gradient(90deg, transparent, rgba(251,146,60,.32), rgba(255,247,237,.30), transparent); animation-duration: 20s; animation-direction: alternate-reverse; }
+  @keyframes jupiterFlow {
+    0% { transform: translateX(-14vw) skewY(-2.5deg); opacity: .76; }
+    100% { transform: translateX(14vw) skewY(2.5deg); opacity: 1; }
+  }
+
+  /* 05 极地极光（冰川青 × 钴蓝 × 淡紫垂幕，彻底避开森林绿撞色） */
+  .fx-aurora .curtain {
+    position: absolute; top: -18%; left: -14%; width: 128%; height: 86%;
+    filter: blur(32px); mix-blend-mode: screen;
+    animation: auroraWave 13s ease-in-out infinite alternate;
+  }
+  [data-mode="light"] .fx-aurora .curtain { opacity: .45; }
+  .fx-aurora .c1 { background: radial-gradient(ellipse 46% 64% at 28% 32%, rgba(34,211,238,.52), rgba(56,189,248,.28) 48%, transparent 78%); }
+  .fx-aurora .c2 { background: radial-gradient(ellipse 52% 58% at 72% 28%, rgba(129,140,248,.50), rgba(192,132,252,.26) 46%, transparent 78%); animation-delay: -5s; animation-duration: 16s; }
   @keyframes auroraWave {
-    0% { transform: translate(-6%, -3%) skewX(-12deg) scaleY(0.94); opacity: .68; }
-    50% { transform: translate(5%, 4%) skewX(8deg) scaleY(1.08); opacity: .96; }
-    100% { transform: translate(-2%, 2%) skewX(-4deg) scaleY(1); opacity: .8; }
+    0% { transform: translate(-11vw, -4vh) skewX(-16deg) scaleY(0.92); opacity: .72; }
+    50% { transform: translate(8vw, 5vh) skewX(12deg) scaleY(1.10); opacity: 1; }
+    100% { transform: translate(-3vw, 2vh) skewX(-6deg) scaleY(1); opacity: .84; }
   }
 
-  /* 06 深空星云 */
+  /* 06 深空星云（大幅提亮紫蓝/玫瑰香槟星云通透度） */
   .fx-nebula .cloud {
-    position: absolute; border-radius: 50%; filter: blur(55px); mix-blend-mode: screen;
-    animation: nebulaDrift 20s ease-in-out infinite alternate;
+    position: absolute; border-radius: 50%; filter: blur(50px); mix-blend-mode: screen;
+    animation: nebulaDrift 17s ease-in-out infinite alternate;
   }
-  [data-mode="light"] .fx-nebula .cloud { mix-blend-mode: multiply; opacity: .30; }
-  .fx-nebula .n1 { left: 6%; top: 4%; width: 52vw; height: 52vw; background: radial-gradient(circle, rgba(99,102,241,.40), rgba(168,85,247,.18) 48%, transparent 72%); }
-  .fx-nebula .n2 { right: 2%; top: 18%; width: 46vw; height: 46vw; background: radial-gradient(circle, rgba(244,114,182,.34), rgba(251,191,36,.16) 46%, transparent 72%); animation-delay: -7s; }
-  .fx-nebula .n3 { left: 28%; bottom: -12%; width: 44vw; height: 34vw; background: radial-gradient(circle, rgba(56,189,248,.28), transparent 72%); animation-delay: -12s; }
+  [data-mode="light"] .fx-nebula .cloud { opacity: .38; }
+  .fx-nebula .n1 { left: 2%; top: -4%; width: 56vw; height: 54vw; background: radial-gradient(circle, rgba(139,92,246,.52), rgba(59,130,246,.24) 48%, transparent 74%); }
+  .fx-nebula .n2 { right: -2%; top: 12%; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(244,114,182,.44), rgba(251,191,36,.22) 45%, transparent 74%); animation-delay: -6s; }
+  .fx-nebula .n3 { left: 26%; bottom: -16%; width: 50vw; height: 38vw; background: radial-gradient(circle, rgba(56,189,248,.36), transparent 72%); animation-delay: -11s; }
   @keyframes nebulaDrift {
-    0% { transform: translate(-3%, -2%) scale(0.95); opacity: .72; }
-    100% { transform: translate(4%, 3%) scale(1.1); opacity: 1; }
+    0% { transform: translate(-7vw, -3vh) scale(0.94); opacity: .78; }
+    100% { transform: translate(8vw, 4vh) scale(1.12); opacity: 1; }
   }
 
-  /* 07 江南烟雨 */
-  .fx-jiangnan .mist {
-    position: absolute; left: -15%; width: 130%; height: 42%;
-    background: radial-gradient(ellipse 65% 60% at 50% 50%, rgba(204,232,227,.26), rgba(129,199,190,.12) 52%, transparent 80%);
-    filter: blur(38px);
-    animation: mistFloat 17s ease-in-out infinite alternate;
+  /* 07 江南烟雨（提亮穿透青岚薄雾的柔白斜天光） */
+  .fx-jiangnan .sky-beam {
+    position: absolute; top: -22%; width: 24%; height: 155%;
+    transform-origin: top center;
+    background: linear-gradient(180deg, rgba(240,253,250,.48) 0%, rgba(94,234,212,.22) 46%, transparent 86%);
+    filter: blur(26px); mix-blend-mode: screen;
+    animation: jnBeam 15s ease-in-out infinite alternate;
   }
-  .fx-jiangnan .m1 { top: 4%; }
-  .fx-jiangnan .m2 { top: 44%; animation-delay: -7s; opacity: .7; }
-  .fx-jiangnan .rain-sheen {
-    position: absolute; inset: -10%;
-    background-image: repeating-linear-gradient(106deg, transparent 0 42px, rgba(226,241,237,.08) 42px 43px, transparent 43px 96px);
-    animation: rainSlide 4.5s linear infinite;
+  .fx-jiangnan .jb-a { left: 16%; }
+  .fx-jiangnan .jb-b { left: 54%; width: 28%; animation-delay: -6s; }
+  .fx-jiangnan .mist {
+    position: absolute; left: -18%; width: 136%; height: 46%;
+    background: radial-gradient(ellipse 68% 60% at 50% 50%, rgba(204,251,241,.28), rgba(94,234,212,.14) 52%, transparent 80%);
+    filter: blur(38px);
+    animation: mistFloat 14s ease-in-out infinite alternate;
+  }
+  .fx-jiangnan .m1 { top: 8%; }
+  .fx-jiangnan .m2 { top: 48%; animation-delay: -6s; }
+  @keyframes jnBeam {
+    0% { transform: translateX(-10vw) rotate(-22deg); opacity: .62; }
+    100% { transform: translateX(10vw) rotate(-6deg); opacity: .95; }
   }
   @keyframes mistFloat {
-    0% { transform: translateX(-6%); opacity: .65; }
-    100% { transform: translateX(6%); opacity: .98; }
-  }
-  @keyframes rainSlide {
-    0% { transform: translate(0, -32px); }
-    100% { transform: translate(-18px, 32px); }
+    0% { transform: translateX(-10vw); opacity: .68; }
+    100% { transform: translateX(10vw); opacity: 1; }
   }
 
-  /* 08 大漠流金 */
-  .fx-desert .sun-arc {
-    position: absolute; left: -10%; right: -10%; bottom: -8%; height: 78%;
-    background: radial-gradient(ellipse 74% 58% at 72% 72%, rgba(254,240,138,.44), rgba(245,158,11,.30) 38%, rgba(194,65,12,.16) 62%, transparent 80%);
-    filter: blur(42px); mix-blend-mode: screen;
-    animation: desertHeat 14s ease-in-out infinite alternate;
+  /* 08 大漠流金（明朗落日斜射鎏金长光柱，脱离暗棕撞车） */
+  .fx-desert .gold-ray {
+    position: absolute; top: -20%; width: 22%; height: 158%;
+    transform-origin: top center;
+    background: linear-gradient(180deg, rgba(254,249,195,.52) 0%, rgba(251,191,36,.28) 45%, transparent 86%);
+    filter: blur(24px); mix-blend-mode: screen;
+    animation: desertRay 14s ease-in-out infinite alternate;
   }
-  [data-mode="light"] .fx-desert .sun-arc { mix-blend-mode: multiply; opacity: .4; }
-  .fx-desert .dune-ribbon {
-    position: absolute; left: -15%; width: 130%; height: 150px; top: 54%;
-    background: linear-gradient(90deg, transparent, rgba(253,224,138,.28), rgba(245,158,11,.22), transparent);
-    filter: blur(26px);
-    animation: duneShift 13s ease-in-out infinite alternate;
-  }
-  @keyframes desertHeat {
-    0% { transform: translateX(-5%) scale(0.96); opacity: .74; }
-    100% { transform: translateX(5%) scale(1.08); opacity: 1; }
-  }
-  @keyframes duneShift {
-    0% { transform: translateX(-6%) rotate(-2deg); }
-    100% { transform: translateX(6%) rotate(2deg); }
+  .fx-desert .dr1 { left: 12%; }
+  .fx-desert .dr2 { left: 46%; width: 26%; animation-delay: -5s; }
+  .fx-desert .dr3 { left: 76%; width: 20%; animation-delay: -9s; }
+  @keyframes desertRay {
+    0% { transform: translateX(-11vw) rotate(24deg); opacity: .65; }
+    100% { transform: translateX(11vw) rotate(8deg); opacity: .98; }
   }
 
-  /* 09 云海破晓 */
+  /* 09 云海破晓（清透天青底 × 杏桃玫瑰朝霞大跨度翻涌） */
   .fx-clouds .veil {
-    position: absolute; left: -15%; width: 130%; height: 55%; border-radius: 50%;
-    filter: blur(48px); mix-blend-mode: screen;
-    animation: cloudRoll 16s ease-in-out infinite alternate;
+    position: absolute; left: -18%; width: 136%; height: 58%; border-radius: 50%;
+    filter: blur(44px); mix-blend-mode: screen;
+    animation: cloudRoll 14s ease-in-out infinite alternate;
   }
-  [data-mode="light"] .fx-clouds .veil { mix-blend-mode: multiply; opacity: .35; }
-  .fx-clouds .v1 { top: -8%; background: radial-gradient(ellipse at 35% 40%, rgba(253,164,175,.42), rgba(253,186,116,.24) 48%, transparent 76%); }
-  .fx-clouds .v2 { bottom: -10%; background: radial-gradient(ellipse at 68% 50%, rgba(254,215,170,.36), rgba(192,132,252,.22) 52%, transparent 78%); animation-delay: -6s; }
+  [data-mode="light"] .fx-clouds .veil { opacity: .45; }
+  .fx-clouds .v1 { top: -10%; background: radial-gradient(ellipse at 32% 40%, rgba(254,215,170,.56), rgba(253,164,175,.36) 46%, transparent 76%); }
+  .fx-clouds .v2 { bottom: -12%; background: radial-gradient(ellipse at 68% 48%, rgba(251,113,133,.40), rgba(125,211,252,.28) 50%, transparent 78%); animation-delay: -6s; }
   @keyframes cloudRoll {
-    0% { transform: translate(-5%, 2%) scale(0.96); opacity: .72; }
-    100% { transform: translate(5%, -3%) scale(1.08); opacity: 1; }
+    0% { transform: translate(-10vw, 3vh) scale(0.95); opacity: .76; }
+    100% { transform: translate(10vw, -4vh) scale(1.10); opacity: 1; }
   }
 
-  /* 10 雪夜炉火 */
+  /* 10 雪夜炉火（深炭胡桃底 + 底部温和跃动呼吸的琥珀炉火光池） */
   .fx-hearth .ember-glow {
-    position: absolute; left: 10%; right: 10%; bottom: -18%; height: 76%;
-    background: radial-gradient(ellipse 66% 58% at 50% 88%, rgba(253,224,71,.38), rgba(249,115,22,.34) 36%, rgba(154,52,18,.18) 60%, transparent 80%);
-    filter: blur(40px); mix-blend-mode: screen;
-    animation: hearthBreath 6.5s ease-in-out infinite alternate;
+    position: absolute; left: 4%; right: 4%; bottom: -18%; height: 82%;
+    background: radial-gradient(ellipse 68% 58% at 50% 88%, rgba(254,240,138,.46), rgba(249,115,22,.40) 36%, rgba(154,52,18,.20) 62%, transparent 82%);
+    filter: blur(38px); mix-blend-mode: screen;
+    animation: hearthBreath 6.2s ease-in-out infinite alternate;
   }
-  [data-mode="light"] .fx-hearth .ember-glow { mix-blend-mode: multiply; opacity: .38; }
   @keyframes hearthBreath {
-    0% { transform: scale(0.94) translateY(3%); opacity: .72; }
-    50% { transform: scale(1.04) translateY(-1%); opacity: .96; }
-    100% { transform: scale(0.98) translateY(1%); opacity: .82; }
+    0% { transform: scale(0.93) translate(-3vw, 4vh); opacity: .72; }
+    50% { transform: scale(1.06) translate(2vw, -2vh); opacity: 1; }
+    100% { transform: scale(0.98) translate(-1vw, 1vh); opacity: .85; }
   }
 
-  /* 11 火山熔岩暗辉 */
+  /* 11 火山熔岩暗辉（冷玄武岩炭黑底 + 底部炽红地热脉动光流） */
   .fx-lava .magma {
-    position: absolute; left: -10%; right: -10%; bottom: -16%; height: 68%;
+    position: absolute; left: -12%; right: -12%; bottom: -16%; height: 76%;
     background:
-      radial-gradient(ellipse 52% 46% at 28% 88%, rgba(239,68,68,.44), rgba(249,115,22,.22) 45%, transparent 74%),
-      radial-gradient(ellipse 56% 50% at 74% 92%, rgba(249,115,22,.40), rgba(185,28,28,.24) 48%, transparent 76%);
-    filter: blur(36px); mix-blend-mode: screen;
-    animation: magmaSurge 8.5s ease-in-out infinite alternate;
+      radial-gradient(ellipse 52% 48% at 24% 88%, rgba(244,63,94,.52), rgba(239,68,68,.26) 44%, transparent 74%),
+      radial-gradient(ellipse 58% 52% at 76% 90%, rgba(239,68,68,.48), rgba(159,18,57,.26) 48%, transparent 76%);
+    filter: blur(34px); mix-blend-mode: screen;
+    animation: magmaSurge 8s ease-in-out infinite alternate;
   }
-  [data-mode="light"] .fx-lava .magma { mix-blend-mode: multiply; opacity: .35; }
   @keyframes magmaSurge {
-    0% { transform: translateY(4%) scaleX(0.96); opacity: .70; }
-    100% { transform: translateY(-3%) scaleX(1.06); opacity: 1; }
+    0% { transform: translate(-6vw, 4vh) scaleX(0.94); opacity: .72; }
+    100% { transform: translate(6vw, -4vh) scaleX(1.08); opacity: 1; }
   }
 
-  /* 12 黑洞吸积盘 */
-  .fx-blackhole .bh-wrap {
-    position: absolute; right: 6%; top: 14%; width: 520px; height: 520px;
-    display: flex; align-items: center; justify-content: center;
-    opacity: .88;
+  /* 12 黑洞吸积盘（零实心黑圆/硬边框！纯大半径柔边多普勒白金→琥珀广角引力弧光） */
+  .fx-blackhole .lens-arc {
+    position: absolute; left: -15%; top: -10%; width: 130%; height: 120%;
+    background:
+      radial-gradient(ellipse 64% 24% at 62% 28%, rgba(255,251,235,.52) 0%, rgba(253,224,71,.36) 28%, rgba(217,119,6,.16) 56%, transparent 76%),
+      radial-gradient(ellipse 56% 18% at 36% 74%, rgba(251,191,36,.34) 0%, rgba(180,83,9,.14) 48%, transparent 74%);
+    filter: blur(34px); mix-blend-mode: screen;
+    animation: lensSweep 14s ease-in-out infinite alternate;
   }
-  .fx-blackhole .bh-ring {
-    position: absolute; width: 460px; height: 156px; border-radius: 50%;
-    border: 3px solid rgba(254,240,138,.65);
-    box-shadow: 0 0 38px rgba(245,158,11,.55), inset 0 0 28px rgba(251,191,36,.42);
-    transform: rotate(-16deg);
-    animation: ringOrbit 12s ease-in-out infinite alternate;
-  }
-  .fx-blackhole .bh-halo {
-    position: absolute; width: 250px; height: 250px; border-radius: 50%;
-    background: radial-gradient(circle, #040406 54%, rgba(253,224,138,.58) 62%, rgba(245,158,11,.22) 74%, transparent 88%);
-    filter: blur(4px);
-    animation: haloPulse 9s ease-in-out infinite alternate;
-  }
-  [data-mode="light"] .fx-blackhole .bh-wrap { opacity: .45; }
-  @keyframes ringOrbit {
-    0% { transform: rotate(-18deg) scale(0.96); opacity: .75; }
-    100% { transform: rotate(-11deg) scale(1.05); opacity: 1; }
-  }
-  @keyframes haloPulse {
-    0% { transform: scale(0.96); }
-    100% { transform: scale(1.05); }
+  @keyframes lensSweep {
+    0% { transform: rotate(-10deg) translate(-8vw, 3vh) scale(0.96); opacity: .74; }
+    100% { transform: rotate(8deg) translate(8vw, -3vh) scale(1.08); opacity: 1; }
   }
 
-  /* 13 冰川折射 */
+  /* 13 冰川折射（大跨度凌厉通透斜向棱镜冷光束） */
   .fx-glacier .prism {
-    position: absolute; top: -25%; width: 12%; height: 165%;
-    background: linear-gradient(180deg, rgba(255,255,255,.46) 0%, rgba(125,211,252,.28) 38%, rgba(56,189,248,.10) 70%, transparent 90%);
-    filter: blur(12px); mix-blend-mode: screen;
+    position: absolute; top: -26%; width: 15%; height: 168%;
+    transform-origin: top center;
+    background: linear-gradient(180deg, rgba(255,255,255,.56) 0%, rgba(125,211,252,.32) 40%, rgba(56,189,248,.12) 72%, transparent 90%);
+    filter: blur(14px); mix-blend-mode: screen;
     animation: prismSweep 11s ease-in-out infinite alternate;
   }
-  [data-mode="light"] .fx-glacier .prism { mix-blend-mode: multiply; opacity: .35; }
-  .fx-glacier .p1 { left: 14%; animation-delay: 0s; }
-  .fx-glacier .p2 { left: 42%; animation-delay: -3.5s; width: 16%; }
-  .fx-glacier .p3 { left: 68%; animation-delay: -7s; width: 11%; }
+  .fx-glacier .p1 { left: 10%; }
+  .fx-glacier .p2 { left: 40%; width: 19%; animation-delay: -3.5s; }
+  .fx-glacier .p3 { left: 68%; width: 14%; animation-delay: -7s; }
   @keyframes prismSweep {
-    0% { transform: translateX(-6vw) rotate(-26deg); opacity: .55; }
-    100% { transform: translateX(8vw) rotate(-18deg); opacity: .95; }
+    0% { transform: translateX(-11vw) rotate(-30deg); opacity: .60; }
+    100% { transform: translateX(12vw) rotate(-12deg); opacity: .98; }
   }
 
-  /* 14 雨窗散景 */
+  /* 14 雨窗散景（克制远景柔焦暖金/冷蓝光晕，不抢正文视线） */
   .fx-bokeh .orb-blur {
-    position: absolute; border-radius: 50%; filter: blur(14px); mix-blend-mode: screen;
-    animation: bokehFloat 10s ease-in-out infinite alternate;
+    position: absolute; border-radius: 50%; filter: blur(36px); mix-blend-mode: screen;
+    animation: bokehFloat 12s ease-in-out infinite alternate;
   }
-  [data-mode="light"] .fx-bokeh .orb-blur { mix-blend-mode: multiply; opacity: .32; }
-  .fx-bokeh .bk1 { left: 12%; top: 18%; width: 120px; height: 120px; background: radial-gradient(circle, rgba(253,224,71,.46), rgba(245,158,11,.14) 60%, transparent 75%); }
-  .fx-bokeh .bk2 { left: 74%; top: 24%; width: 160px; height: 160px; background: radial-gradient(circle, rgba(251,191,36,.42), rgba(249,115,22,.12) 60%, transparent 76%); animation-delay: -3s; }
-  .fx-bokeh .bk3 { left: 38%; top: 62%; width: 140px; height: 140px; background: radial-gradient(circle, rgba(96,165,250,.38), transparent 74%); animation-delay: -5.5s; }
-  .fx-bokeh .bk4 { left: 82%; top: 68%; width: 110px; height: 110px; background: radial-gradient(circle, rgba(254,240,138,.44), transparent 74%); animation-delay: -2s; }
-  .fx-bokeh .bk5 { left: 22%; top: 72%; width: 95px; height: 95px; background: radial-gradient(circle, rgba(251,146,60,.40), transparent 74%); animation-delay: -7s; }
+  .fx-bokeh .bk1 { left: 8%; top: 10%; width: 240px; height: 240px; background: radial-gradient(circle, rgba(253,230,138,.40), rgba(245,158,11,.10) 58%, transparent 76%); }
+  .fx-bokeh .bk2 { left: 70%; top: 14%; width: 280px; height: 280px; background: radial-gradient(circle, rgba(147,197,253,.38), rgba(59,130,246,.10) 58%, transparent 76%); animation-delay: -3s; }
+  .fx-bokeh .bk3 { left: 36%; top: 58%; width: 260px; height: 260px; background: radial-gradient(circle, rgba(253,224,71,.30), transparent 74%); animation-delay: -6s; }
+  .fx-bokeh .bk4 { left: 78%; top: 66%; width: 220px; height: 220px; background: radial-gradient(circle, rgba(251,191,36,.34), transparent 74%); animation-delay: -2s; }
   @keyframes bokehFloat {
-    0% { transform: translate(0, 0) scale(0.9); opacity: .55; }
-    100% { transform: translate(18px, -14px) scale(1.14); opacity: .96; }
+    0% { transform: translate(-28px, 16px) scale(0.92); opacity: .62; }
+    100% { transform: translate(32px, -22px) scale(1.12); opacity: .96; }
   }
 
-  /* 通用动态微粒层 */
+  /* ===== 42 粒分主题物理微粒层 ===== */
   .motes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-  .mote {
-    position: absolute; border-radius: 50%;
-    background: radial-gradient(circle, rgba(var(--gold-rgb), .92), rgba(var(--accent-rgb), .25) 60%, transparent 75%);
-    animation: moteRise linear infinite;
+  .p-dot { position: absolute; border-radius: 50%; will-change: transform, opacity; }
+
+  /* 浮尘（森林/木星/大漠/云海） */
+  .p-mote {
+    background: radial-gradient(circle, rgba(var(--gold-rgb), .95), rgba(var(--accent-rgb), .25) 60%, transparent 76%);
+    animation: animMote linear infinite;
   }
-  @keyframes moteRise {
-    0% { transform: translate3d(0, 24px, 0) scale(0.7); opacity: 0; }
-    18% { opacity: .85; }
-    82% { opacity: .65; }
-    100% { transform: translate3d(28px, -110px, 0) scale(1.15); opacity: 0; }
+  @keyframes animMote {
+    0% { transform: translate3d(-18px, 28px, 0) scale(0.75); opacity: 0; }
+    20% { opacity: .9; } 80% { opacity: .7; }
+    100% { transform: translate3d(42px, -110px, 0) scale(1.15); opacity: 0; }
+  }
+
+  /* 上升微气泡（澄澈海光） */
+  .p-bubble {
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(125,211,252,.35) 55%, rgba(56,189,248,.12) 100%);
+    border: 1px solid rgba(224,247,255,.45);
+    animation: animBubble linear infinite;
+  }
+  @keyframes animBubble {
+    0% { transform: translate3d(0, 60px, 0) scale(0.7); opacity: 0; }
+    15% { opacity: .88; } 85% { opacity: .72; }
+    100% { transform: translate3d(14px, -180px, 0) scale(1.1); opacity: 0; }
+  }
+
+  /* 横向细雪晶（日照金山/冰川折射） */
+  .p-snow {
+    background: radial-gradient(circle, rgba(255,255,255,.95), rgba(var(--gold-rgb), .45) 60%, transparent 80%);
+    animation: animSnow linear infinite;
+  }
+  @keyframes animSnow {
+    0% { transform: translate3d(-50px, -24px, 0); opacity: 0; }
+    20% { opacity: .9; } 80% { opacity: .7; }
+    100% { transform: translate3d(90px, 68px, 0); opacity: 0; }
+  }
+
+  /* 视差微星闪烁（极地极光/深空星云/黑洞） */
+  .p-star {
+    background: radial-gradient(circle, #ffffff, rgba(var(--gold-rgb), .5) 55%, transparent 78%);
+    animation: animStar ease-in-out infinite alternate;
+  }
+  @keyframes animStar {
+    0% { transform: scale(0.65); opacity: .22; }
+    100% { transform: scale(1.35); opacity: .98; }
+  }
+
+  /* 轻盈斜雨细丝（江南烟雨/雨窗散景） */
+  .p-rain {
+    border-radius: 999px;
+    background: linear-gradient(180deg, transparent, rgba(var(--gold-rgb), .65), transparent);
+    transform: rotate(14deg);
+    animation: animRain linear infinite;
+  }
+  @keyframes animRain {
+    0% { transform: translate3d(24px, -90px, 0) rotate(14deg); opacity: 0; }
+    20% { opacity: .72; } 80% { opacity: .55; }
+    100% { transform: translate3d(-34px, 160px, 0) rotate(14deg); opacity: 0; }
+  }
+
+  /* 跃动上升余烬火星（雪夜炉火/火山熔岩） */
+  .p-ember {
+    background: radial-gradient(circle, #fef08a, rgba(var(--accent-rgb), .85) 55%, transparent 80%);
+    box-shadow: 0 0 8px rgba(var(--accent-rgb), .75);
+    animation: animEmber linear infinite;
+  }
+  @keyframes animEmber {
+    0% { transform: translate3d(0, 80px, 0) scale(1); opacity: 0; }
+    18% { opacity: .98; } 75% { opacity: .78; }
+    100% { transform: translate3d(26px, -170px, 0) scale(0.45); opacity: 0; }
+  }
+
+  /* 护眼动效降级（prefers-reduced-motion） */
+  @media (prefers-reduced-motion: reduce) {
+    .fx-layer *, .p-dot { animation: none !important; transition: none !important; }
   }
 
   /* ===== 前景页面内容 ===== */
@@ -341,7 +394,6 @@
     max-width: 1320px; margin: 0 auto; padding: 18px 24px 72px;
   }
 
-  /* 顶部悬浮胶囊栏（还原译霖 AI 日报顶栏 + 新增光球换肤入口） */
   .topbar {
     position: sticky; top: 14px; z-index: 30;
     display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -372,7 +424,6 @@
   .pill-btn:hover { border-color: var(--rim); background: rgba(var(--accent-rgb), .18); transform: translateY(-1px); }
   .pill-btn.primary { background: rgba(var(--gold-rgb), .18); border-color: var(--rim); }
 
-  /* 14 境光球切换坞 */
   .dock {
     margin-top: 18px;
     padding: 16px 18px; border-radius: 22px;
@@ -402,7 +453,7 @@
     display: flex; align-items: center; gap: 9px;
     transition: all .22s ease;
   }
-  [data-mode="light"] .skin-chip { background: rgba(255,255,255,.65); }
+  [data-mode="light"] .skin-chip { background: rgba(255,255,255,.72); }
   .skin-chip:hover { transform: translateY(-2px); border-color: var(--rim); }
   .skin-chip.active {
     background: rgba(var(--accent-rgb), .18);
@@ -423,7 +474,6 @@
   }
   .pick-star.picked { background: var(--accent2); color: #111; border-color: transparent; font-weight: 800; }
 
-  /* 主预览区：真实译霖 AI 日报排版样板 */
   .preview-stage {
     margin-top: 20px;
     display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px;
@@ -436,12 +486,12 @@
     background: var(--card-bg);
     border: 1px solid var(--card-bd);
     box-shadow: inset 0 1px 0 var(--rim), 0 18px 46px rgba(0,0,0,.24);
-    backdrop-filter: blur(22px) saturate(135%);
+    backdrop-filter: blur(20px) saturate(135%);
     transition: border-color .35s ease, background .45s ease, transform .25s ease;
   }
   .g-card::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 30%), rgba(var(--gold-rgb), .18), transparent 65%);
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 30%), rgba(var(--gold-rgb), .20), transparent 65%);
     opacity: 0; transition: opacity .28s ease;
   }
   .g-card:hover::before { opacity: 1; }
@@ -466,21 +516,22 @@
   }
   .kpi {
     padding: 12px 14px; border-radius: 14px;
-    background: rgba(var(--accent-rgb), .08);
+    background: var(--kpi-bg);
     border: 1px solid var(--card-bd);
+    box-shadow: inset 0 1px 0 var(--rim);
   }
-  .kpi .v { font-size: 20px; font-weight: 800; color: var(--accent2); }
+  .kpi .v {
+    font-size: 20px; font-weight: 800; color: var(--accent2);
+    font-variant-numeric: tabular-nums;
+  }
   .kpi .l { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-  /* 右侧：联动动态 SVG 原理图卡片 */
   .svg-box {
     margin-top: 12px; padding: 14px; border-radius: 16px;
-    background: rgba(0,0,0,.18);
+    background: var(--kpi-bg);
     border: 1px solid var(--card-bd);
   }
-  [data-mode="light"] .svg-box { background: rgba(255,255,255,.55); }
 
-  /* 下方 3 列日报模块联排预览 */
   .sub-grid {
     margin-top: 18px;
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
@@ -489,7 +540,6 @@
   .mini-title { margin: 10px 0 6px; font-size: 16px; font-weight: 700; line-height: 1.4; }
   .mini-desc { margin: 0; font-size: 13px; line-height: 1.65; color: var(--muted); }
 
-  /* 底部心水 10 套清单栏 */
   .picked-bar {
     margin-top: 20px; padding: 14px 18px; border-radius: 18px;
     background: var(--card-bg); border: 1px solid var(--card-bd);
@@ -500,66 +550,71 @@
 </style>
 </head>
 <body>
-<div class="stage-bg">
-  <!-- 01 森林晨光 -->
-  <div class="fx-layer fx-forest active" data-fx="tyndall-forest">
-    <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="beam b4"></div>
-  </div>
-  <!-- 02 澄澈海光 -->
-  <div class="fx-layer fx-ocean" data-fx="ocean-caustics">
-    <div class="surface-band"></div>
-    <div class="ray r1"></div><div class="ray r2"></div><div class="ray r3"></div><div class="ray r4"></div><div class="ray r5"></div>
-  </div>
-  <!-- 03 日照金山 -->
-  <div class="fx-layer fx-peak" data-fx="golden-peak">
-    <div class="ridge-glow"></div><div class="ridge-line"></div>
-  </div>
-  <!-- 04 木星流云 -->
-  <div class="fx-layer fx-jupiter" data-fx="jupiter-bands">
-    <div class="band jb1"></div><div class="band jb2"></div><div class="band jb3"></div><div class="great-spot"></div>
-  </div>
-  <!-- 05 极地极光 -->
-  <div class="fx-layer fx-aurora" data-fx="polar-aurora">
-    <div class="curtain c1"></div><div class="curtain c2"></div>
-  </div>
-  <!-- 06 深空星云 -->
-  <div class="fx-layer fx-nebula" data-fx="deep-nebula">
-    <div class="cloud n1"></div><div class="cloud n2"></div><div class="cloud n3"></div>
-  </div>
-  <!-- 07 江南烟雨 -->
-  <div class="fx-layer fx-jiangnan" data-fx="jiangnan-mist">
-    <div class="mist m1"></div><div class="mist m2"></div><div class="rain-sheen"></div>
-  </div>
-  <!-- 08 大漠流金 -->
-  <div class="fx-layer fx-desert" data-fx="desert-gold">
-    <div class="sun-arc"></div><div class="dune-ribbon"></div>
-  </div>
-  <!-- 09 云海破晓 -->
-  <div class="fx-layer fx-clouds" data-fx="dawn-clouds">
-    <div class="veil v1"></div><div class="veil v2"></div>
-  </div>
-  <!-- 10 雪夜炉火 -->
-  <div class="fx-layer fx-hearth" data-fx="snow-hearth">
-    <div class="ember-glow"></div>
-  </div>
-  <!-- 11 火山熔岩暗辉 -->
-  <div class="fx-layer fx-lava" data-fx="volcanic-glow">
-    <div class="magma"></div>
-  </div>
-  <!-- 12 黑洞吸积盘 -->
-  <div class="fx-layer fx-blackhole" data-fx="accretion-ring">
-    <div class="bh-wrap"><div class="bh-ring"></div><div class="bh-halo"></div></div>
-  </div>
-  <!-- 13 冰川折射 -->
-  <div class="fx-layer fx-glacier" data-fx="glacier-prism">
-    <div class="prism p1"></div><div class="prism p2"></div><div class="prism p3"></div>
-  </div>
-  <!-- 14 雨窗散景 -->
-  <div class="fx-layer fx-bokeh" data-fx="rain-bokeh">
-    <div class="orb-blur bk1"></div><div class="orb-blur bk2"></div><div class="orb-blur bk3"></div><div class="orb-blur bk4"></div><div class="orb-blur bk5"></div>
-  </div>
+<div class="scroll-progress"><div class="scroll-progress-bar" id="scrollBar"></div></div>
 
-  <div class="motes" id="motes"></div>
+<div class="stage-bg">
+  <div class="parallax-wrap" id="parallaxWrap">
+    <!-- 01 森林晨光 -->
+    <div class="fx-layer fx-forest active" data-fx="tyndall-forest">
+      <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="beam b4"></div>
+    </div>
+    <!-- 02 澄澈海光 -->
+    <div class="fx-layer fx-ocean" data-fx="ocean-caustics">
+      <div class="surface-band"></div>
+      <div class="ray r1"></div><div class="ray r2"></div><div class="ray r3"></div><div class="ray r4"></div><div class="ray r5"></div><div class="ray r6"></div>
+    </div>
+    <!-- 03 日照金山（纯斜向熔金晨光，无山脊剪影） -->
+    <div class="fx-layer fx-peak" data-fx="golden-peak">
+      <div class="gold-sweep"></div><div class="horizon-bloom"></div>
+    </div>
+    <!-- 04 木星流云 -->
+    <div class="fx-layer fx-jupiter" data-fx="jupiter-bands">
+      <div class="band jb1"></div><div class="band jb2"></div><div class="band jb3"></div><div class="band jb4"></div>
+    </div>
+    <!-- 05 极地极光 -->
+    <div class="fx-layer fx-aurora" data-fx="polar-aurora">
+      <div class="curtain c1"></div><div class="curtain c2"></div>
+    </div>
+    <!-- 06 深空星云 -->
+    <div class="fx-layer fx-nebula" data-fx="deep-nebula">
+      <div class="cloud n1"></div><div class="cloud n2"></div><div class="cloud n3"></div>
+    </div>
+    <!-- 07 江南烟雨 -->
+    <div class="fx-layer fx-jiangnan" data-fx="jiangnan-mist">
+      <div class="sky-beam jb-a"></div><div class="sky-beam jb-b"></div>
+      <div class="mist m1"></div><div class="mist m2"></div>
+    </div>
+    <!-- 08 大漠流金 -->
+    <div class="fx-layer fx-desert" data-fx="desert-gold">
+      <div class="gold-ray dr1"></div><div class="gold-ray dr2"></div><div class="gold-ray dr3"></div>
+    </div>
+    <!-- 09 云海破晓 -->
+    <div class="fx-layer fx-clouds" data-fx="dawn-clouds">
+      <div class="veil v1"></div><div class="veil v2"></div>
+    </div>
+    <!-- 10 雪夜炉火 -->
+    <div class="fx-layer fx-hearth" data-fx="snow-hearth">
+      <div class="ember-glow"></div>
+    </div>
+    <!-- 11 火山熔岩暗辉 -->
+    <div class="fx-layer fx-lava" data-fx="volcanic-glow">
+      <div class="magma"></div>
+    </div>
+    <!-- 12 黑洞吸积盘（纯广角引力透镜弧形流光，无硬圆环） -->
+    <div class="fx-layer fx-blackhole" data-fx="accretion-ring">
+      <div class="lens-arc"></div>
+    </div>
+    <!-- 13 冰川折射 -->
+    <div class="fx-layer fx-glacier" data-fx="glacier-prism">
+      <div class="prism p1"></div><div class="prism p2"></div><div class="prism p3"></div>
+    </div>
+    <!-- 14 雨窗散景 -->
+    <div class="fx-layer fx-bokeh" data-fx="rain-bokeh">
+      <div class="orb-blur bk1"></div><div class="orb-blur bk2"></div><div class="orb-blur bk3"></div><div class="orb-blur bk4"></div>
+    </div>
+
+    <div class="motes" id="motes"></div>
+  </div>
 </div>
 
 <div class="shell">
@@ -567,7 +622,7 @@
     <div class="brand">
       <div class="brand-mark">YL</div>
       <div>
-        <div class="brand-t">译霖 AI 日报 · 14 境动态光效皮肤实验室</div>
+        <div class="brand-t">译霖 AI 日报 · 14 境动态光效皮肤实验室 v2</div>
         <div class="brand-s" id="curDesc">当前预览：01 森林晨光（默认主题）</div>
       </div>
     </div>
@@ -582,8 +637,8 @@
 
   <section class="dock">
     <div class="dock-hd">
-      <h2>点击任意光球实时体验动态光效（支持键盘 ← / → 切换，点右上角 ★ 勾选心水 10 套）</h2>
-      <div class="hint">已定 4 境 · 全员共识 5 境 · 特色候选 5 境</div>
+      <h2>v2 精修版：全套纯光影无剪影 · 42 粒分场景微粒 · 滚动视差 · 浅色通透无灰雾</h2>
+      <div class="hint">已定 4 境 · 全员共识 5 境 · 特色候选 5 境（← / → 秒切）</div>
     </div>
     <div class="skin-grid" id="skinGrid"></div>
   </section>
@@ -592,7 +647,7 @@
     <article class="g-card">
       <div class="kicker" id="curBadge">01 · 森林晨光 · 默认主题</div>
       <h1 class="hero-title" id="heroTitle">Claude Opus 5.6 规则偏执静默删科研数据，Anthropic 公开确认并致歉</h1>
-      <p class="hero-sub" id="heroSub">深松绿底 × 晨曦暖金丁达尔斜射光束 × 大跨度时光推移 × 浮尘微光。切换不同皮肤时，背景动态光效、卡片受光顶边、鼠标追光与重点强调色全站同步丝滑联动。</p>
+      <p class="hero-sub" id="heroSub"></p>
       <div class="kpi-row">
         <div class="kpi"><div class="v">100.0</div><div class="l">近 7 天话题热度</div></div>
         <div class="kpi"><div class="v">23.67 万</div><div class="l">X 社区真实讨论</div></div>
@@ -605,7 +660,7 @@
     </article>
 
     <aside class="g-card">
-      <div class="kicker">✦ 首页动态 SVG 语义色自动联动</div>
+      <div class="kicker">✦ 首页动态 SVG 与图表语义色自动联动</div>
       <div class="svg-box">
         <svg viewBox="0 0 420 210" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -636,7 +691,7 @@
           <text x="377" y="109" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent2)">敢放权</text>
         </svg>
       </div>
-      <p class="mini-desc" style="margin-top:10px">如凌霜和沈渊提到的，整站统一由 <code>data-skin</code> 语义变量驱动，切皮肤时动态架构图与卡片微光同步换色，独立洞察详情页保持亮白纸面护眼。</p>
+      <p class="mini-desc" style="margin-top:10px">支持深/浅双模式实时对比、顶部 2px 流光进度条与滚动视差；独立洞察详情页保持亮白纸面护眼。</p>
     </aside>
   </main>
 
@@ -644,17 +699,17 @@
     <div class="g-card">
       <div class="kicker">深度洞察 · 第 02 期</div>
       <h3 class="mini-title">记忆不是权限：长程 Agent 从「能记住」到「敢放权」的三道工程防线</h3>
-      <p class="mini-desc">拆解 Lambda Meta Genesis、ATLAS-Scope 与阿里 ROCK 百万级沙箱实证，测试正文对比度与通透玻璃层次。</p>
+      <p class="mini-desc">玻璃卡片已调高透光感，让底层大跨度流动光束自然穿过卡片而不遮挡文字对比度。</p>
     </div>
     <div class="g-card">
       <div class="kicker">AI 方案与产品洞察</div>
       <h3 class="mini-title">Microsoft Copilot × Salesforce 实时联邦插件与 n8n Werk 线程化工作空间</h3>
-      <p class="mini-desc">鼠标滑过任意卡片可体验随当前皮肤自动联动的暖金/主色受光追光效果。</p>
+      <p class="mini-desc">全站卡片受光顶边与鼠标悬停追光随当前皮肤自动换色，切换零闪烁。</p>
     </div>
     <div class="g-card">
       <div class="kicker">Agent 架构实验室 · 第 02 期</div>
       <h3 class="mini-title">Agent Runtime：为什么生产级智能体必须把执行状态与算力、权限解耦？</h3>
-      <p class="mini-desc">支持深色沉浸与浅色晴昼一键切换，所有 14 套候选均已配齐独立浅色色板。</p>
+      <p class="mini-desc">顶部 42 粒三层景深微粒已按物理场景拆分：浮尘 / 气泡 / 雪晶 / 星芒 / 细雨 / 余烬。</p>
     </div>
   </section>
 
@@ -665,14 +720,45 @@
 </div>
 
 <script>
-const THEMES = [{"id": "forest", "num": "01", "group": "已定 4 境", "name": "森林晨光", "tag": "默认主题", "desc": "深松绿底 × 晨曦暖金丁达尔斜射光束 × 大跨度时光推移 × 浮尘微光", "orb": "radial-gradient(circle at 32% 28%, #fde68a, #34d399 48%, #071911 88%)", "engine": "tyndall-forest", "dark": {"bg0": "#05120c", "bg1": "#0a2217", "bg2": "#06160e", "accent": "#4ade80", "accent2": "#fbbf24", "accentRgb": "74,222,128", "goldRgb": "251,191,36", "cardBg": "rgba(10, 31, 21, 0.62)", "cardBd": "rgba(74, 222, 128, 0.22)", "rim": "rgba(253, 224, 138, 0.45)", "text": "#edf7f1", "muted": "#9cb9a8"}, "light": {"bg0": "#f3f7f2", "bg1": "#e5f0e6", "bg2": "#f8faf6", "accent": "#15803d", "accent2": "#b45309", "accentRgb": "21,128,61", "goldRgb": "180,83,9", "cardBg": "rgba(255, 255, 255, 0.78)", "cardBd": "rgba(21, 128, 61, 0.18)", "rim": "rgba(217, 119, 6, 0.35)", "text": "#0f2419", "muted": "#4b6656"}}, {"id": "ocean", "num": "02", "group": "已定 4 境", "name": "澄澈海光", "tag": "已定", "desc": "贴海面清透果冻海 × 顶部水波焦散亮带 × 6 道水下透亮光柱与微气泡", "orb": "radial-gradient(circle at 30% 25%, #e0f7ff, #22d3ee 44%, #084364 88%)", "engine": "ocean-caustics", "dark": {"bg0": "#04253d", "bg1": "#0d668c", "bg2": "#052d47", "accent": "#38bdf8", "accent2": "#67e8f9", "accentRgb": "56,189,248", "goldRgb": "103,232,249", "cardBg": "rgba(7, 44, 64, 0.48)", "cardBd": "rgba(103, 232, 249, 0.28)", "rim": "rgba(186, 230, 253, 0.56)", "text": "#eef9ff", "muted": "#a3d5ea"}, "light": {"bg0": "#eef9fd", "bg1": "#d6f1fa", "bg2": "#f4fbfe", "accent": "#0284c7", "accent2": "#0891b2", "accentRgb": "2,132,199", "goldRgb": "8,145,178", "cardBg": "rgba(255, 255, 255, 0.78)", "cardBd": "rgba(2, 132, 199, 0.18)", "rim": "rgba(56, 189, 248, 0.45)", "text": "#08293d", "muted": "#3f6a82"}}, {"id": "golden-peak", "num": "03", "group": "已定 4 境", "name": "日照金山", "tag": "已定", "desc": "雪峰玄靛暮底 × 黎明熔金红光缓慢漫过极简高海拔光脊 × 冷金雪雾", "orb": "radial-gradient(circle at 30% 25%, #fef08a, #f97316 45%, #172038 88%)", "engine": "golden-peak", "dark": {"bg0": "#0c1324", "bg1": "#1b2640", "bg2": "#13192b", "accent": "#fbbf24", "accent2": "#fb7185", "accentRgb": "251,191,36", "goldRgb": "251,146,60", "cardBg": "rgba(20, 27, 46, 0.62)", "cardBd": "rgba(251, 191, 36, 0.24)", "rim": "rgba(253, 186, 116, 0.54)", "text": "#faf6ef", "muted": "#b8b4c4"}, "light": {"bg0": "#fbf7f2", "bg1": "#f5e7d8", "bg2": "#fdfaf7", "accent": "#c2410c", "accent2": "#d97706", "accentRgb": "194,65,12", "goldRgb": "217,119,6", "cardBg": "rgba(255, 255, 255, 0.80)", "cardBd": "rgba(217, 119, 6, 0.20)", "rim": "rgba(249, 115, 22, 0.40)", "text": "#231a18", "muted": "#6e5c54"}}, {"id": "jupiter", "num": "04", "group": "已定 4 境", "name": "木星流云", "tag": "已定", "desc": "赭石棕 × 奶油金 × 赤陶橙，水平气态巨行星大气条带慢速剪切流光", "orb": "linear-gradient(150deg, #fde68a 0%, #d97706 32%, #9a3412 58%, #f5d0a9 76%, #3b1d12 100%)", "engine": "jupiter-bands", "dark": {"bg0": "#1a0e0a", "bg1": "#331b11", "bg2": "#20110b", "accent": "#f59e0b", "accent2": "#fdba74", "accentRgb": "245,158,11", "goldRgb": "253,186,116", "cardBg": "rgba(38, 21, 14, 0.64)", "cardBd": "rgba(245, 158, 11, 0.26)", "rim": "rgba(254, 215, 170, 0.50)", "text": "#fdf5ec", "muted": "#cbb09d"}, "light": {"bg0": "#fbf5ee", "bg1": "#f3e3d0", "bg2": "#fdf9f4", "accent": "#b45309", "accent2": "#c2410c", "accentRgb": "180,83,9", "goldRgb": "194,65,12", "cardBg": "rgba(255, 255, 255, 0.80)", "cardBd": "rgba(180, 83, 9, 0.20)", "rim": "rgba(217, 119, 6, 0.38)", "text": "#2c1810", "muted": "#755848"}}, {"id": "aurora", "num": "05", "group": "全员共识 5 境", "name": "极地极光", "tag": "6/6 共识", "desc": "极夜深墨底 × 翡翠青、冰蓝与淡紫丝带光幕缓慢波形起伏 × 极地微星", "orb": "radial-gradient(circle at 28% 25%, #6ee7b7, #38bdf8 45%, #6366f1 70%, #070d1f 92%)", "engine": "polar-aurora", "dark": {"bg0": "#050b18", "bg1": "#0b1a30", "bg2": "#061020", "accent": "#34d399", "accent2": "#818cf8", "accentRgb": "52,211,153", "goldRgb": "129,140,248", "cardBg": "rgba(10, 22, 42, 0.62)", "cardBd": "rgba(52, 211, 153, 0.24)", "rim": "rgba(110, 231, 183, 0.48)", "text": "#edf7ff", "muted": "#9cb4cf"}, "light": {"bg0": "#f0f9f8", "bg1": "#e0f2f4", "bg2": "#f5f8fc", "accent": "#0d9488", "accent2": "#4f46e5", "accentRgb": "13,148,136", "goldRgb": "79,70,229", "cardBg": "rgba(255, 255, 255, 0.78)", "cardBd": "rgba(13, 148, 136, 0.18)", "rim": "rgba(99, 102, 241, 0.34)", "text": "#0d2329", "muted": "#4b6873"}}, {"id": "nebula", "num": "06", "group": "全员共识 5 境", "name": "深空星云", "tag": "5/6 共识", "desc": "黑曜深靛宇宙底 × 慢呼吸钴蓝/玫瑰紫/香槟金星云气晕 × 视差微星", "orb": "radial-gradient(circle at 30% 25%, #f5d0fe, #818cf8 42%, #312e81 72%, #070714 95%)", "engine": "deep-nebula", "dark": {"bg0": "#060612", "bg1": "#131030", "bg2": "#09081b", "accent": "#a78bfa", "accent2": "#f472b6", "accentRgb": "167,139,250", "goldRgb": "244,114,182", "cardBg": "rgba(17, 15, 40, 0.62)", "cardBd": "rgba(167, 139, 250, 0.25)", "rim": "rgba(232, 121, 249, 0.42)", "text": "#f3f1ff", "muted": "#aca6cc"}, "light": {"bg0": "#f6f4fc", "bg1": "#eae4f9", "bg2": "#faf8fe", "accent": "#6d28d9", "accent2": "#be185d", "accentRgb": "109,40,217", "goldRgb": "190,24,93", "cardBg": "rgba(255, 255, 255, 0.80)", "cardBd": "rgba(109, 40, 217, 0.16)", "rim": "rgba(167, 139, 250, 0.42)", "text": "#1b1433", "muted": "#5d557a"}}, {"id": "jiangnan", "num": "07", "group": "全员共识 5 境", "name": "江南烟雨", "tag": "5/6 共识", "desc": "宋瓷天青与水墨苍青底 × 穿透薄雾的柔白斜光 × 轻盈细雨丝与涟漪", "orb": "radial-gradient(circle at 30% 25%, #e2f1ed, #6ea89e 48%, #1d3533 90%)", "engine": "jiangnan-mist", "dark": {"bg0": "#0f1b1c", "bg1": "#1b2e30", "bg2": "#122122", "accent": "#81c7be", "accent2": "#cbd5e1", "accentRgb": "129,199,190", "goldRgb": "203,213,225", "cardBg": "rgba(22, 39, 40, 0.62)", "cardBd": "rgba(129, 199, 190, 0.24)", "rim": "rgba(204, 232, 227, 0.42)", "text": "#edf5f4", "muted": "#9cb7b5"}, "light": {"bg0": "#f1f6f4", "bg1": "#e1ece8", "bg2": "#f6faf8", "accent": "#2b6f6a", "accent2": "#475569", "accentRgb": "43,111,106", "goldRgb": "71,85,105", "cardBg": "rgba(255, 255, 255, 0.80)", "cardBd": "rgba(43, 111, 106, 0.18)", "rim": "rgba(129, 199, 190, 0.44)", "text": "#172a29", "muted": "#536e6c"}}, {"id": "desert", "num": "08", "group": "全员共识 5 境", "name": "大漠流金", "tag": "4/6 共识", "desc": "暮色陶土暖褐底 × 低角度琥珀斜阳贴地漫射 × 缓流暖金热浪与细沙光尘", "orb": "radial-gradient(circle at 30% 25%, #fef08a, #f59e0b 45%, #7c2d12 88%)", "engine": "desert-gold", "dark": {"bg0": "#1a1109", "bg1": "#332010", "bg2": "#21150b", "accent": "#fbbf24", "accent2": "#f97316", "accentRgb": "251,191,36", "goldRgb": "249,115,22", "cardBg": "rgba(40, 25, 13, 0.62)", "cardBd": "rgba(251, 191, 36, 0.25)", "rim": "rgba(253, 224, 138, 0.50)", "text": "#fcf6ec", "muted": "#cbb59b"}, "light": {"bg0": "#fcf6ed", "bg1": "#f5e6cf", "bg2": "#fdfaf4", "accent": "#b45309", "accent2": "#d97706", "accentRgb": "180,83,9", "goldRgb": "217,119,6", "cardBg": "rgba(255, 255, 255, 0.80)", "cardBd": "rgba(180, 83, 9, 0.18)", "rim": "rgba(245, 158, 11, 0.40)", "text": "#2c1d0f", "muted": "#786048"}}, {"id": "clouds", "num": "09", "group": "全员共识 5 境", "name": "云海破晓", "tag": "4/6 共识", "desc": "天青暮紫高空天穹 × 玫瑰金与珊瑚桃霞光慢速翻涌漫射 × 轻柔朝霞光尘", "orb": "radial-gradient(circle at 30% 25%, #fed7aa, #fb7185 45%, #3b2d66 88%)", "engine": "dawn-clouds", "dark": {"bg0": "#121024", "bg1": "#291e3d", "bg2": "#19152e", "accent": "#fda4af", "accent2": "#fdba74", "accentRgb": "253,164,175", "goldRgb": "253,186,116", "cardBg": "rgba(33, 25, 52, 0.58)", "cardBd": "rgba(253, 164, 175, 0.25)", "rim": "rgba(254, 215, 170, 0.50)", "text": "#fdf4f6", "muted": "#c7b3c9"}, "light": {"bg0": "#fdf5f5", "bg1": "#f8e4e6", "bg2": "#fef9f7", "accent": "#be123c", "accent2": "#ea580c", "accentRgb": "190,18,60", "goldRgb": "234,88,12", "cardBg": "rgba(255, 255, 255, 0.80)", "cardBd": "rgba(190, 18, 60, 0.16)", "rim": "rgba(251, 113, 133, 0.36)", "text": "#2c1622", "muted": "#755767"}}, {"id": "hearth", "num": "10", "group": "特色候选 5 境", "name": "雪夜炉火", "tag": "第 10 席候选", "desc": "深胡桃木暗棕底 × 底部温和跃动呼吸的琥珀炉火光晕 × 零星上升余烬", "orb": "radial-gradient(circle at 40% 65%, #fde047, #f97316 42%, #431407 82%, #140b08 100%)", "engine": "snow-hearth", "dark": {"bg0": "#120b08", "bg1": "#26150e", "bg2": "#180e0a", "accent": "#fb923c", "accent2": "#fde047", "accentRgb": "251,146,60", "goldRgb": "253,224,71", "cardBg": "rgba(33, 19, 13, 0.66)", "cardBd": "rgba(251, 146, 60, 0.25)", "rim": "rgba(253, 186, 116, 0.48)", "text": "#fbf3eb", "muted": "#c2a898"}, "light": {"bg0": "#faf5ef", "bg1": "#f2e5d5", "bg2": "#fdf9f4", "accent": "#c2410c", "accent2": "#b45309", "accentRgb": "194,65,12", "goldRgb": "180,83,9", "cardBg": "rgba(255, 255, 255, 0.80)", "cardBd": "rgba(194, 65, 12, 0.18)", "rim": "rgba(251, 146, 60, 0.40)", "text": "#291811", "muted": "#70594d"}}, {"id": "lava", "num": "11", "group": "特色候选 5 境", "name": "火山熔岩暗辉", "tag": "第 10 席候选", "desc": "玄武岩炭黑底 × 底部缓慢脉动上涌的暗橙红地热流光 × 零星炙热火星", "orb": "radial-gradient(circle at 45% 70%, #fca5a5, #ef4444 40%, #7f1d1d 68%, #110d0d 95%)", "engine": "volcanic-glow", "dark": {"bg0": "#0e0b0b", "bg1": "#21100e", "bg2": "#140c0b", "accent": "#f87171", "accent2": "#fb923c", "accentRgb": "248,113,113", "goldRgb": "251,146,60", "cardBg": "rgba(28, 16, 15, 0.66)", "cardBd": "rgba(248, 113, 113, 0.26)", "rim": "rgba(252, 165, 165, 0.44)", "text": "#fcf2f2", "muted": "#bfa3a3"}, "light": {"bg0": "#fbf4f3", "bg1": "#f4e1de", "bg2": "#fdf8f7", "accent": "#b91c1c", "accent2": "#c2410c", "accentRgb": "185,28,28", "goldRgb": "194,65,12", "cardBg": "rgba(255, 255, 255, 0.80)", "cardBd": "rgba(185, 28, 28, 0.16)", "rim": "rgba(239, 68, 68, 0.34)", "text": "#291414", "muted": "#735454"}}, {"id": "blackhole", "num": "12", "group": "特色候选 5 境", "name": "黑洞吸积盘", "tag": "第 10 席候选", "desc": "深炭宇宙底 × 极简慢旋的引力透镜琥珀金光弧 × 中心事件视界深影", "orb": "radial-gradient(circle at 50% 50%, #050507 0%, #050507 34%, #fde68a 46%, #f59e0b 58%, #1c1208 82%, #070709 100%)", "engine": "accretion-ring", "dark": {"bg0": "#060608", "bg1": "#14110c", "bg2": "#090807", "accent": "#fbbf24", "accent2": "#fde68a", "accentRgb": "251,191,36", "goldRgb": "253,230,138", "cardBg": "rgba(19, 17, 15, 0.68)", "cardBd": "rgba(251, 191, 36, 0.24)", "rim": "rgba(254, 240, 138, 0.48)", "text": "#f7f5f0", "muted": "#b3ab9c"}, "light": {"bg0": "#f7f6f2", "bg1": "#ece8dd", "bg2": "#fbfaf7", "accent": "#a16207", "accent2": "#44403c", "accentRgb": "161,98,7", "goldRgb": "68,64,60", "cardBg": "rgba(255, 255, 255, 0.82)", "cardBd": "rgba(161, 98, 7, 0.18)", "rim": "rgba(217, 119, 6, 0.36)", "text": "#1c1917", "muted": "#66615a"}}, {"id": "glacier", "num": "13", "group": "特色候选 5 境", "name": "冰川折射", "tag": "第 10 席候选", "desc": "冷调极地冰蓝底 × 凌厉通透的斜向棱镜冷光束缓扫 × 细碎冰晶星点", "orb": "radial-gradient(circle at 30% 25%, #ffffff, #bae6fd 38%, #0284c7 72%, #0c1f38 96%)", "engine": "glacier-prism", "dark": {"bg0": "#071321", "bg1": "#0f2942", "bg2": "#0a1b2e", "accent": "#7dd3fc", "accent2": "#e0f2fe", "accentRgb": "125,211,252", "goldRgb": "224,242,254", "cardBg": "rgba(14, 34, 56, 0.58)", "cardBd": "rgba(125, 211, 252, 0.28)", "rim": "rgba(224, 242, 254, 0.56)", "text": "#f0f9ff", "muted": "#9ec5df"}, "light": {"bg0": "#f2f8fd", "bg1": "#e1effa", "bg2": "#f7fbfe", "accent": "#0369a1", "accent2": "#0284c7", "accentRgb": "3,105,161", "goldRgb": "2,132,199", "cardBg": "rgba(255, 255, 255, 0.82)", "cardBd": "rgba(3, 105, 161, 0.16)", "rim": "rgba(56, 189, 248, 0.42)", "text": "#0c2236", "muted": "#4b6d87"}}, {"id": "rain-bokeh", "num": "14", "group": "特色候选 5 境", "name": "雨窗散景", "tag": "第 10 席候选", "desc": "深靛蓝雨夜落地窗 × 柔焦暖金与琥珀城市散景光斑缓慢呼吸 × 轻雨滑痕", "orb": "radial-gradient(circle at 32% 30%, #fde68a, #f59e0b 32%, #1e3a5f 68%, #091122 95%)", "engine": "rain-bokeh", "dark": {"bg0": "#080f1e", "bg1": "#13213d", "bg2": "#0b1529", "accent": "#fcd34d", "accent2": "#60a5fa", "accentRgb": "252,211,77", "goldRgb": "96,165,250", "cardBg": "rgba(15, 27, 50, 0.62)", "cardBd": "rgba(252, 211, 77, 0.24)", "rim": "rgba(253, 230, 138, 0.46)", "text": "#f1f5fc", "muted": "#9fb1cf"}, "light": {"bg0": "#f3f6fb", "bg1": "#e4ebf5", "bg2": "#f8fafd", "accent": "#1d4ed8", "accent2": "#b45309", "accentRgb": "29,78,216", "goldRgb": "180,83,9", "cardBg": "rgba(255, 255, 255, 0.80)", "cardBd": "rgba(29, 78, 216, 0.16)", "rim": "rgba(217, 119, 6, 0.36)", "text": "#111c33", "muted": "#526382"}}];
+const THEMES = [{"id": "forest", "num": "01", "group": "已定 4 境", "name": "森林晨光", "tag": "默认主题", "particle": "mote", "desc": "深松绿底 × 晨曦暖金丁达尔斜射光束 × 大跨度时光推移 × 42 粒三层浮尘", "orb": "radial-gradient(circle at 32% 28%, #fde68a, #34d399 48%, #071911 88%)", "engine": "tyndall-forest", "dark": {"bg0": "#04110b", "bg1": "#0b271a", "bg2": "#06160e", "accent": "#4ade80", "accent2": "#fde047", "accentRgb": "74,222,128", "goldRgb": "253,224,71", "cardBg": "rgba(9, 28, 19, 0.54)", "cardBd": "rgba(74, 222, 128, 0.24)", "kpiBg": "rgba(8, 22, 16, 0.62)", "rim": "rgba(253, 224, 138, 0.48)", "text": "#effaf3", "muted": "#a1bfb0"}, "light": {"bg0": "#f4f8f3", "bg1": "#e4f2e6", "bg2": "#f9fbf7", "accent": "#15803d", "accent2": "#b45309", "accentRgb": "21,128,61", "goldRgb": "180,83,9", "cardBg": "rgba(255, 255, 255, 0.80)", "cardBd": "rgba(21, 128, 61, 0.18)", "kpiBg": "rgba(248, 252, 249, 0.86)", "rim": "rgba(217, 119, 6, 0.36)", "text": "#0f2419", "muted": "#4b6656"}}, {"id": "ocean", "num": "02", "group": "已定 4 境", "name": "澄澈海光", "tag": "已定", "particle": "bubble", "desc": "贴海面清透果冻海 × 顶部水波焦散亮带 × 6 道大摆幅水下光柱 × 上升微气泡", "orb": "radial-gradient(circle at 30% 25%, #e0f7ff, #22d3ee 44%, #084364 88%)", "engine": "ocean-caustics", "dark": {"bg0": "#04243b", "bg1": "#0f6e96", "bg2": "#052d48", "accent": "#38bdf8", "accent2": "#a5f3fc", "accentRgb": "56,189,248", "goldRgb": "165,243,252", "cardBg": "rgba(7, 42, 62, 0.44)", "cardBd": "rgba(125, 211, 252, 0.30)", "kpiBg": "rgba(6, 33, 50, 0.56)", "rim": "rgba(186, 230, 253, 0.58)", "text": "#f0faff", "muted": "#a8d8ec"}, "light": {"bg0": "#eef9fd", "bg1": "#d4f0fa", "bg2": "#f5fcff", "accent": "#0284c7", "accent2": "#0e7490", "accentRgb": "2,132,199", "goldRgb": "14,116,144", "cardBg": "rgba(255, 255, 255, 0.80)", "cardBd": "rgba(2, 132, 199, 0.18)", "kpiBg": "rgba(246, 252, 255, 0.88)", "rim": "rgba(56, 189, 248, 0.44)", "text": "#08293d", "muted": "#3f6a82"}}, {"id": "golden-peak", "num": "03", "group": "已定 4 境", "name": "日照金山", "tag": "已定", "particle": "snow", "desc": "玄靛雪峰夜底 × 纯斜向大跨度炽烈熔金晨光漫射 × 冷金细雪晶飘移", "orb": "radial-gradient(circle at 30% 25%, #fef08a, #f59e0b 46%, #14213d 88%)", "engine": "golden-peak", "dark": {"bg0": "#0b1326", "bg1": "#192a4d", "bg2": "#101a30", "accent": "#fbbf24", "accent2": "#fde047", "accentRgb": "251,191,36", "goldRgb": "253,224,71", "cardBg": "rgba(15, 24, 44, 0.54)", "cardBd": "rgba(251, 191, 36, 0.28)", "kpiBg": "rgba(12, 19, 36, 0.62)", "rim": "rgba(254, 240, 138, 0.56)", "text": "#fbf7f0", "muted": "#b4bed4"}, "light": {"bg0": "#faf7f2", "bg1": "#f5e8d4", "bg2": "#f3f6fb", "accent": "#b45309", "accent2": "#d97706", "accentRgb": "180,83,9", "goldRgb": "217,119,6", "cardBg": "rgba(255, 255, 255, 0.82)", "cardBd": "rgba(217, 119, 6, 0.20)", "kpiBg": "rgba(252, 249, 245, 0.88)", "rim": "rgba(245, 158, 11, 0.42)", "text": "#1b2130", "muted": "#5c6478"}}, {"id": "jupiter", "num": "04", "group": "已定 4 境", "name": "木星流云", "tag": "已定", "particle": "mote", "desc": "奶油象牙白 × 赤陶赭红 × 淡金多层横向气态条带大幅剪切流动", "orb": "linear-gradient(155deg, #fff7ed 0%, #fdba74 26%, #c2410c 52%, #fef3c7 72%, #3b190d 100%)", "engine": "jupiter-bands", "dark": {"bg0": "#170c09", "bg1": "#361c14", "bg2": "#20110d", "accent": "#fdba74", "accent2": "#fef3c7", "accentRgb": "253,186,116", "goldRgb": "254,243,199", "cardBg": "rgba(28, 17, 14, 0.54)", "cardBd": "rgba(253, 186, 116, 0.28)", "kpiBg": "rgba(22, 14, 12, 0.64)", "rim": "rgba(254, 243, 199, 0.50)", "text": "#fdf6ef", "muted": "#cfb4a3"}, "light": {"bg0": "#fcf7f1", "bg1": "#f5e4d2", "bg2": "#fefbf7", "accent": "#c2410c", "accent2": "#9a3412", "accentRgb": "194,65,12", "goldRgb": "154,52,18", "cardBg": "rgba(255, 255, 255, 0.82)", "cardBd": "rgba(194, 65, 12, 0.18)", "kpiBg": "rgba(253, 250, 247, 0.90)", "rim": "rgba(234, 88, 12, 0.36)", "text": "#2c1810", "muted": "#755848"}}, {"id": "aurora", "num": "05", "group": "全员共识 5 境", "name": "极地极光", "tag": "6/6 共识", "particle": "star", "desc": "极夜深靛底 × 冰川青、钴蓝与淡紫丝带光幕大幅波浪舒展 × 极地星芒", "orb": "radial-gradient(circle at 28% 25%, #a5f3fc, #38bdf8 38%, #818cf8 68%, #070d1f 92%)", "engine": "polar-aurora", "dark": {"bg0": "#050a1a", "bg1": "#0d1f3d", "bg2": "#071126", "accent": "#22d3ee", "accent2": "#a5b4fc", "accentRgb": "34,211,238", "goldRgb": "165,180,252", "cardBg": "rgba(10, 20, 42, 0.52)", "cardBd": "rgba(34, 211, 238, 0.26)", "kpiBg": "rgba(8, 16, 34, 0.62)", "rim": "rgba(165, 243, 252, 0.50)", "text": "#eef7ff", "muted": "#9eb6d4"}, "light": {"bg0": "#f1f8fd", "bg1": "#e0eefb", "bg2": "#f6f7fe", "accent": "#0284c7", "accent2": "#4f46e5", "accentRgb": "2,132,199", "goldRgb": "79,70,229", "cardBg": "rgba(255, 255, 255, 0.82)", "cardBd": "rgba(79, 70, 229, 0.16)", "kpiBg": "rgba(247, 250, 255, 0.88)", "rim": "rgba(99, 102, 241, 0.36)", "text": "#0f1e36", "muted": "#4b6282"}}, {"id": "nebula", "num": "06", "group": "全员共识 5 境", "name": "深空星云", "tag": "5/6 共识", "particle": "star", "desc": "黑曜深靛宇宙底 × 通透亮紫蓝与玫瑰香槟星云气晕广域流转 × 视差微星", "orb": "radial-gradient(circle at 30% 25%, #f5d0fe, #a855f7 42%, #312e81 72%, #070714 95%)", "engine": "deep-nebula", "dark": {"bg0": "#070616", "bg1": "#1b1442", "bg2": "#0c0a24", "accent": "#c084fc", "accent2": "#f9a8d4", "accentRgb": "192,132,252", "goldRgb": "249,168,212", "cardBg": "rgba(18, 15, 42, 0.50)", "cardBd": "rgba(192, 132, 252, 0.28)", "kpiBg": "rgba(14, 12, 34, 0.62)", "rim": "rgba(240, 171, 252, 0.48)", "text": "#f5f3ff", "muted": "#b4add4"}, "light": {"bg0": "#f7f4fd", "bg1": "#ebe2fb", "bg2": "#fbf8ff", "accent": "#7c3aed", "accent2": "#be185d", "accentRgb": "124,58,237", "goldRgb": "190,24,93", "cardBg": "rgba(255, 255, 255, 0.82)", "cardBd": "rgba(124, 58, 237, 0.16)", "kpiBg": "rgba(250, 248, 255, 0.88)", "rim": "rgba(168, 85, 247, 0.38)", "text": "#1b1433", "muted": "#5d557a"}}, {"id": "jiangnan", "num": "07", "group": "全员共识 5 境", "name": "江南烟雨", "tag": "5/6 共识", "particle": "rain", "desc": "宋瓷青黛水墨底 × 穿透薄雾的高透柔白斜天光 × 轻盈斜雨细丝与水汽微光", "orb": "radial-gradient(circle at 30% 25%, #f0fdfa, #5eead4 42%, #1b3b3a 88%)", "engine": "jiangnan-mist", "dark": {"bg0": "#0e1d1f", "bg1": "#1d3d40", "bg2": "#122729", "accent": "#5eead4", "accent2": "#e2f5f2", "accentRgb": "94,234,212", "goldRgb": "226,245,242", "cardBg": "rgba(19, 38, 40, 0.50)", "cardBd": "rgba(94, 234, 212, 0.28)", "kpiBg": "rgba(14, 30, 32, 0.62)", "rim": "rgba(204, 251, 241, 0.48)", "text": "#f0faf9", "muted": "#a5c7c4"}, "light": {"bg0": "#f1f7f6", "bg1": "#deeeec", "bg2": "#f7fbfa", "accent": "#0f766e", "accent2": "#334155", "accentRgb": "15,118,110", "goldRgb": "51,65,85", "cardBg": "rgba(255, 255, 255, 0.82)", "cardBd": "rgba(15, 118, 110, 0.18)", "kpiBg": "rgba(247, 252, 251, 0.90)", "rim": "rgba(45, 212, 191, 0.42)", "text": "#132a29", "muted": "#4b6967"}}, {"id": "desert", "num": "08", "group": "全员共识 5 境", "name": "大漠流金", "tag": "4/6 共识", "particle": "mote", "desc": "明朗琥珀落日天际 × 大角度斜射鎏金长光柱横扫 × 细腻流沙金尘", "orb": "radial-gradient(circle at 30% 25%, #fef9c3, #f59e0b 44%, #92400e 88%)", "engine": "desert-gold", "dark": {"bg0": "#1b1208", "bg1": "#3f280e", "bg2": "#241709", "accent": "#fcd34d", "accent2": "#fef08a", "accentRgb": "252,211,77", "goldRgb": "254,240,138", "cardBg": "rgba(26, 19, 13, 0.52)", "cardBd": "rgba(252, 211, 77, 0.28)", "kpiBg": "rgba(20, 15, 11, 0.64)", "rim": "rgba(254, 240, 138, 0.54)", "text": "#fef9ee", "muted": "#cfc0a8"}, "light": {"bg0": "#fdf8ef", "bg1": "#f7e7c8", "bg2": "#fefbf4", "accent": "#b45309", "accent2": "#a16207", "accentRgb": "180,83,9", "goldRgb": "161,98,7", "cardBg": "rgba(255, 255, 255, 0.82)", "cardBd": "rgba(180, 83, 9, 0.18)", "kpiBg": "rgba(253, 251, 246, 0.90)", "rim": "rgba(245, 158, 11, 0.40)", "text": "#2c1d0f", "muted": "#755f47"}}, {"id": "clouds", "num": "09", "group": "全员共识 5 境", "name": "云海破晓", "tag": "4/6 共识", "particle": "mote", "desc": "清透天青破晓穹顶 × 杏桃金与珊瑚玫瑰朝霞大跨度漫涌 × 晨曦光尘", "orb": "radial-gradient(circle at 30% 25%, #ffedd5, #fb7185 45%, #1e3a5f 88%)", "engine": "dawn-clouds", "dark": {"bg0": "#0e172a", "bg1": "#263154", "bg2": "#1c1f3b", "accent": "#fda4af", "accent2": "#fed7aa", "accentRgb": "253,164,175", "goldRgb": "254,215,170", "cardBg": "rgba(21, 28, 49, 0.50)", "cardBd": "rgba(253, 164, 175, 0.28)", "kpiBg": "rgba(16, 22, 40, 0.62)", "rim": "rgba(254, 215, 170, 0.54)", "text": "#fdf6f6", "muted": "#c2c0d6"}, "light": {"bg0": "#fdf6f4", "bg1": "#fae3de", "bg2": "#f3f7fc", "accent": "#e11d48", "accent2": "#ea580c", "accentRgb": "225,29,72", "goldRgb": "234,88,12", "cardBg": "rgba(255, 255, 255, 0.82)", "cardBd": "rgba(225, 29, 72, 0.16)", "kpiBg": "rgba(253, 250, 249, 0.90)", "rim": "rgba(251, 113, 133, 0.38)", "text": "#231929", "muted": "#6a5a6e"}}, {"id": "hearth", "num": "10", "group": "特色候选 5 境", "name": "雪夜炉火", "tag": "第 10 席候选", "particle": "ember", "desc": "静谧深炭胡桃木底 × 底部温和呼吸的暖橙炉火柔光池 × 零星上升余烬", "orb": "radial-gradient(circle at 42% 68%, #fef08a, #f97316 40%, #431407 78%, #100b09 100%)", "engine": "snow-hearth", "dark": {"bg0": "#0e0a09", "bg1": "#24140d", "bg2": "#140d0a", "accent": "#fb923c", "accent2": "#fde047", "accentRgb": "251,146,60", "goldRgb": "253,224,71", "cardBg": "rgba(22, 16, 14, 0.56)", "cardBd": "rgba(251, 146, 60, 0.28)", "kpiBg": "rgba(18, 13, 12, 0.66)", "rim": "rgba(253, 186, 116, 0.50)", "text": "#fbf4ed", "muted": "#bfa99b"}, "light": {"bg0": "#faf5f0", "bg1": "#f3e3d3", "bg2": "#fdf9f5", "accent": "#c2410c", "accent2": "#b45309", "accentRgb": "194,65,12", "goldRgb": "180,83,9", "cardBg": "rgba(255, 255, 255, 0.82)", "cardBd": "rgba(194, 65, 12, 0.18)", "kpiBg": "rgba(252, 249, 246, 0.90)", "rim": "rgba(251, 146, 60, 0.40)", "text": "#291811", "muted": "#70594d"}}, {"id": "lava", "num": "11", "group": "特色候选 5 境", "name": "火山熔岩暗辉", "tag": "第 10 席候选", "particle": "ember", "desc": "极冷玄武岩炭黑底 × 底部缓慢脉动上涌的炽红地热光流 × 跃动火星", "orb": "radial-gradient(circle at 46% 72%, #fecaca, #ef4444 40%, #7f1d1d 68%, #090a0d 95%)", "engine": "volcanic-glow", "dark": {"bg0": "#090a0d", "bg1": "#240e12", "bg2": "#110b0d", "accent": "#fb7185", "accent2": "#fca5a5", "accentRgb": "251,113,133", "goldRgb": "252,165,165", "cardBg": "rgba(20, 15, 18, 0.56)", "cardBd": "rgba(251, 113, 133, 0.28)", "kpiBg": "rgba(16, 12, 15, 0.66)", "rim": "rgba(254, 202, 202, 0.48)", "text": "#fdf2f3", "muted": "#bea8ad"}, "light": {"bg0": "#fbf4f4", "bg1": "#f5e0e2", "bg2": "#fdf8f8", "accent": "#be123c", "accent2": "#b91c1c", "accentRgb": "190,18,60", "goldRgb": "185,28,28", "cardBg": "rgba(255, 255, 255, 0.82)", "cardBd": "rgba(190, 18, 60, 0.16)", "kpiBg": "rgba(253, 249, 249, 0.90)", "rim": "rgba(244, 63, 94, 0.36)", "text": "#291418", "muted": "#73545b"}}, {"id": "blackhole", "num": "12", "group": "特色候选 5 境", "name": "黑洞吸积盘", "tag": "第 10 席候选", "particle": "star", "desc": "深空极夜黑底 × 大半径柔边多普勒白金→琥珀引力透镜弧形流光", "orb": "radial-gradient(circle at 38% 36%, #fffbeb 0%, #fbbf24 32%, #451a03 66%, #050508 96%)", "engine": "accretion-ring", "dark": {"bg0": "#050508", "bg1": "#17130d", "bg2": "#09080c", "accent": "#fde68a", "accent2": "#fffbeb", "accentRgb": "253,230,138", "goldRgb": "255,251,235", "cardBg": "rgba(16, 15, 17, 0.56)", "cardBd": "rgba(253, 230, 138, 0.26)", "kpiBg": "rgba(12, 12, 14, 0.66)", "rim": "rgba(254, 249, 195, 0.50)", "text": "#f8f7f3", "muted": "#b5afa3"}, "light": {"bg0": "#f7f6f3", "bg1": "#ede8dc", "bg2": "#fbfaf8", "accent": "#a16207", "accent2": "#44403c", "accentRgb": "161,98,7", "goldRgb": "68,64,60", "cardBg": "rgba(255, 255, 255, 0.84)", "cardBd": "rgba(161, 98, 7, 0.18)", "kpiBg": "rgba(251, 250, 248, 0.90)", "rim": "rgba(217, 119, 6, 0.36)", "text": "#1c1917", "muted": "#66615a"}}, {"id": "glacier", "num": "13", "group": "特色候选 5 境", "name": "冰川折射", "tag": "第 10 席候选", "particle": "snow", "desc": "极地冰蓝冷底 × 凌厉通透的斜向棱镜冷光束大跨度缓扫 × 细碎冰晶", "orb": "radial-gradient(circle at 30% 25%, #ffffff, #bae6fd 38%, #0284c7 72%, #0c1f38 96%)", "engine": "glacier-prism", "dark": {"bg0": "#071424", "bg1": "#113152", "bg2": "#0a1e36", "accent": "#7dd3fc", "accent2": "#e0f2fe", "accentRgb": "125,211,252", "goldRgb": "224,242,254", "cardBg": "rgba(13, 33, 55, 0.50)", "cardBd": "rgba(125, 211, 252, 0.30)", "kpiBg": "rgba(10, 26, 44, 0.60)", "rim": "rgba(224, 242, 254, 0.58)", "text": "#f2faff", "muted": "#a3c9e3"}, "light": {"bg0": "#f2f8fd", "bg1": "#dfeefb", "bg2": "#f7fbfe", "accent": "#0369a1", "accent2": "#0284c7", "accentRgb": "3,105,161", "goldRgb": "2,132,199", "cardBg": "rgba(255, 255, 255, 0.84)", "cardBd": "rgba(3, 105, 161, 0.16)", "kpiBg": "rgba(247, 251, 254, 0.90)", "rim": "rgba(56, 189, 248, 0.42)", "text": "#0c2236", "muted": "#4b6d87"}}, {"id": "rain-bokeh", "num": "14", "group": "特色候选 5 境", "name": "雨窗散景", "tag": "第 10 席候选", "particle": "rain", "desc": "深靛蓝雨夜落地窗 × 克制柔焦暖金/冷蓝远景散景光晕 × 轻盈斜雨微痕", "orb": "radial-gradient(circle at 32% 30%, #fde68a, #f59e0b 32%, #1e3a5f 68%, #091122 95%)", "engine": "rain-bokeh", "dark": {"bg0": "#071021", "bg1": "#14274a", "bg2": "#0b1730", "accent": "#93c5fd", "accent2": "#fde68a", "accentRgb": "147,197,253", "goldRgb": "253,230,138", "cardBg": "rgba(13, 25, 48, 0.52)", "cardBd": "rgba(147, 197, 253, 0.26)", "kpiBg": "rgba(10, 20, 38, 0.62)", "rim": "rgba(253, 230, 138, 0.48)", "text": "#f2f6fd", "muted": "#a3b6d4"}, "light": {"bg0": "#f3f6fc", "bg1": "#e2eaf7", "bg2": "#f8fafd", "accent": "#1d4ed8", "accent2": "#b45309", "accentRgb": "29,78,216", "goldRgb": "180,83,9", "cardBg": "rgba(255, 255, 255, 0.84)", "cardBd": "rgba(29, 78, 216, 0.16)", "kpiBg": "rgba(248, 250, 253, 0.90)", "rim": "rgba(217, 119, 6, 0.36)", "text": "#111c33", "muted": "#526382"}}];
 let curIdx = 0;
 let mode = "dark";
 let autoTimer = null;
-const picked = new Set(["forest","ocean","golden-peak","jupiter","aurora","nebula","jiangnan","desert","clouds","hearth"]);
+const picked = new Set(["forest","ocean","golden-peak","jupiter","aurora","nebula","jiangnan","desert","clouds","glacier"]);
 
 const root = document.documentElement;
 const grid = document.getElementById("skinGrid");
+const motesEl = document.getElementById("motes");
+
+function buildParticles(kind) {
+  motesEl.innerHTML = "";
+  const count = 42;
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement("div");
+    el.className = "p-dot p-" + kind;
+    const depth = i % 3; // 0: far, 1: mid, 2: near
+    const left = ((i * 23.7 + depth * 11) % 100).toFixed(1);
+    const top = ((i * 19.3 + depth * 17) % 94).toFixed(1);
+    let w, h, dur;
+    if (kind === "rain") {
+      w = (1.2 + depth * 0.4).toFixed(1);
+      h = (16 + depth * 11).toFixed(1);
+      dur = (1.5 + (i % 5) * 0.35).toFixed(2);
+    } else if (kind === "bubble") {
+      w = h = (3.0 + depth * 2.4).toFixed(1);
+      dur = (6.5 + (i % 6) * 1.4).toFixed(2);
+    } else if (kind === "star") {
+      w = h = (1.8 + depth * 1.3).toFixed(1);
+      dur = (2.4 + (i % 6) * 0.7).toFixed(2);
+    } else {
+      w = h = (2.2 + depth * 1.5).toFixed(1);
+      dur = (6.2 + (i % 7) * 1.5).toFixed(2);
+    }
+    const delay = -((i * 0.63) % 9).toFixed(2);
+    el.style.cssText = `left:${left}%;top:${top}%;width:${w}px;height:${h}px;animation-duration:${dur}s;animation-delay:${delay}s;opacity:${0.45 + depth * 0.2};`;
+    motesEl.appendChild(el);
+  }
+}
 
 function applyTheme(idx) {
   curIdx = (idx + THEMES.length) % THEMES.length;
@@ -689,6 +775,7 @@ function applyTheme(idx) {
   root.style.setProperty("--gold-rgb", pal.goldRgb);
   root.style.setProperty("--card-bg", pal.cardBg);
   root.style.setProperty("--card-bd", pal.cardBd);
+  root.style.setProperty("--kpi-bg", pal.kpiBg);
   root.style.setProperty("--rim", pal.rim);
   root.style.setProperty("--text", pal.text);
   root.style.setProperty("--muted", pal.muted);
@@ -696,9 +783,11 @@ function applyTheme(idx) {
   document.querySelectorAll(".fx-layer").forEach(el => {
     el.classList.toggle("active", el.dataset.fx === t.engine);
   });
-  document.getElementById("curDesc").textContent = `当前预览：${t.num} ${t.name}（${t.group} · ${mode === "dark" ? "深色沉浸" : "浅色明净"}）`;
+  buildParticles(t.particle);
+
+  document.getElementById("curDesc").textContent = `当前预览：${t.num} ${t.name}（${t.group} · ${mode === "dark" ? "深色沉浸" : "浅色通透"}）`;
   document.getElementById("curBadge").textContent = `${t.num} · ${t.name} · ${t.tag}`;
-  document.getElementById("heroSub").textContent = `${t.desc}。切换不同皮肤时，背景动态光效、卡片受光顶边、鼠标追光与重点强调色全站同步丝滑联动。`;
+  document.getElementById("heroSub").textContent = `${t.desc}。`;
   document.getElementById("btnMode").textContent = mode === "dark" ? "☀ 切换浅色模式" : "🌙 切换深色模式";
   renderGrid();
 }
@@ -736,23 +825,14 @@ function renderPicked() {
   document.getElementById("pickNames").textContent = names.join(" · ");
 }
 
-// 生成 34 粒氛围微光浮尘
-const motes = document.getElementById("motes");
-for (let i = 0; i < 34; i++) {
-  const m = document.createElement("div");
-  m.className = "mote";
-  const sz = (2 + (i % 5) * 1.1).toFixed(1);
-  m.style.cssText = `
-    left: ${(i * 29.7) % 100}%;
-    top: ${18 + (i * 19.3) % 80}%;
-    width: ${sz}px; height: ${sz}px;
-    animation-duration: ${7 + (i % 7) * 1.6}s;
-    animation-delay: -${(i * 0.7) % 9}s;
-  `;
-  motes.appendChild(m);
-}
+// 滚动视差 + 顶部 2px 进度条
+window.addEventListener("scroll", () => {
+  const h = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const p = Math.min(1, Math.max(0, window.scrollY / h));
+  root.style.setProperty("--scroll-p", p.toFixed(4));
+  document.getElementById("scrollBar").style.width = (p * 100).toFixed(2) + "%";
+}, { passive: true });
 
-// 卡片悬停追光
 document.querySelectorAll(".g-card").forEach(card => {
   card.addEventListener("pointermove", e => {
     const r = card.getBoundingClientRect();
@@ -782,7 +862,6 @@ window.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") applyTheme(curIdx - 1);
 });
 
-// 支持 URL 参数 ?skin=jupiter&mode=dark 方便截图与直达
 const params = new URLSearchParams(location.search);
 if (params.get("mode") === "light") mode = "light";
 const initSkin = params.get("skin");
