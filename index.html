@@ -6354,4 +6354,22 @@ svg.trend circle {
 })();
 </script>
 
+
+<style id="yl-drop-lead-plate">
+/* remove outer plate of 今日热点榜总览, keep the three cards */
+section.lead {
+  box-shadow: none !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+section.lead::after,
+section.lead:hover::after {
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
+}
+</style>
+
 </body></html>
