@@ -19,7 +19,7 @@
 <style id="yl-skin-shared-fonts">@font-face{font-family:'YL Serif';src:url(assets/fonts/yl-serif.woff) format('woff');font-weight:700;font-display:swap}</style>
 <link rel="stylesheet" data-yl-base="1" href="assets/themes/skin-forest.css">
 <style id="yl-lab11-css">
-.yl-sunbeams, .yl-motes, .yl-theme-bg, .yl-ocean-fx, .yl-hearth-fx, .yl-sg-fx, .yl-lg-fx { display: none !important; }
+.yl-sunbeams, .yl-motes, .yl-forest-canopy, .yl-theme-bg, .yl-ocean-fx, .yl-hearth-fx, .yl-sg-fx, .yl-lg-fx { display: none !important; }
 html { background: var(--lab-bg0, #0b1326) !important; }
 body { background: transparent !important; position: relative; padding-bottom: 108px !important; }
 
@@ -144,7 +144,7 @@ html[data-theme="dark"][data-yl-skin] .bm-btn b,
 html[data-theme="dark"][data-yl-skin] .bm-btn i,
 html[data-theme="dark"][data-yl-skin] .bm-btn em,
 html[data-theme="dark"][data-yl-skin] .bm-btn .cnt,
-html[data-theme="dark"][data-yl-skin] .bm-btn span:last-child {
+html[data-theme="dark"][data-yl-skin] #bm-cnt, html[data-theme="dark"][data-yl-skin] .bm-btn .c, html[data-theme="dark"][data-yl-skin] [data-act="bm"] .c {
   background: var(--lab-ac) !important;
   color: var(--lab-bg0) !important;
 }
@@ -185,13 +185,65 @@ html[data-theme="dark"][data-yl-skin] .hero-facts .hf strong {
   color: var(--lab-ac2) !important;
 }
 html[data-theme="dark"][data-yl-skin] [data-act="bm"] b,
-html[data-theme="dark"][data-yl-skin] [data-act="bm"] span,
 html[data-theme="dark"][data-yl-skin] [data-act="bm"] i,
 html[data-theme="dark"][data-yl-skin] .top .bm-cnt,
 html[data-theme="dark"][data-yl-skin] .top .cnt {
   background: var(--lab-ac) !important;
   color: var(--lab-bg0) !important;
 }
+
+
+/* High-specificity #tab-daily overrides so zero forest gold/green leaks! */
+html[data-theme="dark"][data-yl-skin] #tab-daily .hero-k .pill {
+  background: var(--lab-tag-bg) !important;
+  color: var(--lab-ac2) !important;
+  border: 1px solid var(--lab-bdr-h) !important;
+}
+html[data-theme="dark"][data-yl-skin] #tab-daily .hero-txt .sub,
+html[data-theme="dark"][data-yl-skin] #tab-daily .hero .sub {
+  background: var(--lab-sub) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important; color: transparent !important;
+}
+html[data-theme="dark"][data-yl-skin] #tab-daily .hero-facts .hf b {
+  color: var(--lab-ac2) !important;
+}
+html[data-theme="dark"][data-yl-skin] .top .bm-btn > span {
+  background: transparent !important; color: inherit !important;
+}
+html[data-theme="dark"][data-yl-skin] .top .bm-btn > b,
+html[data-theme="dark"][data-yl-skin] .top .bm-btn > em,
+html[data-theme="dark"][data-yl-skin] .top .bm-btn > i,
+html[data-theme="dark"][data-yl-skin] .top .bm-btn .bc,
+html[data-theme="dark"][data-yl-skin] .top #bm-c {
+  background: var(--lab-ac) !important;
+  color: var(--lab-bg0) !important;
+}
+
+/* Floating collapsible Original Lab Screenshot Comparison PiP card */
+#ylLabPip {
+  position: fixed; right: 18px; bottom: 112px; z-index: 9998; width: 296px;
+  border-radius: 14px; overflow: hidden;
+  background: rgba(6, 10, 20, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--lab-bdr-h, rgba(255,255,255,0.28));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  transition: width 0.25s ease, opacity 0.2s ease;
+}
+#ylLabPip.zoom { width: min(760px, calc(100vw - 36px)); }
+#ylLabPip.hide { display: none; }
+#ylLabPip .pip-h {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 6px 10px; font-size: 11.5px; color: var(--lab-ac2, #fff);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+#ylLabPip .pip-h button {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+  color: #f8fafc; border-radius: 6px; padding: 2px 7px; font-size: 11px; cursor: pointer;
+}
+#ylLabPip img {
+  display: block; width: 100%; height: auto; cursor: zoom-in;
+}
+#ylLabPip.zoom img { cursor: zoom-out; }
 
 /* Bottom floating 11-theme + Compare + TOD toolbar */
 #ylLabDock {
@@ -3865,6 +3917,18 @@ document.addEventListener('click',function(e){
 
 
 
+
+<div id="ylLabPip" aria-label="原实验室预览图对照">
+  <div class="pip-h">
+    <span id="ylLabPipTitle">原实验室对照图 · 日照金山</span>
+    <span>
+      <button type="button" id="ylLabPipZoom">放大</button>
+      <button type="button" id="ylLabPipClose">隐藏</button>
+    </span>
+  </div>
+  <img id="ylLabPipImg" src="assets/themes-lab/orig-goldenpeak.webp" alt="原实验室预览图对照">
+</div>
+
 <div id="ylLabDock" role="region" aria-label="11 境主题对照控制台">
   <div id="ylLabMeta">
     <span id="ylLabViewGrp">
@@ -3880,7 +3944,7 @@ document.addEventListener('click',function(e){
       <button type="button" data-tod="night">夜</button>
     </span>
     <span class="sep"></span>
-    <a id="ylLabOrigLink" href="themes-lab-orig-11.html" target="_blank" rel="noopener">↗ 打开原实验室 11 境预览页</a>
+    <button type="button" id="ylLabPipBtn" class="on">原图对照窗</button><a id="ylLabOrigLink" href="themes-lab-orig-11.html" target="_blank" rel="noopener">↗ 打开原实验室 11 境预览页</a>
   </div>
   <div id="ylLabBar" role="toolbar"><button type="button" data-lab="goldenpeak"><span class="dot" style="background:#fbbf24;color:#fbbf24"></span>日照金山</button><button type="button" data-lab="jupiter"><span class="dot" style="background:#fdba74;color:#fdba74"></span>木星流云</button><button type="button" data-lab="aurora"><span class="dot" style="background:#22d3ee;color:#22d3ee"></span>极地极光</button><button type="button" data-lab="nebula"><span class="dot" style="background:#c084fc;color:#c084fc"></span>深空星云</button><button type="button" data-lab="desert"><span class="dot" style="background:#fcd34d;color:#fcd34d"></span>大漠鎏金</button><button type="button" data-lab="firefly"><span class="dot" style="background:#ccf566;color:#ccf566"></span>萤火夏夜</button><button type="button" data-lab="dunhuang"><span class="dot" style="background:#f0b454;color:#f0b454"></span>敦煌飞天</button><button type="button" data-lab="rainwindow"><span class="dot" style="background:#93c5fd;color:#93c5fd"></span>雨窗散景</button><button type="button" data-lab="sakura"><span class="dot" style="background:#f7a8c4;color:#f7a8c4"></span>落樱飞雪</button><button type="button" data-lab="lava"><span class="dot" style="background:#fb7185;color:#fb7185"></span>火山熔岩</button><button type="button" data-lab="cloudsea"><span class="dot" style="background:#fda4af;color:#fda4af"></span>云海破晓</button></div>
 </div>
@@ -3898,6 +3962,26 @@ document.addEventListener('click',function(e){
   const todEl = document.getElementById('ylLabTod');
   const origLink = document.getElementById('ylLabOrigLink');
   let cur = null, parts = [];
+
+  const pipEl = document.getElementById('ylLabPip');
+  const pipImg = document.getElementById('ylLabPipImg');
+  const pipTitle = document.getElementById('ylLabPipTitle');
+  const pipBtn = document.getElementById('ylLabPipBtn');
+  const pipZoom = document.getElementById('ylLabPipZoom');
+  const pipClose = document.getElementById('ylLabPipClose');
+  function togglePip(show) {
+    pipEl.classList.toggle('hide', !show);
+    pipBtn.classList.toggle('on', show);
+  }
+  pipBtn.addEventListener('click', () => togglePip(pipEl.classList.contains('hide')));
+  pipClose.addEventListener('click', () => togglePip(false));
+  function toggleZoom() {
+    const z = pipEl.classList.toggle('zoom');
+    pipZoom.textContent = z ? '缩小' : '放大';
+  }
+  pipZoom.addEventListener('click', toggleZoom);
+  pipImg.addEventListener('click', toggleZoom);
+
 
   function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
   window.addEventListener('resize', resize);
@@ -3984,6 +4068,8 @@ document.addEventListener('click',function(e){
     initParticles(t.particle);
     bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.lab === t.id));
     if (origLink) origLink.href = 'themes-lab-orig-11.html?skin=' + t.origId;
+    if (pipImg) pipImg.src = `assets/themes-lab/orig-${t.id}.webp`;
+    if (pipTitle) pipTitle.textContent = `原实验室对照图 · ${t.name}`;
     try { localStorage.setItem('yl_lab11_skin', t.id); } catch (e) {}
   }
 
