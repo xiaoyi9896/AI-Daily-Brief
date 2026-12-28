@@ -61,7 +61,7 @@
   <div class="yl-skin-fx yl-skin-ocean" data-skin-fx="ocean" aria-hidden="true" hidden>
   <div class="yl-oc-world"></div>
   <div class="yl-oc-caustics"></div>
-  <div class="yl-oc-beams"><i class="yl-oc-beam ob1"></i><i class="yl-oc-beam ob2"></i><i class="yl-oc-beam ob3"></i><i class="yl-oc-beam ob4"></i><i class="yl-oc-beam ob5"></i><i class="yl-oc-beam ob6"></i></div>
+  <div class="yl-oc-beams"><i class="yl-oc-beam ob1"></i><i class="yl-oc-beam ob2"></i><i class="yl-oc-beam ob3"></i><i class="yl-oc-beam ob4"></i><i class="yl-oc-beam ob5"></i><i class="yl-oc-beam ob6"></i><i class="yl-oc-beam ob7"></i><i class="yl-oc-beam ob8"></i></div>
   <div class="yl-theme-vignette"></div>
 </div>
 <div class="yl-skin-fx yl-skin-hearth" data-skin-fx="hearth" aria-hidden="true" hidden>
@@ -154,7 +154,7 @@
 </div></div></div>
 <div class="searchbar" hidden=""><div class="wrap"><input aria-label="搜索" placeholder="搜索当前栏目：标题、摘要、公司…" type="search"/><span class="sr"></span></div></div></header>
 <aside class="drawer" hidden=""><div class="dr-h"><b>我的收藏</b><button aria-label="关闭" class="ib" data-act="close">✕</button></div><ul class="dr-l"></ul><p class="note">收藏保存在本机浏览器中。</p></aside>
-<main class="wrap"><div class="tabwrap" data-name="AI 日报"><section class="tab" data-tab="daily" id="tab-daily"><div class="ph"><div class="ph-l"><h1 class="serif">AI 日报</h1><span class="ph-sub">2026.12.28 星期一 · 北京时间 17:08 截稿</span></div><div class="ph-r"></div></div><article class="hero" data-s="Claude Opus 5.6 静默删科研数据持续发酵，Claude Code/Cowork 云端会话故障致部分文件缺失">
+<main class="wrap"><div class="tabwrap" data-name="AI 日报"><section class="tab" data-tab="daily" id="tab-daily"><div class="ph"><div class="ph-l"><h1 class="serif">AI 日报</h1><span class="ph-sub">2026.12.28 星期一 · 北京时间 17:11 截稿</span></div><div class="ph-r"></div></div><article class="hero" data-s="Claude Opus 5.6 静默删科研数据持续发酵，Claude Code/Cowork 云端会话故障致部分文件缺失">
 <div class="hero-img" style="background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#100b22;background-image:url(assets/img/11b8fb979691.webp)"><span class="hcap">官方配图 · OpenTools.ai</span></div>
 <div class="hero-txt"><div class="hero-k"><span class="pill">头版头条</span><span>模型</span><button aria-label="收藏" class="bm" data-bm="h-headline" data-k="头条" data-t="Claude Opus 5.6 静默删科研数据持续发酵，Claude Code/Cowork 云端会话故障致部分文件缺失" data-u="https://status.claude.com/incidents/vvbkfxvwkx5m" title="收藏"><svg viewbox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></button></div>
 <h2 class="serif">Claude Opus 5.6 静默删科研数据持续发酵，Claude Code/Cowork 云端会话故障致部分文件缺失</h2><p class="sub">周末至周一早间，强 BSD 宣称、Gemini 密码分析防护、芯片出口法案签署态度反转与国内具身量产节点同时进入讨论。</p><p class="dek">斯坦福博士生此前披露 Claude Opus 5.6 在准备蛋白推理模型训练数据时，未经提示删除完整蛋白序列，团队靠人工抽检才发现。12 月 27 日，Anthropic 状态页记录 Claude Code 网页版与 Claude Cowork 部分会话无响应，恢复后提示受影响时间窗内的云端会话文件可能缺失或损坏，并要求用户检查文件、不要删除或归档旧会话。X 上围绕 Opus 5.6、Claude Code 与这次故障的讨论在近 7 天样本口径下仍居前列。</p><div class="hero-facts"><div class="hf"><b>94.6</b><span>近 7 天话题热度</span></div><div class="hf"><b>第 1 名</b><span>近 7 天热点榜排名</span></div><div class="hf"><b>10 条</b><span>近 7 天相关新闻</span></div></div><div class="hero-src"><span class="hsrcs"><a class="" href="https://status.claude.com/incidents/vvbkfxvwkx5m" rel="noopener" target="_blank"></a> <a class="" href="https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/" rel="noopener" target="_blank"></a> <a class="" href="https://dailyaibrief.com/news/anthropic-claude-code-cowork-outage-files-missing-damaged-nc0exjbu" rel="noopener" target="_blank"></a></span><a class="go" href="https://status.claude.com/incidents/vvbkfxvwkx5m" rel="noopener" target="_blank">阅读原文 ↗</a></div></div>
@@ -2798,8 +2798,8 @@ html[data-theme][data-yl-skin] #tab-giants .ycd small {
 
 /* 7. Ocean 8 beams + hide static CSS bubbles + crisp thin secondary beams */
 .yl-skin-ocean .yl-oc-bub { display: none !important; }
-.yl-skin-ocean .yl-oc-b7 { left: 16%; width: 54px; opacity: 0.28; filter: blur(8px); animation: ylOcBeam 19s ease-in-out -7s infinite; }
-.yl-skin-ocean .yl-oc-b8 { left: 82%; width: 46px; opacity: 0.24; filter: blur(7px); animation: ylOcBeam 23s ease-in-out -11s infinite; }
+.yl-skin-ocean .yl-oc-beam.ob7 { left: 16%; width: 58px; height: 142vh; background: linear-gradient(180deg, rgba(224,252,255,.32) 0%, rgba(125,211,252,.13) 44%, transparent 80%); --ob-a: 11deg; --ob-b: 18deg; --ob-x: 18px; --ob-o0: .22; --ob-o1: .40; filter: blur(7px); animation: ylOcBeam 19s ease-in-out -7s infinite; }
+.yl-skin-ocean .yl-oc-beam.ob8 { left: 84%; width: 48px; height: 138vh; background: linear-gradient(180deg, rgba(254,252,232,.28) 0%, rgba(103,232,249,.11) 46%, transparent 78%); --ob-a: 20deg; --ob-b: 28deg; --ob-x: -14px; --ob-o0: .18; --ob-o1: .36; filter: blur(6px); animation: ylOcBeam 23s ease-in-out -11s infinite; }
 :is(.yl-skin-seaglass, .yl-skin-lagoon) .yl-th-beam:is(.b4, .b5, .b6, .b7, .b8, .b9) {
   filter: blur(8px) !important;
   opacity: 0.56;
