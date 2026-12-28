@@ -14496,6 +14496,31 @@ html main section.lead { background: transparent !important; border: none !impor
 .yl-th-video.ready { opacity:1; }
 .yl-th-backdrop { transition: filter .65s ease; }
 .yl-th-moonwash { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .65s ease; }
+/* === 澄澈海光 (ocean): 洞察站同款「贴海面 · 澄澈果冻海」纯 CSS 水下丁达尔光柱 === */
+.yl-oc-world { position:absolute; inset:0; background: radial-gradient(82vmax 50vmax at 62% -12%, rgba(240,254,255,.70) 0%, rgba(72,232,255,.46) 24%, rgba(14,165,233,.20) 52%, transparent 78%), radial-gradient(66vmax 44vmax at 26% -2%, rgba(94,234,212,.42) 0%, rgba(20,184,166,.18) 44%, transparent 76%), radial-gradient(58vmax 46vmax at 86% 68%, rgba(14,165,233,.24) 0%, transparent 68%), linear-gradient(180deg, #1385a8 0%, #0d668c 22%, #084364 54%, #04253d 100%); transition: filter .65s ease, opacity .65s ease; }
+.yl-oc-caustics { position:absolute; top:-8vh; left:-12vw; right:-12vw; height:42vh; background: radial-gradient(ellipse 48% 54% at 62% 2%, rgba(255,255,255,.78) 0%, rgba(145,245,255,.42) 38%, transparent 74%), radial-gradient(ellipse 36% 46% at 36% 0%, rgba(153,246,228,.52) 0%, rgba(45,212,191,.20) 46%, transparent 72%), radial-gradient(ellipse 30% 42% at 84% 6%, rgba(254,249,195,.42) 0%, transparent 68%), repeating-linear-gradient(108deg, rgba(240,254,255,.16) 0px, rgba(240,254,255,.16) 14px, transparent 14px, transparent 44px); filter:blur(15px); mix-blend-mode:screen; animation:ocSurfaceDrift 22s ease-in-out infinite; }
+@keyframes ocSurfaceDrift { 0%,100%{transform:translateX(7vw) scale(1.02);opacity:.92} 50%{transform:translateX(-10vw) scale(1.08);opacity:1} }
+.yl-oc-beams { position:absolute; inset:-6vh -6vw; pointer-events:none; }
+.yl-oc-beam { position:absolute; top:-20vh; transform-origin:top center; mix-blend-mode:screen; will-change:transform,opacity; }
+.yl-oc-beam.ob1 { left:60%; width:260px; height:158vh; background:linear-gradient(180deg,rgba(255,255,255,.90) 0%,rgba(196,250,255,.62) 22%,rgba(56,224,255,.32) 52%,rgba(45,212,191,.10) 82%,transparent 100%); filter:blur(13px); animation:ocSweep1 24s ease-in-out infinite; }
+.yl-oc-beam.ob2 { left:42%; width:185px; height:150vh; background:linear-gradient(180deg,rgba(248,254,255,.84) 0%,rgba(145,242,255,.54) 26%,rgba(45,212,191,.24) 58%,transparent 96%); filter:blur(11px); animation:ocSweep2 20s ease-in-out infinite; }
+.yl-oc-beam.ob3 { left:76%; width:148px; height:146vh; background:linear-gradient(180deg,rgba(254,252,232,.82) 0%,rgba(165,243,252,.50) 28%,rgba(56,189,248,.20) 62%,transparent 98%); filter:blur(10px); animation:ocSweep3 27s ease-in-out infinite; }
+.yl-oc-beam.ob4 { left:22%; width:210px; height:152vh; background:linear-gradient(180deg,rgba(242,254,255,.74) 0%,rgba(94,234,212,.42) 30%,rgba(56,189,248,.16) 66%,transparent 100%); filter:blur(14px); animation:ocSweep4 30s ease-in-out infinite; }
+.yl-oc-beam.ob5 { left:88%; width:120px; height:142vh; background:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(125,238,255,.46) 30%,transparent 88%); filter:blur(8px); animation:ocPass1 19s linear infinite; }
+.yl-oc-beam.ob6 { left:52%; width:98px; height:144vh; background:linear-gradient(180deg,rgba(255,254,240,.86) 0%,rgba(165,243,252,.50) 26%,rgba(45,212,191,.18) 62%,transparent 92%); filter:blur(7px); animation:ocPass2 23s linear -8s infinite; }
+@keyframes ocSweep1 { 0%,100%{transform:translateX(10vw) rotate(32deg);opacity:.92} 50%{transform:translateX(-16vw) rotate(14deg);opacity:1} }
+@keyframes ocSweep2 { 0%,100%{transform:translateX(12vw) rotate(26deg);opacity:.86} 50%{transform:translateX(-14vw) rotate(10deg);opacity:.98} }
+@keyframes ocSweep3 { 0%,100%{transform:translateX(8vw) rotate(36deg);opacity:.84} 50%{transform:translateX(-18vw) rotate(18deg);opacity:.98} }
+@keyframes ocSweep4 { 0%,100%{transform:translateX(14vw) rotate(22deg);opacity:.76} 50%{transform:translateX(-12vw) rotate(8deg);opacity:.94} }
+@keyframes ocPass1 { 0%{transform:translateX(12vw) rotate(28deg);opacity:.35} 50%{transform:translateX(-18vw) rotate(18deg);opacity:.9} 100%{transform:translateX(12vw) rotate(28deg);opacity:.35} }
+@keyframes ocPass2 { 0%{transform:translateX(-14vw) rotate(24deg);opacity:.4} 50%{transform:translateX(14vw) rotate(34deg);opacity:.92} 100%{transform:translateX(-14vw) rotate(24deg);opacity:.4} }
+html[data-sun-phase="morning"] .yl-skin-ocean .yl-oc-world { filter: saturate(1.06) hue-rotate(-3deg); }
+html[data-sun-phase="noon"] .yl-skin-ocean .yl-oc-world { filter: brightness(1.06) saturate(1.04); }
+html[data-sun-phase="dusk"] .yl-skin-ocean .yl-oc-world { filter: saturate(1.12) hue-rotate(6deg) brightness(0.92); }
+html[data-sun-phase="dusk"] .yl-skin-ocean .yl-oc-beam { filter: hue-rotate(-28deg) saturate(1.25) blur(12px); }
+html[data-sun-phase="night"] .yl-skin-ocean .yl-oc-world { filter: brightness(0.56) contrast(1.12) saturate(0.86) hue-rotate(12deg); }
+html[data-sun-phase="night"] .yl-skin-ocean .yl-oc-caustics { opacity: 0.42; }
+html[data-sun-phase="night"] .yl-skin-ocean .yl-oc-beam { opacity: 0.48; }
 /* === 4-phase Time-of-Day lighting for 澄澈海光 (ocean) === */
 html[data-sun-phase="morning"] .yl-skin-ocean .yl-th-backdrop { filter: brightness(1.01) saturate(1.03); }
 html[data-sun-phase="noon"] .yl-skin-ocean .yl-th-backdrop { filter: brightness(1.08) saturate(1.12) contrast(1.03); }
