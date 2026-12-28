@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-theme="dark" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>译霖 AI 日报 · 11 境主题预览</title>
+<html data-theme="dark" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>译霖 AI 日报 · 11 境主题对照预览</title>
 <meta content="译霖科技 AI 日报（墨晨编辑）：AI 日报、AI 热点榜、巨头与模型、Agent 技术深水区、X 热议、往期日报" name="description"/>
 <script>try{var t=localStorage.getItem('yl-theme');document.documentElement.dataset.theme=t||'dark'}catch(e){}</script>
 
@@ -19,688 +19,626 @@
 <style id="yl-skin-shared-fonts">@font-face{font-family:'YL Serif';src:url(assets/fonts/yl-serif.woff) format('woff');font-weight:700;font-display:swap}</style>
 <link rel="stylesheet" data-yl-base="1" href="assets/themes/skin-forest.css">
 <style id="yl-lab11-css">
-/* Lock dark & hide forest default beams */
 .yl-sunbeams, .yl-motes, .yl-theme-bg, .yl-ocean-fx, .yl-hearth-fx, .yl-sg-fx, .yl-lg-fx { display: none !important; }
-html { background: var(--lab-bg, #0b1124) !important; }
-body { background: transparent !important; }
+html { background: var(--lab-bg0, #0b1326) !important; }
+body { background: transparent !important; position: relative; padding-bottom: 108px !important; }
 
-/* Full-viewport lazy-loaded cinematic WebP backdrop */
+/* CRITICAL: ALL page content sits strictly ABOVE backdrop & canvas! */
+header.top, main, footer, .drawer, .totop { position: relative; z-index: 2; }
+
+/* Full-viewport backdrop layers at start of body */
 #ylLabBg {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background-size: cover; background-position: center center; background-repeat: no-repeat;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.35s ease, filter 0.35s ease;
 }
+#ylLabOrigBg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+html[data-lab-view="orig"] #ylLabBg { opacity: 0 !important; }
+html[data-lab-view="orig"] #ylLabOrigBg { opacity: 1 !important; }
+
 #ylLabVignette {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(68% 64% at 50% 44%, rgba(4, 8, 16, 0.24) 0%, rgba(4, 8, 16, 0.14) 55%, rgba(4, 8, 16, 0.34) 100%);
+  background: radial-gradient(68% 64% at 50% 44%, rgba(4, 8, 16, 0.22) 0%, rgba(4, 8, 16, 0.14) 55%, rgba(4, 8, 16, 0.36) 100%);
 }
 #ylLabBeams {
   position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
 }
 .yl-lb {
   position: absolute; top: -18vh; height: 140vh; border-radius: 50%;
-  filter: blur(28px); mix-blend-mode: screen; opacity: 0.55;
+  filter: blur(28px); mix-blend-mode: screen; opacity: 0.52;
   transform-origin: top center;
   animation: ylLabGlide var(--dur, 11s) ease-in-out var(--del, 0s) infinite alternate;
 }
 @keyframes ylLabGlide {
-  0%   { transform: translateX(-3vw) rotate(var(--ang, -24deg)) scaleX(0.92); opacity: 0.34; }
-  50%  { transform: translateX(2vw)  rotate(calc(var(--ang, -24deg) + 3deg)) scaleX(1.12); opacity: 0.68; }
-  100% { transform: translateX(5vw)  rotate(calc(var(--ang, -24deg) - 2deg)) scaleX(0.96); opacity: 0.42; }
+  0%   { transform: translateX(-3vw) rotate(var(--ang, -24deg)) scaleX(0.92); opacity: 0.32; }
+  50%  { transform: translateX(2vw)  rotate(calc(var(--ang, -24deg) + 3deg)) scaleX(1.12); opacity: 0.66; }
+  100% { transform: translateX(5vw)  rotate(calc(var(--ang, -24deg) - 2deg)) scaleX(0.96); opacity: 0.40; }
 }
 #ylLabCanvas {
   position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none;
 }
 
-/* Inline YL SVG Logo: exact original 3 paths, zero white stroke, 11-theme CSS vars */
+/* 4-phase time-of-day lighting */
+html[data-lab-tod="morning"] #ylLabBg, html[data-lab-tod="morning"] #ylLabOrigBg { filter: brightness(1.06) saturate(1.06) hue-rotate(-4deg); }
+html[data-lab-tod="noon"]    #ylLabBg, html[data-lab-tod="noon"]    #ylLabOrigBg { filter: brightness(1.12) saturate(1.10) contrast(1.03); }
+html[data-lab-tod="dusk"]    #ylLabBg, html[data-lab-tod="dusk"]    #ylLabOrigBg { filter: brightness(0.98) saturate(1.14) sepia(0.14) hue-rotate(-6deg); }
+html[data-lab-tod="night"]   #ylLabBg, html[data-lab-tod="night"]   #ylLabOrigBg { filter: brightness(0.76) saturate(0.96) contrast(1.08); }
+html[data-lab-tod="night"]   #ylLabBeams { opacity: 0.62; }
+
+/* Inline YL SVG Logo */
 .yl-logo-mark svg.yl-logo-svg { width: 100%; height: 100%; display: block; stroke: none !important; stroke-width: 0 !important; }
 .yl-logo-mark svg.yl-logo-svg * { stroke: none !important; stroke-width: 0 !important; }
 
-/* Strict transparent containers (zero unwanted boxes!) */
+/* Strict transparent containers */
 html[data-theme="dark"][data-yl-skin] header.top,
 html[data-theme="dark"] header.top,
-body > header.top {
-  background: transparent !important;
-  background-color: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border-bottom: none !important;
-  box-shadow: none !important;
+header.top {
+  background: transparent !important; background-color: transparent !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  border-bottom: none !important; box-shadow: none !important; transition: none !important;
 }
-
 section.tab, #tab-daily, section.lead, .hero, .eyebrow, .kicker, .sec-k, .cat, .src, .badge {
-  background: transparent !important;
-  box-shadow: none !important;
+  background: transparent !important; box-shadow: none !important;
 }
 .hero, section.lead { border: none !important; }
 
-/* Floating 11-theme quick switcher bar at bottom-center + topbar button */
+/* Unified theme-reactive accents across ALL daily components */
+html[data-theme="dark"][data-yl-skin] .top > .wrap.tb {
+  background: var(--lab-tb) !important;
+  border-color: var(--lab-bdr) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 12px 32px rgba(0,0,0,0.40) !important;
+}
+html[data-theme="dark"][data-yl-skin] .top .tnav a.on,
+html[data-theme="dark"][data-yl-skin] :is(.nav button.on, .nav a.on, .tabs button.on, .flt button.on, .chipbar button.on, button[data-tab].on, a[data-tab].on) {
+  background: var(--lab-pill-on) !important;
+  color: var(--lab-ac2) !important;
+  border-color: var(--lab-bdr-h) !important;
+  box-shadow: 0 0 16px var(--lab-glow) !important;
+}
+html[data-theme="dark"][data-yl-skin] .top .tnav a:hover { color: var(--lab-ac2) !important; }
+html[data-theme="dark"][data-yl-skin] .top .brand b { color: #f8fafc !important; }
+html[data-theme="dark"][data-yl-skin] .top .brand small { color: var(--lab-ac2) !important; opacity: 0.86; }
+html[data-theme="dark"][data-yl-skin] .sec-h::before,
+html[data-theme="dark"][data-yl-skin] .sec-h h2::before { background: var(--lab-ac) !important; }
+html[data-theme="dark"][data-yl-skin] :is(.sec-h small, .ey, .eyebrow, .kicker, .sec-k, .k, .label, .meta-k, .trio-k, .co-k, .arch-k, .hero-facts b, .hero-facts strong, .rank, .hot, .score, .co-h small) {
+  color: var(--lab-ac) !important;
+}
+html[data-theme="dark"][data-yl-skin] :is(.tag, .pill, .chip, .hero-tag, .pd-tag, .btn, .more-btn, .pd-btn, .tbtn, .bm-btn) {
+  background: var(--lab-tag-bg) !important;
+  color: var(--lab-ac2) !important;
+  border-color: var(--lab-bdr) !important;
+}
+html[data-theme="dark"][data-yl-skin] details.hero-more > summary {
+  background: var(--lab-card-o) !important;
+  border-color: var(--lab-bdr) !important;
+  color: var(--lab-ac2) !important;
+}
+html[data-theme="dark"][data-yl-skin] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
+  background: var(--lab-card) !important;
+  border-color: var(--lab-bdr) !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 10px 28px rgba(0,0,0,0.30) !important;
+}
+html[data-theme="dark"][data-yl-skin] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ac, .topic):hover {
+  background: var(--lab-card-h) !important;
+  border-color: var(--lab-bdr-h) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 14px 34px rgba(0,0,0,0.36), 0 0 22px var(--lab-glow) !important;
+}
+html[data-theme="dark"][data-yl-skin] main details[open] {
+  background: var(--lab-card-o) !important;
+  border-color: var(--lab-bdr) !important;
+}
+html[data-theme="dark"][data-yl-skin] .hero .sub {
+  background: var(--lab-sub) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important; color: transparent !important;
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,0.85)) !important;
+}
+
+
+/* Eliminate any remaining forest green/gold leaks (收藏 0 badge, hero-facts numbers, head tags, links) */
+html[data-theme="dark"][data-yl-skin] .bm-btn b,
+html[data-theme="dark"][data-yl-skin] .bm-btn i,
+html[data-theme="dark"][data-yl-skin] .bm-btn em,
+html[data-theme="dark"][data-yl-skin] .bm-btn .cnt,
+html[data-theme="dark"][data-yl-skin] .bm-btn span:last-child {
+  background: var(--lab-ac) !important;
+  color: var(--lab-bg0) !important;
+}
+html[data-theme="dark"][data-yl-skin] .hero-facts b,
+html[data-theme="dark"][data-yl-skin] .hero-facts strong,
+html[data-theme="dark"][data-yl-skin] .hero-facts .v,
+html[data-theme="dark"][data-yl-skin] .hero-facts .n,
+html[data-theme="dark"][data-yl-skin] .hero-facts > div > *:first-child {
+  color: var(--lab-ac2) !important;
+}
+html[data-theme="dark"][data-yl-skin] .hero .sub,
+html[data-theme="dark"][data-yl-skin] section.lead .sub {
+  background: var(--lab-sub) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important; color: transparent !important;
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,0.85)) !important;
+}
+html[data-theme="dark"][data-yl-skin] .top .tnav a.on {
+  transition: none !important;
+}
+
+/* Bottom floating 11-theme + Compare + TOD toolbar */
+#ylLabDock {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+  z-index: 9999; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  max-width: calc(100vw - 20px);
+}
+#ylLabMeta {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+  padding: 5px 12px; border-radius: 999px;
+  background: rgba(6, 10, 20, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.18); font-size: 12px; color: rgba(240,248,255,0.86);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.42);
+}
+#ylLabMeta button, #ylLabMeta a {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06); color: #f8fafc; font-size: 11.5px; cursor: pointer;
+  text-decoration: none; transition: all 0.18s ease;
+}
+#ylLabMeta button.on {
+  background: var(--lab-pill-on); color: var(--lab-ac2); border-color: var(--lab-bdr-h); font-weight: 600;
+}
+#ylLabMeta .sep { width: 1px; height: 14px; background: rgba(255,255,255,0.18); }
 #ylLabBar {
-  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-  z-index: 9999; display: flex; align-items: center; gap: 6px;
-  padding: 7px 10px; border-radius: 999px; max-width: calc(100vw - 24px);
+  display: flex; align-items: center; gap: 5px;
+  padding: 6px 10px; border-radius: 999px; max-width: calc(100vw - 20px);
   overflow-x: auto; scrollbar-width: none;
-  background: rgba(8, 14, 24, 0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48);
+  background: rgba(6, 10, 20, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.48);
 }
 #ylLabBar::-webkit-scrollbar { display: none; }
 #ylLabBar button {
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 12px; border-radius: 999px; border: 1px solid transparent;
-  background: transparent; color: rgba(240, 248, 255, 0.84);
+  padding: 5px 11px; border-radius: 999px; border: 1px solid transparent;
+  background: transparent; color: rgba(240,248,255,0.84);
   font-size: 12.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
 }
-#ylLabBar button:hover { background: rgba(255, 255, 255, 0.10); color: #fff; }
+#ylLabBar button:hover { background: rgba(255,255,255,0.10); color: #fff; }
 #ylLabBar button.on {
-  background: rgba(255, 255, 255, 0.16); color: #fff;
-  border-color: rgba(255, 255, 255, 0.36); font-weight: 600;
+  background: var(--lab-pill-on); color: #fff;
+  border-color: var(--lab-bdr-h); font-weight: 600;
 }
-#ylLabBar .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-#ylLabBadge {
-  flex: 0 0 auto; font-size: 11px; color: rgba(255, 255, 255, 0.56);
-  padding: 0 6px 0 4px; border-right: 1px solid rgba(255, 255, 255, 0.14);
-  white-space: nowrap;
+#ylLabBar .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px currentColor; }
+
+
+html[data-theme="dark"][data-yl-skin="goldenpeak"] {
+  --lab-bg0: #0b1326;
+  --lab-ac: #fbbf24;
+  --lab-ac2: #fde047;
+  --lab-tb: rgba(11, 19, 38, 0.76);
+  --lab-card: rgba(11, 19, 38, 0.42);
+  --lab-card-h: rgba(25, 42, 77, 0.56);
+  --lab-card-o: rgba(11, 19, 38, 0.64);
+  --lab-bdr: rgba(251,191,36, 0.30);
+  --lab-bdr-h: rgba(251,191,36, 0.62);
+  --lab-glow: rgba(251,191,36, 0.22);
+  --lab-pill-on: rgba(251,191,36, 0.22);
+  --lab-tag-bg: rgba(25, 42, 77, 0.78);
+  --lab-sub: linear-gradient(105deg, #ffffff 0%, #fde047 48%, #fbbf24 100%);
+  --ac: #fbbf24 !important;
+  --ac2: #fde047 !important;
+  --gold: #fde047 !important;
+  --ok: #fbbf24 !important;
+  --bg: #0b1326 !important;
+  --card: rgba(11, 19, 38, 0.42) !important;
+  --g1: rgba(11, 19, 38, 0.42) !important;
+  --g1h: rgba(25, 42, 77, 0.56) !important;
+  --g1b: rgba(251,191,36, 0.30) !important;
+  --g2: rgba(25, 42, 77, 0.50) !important;
+  --g2b: rgba(251,191,36, 0.34) !important;
+  --gline: rgba(251,191,36, 0.32) !important;
+  --ln: rgba(251,191,36, 0.22) !important;
+  --ring: rgba(251,191,36, 0.45) !important;
+  --spot: rgba(251,191,36, 0.24) !important;
+  --spot-b: rgba(253,224,71, 0.18) !important;
+  --sf: rgba(11, 19, 38, 0.42) !important;
+  --sf2: rgba(25, 42, 77, 0.54) !important;
+  --sf3: rgba(16, 26, 48, 0.64) !important;
+  --yl-lg-a1: #FFFFFF; --yl-lg-a2: #fbbf24; --yl-lg-a3: #192a4d;
+  --yl-lg-b1: #FFFFFF; --yl-lg-b2: #fde047;
 }
 
 
-html[data-yl-skin="goldenpeak"] {
-  --lab-bg: #0b1124;
-  --ac: #fbbf24;
-  --accent: #fbbf24;
-  --accent-2: #fde68a;
-  --yl-lg-a1: #FFFBEB; --yl-lg-a2: #FBBF24; --yl-lg-a3: #D97706;
-  --yl-lg-b1: #BAE6FD; --yl-lg-b2: #38BDF8;
-}
-html[data-yl-skin="goldenpeak"] .top > .wrap.tb {
-  background: rgba(12, 18, 36, 0.72) !important;
-  border-color: rgba(253, 211, 128, 0.28) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.38) !important;
-}
-html[data-yl-skin="goldenpeak"] :is(.nav button.on, .nav a.on, .tabs button.on, .flt button.on, .chipbar button.on, button[data-tab].on, a[data-tab].on) {
-  background: rgba(24, 22, 38, 0.78) !important;
-  color: #fef3c7 !important;
-  border-color: rgba(253, 224, 71, 0.52) !important;
-}
-html[data-yl-skin="goldenpeak"] details.hero-more > summary {
-  background: rgba(14, 20, 42, 0.62) !important;
-  border-color: rgba(253, 211, 128, 0.28) !important;
-  color: #fef3c7 !important;
-}
-html[data-yl-skin="goldenpeak"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
-  background: rgba(14, 20, 40, 0.42) !important;
-  border-color: rgba(253, 211, 128, 0.28) !important;
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 28px rgba(0, 0, 0, 0.28) !important;
-}
-html[data-yl-skin="goldenpeak"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ac, .topic):hover {
-  background: rgba(18, 26, 52, 0.56) !important;
-  border-color: rgba(253, 224, 71, 0.52) !important;
-}
-html[data-yl-skin="goldenpeak"] main details[open] {
-  background: rgba(14, 20, 42, 0.62) !important;
-  border-color: rgba(253, 211, 128, 0.28) !important;
-}
-html[data-yl-skin="goldenpeak"] :is(.tag, .pill, .chip, .hero-tag) {
-  background: rgba(24, 22, 38, 0.78) !important;
-  color: #fef3c7 !important;
-  border-color: rgba(253, 211, 128, 0.28) !important;
-}
-html[data-yl-skin="goldenpeak"] :is(.sec-h small, .ey, .eyebrow, .kicker, .sec-k, .k, .label, .meta-k, .trio-k, .co-k, .hero-facts b, .hero-facts strong) {
-  color: #fde68a !important;
-}
-html[data-yl-skin="goldenpeak"] .hero .sub {
-  background: linear-gradient(105deg, #fffbeb 0%, #fde68a 52%, #fb923c 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  -webkit-text-fill-color: transparent !important; color: transparent !important;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85)) !important;
+html[data-theme="dark"][data-yl-skin="jupiter"] {
+  --lab-bg0: #170c09;
+  --lab-ac: #fdba74;
+  --lab-ac2: #fef3c7;
+  --lab-tb: rgba(23, 12, 9, 0.76);
+  --lab-card: rgba(23, 12, 9, 0.42);
+  --lab-card-h: rgba(54, 28, 20, 0.56);
+  --lab-card-o: rgba(23, 12, 9, 0.64);
+  --lab-bdr: rgba(253,186,116, 0.30);
+  --lab-bdr-h: rgba(253,186,116, 0.62);
+  --lab-glow: rgba(253,186,116, 0.22);
+  --lab-pill-on: rgba(253,186,116, 0.22);
+  --lab-tag-bg: rgba(54, 28, 20, 0.78);
+  --lab-sub: linear-gradient(105deg, #ffffff 0%, #fef3c7 48%, #fdba74 100%);
+  --ac: #fdba74 !important;
+  --ac2: #fef3c7 !important;
+  --gold: #fef3c7 !important;
+  --ok: #fdba74 !important;
+  --bg: #170c09 !important;
+  --card: rgba(23, 12, 9, 0.42) !important;
+  --g1: rgba(23, 12, 9, 0.42) !important;
+  --g1h: rgba(54, 28, 20, 0.56) !important;
+  --g1b: rgba(253,186,116, 0.30) !important;
+  --g2: rgba(54, 28, 20, 0.50) !important;
+  --g2b: rgba(253,186,116, 0.34) !important;
+  --gline: rgba(253,186,116, 0.32) !important;
+  --ln: rgba(253,186,116, 0.22) !important;
+  --ring: rgba(253,186,116, 0.45) !important;
+  --spot: rgba(253,186,116, 0.24) !important;
+  --spot-b: rgba(254,243,199, 0.18) !important;
+  --sf: rgba(23, 12, 9, 0.42) !important;
+  --sf2: rgba(54, 28, 20, 0.54) !important;
+  --sf3: rgba(32, 17, 13, 0.64) !important;
+  --yl-lg-a1: #FFFFFF; --yl-lg-a2: #fdba74; --yl-lg-a3: #361c14;
+  --yl-lg-b1: #FFFFFF; --yl-lg-b2: #fef3c7;
 }
 
 
-html[data-yl-skin="jupiter"] {
-  --lab-bg: #180e0a;
-  --ac: #f59e6c;
-  --accent: #f59e6c;
-  --accent-2: #fed7aa;
-  --yl-lg-a1: #FFF7ED; --yl-lg-a2: #FDBA74; --yl-lg-a3: #C2410C;
-  --yl-lg-b1: #FEF3C7; --yl-lg-b2: #EAB308;
-}
-html[data-yl-skin="jupiter"] .top > .wrap.tb {
-  background: rgba(28, 16, 11, 0.74) !important;
-  border-color: rgba(251, 191, 136, 0.28) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.38) !important;
-}
-html[data-yl-skin="jupiter"] :is(.nav button.on, .nav a.on, .tabs button.on, .flt button.on, .chipbar button.on, button[data-tab].on, a[data-tab].on) {
-  background: rgba(42, 22, 14, 0.80) !important;
-  color: #ffedd5 !important;
-  border-color: rgba(253, 224, 171, 0.52) !important;
-}
-html[data-yl-skin="jupiter"] details.hero-more > summary {
-  background: rgba(34, 20, 14, 0.62) !important;
-  border-color: rgba(251, 191, 136, 0.28) !important;
-  color: #ffedd5 !important;
-}
-html[data-yl-skin="jupiter"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
-  background: rgba(32, 18, 12, 0.42) !important;
-  border-color: rgba(251, 191, 136, 0.28) !important;
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 28px rgba(0, 0, 0, 0.28) !important;
-}
-html[data-yl-skin="jupiter"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ac, .topic):hover {
-  background: rgba(42, 24, 16, 0.56) !important;
-  border-color: rgba(253, 224, 171, 0.52) !important;
-}
-html[data-yl-skin="jupiter"] main details[open] {
-  background: rgba(34, 20, 14, 0.62) !important;
-  border-color: rgba(251, 191, 136, 0.28) !important;
-}
-html[data-yl-skin="jupiter"] :is(.tag, .pill, .chip, .hero-tag) {
-  background: rgba(42, 22, 14, 0.80) !important;
-  color: #ffedd5 !important;
-  border-color: rgba(251, 191, 136, 0.28) !important;
-}
-html[data-yl-skin="jupiter"] :is(.sec-h small, .ey, .eyebrow, .kicker, .sec-k, .k, .label, .meta-k, .trio-k, .co-k, .hero-facts b, .hero-facts strong) {
-  color: #fed7aa !important;
-}
-html[data-yl-skin="jupiter"] .hero .sub {
-  background: linear-gradient(105deg, #fff7ed 0%, #fed7aa 52%, #fb923c 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  -webkit-text-fill-color: transparent !important; color: transparent !important;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85)) !important;
+html[data-theme="dark"][data-yl-skin="aurora"] {
+  --lab-bg0: #050a1a;
+  --lab-ac: #22d3ee;
+  --lab-ac2: #a5b4fc;
+  --lab-tb: rgba(5, 10, 26, 0.76);
+  --lab-card: rgba(5, 10, 26, 0.42);
+  --lab-card-h: rgba(13, 31, 61, 0.56);
+  --lab-card-o: rgba(5, 10, 26, 0.64);
+  --lab-bdr: rgba(34,211,238, 0.30);
+  --lab-bdr-h: rgba(34,211,238, 0.62);
+  --lab-glow: rgba(34,211,238, 0.22);
+  --lab-pill-on: rgba(34,211,238, 0.22);
+  --lab-tag-bg: rgba(13, 31, 61, 0.78);
+  --lab-sub: linear-gradient(105deg, #ffffff 0%, #a5b4fc 48%, #22d3ee 100%);
+  --ac: #22d3ee !important;
+  --ac2: #a5b4fc !important;
+  --gold: #a5b4fc !important;
+  --ok: #22d3ee !important;
+  --bg: #050a1a !important;
+  --card: rgba(5, 10, 26, 0.42) !important;
+  --g1: rgba(5, 10, 26, 0.42) !important;
+  --g1h: rgba(13, 31, 61, 0.56) !important;
+  --g1b: rgba(34,211,238, 0.30) !important;
+  --g2: rgba(13, 31, 61, 0.50) !important;
+  --g2b: rgba(34,211,238, 0.34) !important;
+  --gline: rgba(34,211,238, 0.32) !important;
+  --ln: rgba(34,211,238, 0.22) !important;
+  --ring: rgba(34,211,238, 0.45) !important;
+  --spot: rgba(34,211,238, 0.24) !important;
+  --spot-b: rgba(165,180,252, 0.18) !important;
+  --sf: rgba(5, 10, 26, 0.42) !important;
+  --sf2: rgba(13, 31, 61, 0.54) !important;
+  --sf3: rgba(7, 17, 38, 0.64) !important;
+  --yl-lg-a1: #FFFFFF; --yl-lg-a2: #22d3ee; --yl-lg-a3: #0d1f3d;
+  --yl-lg-b1: #FFFFFF; --yl-lg-b2: #a5b4fc;
 }
 
 
-html[data-yl-skin="aurora"] {
-  --lab-bg: #060e1f;
-  --ac: #38bdf8;
-  --accent: #38bdf8;
-  --accent-2: #c4b5fd;
-  --yl-lg-a1: #F0F9FF; --yl-lg-a2: #38BDF8; --yl-lg-a3: #0284C7;
-  --yl-lg-b1: #DDD6FE; --yl-lg-b2: #8B5CF6;
-}
-html[data-yl-skin="aurora"] .top > .wrap.tb {
-  background: rgba(7, 18, 38, 0.72) !important;
-  border-color: rgba(125, 211, 252, 0.30) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.38) !important;
-}
-html[data-yl-skin="aurora"] :is(.nav button.on, .nav a.on, .tabs button.on, .flt button.on, .chipbar button.on, button[data-tab].on, a[data-tab].on) {
-  background: rgba(10, 24, 50, 0.80) !important;
-  color: #e0f2fe !important;
-  border-color: rgba(196, 181, 253, 0.55) !important;
-}
-html[data-yl-skin="aurora"] details.hero-more > summary {
-  background: rgba(10, 22, 46, 0.62) !important;
-  border-color: rgba(125, 211, 252, 0.30) !important;
-  color: #e0f2fe !important;
-}
-html[data-yl-skin="aurora"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
-  background: rgba(8, 20, 42, 0.42) !important;
-  border-color: rgba(125, 211, 252, 0.30) !important;
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 28px rgba(0, 0, 0, 0.28) !important;
-}
-html[data-yl-skin="aurora"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ac, .topic):hover {
-  background: rgba(12, 28, 56, 0.56) !important;
-  border-color: rgba(196, 181, 253, 0.55) !important;
-}
-html[data-yl-skin="aurora"] main details[open] {
-  background: rgba(10, 22, 46, 0.62) !important;
-  border-color: rgba(125, 211, 252, 0.30) !important;
-}
-html[data-yl-skin="aurora"] :is(.tag, .pill, .chip, .hero-tag) {
-  background: rgba(10, 24, 50, 0.80) !important;
-  color: #e0f2fe !important;
-  border-color: rgba(125, 211, 252, 0.30) !important;
-}
-html[data-yl-skin="aurora"] :is(.sec-h small, .ey, .eyebrow, .kicker, .sec-k, .k, .label, .meta-k, .trio-k, .co-k, .hero-facts b, .hero-facts strong) {
-  color: #c4b5fd !important;
-}
-html[data-yl-skin="aurora"] .hero .sub {
-  background: linear-gradient(105deg, #f0f9ff 0%, #7dd3fc 52%, #c4b5fd 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  -webkit-text-fill-color: transparent !important; color: transparent !important;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85)) !important;
+html[data-theme="dark"][data-yl-skin="nebula"] {
+  --lab-bg0: #070616;
+  --lab-ac: #c084fc;
+  --lab-ac2: #f9a8d4;
+  --lab-tb: rgba(7, 6, 22, 0.76);
+  --lab-card: rgba(7, 6, 22, 0.42);
+  --lab-card-h: rgba(27, 20, 66, 0.56);
+  --lab-card-o: rgba(7, 6, 22, 0.64);
+  --lab-bdr: rgba(192,132,252, 0.30);
+  --lab-bdr-h: rgba(192,132,252, 0.62);
+  --lab-glow: rgba(192,132,252, 0.22);
+  --lab-pill-on: rgba(192,132,252, 0.22);
+  --lab-tag-bg: rgba(27, 20, 66, 0.78);
+  --lab-sub: linear-gradient(105deg, #ffffff 0%, #f9a8d4 48%, #c084fc 100%);
+  --ac: #c084fc !important;
+  --ac2: #f9a8d4 !important;
+  --gold: #f9a8d4 !important;
+  --ok: #c084fc !important;
+  --bg: #070616 !important;
+  --card: rgba(7, 6, 22, 0.42) !important;
+  --g1: rgba(7, 6, 22, 0.42) !important;
+  --g1h: rgba(27, 20, 66, 0.56) !important;
+  --g1b: rgba(192,132,252, 0.30) !important;
+  --g2: rgba(27, 20, 66, 0.50) !important;
+  --g2b: rgba(192,132,252, 0.34) !important;
+  --gline: rgba(192,132,252, 0.32) !important;
+  --ln: rgba(192,132,252, 0.22) !important;
+  --ring: rgba(192,132,252, 0.45) !important;
+  --spot: rgba(192,132,252, 0.24) !important;
+  --spot-b: rgba(249,168,212, 0.18) !important;
+  --sf: rgba(7, 6, 22, 0.42) !important;
+  --sf2: rgba(27, 20, 66, 0.54) !important;
+  --sf3: rgba(12, 10, 36, 0.64) !important;
+  --yl-lg-a1: #FFFFFF; --yl-lg-a2: #c084fc; --yl-lg-a3: #1b1442;
+  --yl-lg-b1: #FFFFFF; --yl-lg-b2: #f9a8d4;
 }
 
 
-html[data-yl-skin="nebula"] {
-  --lab-bg: #09081a;
-  --ac: #c084fc;
-  --accent: #c084fc;
-  --accent-2: #fbcfe8;
-  --yl-lg-a1: #EFF6FF; --yl-lg-a2: #818CF8; --yl-lg-a3: #6366F1;
-  --yl-lg-b1: #FCE7F3; --yl-lg-b2: #F472B6;
-}
-html[data-yl-skin="nebula"] .top > .wrap.tb {
-  background: rgba(15, 12, 34, 0.74) !important;
-  border-color: rgba(196, 181, 253, 0.28) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.38) !important;
-}
-html[data-yl-skin="nebula"] :is(.nav button.on, .nav a.on, .tabs button.on, .flt button.on, .chipbar button.on, button[data-tab].on, a[data-tab].on) {
-  background: rgba(26, 18, 52, 0.80) !important;
-  color: #f3e8ff !important;
-  border-color: rgba(251, 207, 232, 0.52) !important;
-}
-html[data-yl-skin="nebula"] details.hero-more > summary {
-  background: rgba(20, 16, 46, 0.62) !important;
-  border-color: rgba(196, 181, 253, 0.28) !important;
-  color: #f3e8ff !important;
-}
-html[data-yl-skin="nebula"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
-  background: rgba(18, 14, 40, 0.42) !important;
-  border-color: rgba(196, 181, 253, 0.28) !important;
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 28px rgba(0, 0, 0, 0.28) !important;
-}
-html[data-yl-skin="nebula"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ac, .topic):hover {
-  background: rgba(26, 20, 56, 0.56) !important;
-  border-color: rgba(251, 207, 232, 0.52) !important;
-}
-html[data-yl-skin="nebula"] main details[open] {
-  background: rgba(20, 16, 46, 0.62) !important;
-  border-color: rgba(196, 181, 253, 0.28) !important;
-}
-html[data-yl-skin="nebula"] :is(.tag, .pill, .chip, .hero-tag) {
-  background: rgba(26, 18, 52, 0.80) !important;
-  color: #f3e8ff !important;
-  border-color: rgba(196, 181, 253, 0.28) !important;
-}
-html[data-yl-skin="nebula"] :is(.sec-h small, .ey, .eyebrow, .kicker, .sec-k, .k, .label, .meta-k, .trio-k, .co-k, .hero-facts b, .hero-facts strong) {
-  color: #fbcfe8 !important;
-}
-html[data-yl-skin="nebula"] .hero .sub {
-  background: linear-gradient(105deg, #faf5ff 0%, #d8b4fe 52%, #fbcfe8 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  -webkit-text-fill-color: transparent !important; color: transparent !important;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85)) !important;
+html[data-theme="dark"][data-yl-skin="desert"] {
+  --lab-bg0: #1b1208;
+  --lab-ac: #fcd34d;
+  --lab-ac2: #fef08a;
+  --lab-tb: rgba(27, 18, 8, 0.76);
+  --lab-card: rgba(27, 18, 8, 0.42);
+  --lab-card-h: rgba(63, 40, 14, 0.56);
+  --lab-card-o: rgba(27, 18, 8, 0.64);
+  --lab-bdr: rgba(252,211,77, 0.30);
+  --lab-bdr-h: rgba(252,211,77, 0.62);
+  --lab-glow: rgba(252,211,77, 0.22);
+  --lab-pill-on: rgba(252,211,77, 0.22);
+  --lab-tag-bg: rgba(63, 40, 14, 0.78);
+  --lab-sub: linear-gradient(105deg, #ffffff 0%, #fef08a 48%, #fcd34d 100%);
+  --ac: #fcd34d !important;
+  --ac2: #fef08a !important;
+  --gold: #fef08a !important;
+  --ok: #fcd34d !important;
+  --bg: #1b1208 !important;
+  --card: rgba(27, 18, 8, 0.42) !important;
+  --g1: rgba(27, 18, 8, 0.42) !important;
+  --g1h: rgba(63, 40, 14, 0.56) !important;
+  --g1b: rgba(252,211,77, 0.30) !important;
+  --g2: rgba(63, 40, 14, 0.50) !important;
+  --g2b: rgba(252,211,77, 0.34) !important;
+  --gline: rgba(252,211,77, 0.32) !important;
+  --ln: rgba(252,211,77, 0.22) !important;
+  --ring: rgba(252,211,77, 0.45) !important;
+  --spot: rgba(252,211,77, 0.24) !important;
+  --spot-b: rgba(254,240,138, 0.18) !important;
+  --sf: rgba(27, 18, 8, 0.42) !important;
+  --sf2: rgba(63, 40, 14, 0.54) !important;
+  --sf3: rgba(36, 23, 9, 0.64) !important;
+  --yl-lg-a1: #FFFFFF; --yl-lg-a2: #fcd34d; --yl-lg-a3: #3f280e;
+  --yl-lg-b1: #FFFFFF; --yl-lg-b2: #fef08a;
 }
 
 
-html[data-yl-skin="desert"] {
-  --lab-bg: #151118;
-  --ac: #f59e0b;
-  --accent: #f59e0b;
-  --accent-2: #fde68a;
-  --yl-lg-a1: #FFFBEB; --yl-lg-a2: #FBBF24; --yl-lg-a3: #B45309;
-  --yl-lg-b1: #FED7AA; --yl-lg-b2: #EA580C;
-}
-html[data-yl-skin="desert"] .top > .wrap.tb {
-  background: rgba(24, 18, 18, 0.74) !important;
-  border-color: rgba(250, 204, 118, 0.28) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.38) !important;
-}
-html[data-yl-skin="desert"] :is(.nav button.on, .nav a.on, .tabs button.on, .flt button.on, .chipbar button.on, button[data-tab].on, a[data-tab].on) {
-  background: rgba(38, 26, 18, 0.80) !important;
-  color: #fef3c7 !important;
-  border-color: rgba(253, 224, 71, 0.54) !important;
-}
-html[data-yl-skin="desert"] details.hero-more > summary {
-  background: rgba(30, 22, 20, 0.62) !important;
-  border-color: rgba(250, 204, 118, 0.28) !important;
-  color: #fef3c7 !important;
-}
-html[data-yl-skin="desert"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
-  background: rgba(28, 20, 18, 0.42) !important;
-  border-color: rgba(250, 204, 118, 0.28) !important;
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 28px rgba(0, 0, 0, 0.28) !important;
-}
-html[data-yl-skin="desert"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ac, .topic):hover {
-  background: rgba(38, 28, 22, 0.56) !important;
-  border-color: rgba(253, 224, 71, 0.54) !important;
-}
-html[data-yl-skin="desert"] main details[open] {
-  background: rgba(30, 22, 20, 0.62) !important;
-  border-color: rgba(250, 204, 118, 0.28) !important;
-}
-html[data-yl-skin="desert"] :is(.tag, .pill, .chip, .hero-tag) {
-  background: rgba(38, 26, 18, 0.80) !important;
-  color: #fef3c7 !important;
-  border-color: rgba(250, 204, 118, 0.28) !important;
-}
-html[data-yl-skin="desert"] :is(.sec-h small, .ey, .eyebrow, .kicker, .sec-k, .k, .label, .meta-k, .trio-k, .co-k, .hero-facts b, .hero-facts strong) {
-  color: #fde68a !important;
-}
-html[data-yl-skin="desert"] .hero .sub {
-  background: linear-gradient(105deg, #fffbeb 0%, #fcd34d 54%, #f97316 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  -webkit-text-fill-color: transparent !important; color: transparent !important;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85)) !important;
+html[data-theme="dark"][data-yl-skin="firefly"] {
+  --lab-bg0: #051114;
+  --lab-ac: #ccf566;
+  --lab-ac2: #8ef0d8;
+  --lab-tb: rgba(5, 17, 20, 0.76);
+  --lab-card: rgba(5, 17, 20, 0.42);
+  --lab-card-h: rgba(12, 44, 48, 0.56);
+  --lab-card-o: rgba(5, 17, 20, 0.64);
+  --lab-bdr: rgba(204,245,102, 0.30);
+  --lab-bdr-h: rgba(204,245,102, 0.62);
+  --lab-glow: rgba(204,245,102, 0.22);
+  --lab-pill-on: rgba(204,245,102, 0.22);
+  --lab-tag-bg: rgba(12, 44, 48, 0.78);
+  --lab-sub: linear-gradient(105deg, #ffffff 0%, #8ef0d8 48%, #ccf566 100%);
+  --ac: #ccf566 !important;
+  --ac2: #8ef0d8 !important;
+  --gold: #8ef0d8 !important;
+  --ok: #ccf566 !important;
+  --bg: #051114 !important;
+  --card: rgba(5, 17, 20, 0.42) !important;
+  --g1: rgba(5, 17, 20, 0.42) !important;
+  --g1h: rgba(12, 44, 48, 0.56) !important;
+  --g1b: rgba(204,245,102, 0.30) !important;
+  --g2: rgba(12, 44, 48, 0.50) !important;
+  --g2b: rgba(204,245,102, 0.34) !important;
+  --gline: rgba(204,245,102, 0.32) !important;
+  --ln: rgba(204,245,102, 0.22) !important;
+  --ring: rgba(204,245,102, 0.45) !important;
+  --spot: rgba(204,245,102, 0.24) !important;
+  --spot-b: rgba(142,240,216, 0.18) !important;
+  --sf: rgba(5, 17, 20, 0.42) !important;
+  --sf2: rgba(12, 44, 48, 0.54) !important;
+  --sf3: rgba(7, 26, 28, 0.64) !important;
+  --yl-lg-a1: #FFFFFF; --yl-lg-a2: #ccf566; --yl-lg-a3: #0c2c30;
+  --yl-lg-b1: #FFFFFF; --yl-lg-b2: #8ef0d8;
 }
 
 
-html[data-yl-skin="firefly"] {
-  --lab-bg: #07101e;
-  --ac: #bef264;
-  --accent: #bef264;
-  --accent-2: #bae6fd;
-  --yl-lg-a1: #F0F9FF; --yl-lg-a2: #93C5FD; --yl-lg-a3: #2563EB;
-  --yl-lg-b1: #ECFCCB; --yl-lg-b2: #A3E635;
-}
-html[data-yl-skin="firefly"] .top > .wrap.tb {
-  background: rgba(8, 18, 34, 0.74) !important;
-  border-color: rgba(190, 242, 100, 0.26) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.38) !important;
-}
-html[data-yl-skin="firefly"] :is(.nav button.on, .nav a.on, .tabs button.on, .flt button.on, .chipbar button.on, button[data-tab].on, a[data-tab].on) {
-  background: rgba(14, 28, 42, 0.80) !important;
-  color: #ecfccb !important;
-  border-color: rgba(217, 249, 157, 0.50) !important;
-}
-html[data-yl-skin="firefly"] details.hero-more > summary {
-  background: rgba(12, 22, 40, 0.62) !important;
-  border-color: rgba(190, 242, 100, 0.26) !important;
-  color: #ecfccb !important;
-}
-html[data-yl-skin="firefly"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
-  background: rgba(10, 20, 36, 0.42) !important;
-  border-color: rgba(190, 242, 100, 0.26) !important;
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 28px rgba(0, 0, 0, 0.28) !important;
-}
-html[data-yl-skin="firefly"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ac, .topic):hover {
-  background: rgba(14, 28, 48, 0.56) !important;
-  border-color: rgba(217, 249, 157, 0.50) !important;
-}
-html[data-yl-skin="firefly"] main details[open] {
-  background: rgba(12, 22, 40, 0.62) !important;
-  border-color: rgba(190, 242, 100, 0.26) !important;
-}
-html[data-yl-skin="firefly"] :is(.tag, .pill, .chip, .hero-tag) {
-  background: rgba(14, 28, 42, 0.80) !important;
-  color: #ecfccb !important;
-  border-color: rgba(190, 242, 100, 0.26) !important;
-}
-html[data-yl-skin="firefly"] :is(.sec-h small, .ey, .eyebrow, .kicker, .sec-k, .k, .label, .meta-k, .trio-k, .co-k, .hero-facts b, .hero-facts strong) {
-  color: #bae6fd !important;
-}
-html[data-yl-skin="firefly"] .hero .sub {
-  background: linear-gradient(105deg, #f7fee7 0%, #d9f99d 52%, #bae6fd 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  -webkit-text-fill-color: transparent !important; color: transparent !important;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85)) !important;
+html[data-theme="dark"][data-yl-skin="dunhuang"] {
+  --lab-bg0: #0b0e1a;
+  --lab-ac: #f0b454;
+  --lab-ac2: #74aef8;
+  --lab-tb: rgba(11, 14, 26, 0.76);
+  --lab-card: rgba(11, 14, 26, 0.42);
+  --lab-card-h: rgba(26, 40, 76, 0.56);
+  --lab-card-o: rgba(11, 14, 26, 0.64);
+  --lab-bdr: rgba(240,180,84, 0.30);
+  --lab-bdr-h: rgba(240,180,84, 0.62);
+  --lab-glow: rgba(240,180,84, 0.22);
+  --lab-pill-on: rgba(240,180,84, 0.22);
+  --lab-tag-bg: rgba(26, 40, 76, 0.78);
+  --lab-sub: linear-gradient(105deg, #ffffff 0%, #74aef8 48%, #f0b454 100%);
+  --ac: #f0b454 !important;
+  --ac2: #74aef8 !important;
+  --gold: #74aef8 !important;
+  --ok: #f0b454 !important;
+  --bg: #0b0e1a !important;
+  --card: rgba(11, 14, 26, 0.42) !important;
+  --g1: rgba(11, 14, 26, 0.42) !important;
+  --g1h: rgba(26, 40, 76, 0.56) !important;
+  --g1b: rgba(240,180,84, 0.30) !important;
+  --g2: rgba(26, 40, 76, 0.50) !important;
+  --g2b: rgba(240,180,84, 0.34) !important;
+  --gline: rgba(240,180,84, 0.32) !important;
+  --ln: rgba(240,180,84, 0.22) !important;
+  --ring: rgba(240,180,84, 0.45) !important;
+  --spot: rgba(240,180,84, 0.24) !important;
+  --spot-b: rgba(116,174,248, 0.18) !important;
+  --sf: rgba(11, 14, 26, 0.42) !important;
+  --sf2: rgba(26, 40, 76, 0.54) !important;
+  --sf3: rgba(36, 22, 20, 0.64) !important;
+  --yl-lg-a1: #FFFFFF; --yl-lg-a2: #f0b454; --yl-lg-a3: #1a284c;
+  --yl-lg-b1: #FFFFFF; --yl-lg-b2: #74aef8;
 }
 
 
-html[data-yl-skin="dunhuang"] {
-  --lab-bg: #17110d;
-  --ac: #fbbf24;
-  --accent: #fbbf24;
-  --accent-2: #93c5fd;
-  --yl-lg-a1: #EFF6FF; --yl-lg-a2: #60A5FA; --yl-lg-a3: #1D4ED8;
-  --yl-lg-b1: #FEF08A; --yl-lg-b2: #D97706;
-}
-html[data-yl-skin="dunhuang"] .top > .wrap.tb {
-  background: rgba(28, 19, 13, 0.74) !important;
-  border-color: rgba(251, 191, 96, 0.30) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.38) !important;
-}
-html[data-yl-skin="dunhuang"] :is(.nav button.on, .nav a.on, .tabs button.on, .flt button.on, .chipbar button.on, button[data-tab].on, a[data-tab].on) {
-  background: rgba(44, 26, 16, 0.82) !important;
-  color: #fef3c7 !important;
-  border-color: rgba(253, 224, 118, 0.56) !important;
-}
-html[data-yl-skin="dunhuang"] details.hero-more > summary {
-  background: rgba(36, 24, 16, 0.62) !important;
-  border-color: rgba(251, 191, 96, 0.30) !important;
-  color: #fef3c7 !important;
-}
-html[data-yl-skin="dunhuang"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
-  background: rgba(32, 22, 15, 0.42) !important;
-  border-color: rgba(251, 191, 96, 0.30) !important;
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 28px rgba(0, 0, 0, 0.28) !important;
-}
-html[data-yl-skin="dunhuang"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ac, .topic):hover {
-  background: rgba(44, 30, 20, 0.56) !important;
-  border-color: rgba(253, 224, 118, 0.56) !important;
-}
-html[data-yl-skin="dunhuang"] main details[open] {
-  background: rgba(36, 24, 16, 0.62) !important;
-  border-color: rgba(251, 191, 96, 0.30) !important;
-}
-html[data-yl-skin="dunhuang"] :is(.tag, .pill, .chip, .hero-tag) {
-  background: rgba(44, 26, 16, 0.82) !important;
-  color: #fef3c7 !important;
-  border-color: rgba(251, 191, 96, 0.30) !important;
-}
-html[data-yl-skin="dunhuang"] :is(.sec-h small, .ey, .eyebrow, .kicker, .sec-k, .k, .label, .meta-k, .trio-k, .co-k, .hero-facts b, .hero-facts strong) {
-  color: #93c5fd !important;
-}
-html[data-yl-skin="dunhuang"] .hero .sub {
-  background: linear-gradient(105deg, #fffbeb 0%, #fcd34d 52%, #fb7185 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  -webkit-text-fill-color: transparent !important; color: transparent !important;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85)) !important;
+html[data-theme="dark"][data-yl-skin="rainwindow"] {
+  --lab-bg0: #071021;
+  --lab-ac: #93c5fd;
+  --lab-ac2: #fde68a;
+  --lab-tb: rgba(7, 16, 33, 0.76);
+  --lab-card: rgba(7, 16, 33, 0.42);
+  --lab-card-h: rgba(20, 39, 74, 0.56);
+  --lab-card-o: rgba(7, 16, 33, 0.64);
+  --lab-bdr: rgba(147,197,253, 0.30);
+  --lab-bdr-h: rgba(147,197,253, 0.62);
+  --lab-glow: rgba(147,197,253, 0.22);
+  --lab-pill-on: rgba(147,197,253, 0.22);
+  --lab-tag-bg: rgba(20, 39, 74, 0.78);
+  --lab-sub: linear-gradient(105deg, #ffffff 0%, #fde68a 48%, #93c5fd 100%);
+  --ac: #93c5fd !important;
+  --ac2: #fde68a !important;
+  --gold: #fde68a !important;
+  --ok: #93c5fd !important;
+  --bg: #071021 !important;
+  --card: rgba(7, 16, 33, 0.42) !important;
+  --g1: rgba(7, 16, 33, 0.42) !important;
+  --g1h: rgba(20, 39, 74, 0.56) !important;
+  --g1b: rgba(147,197,253, 0.30) !important;
+  --g2: rgba(20, 39, 74, 0.50) !important;
+  --g2b: rgba(147,197,253, 0.34) !important;
+  --gline: rgba(147,197,253, 0.32) !important;
+  --ln: rgba(147,197,253, 0.22) !important;
+  --ring: rgba(147,197,253, 0.45) !important;
+  --spot: rgba(147,197,253, 0.24) !important;
+  --spot-b: rgba(253,230,138, 0.18) !important;
+  --sf: rgba(7, 16, 33, 0.42) !important;
+  --sf2: rgba(20, 39, 74, 0.54) !important;
+  --sf3: rgba(11, 23, 48, 0.64) !important;
+  --yl-lg-a1: #FFFFFF; --yl-lg-a2: #93c5fd; --yl-lg-a3: #14274a;
+  --yl-lg-b1: #FFFFFF; --yl-lg-b2: #fde68a;
 }
 
 
-html[data-yl-skin="rainwindow"] {
-  --lab-bg: #080f18;
-  --ac: #67e8f9;
-  --accent: #67e8f9;
-  --accent-2: #fde68a;
-  --yl-lg-a1: #ECFEFF; --yl-lg-a2: #38BDF8; --yl-lg-a3: #0369A1;
-  --yl-lg-b1: #FEF08A; --yl-lg-b2: #F59E0B;
-}
-html[data-yl-skin="rainwindow"] .top > .wrap.tb {
-  background: rgba(9, 18, 28, 0.74) !important;
-  border-color: rgba(125, 211, 252, 0.26) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.38) !important;
-}
-html[data-yl-skin="rainwindow"] :is(.nav button.on, .nav a.on, .tabs button.on, .flt button.on, .chipbar button.on, button[data-tab].on, a[data-tab].on) {
-  background: rgba(12, 26, 38, 0.80) !important;
-  color: #cffafe !important;
-  border-color: rgba(253, 224, 138, 0.48) !important;
-}
-html[data-yl-skin="rainwindow"] details.hero-more > summary {
-  background: rgba(12, 24, 36, 0.62) !important;
-  border-color: rgba(125, 211, 252, 0.26) !important;
-  color: #cffafe !important;
-}
-html[data-yl-skin="rainwindow"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
-  background: rgba(10, 20, 30, 0.42) !important;
-  border-color: rgba(125, 211, 252, 0.26) !important;
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 28px rgba(0, 0, 0, 0.28) !important;
-}
-html[data-yl-skin="rainwindow"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ac, .topic):hover {
-  background: rgba(14, 28, 42, 0.56) !important;
-  border-color: rgba(253, 224, 138, 0.48) !important;
-}
-html[data-yl-skin="rainwindow"] main details[open] {
-  background: rgba(12, 24, 36, 0.62) !important;
-  border-color: rgba(125, 211, 252, 0.26) !important;
-}
-html[data-yl-skin="rainwindow"] :is(.tag, .pill, .chip, .hero-tag) {
-  background: rgba(12, 26, 38, 0.80) !important;
-  color: #cffafe !important;
-  border-color: rgba(125, 211, 252, 0.26) !important;
-}
-html[data-yl-skin="rainwindow"] :is(.sec-h small, .ey, .eyebrow, .kicker, .sec-k, .k, .label, .meta-k, .trio-k, .co-k, .hero-facts b, .hero-facts strong) {
-  color: #fde68a !important;
-}
-html[data-yl-skin="rainwindow"] .hero .sub {
-  background: linear-gradient(105deg, #ecfeff 0%, #67e8f9 50%, #fde68a 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  -webkit-text-fill-color: transparent !important; color: transparent !important;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85)) !important;
+html[data-theme="dark"][data-yl-skin="sakura"] {
+  --lab-bg0: #120c18;
+  --lab-ac: #f7a8c4;
+  --lab-ac2: #fde0b6;
+  --lab-tb: rgba(18, 12, 24, 0.76);
+  --lab-card: rgba(18, 12, 24, 0.42);
+  --lab-card-h: rgba(49, 27, 53, 0.56);
+  --lab-card-o: rgba(18, 12, 24, 0.64);
+  --lab-bdr: rgba(247,168,196, 0.30);
+  --lab-bdr-h: rgba(247,168,196, 0.62);
+  --lab-glow: rgba(247,168,196, 0.22);
+  --lab-pill-on: rgba(247,168,196, 0.22);
+  --lab-tag-bg: rgba(49, 27, 53, 0.78);
+  --lab-sub: linear-gradient(105deg, #ffffff 0%, #fde0b6 48%, #f7a8c4 100%);
+  --ac: #f7a8c4 !important;
+  --ac2: #fde0b6 !important;
+  --gold: #fde0b6 !important;
+  --ok: #f7a8c4 !important;
+  --bg: #120c18 !important;
+  --card: rgba(18, 12, 24, 0.42) !important;
+  --g1: rgba(18, 12, 24, 0.42) !important;
+  --g1h: rgba(49, 27, 53, 0.56) !important;
+  --g1b: rgba(247,168,196, 0.30) !important;
+  --g2: rgba(49, 27, 53, 0.50) !important;
+  --g2b: rgba(247,168,196, 0.34) !important;
+  --gline: rgba(247,168,196, 0.32) !important;
+  --ln: rgba(247,168,196, 0.22) !important;
+  --ring: rgba(247,168,196, 0.45) !important;
+  --spot: rgba(247,168,196, 0.24) !important;
+  --spot-b: rgba(253,224,182, 0.18) !important;
+  --sf: rgba(18, 12, 24, 0.42) !important;
+  --sf2: rgba(49, 27, 53, 0.54) !important;
+  --sf3: rgba(28, 17, 36, 0.64) !important;
+  --yl-lg-a1: #FFFFFF; --yl-lg-a2: #f7a8c4; --yl-lg-a3: #311b35;
+  --yl-lg-b1: #FFFFFF; --yl-lg-b2: #fde0b6;
 }
 
 
-html[data-yl-skin="sakura"] {
-  --lab-bg: #150d20;
-  --ac: #f9a8d4;
-  --accent: #f9a8d4;
-  --accent-2: #fde68a;
-  --yl-lg-a1: #FDF2F8; --yl-lg-a2: #F472B6; --yl-lg-a3: #DB2777;
-  --yl-lg-b1: #FEF3C7; --yl-lg-b2: #F59E0B;
-}
-html[data-yl-skin="sakura"] .top > .wrap.tb {
-  background: rgba(24, 14, 36, 0.74) !important;
-  border-color: rgba(249, 168, 212, 0.30) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.38) !important;
-}
-html[data-yl-skin="sakura"] :is(.nav button.on, .nav a.on, .tabs button.on, .flt button.on, .chipbar button.on, button[data-tab].on, a[data-tab].on) {
-  background: rgba(42, 20, 52, 0.80) !important;
-  color: #fce7f3 !important;
-  border-color: rgba(253, 230, 138, 0.52) !important;
-}
-html[data-yl-skin="sakura"] details.hero-more > summary {
-  background: rgba(32, 18, 46, 0.62) !important;
-  border-color: rgba(249, 168, 212, 0.30) !important;
-  color: #fce7f3 !important;
-}
-html[data-yl-skin="sakura"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
-  background: rgba(28, 16, 40, 0.42) !important;
-  border-color: rgba(249, 168, 212, 0.30) !important;
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 28px rgba(0, 0, 0, 0.28) !important;
-}
-html[data-yl-skin="sakura"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ac, .topic):hover {
-  background: rgba(38, 22, 54, 0.56) !important;
-  border-color: rgba(253, 230, 138, 0.52) !important;
-}
-html[data-yl-skin="sakura"] main details[open] {
-  background: rgba(32, 18, 46, 0.62) !important;
-  border-color: rgba(249, 168, 212, 0.30) !important;
-}
-html[data-yl-skin="sakura"] :is(.tag, .pill, .chip, .hero-tag) {
-  background: rgba(42, 20, 52, 0.80) !important;
-  color: #fce7f3 !important;
-  border-color: rgba(249, 168, 212, 0.30) !important;
-}
-html[data-yl-skin="sakura"] :is(.sec-h small, .ey, .eyebrow, .kicker, .sec-k, .k, .label, .meta-k, .trio-k, .co-k, .hero-facts b, .hero-facts strong) {
-  color: #fde68a !important;
-}
-html[data-yl-skin="sakura"] .hero .sub {
-  background: linear-gradient(105deg, #fdf2f8 0%, #fbcfe8 54%, #fde68a 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  -webkit-text-fill-color: transparent !important; color: transparent !important;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85)) !important;
+html[data-theme="dark"][data-yl-skin="lava"] {
+  --lab-bg0: #090a0d;
+  --lab-ac: #fb7185;
+  --lab-ac2: #fca5a5;
+  --lab-tb: rgba(9, 10, 13, 0.76);
+  --lab-card: rgba(9, 10, 13, 0.42);
+  --lab-card-h: rgba(36, 14, 18, 0.56);
+  --lab-card-o: rgba(9, 10, 13, 0.64);
+  --lab-bdr: rgba(251,113,133, 0.30);
+  --lab-bdr-h: rgba(251,113,133, 0.62);
+  --lab-glow: rgba(251,113,133, 0.22);
+  --lab-pill-on: rgba(251,113,133, 0.22);
+  --lab-tag-bg: rgba(36, 14, 18, 0.78);
+  --lab-sub: linear-gradient(105deg, #ffffff 0%, #fca5a5 48%, #fb7185 100%);
+  --ac: #fb7185 !important;
+  --ac2: #fca5a5 !important;
+  --gold: #fca5a5 !important;
+  --ok: #fb7185 !important;
+  --bg: #090a0d !important;
+  --card: rgba(9, 10, 13, 0.42) !important;
+  --g1: rgba(9, 10, 13, 0.42) !important;
+  --g1h: rgba(36, 14, 18, 0.56) !important;
+  --g1b: rgba(251,113,133, 0.30) !important;
+  --g2: rgba(36, 14, 18, 0.50) !important;
+  --g2b: rgba(251,113,133, 0.34) !important;
+  --gline: rgba(251,113,133, 0.32) !important;
+  --ln: rgba(251,113,133, 0.22) !important;
+  --ring: rgba(251,113,133, 0.45) !important;
+  --spot: rgba(251,113,133, 0.24) !important;
+  --spot-b: rgba(252,165,165, 0.18) !important;
+  --sf: rgba(9, 10, 13, 0.42) !important;
+  --sf2: rgba(36, 14, 18, 0.54) !important;
+  --sf3: rgba(17, 11, 13, 0.64) !important;
+  --yl-lg-a1: #FFFFFF; --yl-lg-a2: #fb7185; --yl-lg-a3: #240e12;
+  --yl-lg-b1: #FFFFFF; --yl-lg-b2: #fca5a5;
 }
 
 
-html[data-yl-skin="lava"] {
-  --lab-bg: #120909;
-  --ac: #fb923c;
-  --accent: #fb923c;
-  --accent-2: #fca5a5;
-  --yl-lg-a1: #FFF7ED; --yl-lg-a2: #FB923C; --yl-lg-a3: #EA580C;
-  --yl-lg-b1: #FEF08A; --yl-lg-b2: #DC2626;
-}
-html[data-yl-skin="lava"] .top > .wrap.tb {
-  background: rgba(22, 12, 12, 0.76) !important;
-  border-color: rgba(251, 146, 60, 0.30) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.38) !important;
-}
-html[data-yl-skin="lava"] :is(.nav button.on, .nav a.on, .tabs button.on, .flt button.on, .chipbar button.on, button[data-tab].on, a[data-tab].on) {
-  background: rgba(44, 16, 14, 0.82) !important;
-  color: #ffedd5 !important;
-  border-color: rgba(253, 186, 116, 0.56) !important;
-}
-html[data-yl-skin="lava"] details.hero-more > summary {
-  background: rgba(30, 16, 16, 0.62) !important;
-  border-color: rgba(251, 146, 60, 0.30) !important;
-  color: #ffedd5 !important;
-}
-html[data-yl-skin="lava"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
-  background: rgba(26, 14, 14, 0.42) !important;
-  border-color: rgba(251, 146, 60, 0.30) !important;
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 28px rgba(0, 0, 0, 0.28) !important;
-}
-html[data-yl-skin="lava"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ac, .topic):hover {
-  background: rgba(38, 18, 16, 0.56) !important;
-  border-color: rgba(253, 186, 116, 0.56) !important;
-}
-html[data-yl-skin="lava"] main details[open] {
-  background: rgba(30, 16, 16, 0.62) !important;
-  border-color: rgba(251, 146, 60, 0.30) !important;
-}
-html[data-yl-skin="lava"] :is(.tag, .pill, .chip, .hero-tag) {
-  background: rgba(44, 16, 14, 0.82) !important;
-  color: #ffedd5 !important;
-  border-color: rgba(251, 146, 60, 0.30) !important;
-}
-html[data-yl-skin="lava"] :is(.sec-h small, .ey, .eyebrow, .kicker, .sec-k, .k, .label, .meta-k, .trio-k, .co-k, .hero-facts b, .hero-facts strong) {
-  color: #fca5a5 !important;
-}
-html[data-yl-skin="lava"] .hero .sub {
-  background: linear-gradient(105deg, #fff7ed 0%, #fdba74 50%, #f87171 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  -webkit-text-fill-color: transparent !important; color: transparent !important;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85)) !important;
+html[data-theme="dark"][data-yl-skin="cloudsea"] {
+  --lab-bg0: #0e172a;
+  --lab-ac: #fda4af;
+  --lab-ac2: #fed7aa;
+  --lab-tb: rgba(14, 23, 42, 0.76);
+  --lab-card: rgba(14, 23, 42, 0.42);
+  --lab-card-h: rgba(38, 49, 84, 0.56);
+  --lab-card-o: rgba(14, 23, 42, 0.64);
+  --lab-bdr: rgba(253,164,175, 0.30);
+  --lab-bdr-h: rgba(253,164,175, 0.62);
+  --lab-glow: rgba(253,164,175, 0.22);
+  --lab-pill-on: rgba(253,164,175, 0.22);
+  --lab-tag-bg: rgba(38, 49, 84, 0.78);
+  --lab-sub: linear-gradient(105deg, #ffffff 0%, #fed7aa 48%, #fda4af 100%);
+  --ac: #fda4af !important;
+  --ac2: #fed7aa !important;
+  --gold: #fed7aa !important;
+  --ok: #fda4af !important;
+  --bg: #0e172a !important;
+  --card: rgba(14, 23, 42, 0.42) !important;
+  --g1: rgba(14, 23, 42, 0.42) !important;
+  --g1h: rgba(38, 49, 84, 0.56) !important;
+  --g1b: rgba(253,164,175, 0.30) !important;
+  --g2: rgba(38, 49, 84, 0.50) !important;
+  --g2b: rgba(253,164,175, 0.34) !important;
+  --gline: rgba(253,164,175, 0.32) !important;
+  --ln: rgba(253,164,175, 0.22) !important;
+  --ring: rgba(253,164,175, 0.45) !important;
+  --spot: rgba(253,164,175, 0.24) !important;
+  --spot-b: rgba(254,215,170, 0.18) !important;
+  --sf: rgba(14, 23, 42, 0.42) !important;
+  --sf2: rgba(38, 49, 84, 0.54) !important;
+  --sf3: rgba(28, 31, 59, 0.64) !important;
+  --yl-lg-a1: #FFFFFF; --yl-lg-a2: #fda4af; --yl-lg-a3: #263154;
+  --yl-lg-b1: #FFFFFF; --yl-lg-b2: #fed7aa;
 }
 
-
-html[data-yl-skin="cloudsea"] {
-  --lab-bg: #0e1524;
-  --ac: #fdba74;
-  --accent: #fdba74;
-  --accent-2: #bae6fd;
-  --yl-lg-a1: #F0F9FF; --yl-lg-a2: #7DD3FC; --yl-lg-a3: #0284C7;
-  --yl-lg-b1: #FEF08A; --yl-lg-b2: #FB923C;
-}
-html[data-yl-skin="cloudsea"] .top > .wrap.tb {
-  background: rgba(14, 22, 38, 0.74) !important;
-  border-color: rgba(253, 186, 116, 0.30) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.38) !important;
-}
-html[data-yl-skin="cloudsea"] :is(.nav button.on, .nav a.on, .tabs button.on, .flt button.on, .chipbar button.on, button[data-tab].on, a[data-tab].on) {
-  background: rgba(20, 30, 50, 0.80) !important;
-  color: #ffedd5 !important;
-  border-color: rgba(186, 230, 253, 0.54) !important;
-}
-html[data-yl-skin="cloudsea"] details.hero-more > summary {
-  background: rgba(18, 28, 48, 0.62) !important;
-  border-color: rgba(253, 186, 116, 0.30) !important;
-  color: #ffedd5 !important;
-}
-html[data-yl-skin="cloudsea"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
-  background: rgba(16, 24, 42, 0.42) !important;
-  border-color: rgba(253, 186, 116, 0.30) !important;
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 28px rgba(0, 0, 0, 0.28) !important;
-}
-html[data-yl-skin="cloudsea"] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .en-c, .ysec-i, .sig, .yab, :not(rect):not(svg).card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ac, .topic):hover {
-  background: rgba(22, 32, 56, 0.56) !important;
-  border-color: rgba(186, 230, 253, 0.54) !important;
-}
-html[data-yl-skin="cloudsea"] main details[open] {
-  background: rgba(18, 28, 48, 0.62) !important;
-  border-color: rgba(253, 186, 116, 0.30) !important;
-}
-html[data-yl-skin="cloudsea"] :is(.tag, .pill, .chip, .hero-tag) {
-  background: rgba(20, 30, 50, 0.80) !important;
-  color: #ffedd5 !important;
-  border-color: rgba(253, 186, 116, 0.30) !important;
-}
-html[data-yl-skin="cloudsea"] :is(.sec-h small, .ey, .eyebrow, .kicker, .sec-k, .k, .label, .meta-k, .trio-k, .co-k, .hero-facts b, .hero-facts strong) {
-  color: #bae6fd !important;
-}
-html[data-yl-skin="cloudsea"] .hero .sub {
-  background: linear-gradient(105deg, #f0f9ff 0%, #fde68a 52%, #fda4af 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important;
-  -webkit-text-fill-color: transparent !important; color: transparent !important;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85)) !important;
-}
-
-
-/* 4-phase time-of-day lighting (自动 / 晨 / 午 / 暮 / 夜) */
-html[data-lab-tod="morning"] #ylLabBg { filter: brightness(1.06) saturate(1.06) hue-rotate(-4deg); }
-html[data-lab-tod="noon"]    #ylLabBg { filter: brightness(1.12) saturate(1.10) contrast(1.03); }
-html[data-lab-tod="dusk"]    #ylLabBg { filter: brightness(0.98) saturate(1.14) sepia(0.14) hue-rotate(-6deg); }
-html[data-lab-tod="night"]   #ylLabBg { filter: brightness(0.76) saturate(0.96) contrast(1.08); }
-html[data-lab-tod="night"]   #ylLabBeams { opacity: 0.65; }
-#ylLabTod {
-  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
-  padding-left: 8px; margin-left: 4px; border-left: 1px solid rgba(255, 255, 255, 0.16);
-}
-#ylLabTod button { padding: 4px 8px; font-size: 11.5px; }
 </style>
-</head><body><div aria-hidden="true" class="yl-world">
+</head><body>
+
+<div id="ylLabBg" aria-hidden="true"></div>
+<div id="ylLabOrigBg" aria-hidden="true"></div>
+<div id="ylLabVignette" aria-hidden="true"></div>
+<div id="ylLabBeams" aria-hidden="true"></div>
+<canvas id="ylLabCanvas" aria-hidden="true"></canvas>
+<div aria-hidden="true" class="yl-world">
 <div class="yl-world-cover" id="ylWorldCover"></div>
 <div class="yl-world-eclipse"></div>
 <div class="yl-world-glow"></div>
@@ -2805,7 +2743,7 @@ function fromHash(){var h=location.hash.slice(1);show(TABS.indexOf(h)>=0?h:'dail
 document.addEventListener('click',function(e){var g=e.target.closest('[data-goto]');if(g){e.preventDefault();var t=g.dataset.goto;if(location.hash!=='#'+t)history.pushState(null,'','#'+t);show(t)}});
 addEventListener('popstate',fromHash);fromHash();
 // theme
-$('[data-act=theme]').onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('yl-theme',root.dataset.theme)}catch(e){}};
+var _tbtn=$('[data-act=theme]');if(_tbtn)_tbtn.onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('yl-theme',root.dataset.theme)}catch(e){}};
 // search
 var sb=$('.searchbar'),si=$('.searchbar input'),sr=$('.sr');
 $('[data-act=search]').onclick=function(){sb.hidden=!sb.hidden;if(!sb.hidden)si.focus();else{si.value='';runSearch()}};
@@ -3900,32 +3838,41 @@ document.addEventListener('click',function(e){
 
 
 
-
-
-<div id="ylLabBg" aria-hidden="true"></div>
-<div id="ylLabVignette" aria-hidden="true"></div>
-<div id="ylLabBeams" aria-hidden="true"></div>
-<canvas id="ylLabCanvas" aria-hidden="true"></canvas>
-<div id="ylLabBar" role="toolbar" aria-label="11 套新主题预览切换">
-  <span id="ylLabBadge">11 境预览</span>
-  <button type="button" data-lab="goldenpeak"><span class="dot" style="background:#f59e0b"></span>日照金山</button><button type="button" data-lab="jupiter"><span class="dot" style="background:#ea8c55"></span>木星流云</button><button type="button" data-lab="aurora"><span class="dot" style="background:#38bdf8"></span>极地极光</button><button type="button" data-lab="nebula"><span class="dot" style="background:#a78bfa"></span>深空星云</button><button type="button" data-lab="desert"><span class="dot" style="background:#eab308"></span>大漠鎏金</button><button type="button" data-lab="firefly"><span class="dot" style="background:#bef264"></span>萤火夏夜</button><button type="button" data-lab="dunhuang"><span class="dot" style="background:#f59e0b"></span>敦煌飞天</button><button type="button" data-lab="rainwindow"><span class="dot" style="background:#67e8f9"></span>雨窗散景</button><button type="button" data-lab="sakura"><span class="dot" style="background:#f9a8d4"></span>落樱飞雪</button><button type="button" data-lab="lava"><span class="dot" style="background:#f97316"></span>火山熔岩</button><button type="button" data-lab="cloudsea"><span class="dot" style="background:#fdba74"></span>云海破晓</button>
-<span id="ylLabTod" aria-label="日照时段"><button type="button" data-tod="auto" class="on">自动</button><button type="button" data-tod="morning">晨</button><button type="button" data-tod="noon">午</button><button type="button" data-tod="dusk">暮</button><button type="button" data-tod="night">夜</button></span>
+<div id="ylLabDock" role="region" aria-label="11 境主题对照控制台">
+  <div id="ylLabMeta">
+    <span id="ylLabViewGrp">
+      <button type="button" data-view="real" class="on">实景底图版</button>
+      <button type="button" data-view="orig">原实验室光效版</button>
+    </span>
+    <span class="sep"></span>
+    <span id="ylLabTod">
+      <button type="button" data-tod="auto" class="on">自动</button>
+      <button type="button" data-tod="morning">晨</button>
+      <button type="button" data-tod="noon">午</button>
+      <button type="button" data-tod="dusk">暮</button>
+      <button type="button" data-tod="night">夜</button>
+    </span>
+    <span class="sep"></span>
+    <a id="ylLabOrigLink" href="themes-lab-orig-11.html" target="_blank" rel="noopener">↗ 打开原实验室 11 境预览页</a>
+  </div>
+  <div id="ylLabBar" role="toolbar"><button type="button" data-lab="goldenpeak"><span class="dot" style="background:#fbbf24;color:#fbbf24"></span>日照金山</button><button type="button" data-lab="jupiter"><span class="dot" style="background:#fdba74;color:#fdba74"></span>木星流云</button><button type="button" data-lab="aurora"><span class="dot" style="background:#22d3ee;color:#22d3ee"></span>极地极光</button><button type="button" data-lab="nebula"><span class="dot" style="background:#c084fc;color:#c084fc"></span>深空星云</button><button type="button" data-lab="desert"><span class="dot" style="background:#fcd34d;color:#fcd34d"></span>大漠鎏金</button><button type="button" data-lab="firefly"><span class="dot" style="background:#ccf566;color:#ccf566"></span>萤火夏夜</button><button type="button" data-lab="dunhuang"><span class="dot" style="background:#f0b454;color:#f0b454"></span>敦煌飞天</button><button type="button" data-lab="rainwindow"><span class="dot" style="background:#93c5fd;color:#93c5fd"></span>雨窗散景</button><button type="button" data-lab="sakura"><span class="dot" style="background:#f7a8c4;color:#f7a8c4"></span>落樱飞雪</button><button type="button" data-lab="lava"><span class="dot" style="background:#fb7185;color:#fb7185"></span>火山熔岩</button><button type="button" data-lab="cloudsea"><span class="dot" style="background:#fda4af;color:#fda4af"></span>云海破晓</button></div>
 </div>
 <script id="yl-lab11-js">
 (function(){
-  const THEMES = [{"id": "goldenpeak", "name": "日照金山", "dot": "#f59e0b", "bg": "#0b1124", "card": "rgba(14, 20, 40, 0.42)", "cardH": "rgba(18, 26, 52, 0.56)", "cardO": "rgba(14, 20, 42, 0.62)", "tb": "rgba(12, 18, 36, 0.72)", "bdr": "rgba(253, 211, 128, 0.28)", "bdrH": "rgba(253, 224, 71, 0.52)", "ac": "#fbbf24", "ac2": "#fde68a", "tagBg": "rgba(24, 22, 38, 0.78)", "tagFg": "#fef3c7", "sub": "linear-gradient(105deg, #fffbeb 0%, #fde68a 52%, #fb923c 100%)", "logo": ["#FFFBEB", "#FBBF24", "#D97706", "#BAE6FD", "#38BDF8"], "beamColor": "rgba(253, 214, 120, 0.24)", "beamAngle": "-28deg", "beams": 6, "particle": "goldDust"}, {"id": "jupiter", "name": "木星流云", "dot": "#ea8c55", "bg": "#180e0a", "card": "rgba(32, 18, 12, 0.42)", "cardH": "rgba(42, 24, 16, 0.56)", "cardO": "rgba(34, 20, 14, 0.62)", "tb": "rgba(28, 16, 11, 0.74)", "bdr": "rgba(251, 191, 136, 0.28)", "bdrH": "rgba(253, 224, 171, 0.52)", "ac": "#f59e6c", "ac2": "#fed7aa", "tagBg": "rgba(42, 22, 14, 0.80)", "tagFg": "#ffedd5", "sub": "linear-gradient(105deg, #fff7ed 0%, #fed7aa 52%, #fb923c 100%)", "logo": ["#FFF7ED", "#FDBA74", "#C2410C", "#FEF3C7", "#EAB308"], "beamColor": "rgba(253, 204, 152, 0.20)", "beamAngle": "-16deg", "beams": 5, "particle": "vortexDust"}, {"id": "aurora", "name": "极地极光", "dot": "#38bdf8", "bg": "#060e1f", "card": "rgba(8, 20, 42, 0.42)", "cardH": "rgba(12, 28, 56, 0.56)", "cardO": "rgba(10, 22, 46, 0.62)", "tb": "rgba(7, 18, 38, 0.72)", "bdr": "rgba(125, 211, 252, 0.30)", "bdrH": "rgba(196, 181, 253, 0.55)", "ac": "#38bdf8", "ac2": "#c4b5fd", "tagBg": "rgba(10, 24, 50, 0.80)", "tagFg": "#e0f2fe", "sub": "linear-gradient(105deg, #f0f9ff 0%, #7dd3fc 52%, #c4b5fd 100%)", "logo": ["#F0F9FF", "#38BDF8", "#0284C7", "#DDD6FE", "#8B5CF6"], "beamColor": "rgba(56, 189, 248, 0.24)", "beamAngle": "-8deg", "beams": 6, "particle": "stars"}, {"id": "nebula", "name": "深空星云", "dot": "#a78bfa", "bg": "#09081a", "card": "rgba(18, 14, 40, 0.42)", "cardH": "rgba(26, 20, 56, 0.56)", "cardO": "rgba(20, 16, 46, 0.62)", "tb": "rgba(15, 12, 34, 0.74)", "bdr": "rgba(196, 181, 253, 0.28)", "bdrH": "rgba(251, 207, 232, 0.52)", "ac": "#c084fc", "ac2": "#fbcfe8", "tagBg": "rgba(26, 18, 52, 0.80)", "tagFg": "#f3e8ff", "sub": "linear-gradient(105deg, #faf5ff 0%, #d8b4fe 52%, #fbcfe8 100%)", "logo": ["#EFF6FF", "#818CF8", "#6366F1", "#FCE7F3", "#F472B6"], "beamColor": "rgba(192, 132, 252, 0.20)", "beamAngle": "-22deg", "beams": 5, "particle": "stars"}, {"id": "desert", "name": "大漠鎏金", "dot": "#eab308", "bg": "#151118", "card": "rgba(28, 20, 18, 0.42)", "cardH": "rgba(38, 28, 22, 0.56)", "cardO": "rgba(30, 22, 20, 0.62)", "tb": "rgba(24, 18, 18, 0.74)", "bdr": "rgba(250, 204, 118, 0.28)", "bdrH": "rgba(253, 224, 71, 0.54)", "ac": "#f59e0b", "ac2": "#fde68a", "tagBg": "rgba(38, 26, 18, 0.80)", "tagFg": "#fef3c7", "sub": "linear-gradient(105deg, #fffbeb 0%, #fcd34d 54%, #f97316 100%)", "logo": ["#FFFBEB", "#FBBF24", "#B45309", "#FED7AA", "#EA580C"], "beamColor": "rgba(251, 191, 36, 0.22)", "beamAngle": "-32deg", "beams": 6, "particle": "goldDust"}, {"id": "firefly", "name": "萤火夏夜", "dot": "#bef264", "bg": "#07101e", "card": "rgba(10, 20, 36, 0.42)", "cardH": "rgba(14, 28, 48, 0.56)", "cardO": "rgba(12, 22, 40, 0.62)", "tb": "rgba(8, 18, 34, 0.74)", "bdr": "rgba(190, 242, 100, 0.26)", "bdrH": "rgba(217, 249, 157, 0.50)", "ac": "#bef264", "ac2": "#bae6fd", "tagBg": "rgba(14, 28, 42, 0.80)", "tagFg": "#ecfccb", "sub": "linear-gradient(105deg, #f7fee7 0%, #d9f99d 52%, #bae6fd 100%)", "logo": ["#F0F9FF", "#93C5FD", "#2563EB", "#ECFCCB", "#A3E635"], "beamColor": "rgba(186, 230, 253, 0.18)", "beamAngle": "-14deg", "beams": 4, "particle": "fireflies"}, {"id": "dunhuang", "name": "敦煌飞天", "dot": "#f59e0b", "bg": "#17110d", "card": "rgba(32, 22, 15, 0.42)", "cardH": "rgba(44, 30, 20, 0.56)", "cardO": "rgba(36, 24, 16, 0.62)", "tb": "rgba(28, 19, 13, 0.74)", "bdr": "rgba(251, 191, 96, 0.30)", "bdrH": "rgba(253, 224, 118, 0.56)", "ac": "#fbbf24", "ac2": "#93c5fd", "tagBg": "rgba(44, 26, 16, 0.82)", "tagFg": "#fef3c7", "sub": "linear-gradient(105deg, #fffbeb 0%, #fcd34d 52%, #fb7185 100%)", "logo": ["#EFF6FF", "#60A5FA", "#1D4ED8", "#FEF08A", "#D97706"], "beamColor": "rgba(253, 198, 102, 0.26)", "beamAngle": "-34deg", "beams": 6, "particle": "goldDust"}, {"id": "rainwindow", "name": "雨窗散景", "dot": "#67e8f9", "bg": "#080f18", "card": "rgba(10, 20, 30, 0.42)", "cardH": "rgba(14, 28, 42, 0.56)", "cardO": "rgba(12, 24, 36, 0.62)", "tb": "rgba(9, 18, 28, 0.74)", "bdr": "rgba(125, 211, 252, 0.26)", "bdrH": "rgba(253, 224, 138, 0.48)", "ac": "#67e8f9", "ac2": "#fde68a", "tagBg": "rgba(12, 26, 38, 0.80)", "tagFg": "#cffafe", "sub": "linear-gradient(105deg, #ecfeff 0%, #67e8f9 50%, #fde68a 100%)", "logo": ["#ECFEFF", "#38BDF8", "#0369A1", "#FEF08A", "#F59E0B"], "beamColor": "rgba(103, 232, 249, 0.16)", "beamAngle": "-12deg", "beams": 4, "particle": "rain"}, {"id": "sakura", "name": "落樱飞雪", "dot": "#f9a8d4", "bg": "#150d20", "card": "rgba(28, 16, 40, 0.42)", "cardH": "rgba(38, 22, 54, 0.56)", "cardO": "rgba(32, 18, 46, 0.62)", "tb": "rgba(24, 14, 36, 0.74)", "bdr": "rgba(249, 168, 212, 0.30)", "bdrH": "rgba(253, 230, 138, 0.52)", "ac": "#f9a8d4", "ac2": "#fde68a", "tagBg": "rgba(42, 20, 52, 0.80)", "tagFg": "#fce7f3", "sub": "linear-gradient(105deg, #fdf2f8 0%, #fbcfe8 54%, #fde68a 100%)", "logo": ["#FDF2F8", "#F472B6", "#DB2777", "#FEF3C7", "#F59E0B"], "beamColor": "rgba(249, 168, 212, 0.22)", "beamAngle": "-24deg", "beams": 5, "particle": "petals"}, {"id": "lava", "name": "火山熔岩", "dot": "#f97316", "bg": "#120909", "card": "rgba(26, 14, 14, 0.42)", "cardH": "rgba(38, 18, 16, 0.56)", "cardO": "rgba(30, 16, 16, 0.62)", "tb": "rgba(22, 12, 12, 0.76)", "bdr": "rgba(251, 146, 60, 0.30)", "bdrH": "rgba(253, 186, 116, 0.56)", "ac": "#fb923c", "ac2": "#fca5a5", "tagBg": "rgba(44, 16, 14, 0.82)", "tagFg": "#ffedd5", "sub": "linear-gradient(105deg, #fff7ed 0%, #fdba74 50%, #f87171 100%)", "logo": ["#FFF7ED", "#FB923C", "#EA580C", "#FEF08A", "#DC2626"], "beamColor": "rgba(249, 115, 22, 0.18)", "beamAngle": "12deg", "beams": 4, "particle": "embers"}, {"id": "cloudsea", "name": "云海破晓", "dot": "#fdba74", "bg": "#0e1524", "card": "rgba(16, 24, 42, 0.42)", "cardH": "rgba(22, 32, 56, 0.56)", "cardO": "rgba(18, 28, 48, 0.62)", "tb": "rgba(14, 22, 38, 0.74)", "bdr": "rgba(253, 186, 116, 0.30)", "bdrH": "rgba(186, 230, 253, 0.54)", "ac": "#fdba74", "ac2": "#bae6fd", "tagBg": "rgba(20, 30, 50, 0.80)", "tagFg": "#ffedd5", "sub": "linear-gradient(105deg, #f0f9ff 0%, #fde68a 52%, #fda4af 100%)", "logo": ["#F0F9FF", "#7DD3FC", "#0284C7", "#FEF08A", "#FB923C"], "beamColor": "rgba(253, 186, 116, 0.24)", "beamAngle": "-20deg", "beams": 6, "particle": "mist"}];
+  const THEMES = [{"id": "goldenpeak", "origId": "golden-peak", "name": "日照金山", "desc": "玄靛雪峰夜底 × 纯斜向大跨度炽烈熔金晨光漫射 × 冷金细雪晶飘移", "dot": "#fbbf24", "bg0": "#0b1326", "bg1": "#192a4d", "bg2": "#101a30", "bg0Rgb": "11, 19, 38", "bg1Rgb": "25, 42, 77", "bg2Rgb": "16, 26, 48", "ac": "#fbbf24", "ac2": "#fde047", "acRgb": "251,191,36", "gRgb": "253,224,71", "beamColor": "rgba(251,191,36, 0.24)", "beamColor2": "rgba(253,224,71, 0.18)", "beamAngle": "-28deg", "beams": 6, "particle": "goldDust"}, {"id": "jupiter", "origId": "jupiter", "name": "木星流云", "desc": "奶油象牙白 × 赤陶赭红 × 淡金多层横向气态条带大幅剪切流动", "dot": "#fdba74", "bg0": "#170c09", "bg1": "#361c14", "bg2": "#20110d", "bg0Rgb": "23, 12, 9", "bg1Rgb": "54, 28, 20", "bg2Rgb": "32, 17, 13", "ac": "#fdba74", "ac2": "#fef3c7", "acRgb": "253,186,116", "gRgb": "254,243,199", "beamColor": "rgba(253,186,116, 0.24)", "beamColor2": "rgba(254,243,199, 0.18)", "beamAngle": "-16deg", "beams": 5, "particle": "vortexDust"}, {"id": "aurora", "origId": "aurora", "name": "极地极光", "desc": "极夜深靛底 × 冰川青、钴蓝与淡紫丝带光幕大幅波浪舒展 × 极地星芒", "dot": "#22d3ee", "bg0": "#050a1a", "bg1": "#0d1f3d", "bg2": "#071126", "bg0Rgb": "5, 10, 26", "bg1Rgb": "13, 31, 61", "bg2Rgb": "7, 17, 38", "ac": "#22d3ee", "ac2": "#a5b4fc", "acRgb": "34,211,238", "gRgb": "165,180,252", "beamColor": "rgba(34,211,238, 0.24)", "beamColor2": "rgba(165,180,252, 0.18)", "beamAngle": "-8deg", "beams": 6, "particle": "stars"}, {"id": "nebula", "origId": "nebula", "name": "深空星云", "desc": "黑曜深靛宇宙底 × 通透亮紫蓝与玫瑰香槟星云气晕广域流转 × 视差微星", "dot": "#c084fc", "bg0": "#070616", "bg1": "#1b1442", "bg2": "#0c0a24", "bg0Rgb": "7, 6, 22", "bg1Rgb": "27, 20, 66", "bg2Rgb": "12, 10, 36", "ac": "#c084fc", "ac2": "#f9a8d4", "acRgb": "192,132,252", "gRgb": "249,168,212", "beamColor": "rgba(192,132,252, 0.24)", "beamColor2": "rgba(249,168,212, 0.18)", "beamAngle": "-22deg", "beams": 5, "particle": "stars"}, {"id": "desert", "origId": "desert", "name": "大漠鎏金", "desc": "明朗琥珀落日天际 × 大角度斜射鎏金长光柱横扫 × 细腻流沙金尘", "dot": "#fcd34d", "bg0": "#1b1208", "bg1": "#3f280e", "bg2": "#241709", "bg0Rgb": "27, 18, 8", "bg1Rgb": "63, 40, 14", "bg2Rgb": "36, 23, 9", "ac": "#fcd34d", "ac2": "#fef08a", "acRgb": "252,211,77", "gRgb": "254,240,138", "beamColor": "rgba(252,211,77, 0.24)", "beamColor2": "rgba(254,240,138, 0.18)", "beamAngle": "-32deg", "beams": 6, "particle": "goldDust"}, {"id": "firefly", "origId": "firefly-night", "name": "萤火夏夜", "desc": "盛夏深山溪畔午夜 × 幽蓝冷月柔纱 × 42 点青柠暖金萤火虫异步明灭漫游", "dot": "#ccf566", "bg0": "#051114", "bg1": "#0c2c30", "bg2": "#071a1c", "bg0Rgb": "5, 17, 20", "bg1Rgb": "12, 44, 48", "bg2Rgb": "7, 26, 28", "ac": "#ccf566", "ac2": "#8ef0d8", "acRgb": "204,245,102", "gRgb": "142,240,216", "beamColor": "rgba(204,245,102, 0.24)", "beamColor2": "rgba(142,240,216, 0.18)", "beamAngle": "-14deg", "beams": 4, "particle": "fireflies"}, {"id": "dunhuang", "origId": "dunhuang-amber", "name": "敦煌飞天", "desc": "莫高窟穿窟圣光 × 千年青金石青 × 敦煌鎏金朱砂斜射光柱 × 檀香金箔微尘袅袅升起", "dot": "#f0b454", "bg0": "#0b0e1a", "bg1": "#1a284c", "bg2": "#241614", "bg0Rgb": "11, 14, 26", "bg1Rgb": "26, 40, 76", "bg2Rgb": "36, 22, 20", "ac": "#f0b454", "ac2": "#74aef8", "acRgb": "240,180,84", "gRgb": "116,174,248", "beamColor": "rgba(240,180,84, 0.24)", "beamColor2": "rgba(116,174,248, 0.18)", "beamAngle": "-34deg", "beams": 6, "particle": "goldDust"}, {"id": "rainwindow", "origId": "rain-bokeh", "name": "雨窗散景", "desc": "深靛蓝雨夜落地窗 × 克制柔焦暖金/冷蓝远景散景光晕 × 轻盈斜雨微痕", "dot": "#93c5fd", "bg0": "#071021", "bg1": "#14274a", "bg2": "#0b1730", "bg0Rgb": "7, 16, 33", "bg1Rgb": "20, 39, 74", "bg2Rgb": "11, 23, 48", "ac": "#93c5fd", "ac2": "#fde68a", "acRgb": "147,197,253", "gRgb": "253,230,138", "beamColor": "rgba(147,197,253, 0.24)", "beamColor2": "rgba(253,230,138, 0.18)", "beamAngle": "-12deg", "beams": 4, "particle": "rain"}, {"id": "sakura", "origId": "sakura-twilight", "name": "落樱飞雪", "desc": "暮春京都晚霞 × 暮紫灰蓝底 × 淡樱粉与暖金斜光漫射 × 柔光花瓣微粒随风轻颤斜飘", "dot": "#f7a8c4", "bg0": "#120c18", "bg1": "#311b35", "bg2": "#1c1124", "bg0Rgb": "18, 12, 24", "bg1Rgb": "49, 27, 53", "bg2Rgb": "28, 17, 36", "ac": "#f7a8c4", "ac2": "#fde0b6", "acRgb": "247,168,196", "gRgb": "253,224,182", "beamColor": "rgba(247,168,196, 0.24)", "beamColor2": "rgba(253,224,182, 0.18)", "beamAngle": "-24deg", "beams": 5, "particle": "petals"}, {"id": "lava", "origId": "lava", "name": "火山熔岩", "desc": "极冷玄武岩炭黑底 × 底部缓慢脉动上涌的炽红地热光流 × 跃动火星", "dot": "#fb7185", "bg0": "#090a0d", "bg1": "#240e12", "bg2": "#110b0d", "bg0Rgb": "9, 10, 13", "bg1Rgb": "36, 14, 18", "bg2Rgb": "17, 11, 13", "ac": "#fb7185", "ac2": "#fca5a5", "acRgb": "251,113,133", "gRgb": "252,165,165", "beamColor": "rgba(251,113,133, 0.24)", "beamColor2": "rgba(252,165,165, 0.18)", "beamAngle": "12deg", "beams": 4, "particle": "embers"}, {"id": "cloudsea", "origId": "clouds", "name": "云海破晓", "desc": "清透天青破晓穹顶 × 杏桃金与珊瑚玫瑰朝霞大跨度漫涌 × 晨曦光尘", "dot": "#fda4af", "bg0": "#0e172a", "bg1": "#263154", "bg2": "#1c1f3b", "bg0Rgb": "14, 23, 42", "bg1Rgb": "38, 49, 84", "bg2Rgb": "28, 31, 59", "ac": "#fda4af", "ac2": "#fed7aa", "acRgb": "253,164,175", "gRgb": "254,215,170", "beamColor": "rgba(253,164,175, 0.24)", "beamColor2": "rgba(254,215,170, 0.18)", "beamAngle": "-20deg", "beams": 6, "particle": "mist"}];
   const MAP = Object.fromEntries(THEMES.map(t => [t.id, t]));
   const bgEl = document.getElementById('ylLabBg');
+  const origBgEl = document.getElementById('ylLabOrigBg');
   const beamsEl = document.getElementById('ylLabBeams');
   const canvas = document.getElementById('ylLabCanvas');
   const ctx = canvas.getContext('2d');
   const bar = document.getElementById('ylLabBar');
-  let cur = null, parts = [], rafId = 0;
+  const viewGrp = document.getElementById('ylLabViewGrp');
+  const todEl = document.getElementById('ylLabTod');
+  const origLink = document.getElementById('ylLabOrigLink');
+  let cur = null, parts = [];
 
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
   window.addEventListener('resize', resize);
   resize();
 
@@ -3935,11 +3882,12 @@ document.addEventListener('click',function(e){
     for (let i = 0; i < n; i++) {
       const d = document.createElement('div');
       d.className = 'yl-lb';
-      const left = (8 + (84 / n) * i + (i % 2 ? 3 : -2)).toFixed(1);
+      const left = (6 + (86 / n) * i + (i % 2 ? 3 : -2)).toFixed(1);
       const w = (7 + (i % 3) * 3.5).toFixed(1);
       const dur = (8.5 + (i % 4) * 1.9).toFixed(1);
       const del = (-i * 1.7).toFixed(1);
-      d.style.cssText = `left:${left}vw;width:${w}vw;background:linear-gradient(180deg, ${t.beamColor} 0%, rgba(255,255,255,0.02) 78%, transparent 100%);--ang:${t.beamAngle};--dur:${dur}s;--del:${del}s;`;
+      const c = i % 2 === 0 ? t.beamColor : t.beamColor2;
+      d.style.cssText = `left:${left}vw;width:${w}vw;background:linear-gradient(180deg, ${c} 0%, rgba(255,255,255,0.02) 78%, transparent 100%);--ang:${t.beamAngle};--dur:${dur}s;--del:${del}s;`;
       beamsEl.appendChild(d);
     }
   }
@@ -3950,14 +3898,11 @@ document.addEventListener('click',function(e){
     const count = mode === 'rain' ? 68 : mode === 'stars' ? 54 : mode === 'petals' ? 36 : 44;
     for (let i = 0; i < count; i++) {
       parts.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
+        x: Math.random() * W, y: Math.random() * H,
         r: mode === 'petals' ? (3.5 + Math.random() * 4.5) : mode === 'fireflies' ? (1.8 + Math.random() * 2.6) : (1.0 + Math.random() * 2.2),
         vx: mode === 'rain' ? -1.4 : mode === 'vortexDust' ? (0.45 + Math.random() * 0.65) : ((Math.random() - 0.5) * 0.45),
         vy: mode === 'embers' ? -(0.45 + Math.random() * 0.9) : mode === 'rain' ? (6.5 + Math.random() * 4.5) : mode === 'petals' ? (0.55 + Math.random() * 0.85) : ((Math.random() - 0.5) * 0.35),
-        ph: Math.random() * Math.PI * 2,
-        rot: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.03
+        ph: Math.random() * Math.PI * 2, rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.03
       });
     }
   }
@@ -3965,58 +3910,40 @@ document.addEventListener('click',function(e){
   function tick() {
     const W = canvas.width, H = canvas.height;
     ctx.clearRect(0, 0, W, H);
-    if (!cur) return;
-    const mode = cur.particle;
-    for (const p of parts) {
-      p.ph += 0.025;
-      p.x += p.vx + (mode === 'petals' || mode === 'fireflies' ? Math.sin(p.ph) * 0.45 : 0);
-      p.y += p.vy;
-      p.rot += p.vr;
-      if (p.x < -20) p.x = W + 20;
-      if (p.x > W + 20) p.x = -20;
-      if (p.y < -20) p.y = H + 20;
-      if (p.y > H + 20) p.y = -20;
-
-      // Gently attenuate particles over central reading column
-      const cx = Math.abs(p.x - W * 0.5) / (W * 0.5);
-      const zoneAlpha = 0.32 + 0.68 * Math.min(1, cx * 1.25);
-      const pulse = 0.45 + 0.55 * Math.sin(p.ph);
-
-      if (mode === 'rain') {
-        ctx.strokeStyle = `rgba(186, 230, 253, ${(0.18 * zoneAlpha).toFixed(3)})`;
-        ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 3, p.y + 16); ctx.stroke();
-      } else if (mode === 'petals') {
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-        ctx.fillStyle = `rgba(251, 207, 232, ${(0.62 * zoneAlpha).toFixed(3)})`;
-        ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.52, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      } else if (mode === 'fireflies') {
-        const a = 0.78 * pulse * zoneAlpha;
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-        g.addColorStop(0, `rgba(236, 252, 203, ${a.toFixed(3)})`);
-        g.addColorStop(0.4, `rgba(190, 242, 100, ${(a * 0.45).toFixed(3)})`);
-        g.addColorStop(1, 'rgba(190, 242, 100, 0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); ctx.fill();
-      } else if (mode === 'embers') {
-        const a = 0.72 * pulse * zoneAlpha;
-        ctx.fillStyle = `rgba(251, 146, 60, ${a.toFixed(3)})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-      } else if (mode === 'stars') {
-        const a = 0.70 * pulse * zoneAlpha;
-        ctx.fillStyle = `rgba(224, 242, 254, ${a.toFixed(3)})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.85, 0, Math.PI * 2); ctx.fill();
-      } else if (mode === 'mist') {
-        const a = 0.14 * pulse * zoneAlpha;
-        ctx.fillStyle = `rgba(254, 243, 199, ${a.toFixed(3)})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2); ctx.fill();
-      } else {
-        const a = 0.58 * pulse * zoneAlpha;
-        ctx.fillStyle = `rgba(254, 240, 138, ${a.toFixed(3)})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    if (cur) {
+      const mode = cur.particle;
+      const rgb = cur.acRgb, grgb = cur.gRgb;
+      for (const p of parts) {
+        p.ph += 0.025;
+        p.x += p.vx + (mode === 'petals' || mode === 'fireflies' ? Math.sin(p.ph) * 0.45 : 0);
+        p.y += p.vy; p.rot += p.vr;
+        if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
+        if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
+        const cx = Math.abs(p.x - W * 0.5) / (W * 0.5);
+        const za = 0.28 + 0.72 * Math.min(1, cx * 1.25);
+        const pulse = 0.45 + 0.55 * Math.sin(p.ph);
+        if (mode === 'rain') {
+          ctx.strokeStyle = `rgba(${rgb}, ${(0.22 * za).toFixed(3)})`;
+          ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 3, p.y + 16); ctx.stroke();
+        } else if (mode === 'petals') {
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = `rgba(${rgb}, ${(0.66 * za).toFixed(3)})`;
+          ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.52, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        } else if (mode === 'fireflies') {
+          const a = 0.80 * pulse * za;
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+          g.addColorStop(0, `rgba(${rgb}, ${a.toFixed(3)})`);
+          g.addColorStop(0.45, `rgba(${grgb}, ${(a * 0.42).toFixed(3)})`);
+          g.addColorStop(1, `rgba(${rgb}, 0)`);
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); ctx.fill();
+        } else {
+          const a = (mode === 'mist' ? 0.16 : 0.64) * pulse * za;
+          ctx.fillStyle = `rgba(${p.ph > 3.14 ? rgb : grgb}, ${a.toFixed(3)})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, mode === 'mist' ? p.r * 3 : p.r, 0, Math.PI * 2); ctx.fill();
+        }
       }
     }
-    rafId = requestAnimationFrame(tick);
+    requestAnimationFrame(tick);
   }
 
   function setTheme(id) {
@@ -4025,16 +3952,32 @@ document.addEventListener('click',function(e){
     document.documentElement.setAttribute('data-theme', 'dark');
     document.documentElement.setAttribute('data-yl-skin', t.id);
     bgEl.style.backgroundImage = `url(assets/themes-lab/${t.id}.webp)`;
+    origBgEl.style.background = `radial-gradient(62% 52% at 24% 16%, rgba(${t.acRgb}, 0.34), transparent 62%), radial-gradient(56% 52% at 78% 22%, rgba(${t.gRgb}, 0.24), transparent 66%), linear-gradient(155deg, ${t.bg0} 0%, ${t.bg1} 52%, ${t.bg2} 100%)`;
     buildBeams(t);
     initParticles(t.particle);
     bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.lab === t.id));
+    if (origLink) origLink.href = 'themes-lab-orig-11.html?skin=' + t.origId;
     try { localStorage.setItem('yl_lab11_skin', t.id); } catch (e) {}
   }
 
-  bar.addEventListener('click', e => {
-    const btn = e.target.closest('button[data-lab]');
-    if (btn) setTheme(btn.dataset.lab);
-  });
+  function setView(v) {
+    document.documentElement.setAttribute('data-lab-view', v);
+    viewGrp.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  }
+
+  function resolveTod(mode) {
+    if (mode !== 'auto') return mode;
+    const h = new Date().getHours();
+    return (h >= 5 && h < 11) ? 'morning' : (h >= 11 && h < 17) ? 'noon' : (h >= 17 && h < 20) ? 'dusk' : 'night';
+  }
+  function setTod(mode) {
+    document.documentElement.setAttribute('data-lab-tod', resolveTod(mode));
+    todEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tod === mode));
+  }
+
+  bar.addEventListener('click', e => { const b = e.target.closest('button[data-lab]'); if (b) setTheme(b.dataset.lab); });
+  viewGrp.addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if (b) setView(b.dataset.view); });
+  todEl.addEventListener('click', e => { const b = e.target.closest('button[data-tod]'); if (b) setTod(b.dataset.tod); });
 
   window.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
@@ -4045,26 +3988,10 @@ document.addEventListener('click',function(e){
 
   const q = new URLSearchParams(location.search).get('theme');
   const saved = (() => { try { return localStorage.getItem('yl_lab11_skin'); } catch (e) { return null; } })();
-  setTheme((q && MAP[q]) ? q : (saved && MAP[saved]) ? saved : 'goldenpeak');
-
-  const todEl = document.getElementById('ylLabTod');
-  function resolveTod(mode) {
-    if (mode !== 'auto') return mode;
-    const h = new Date().getHours();
-    return (h >= 5 && h < 11) ? 'morning' : (h >= 11 && h < 17) ? 'noon' : (h >= 17 && h < 20) ? 'dusk' : 'night';
-  }
-  function setTod(mode) {
-    const eff = resolveTod(mode);
-    document.documentElement.setAttribute('data-lab-tod', eff);
-    todEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tod === mode));
-  }
-  todEl.addEventListener('click', e => {
-    const btn = e.target.closest('button[data-tod]');
-    if (btn) setTod(btn.dataset.tod);
-  });
+  setView('real');
   setTod('auto');
-
-  rafId = requestAnimationFrame(tick);
+  setTheme((q && MAP[q]) ? q : (saved && MAP[saved]) ? saved : 'goldenpeak');
+  requestAnimationFrame(tick);
 })();
 </script>
 
