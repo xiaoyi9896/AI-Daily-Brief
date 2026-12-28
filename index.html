@@ -14535,29 +14535,35 @@ html[data-yl-skin="hearth"] .yl-skin-menu button:hover, html[data-yl-skin="heart
 .yl-skin-hearth .yl-th-beam.b3 { background:linear-gradient(180deg, rgba(240,249,255,.46) 0%, rgba(186,230,253,.18) 38%, transparent 78%); }
 html[data-yl-skin="hearth"] .card, html[data-yl-skin="hearth"] .panel, html[data-yl-skin="hearth"] .di-card, html[data-yl-skin="hearth"] .news-card, html[data-yl-skin="hearth"] .co-card, html[data-yl-skin="hearth"] .nc, html[data-yl-skin="hearth"] .arch-card, html[data-yl-skin="hearth"] .pi-card, html[data-yl-skin="hearth"] .voice-card { background:linear-gradient(180deg, rgba(16,22,34,.76) 0%, rgba(18,17,22,.78) 65%, rgba(26,18,15,.80) 100%) !important; border-color:rgba(186,230,253,.14) !important; box-shadow:inset 0 1px 0 rgba(219,239,255,.16), inset 0 -1px 0 rgba(251,146,60,.16), 0 14px 36px rgba(0,0,0,.38) !important; }
 html[data-yl-skin="hearth"] .card:hover, html[data-yl-skin="hearth"] .news-card:hover, html[data-yl-skin="hearth"] .co-card:hover, html[data-yl-skin="hearth"] .nc:hover, html[data-yl-skin="hearth"] .arch-card:hover, html[data-yl-skin="hearth"] .pi-card:hover, html[data-yl-skin="hearth"] .voice-card:hover { border-color:rgba(251,146,60,.36) !important; box-shadow:inset 0 1px 0 rgba(224,242,254,.22), 0 18px 42px rgba(249,115,22,.14), 0 10px 28px rgba(0,0,0,.44) !important; }
-/* === Unified AI-Insights Crystal Glass v4 (no topbar strip, clean open hero-more, 3-theme high-contrast text & tags) === */
+/* === Unified AI-Insights Crystal Glass v5 (clean topbar idle+scrolled, single-layer hero-more, full WCAG contrast across all 3 themes) === */
 html[data-theme][data-yl-skin="forest"], html[data-theme]:not([data-yl-skin]) {
   --g2: rgba(8, 28, 18, 0.42) !important;
   --ink: #f4faf5 !important;
-  --ink2: #e2ece4 !important;
-  --mut: #c5d9cb !important;
+  --ink2: #e4efe6 !important;
+  --mut: #cce0d2 !important;
 }
 html[data-theme][data-yl-skin="ocean"] {
   --g2: rgba(7, 44, 64, 0.42) !important;
   --ink: #f5fcff !important;
-  --ink2: #e4f6ff !important;
-  --mut: #c8ebfa !important;
+  --ink2: #e6f7ff !important;
+  --mut: #d0f0ff !important;
 }
 html[data-theme][data-yl-skin="hearth"] {
   --g2: rgba(14, 20, 34, 0.42) !important;
   --ink: #faf5f2 !important;
-  --ink2: #ece2dc !important;
-  --mut: #d8c8be !important;
+  --ink2: #efe5df !important;
+  --mut: #dfd0c6 !important;
 }
 
-/* 1. Remove full-width top menu strip background; keep only sleek floating capsule .wrap.tb */
+/* 1. Top menu strip: 100% transparent in ALL themes & scrolled states; only floating capsule .wrap.tb has glass */
 html[data-theme] header.top,
-html[data-theme] .top {
+html[data-theme] .top,
+html[data-theme][data-yl-skin] header.top,
+html[data-theme][data-yl-skin] .top,
+html[data-theme] header.top.sc,
+html[data-theme] .top.sc,
+html[data-theme] header.top.scrolled,
+html[data-theme] .top.scrolled {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -14580,66 +14586,70 @@ html[data-theme][data-yl-skin="hearth"] .top > .wrap.tb {
   border-color: rgba(251, 191, 146, 0.26) !important;
 }
 
-/* 2. Hero, lead wrapper & hero-more outer <details> stay 100% transparent; style .hm-in cleanly as 0.42 glass */
-html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(section.lead, .hero, .hero-in, .hero-grid, .lead-in, details.hero-more, details.hero-more[open]) {
+/* 2. Hero, lead wrapper, details.hero-more AND outer .hm-in stay 100% transparent (NO double-layer dark box!) */
+html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(section.lead, .hero, .hero-in, .hero-grid, .lead-in, details.hero-more, details.hero-more[open], details.hero-more .hm-in) {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
+  border: none !important;
   border-color: transparent !important;
   box-shadow: none !important;
 }
+html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) details.hero-more .hm-in {
+  padding: 12px 0 0 0 !important;
+}
 html[data-theme][data-yl-skin="forest"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) details.hero-more > summary,
 html[data-theme]:not([data-yl-skin]) :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) details.hero-more > summary {
-  background: rgba(8, 28, 18, 0.52) !important;
+  background: rgba(8, 28, 18, 0.56) !important;
   color: #fde68a !important;
-  border: 1px solid rgba(245, 205, 118, 0.36) !important;
+  border: 1px solid rgba(245, 205, 118, 0.40) !important;
 }
 html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) details.hero-more > summary {
-  background: rgba(5, 34, 52, 0.56) !important;
+  background: rgba(5, 34, 52, 0.62) !important;
   color: #fef08a !important;
-  border: 1px solid rgba(186, 246, 255, 0.38) !important;
+  border: 1px solid rgba(186, 246, 255, 0.44) !important;
 }
 html[data-theme][data-yl-skin="hearth"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) details.hero-more > summary {
-  background: rgba(14, 20, 34, 0.56) !important;
+  background: rgba(16, 20, 34, 0.64) !important;
   color: #fde68a !important;
-  border: 1px solid rgba(251, 191, 146, 0.36) !important;
-}
-html[data-theme][data-yl-skin="forest"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) details.hero-more .hm-in,
-html[data-theme]:not([data-yl-skin]) :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) details.hero-more .hm-in {
-  background: rgba(8, 28, 18, 0.42) !important;
-  border: 1px solid rgba(167, 243, 208, 0.22) !important;
-  border-radius: 16px !important;
-  padding: 18px 20px !important;
-  margin-top: 12px !important;
-  box-shadow: inset 0 1px 0 rgba(212, 245, 224, 0.18), 0 12px 32px rgba(0, 0, 0, 0.24) !important;
-}
-html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) details.hero-more .hm-in {
-  background: rgba(7, 44, 64, 0.42) !important;
-  border: 1px solid rgba(186, 246, 255, 0.26) !important;
-  border-radius: 16px !important;
-  padding: 18px 20px !important;
-  margin-top: 12px !important;
-  box-shadow: inset 0 1px 0 rgba(224, 247, 250, 0.22), 0 14px 36px rgba(1, 10, 18, 0.34) !important;
-}
-html[data-theme][data-yl-skin="hearth"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) details.hero-more .hm-in {
-  background: rgba(14, 20, 34, 0.42) !important;
-  border: 1px solid rgba(251, 191, 146, 0.22) !important;
-  border-radius: 16px !important;
-  padding: 18px 20px !important;
-  margin-top: 12px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 234, 212, 0.18), 0 12px 32px rgba(0, 0, 0, 0.30) !important;
+  border: 1px solid rgba(251, 191, 146, 0.42) !important;
 }
 
-/* 3. Unified 0.42 AI-Insights Crystal Glass Cards across all 3 themes */
-html[data-theme][data-yl-skin="forest"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic),
-html[data-theme]:not([data-yl-skin]) :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
+/* 3. Headline subtitle .hero .sub & kicker category: kill low-contrast gradient fill across all 3 themes */
+html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.hero .sub, .hero p.sub) {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #f4faf6 !important;
+  color: #f4faf6 !important;
+  text-shadow: 0 1px 10px rgba(2, 16, 24, 0.62) !important;
+}
+html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.hero .sub, .hero p.sub) {
+  -webkit-text-fill-color: #f5fcff !important;
+  color: #f5fcff !important;
+  text-shadow: 0 1px 12px rgba(2, 20, 36, 0.72) !important;
+}
+html[data-theme][data-yl-skin="hearth"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.hero .sub, .hero p.sub) {
+  -webkit-text-fill-color: #faf4ee !important;
+  color: #faf4ee !important;
+  text-shadow: 0 1px 10px rgba(6, 10, 20, 0.68) !important;
+}
+html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.hero-top span:not(.pill), .hero .meta, .hero .cat, .lead-kicker span:not(.pill)) {
+  color: #f0fbff !important;
+  text-shadow: 0 1px 8px rgba(2, 20, 36, 0.68) !important;
+}
+
+/* 4. Unified 0.42 AI-Insights Crystal Glass Cards (includes .hm-block) across all 3 themes */
+html[data-theme][data-yl-skin="forest"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic, .hm-block),
+html[data-theme]:not([data-yl-skin]) :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic, .hm-block) {
   background: rgba(8, 28, 18, 0.42) !important;
   border-color: rgba(167, 243, 208, 0.22) !important;
   border-top-color: rgba(212, 245, 224, 0.30) !important;
   box-shadow: inset 0 1px 0 rgba(212, 245, 224, 0.18), 0 12px 32px rgba(0, 0, 0, 0.26) !important;
 }
-html[data-theme][data-yl-skin="forest"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic):hover,
-html[data-theme]:not([data-yl-skin]) :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic):hover {
+html[data-theme][data-yl-skin="forest"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic, .hm-block):hover,
+html[data-theme]:not([data-yl-skin]) :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic, .hm-block):hover {
   background: rgba(11, 38, 24, 0.56) !important;
   border-color: rgba(167, 243, 208, 0.34) !important;
 }
@@ -14648,13 +14658,13 @@ html[data-theme]:not([data-yl-skin]) :is(#tab-daily, #tab-hot, #tab-giants, #tab
   background: rgba(8, 28, 18, 0.58) !important;
 }
 
-html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
+html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic, .hm-block) {
   background: rgba(7, 44, 64, 0.42) !important;
   border-color: rgba(186, 246, 255, 0.26) !important;
   border-top-color: rgba(165, 243, 252, 0.34) !important;
   box-shadow: inset 0 1px 0 rgba(224, 247, 250, 0.22), 0 14px 36px rgba(1, 10, 18, 0.38) !important;
 }
-html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic):hover {
+html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic, .hm-block):hover {
   background: rgba(10, 56, 80, 0.56) !important;
   border-color: rgba(186, 246, 255, 0.42) !important;
 }
@@ -14662,13 +14672,13 @@ html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #t
   background: rgba(7, 44, 64, 0.58) !important;
 }
 
-html[data-theme][data-yl-skin="hearth"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
+html[data-theme][data-yl-skin="hearth"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic, .hm-block) {
   background: rgba(14, 20, 34, 0.42) !important;
   border-color: rgba(251, 191, 146, 0.22) !important;
   border-top-color: rgba(255, 234, 212, 0.30) !important;
   box-shadow: inset 0 1px 0 rgba(255, 234, 212, 0.18), 0 12px 32px rgba(0, 0, 0, 0.30) !important;
 }
-html[data-theme][data-yl-skin="hearth"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic):hover {
+html[data-theme][data-yl-skin="hearth"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic, .hm-block):hover {
   background: rgba(20, 27, 44, 0.56) !important;
   border-color: rgba(253, 186, 116, 0.34) !important;
 }
@@ -14676,111 +14686,124 @@ html[data-theme][data-yl-skin="hearth"] :is(#tab-daily, #tab-hot, #tab-giants, #
   background: rgba(14, 20, 34, 0.58) !important;
 }
 
-/* 4. Universal high-contrast text & semantic badges across ALL 3 themes (forest, ocean, hearth) */
+/* 5. Universal WCAG high-contrast badges, rank pills, company monograms & learning path labels across ALL 3 themes */
+html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) span.rc.new {
+  background: #fde68a !important;
+  color: #081c28 !important;
+  font-weight: 800 !important;
+  border: 1px solid rgba(254, 240, 138, 0.85) !important;
+}
+html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) span.rkb {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  box-shadow: inset 0 0 0 999px rgba(4, 16, 26, 0.46) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65) !important;
+}
+html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) span.mono {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  box-shadow: inset 0 0 0 999px rgba(2, 12, 20, 0.42) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.60) !important;
+}
+html[data-theme][data-yl-skin="forest"] #tab-agent span.serif,
+html[data-theme]:not([data-yl-skin]) #tab-agent span.serif {
+  color: #86efac !important;
+}
+html[data-theme][data-yl-skin="ocean"] #tab-agent span.serif {
+  color: #fef08a !important;
+}
+html[data-theme][data-yl-skin="hearth"] #tab-agent span.serif {
+  color: #fcd34d !important;
+}
 html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) figcaption { color: #d6e6de !important; }
 html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) figcaption { color: #d8f4ff !important; }
 html[data-theme][data-yl-skin="hearth"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) figcaption { color: #e2d6cc !important; }
 
 html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) .ac-ty {
-  background: rgba(10, 26, 22, 0.72) !important;
+  background: rgba(10, 26, 22, 0.76) !important;
   color: #e8f5ee !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
 }
 html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.pd-badge-hot, .pd-badge-hot.pd-badge-prod) {
-  background: rgba(180, 110, 10, 0.42) !important;
+  background: rgba(180, 110, 10, 0.44) !important;
   color: #fef08a !important;
   border: 1px solid rgba(253, 230, 138, 0.56) !important;
 }
 html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) .newb {
-  background: rgba(16, 185, 129, 0.28) !important;
+  background: rgba(16, 185, 129, 0.30) !important;
   color: #a7f3d0 !important;
   border: 1px solid rgba(110, 231, 183, 0.48) !important;
 }
-html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.rc.up, .sp, i.ydn) {
-  color: #6ee7b7 !important;
-}
+html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.rc.up, .sp, i.ydn) { color: #6ee7b7 !important; }
 html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) .rc.up {
-  background: rgba(6, 78, 59, 0.58) !important;
-  border: 1px solid rgba(110, 231, 183, 0.36) !important;
+  background: rgba(6, 78, 59, 0.62) !important;
+  border: 1px solid rgba(110, 231, 183, 0.38) !important;
 }
-html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.rc.dn, .sneg, i.yup) {
-  color: #fda4af !important;
-}
+html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.rc.dn, .sneg, i.yup) { color: #fda4af !important; }
 html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) .rc.dn {
-  background: rgba(136, 19, 55, 0.54) !important;
-  border: 1px solid rgba(253, 164, 175, 0.38) !important;
+  background: rgba(136, 19, 55, 0.58) !important;
+  border: 1px solid rgba(253, 164, 175, 0.40) !important;
 }
-html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(button.xkw, button.xkw sup) {
-  color: #d8f3dc !important;
-}
-html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(button.xkw, button.xkw sup) {
-  color: #d8f6ff !important;
-}
-html[data-theme][data-yl-skin="hearth"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(button.xkw, button.xkw sup) {
-  color: #fde6cf !important;
-}
-html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.ycal-d b.serif, .ycal-d small) {
-  color: #86efac !important;
-}
-html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.ycal-d b.serif, .ycal-d small) {
-  color: #fef08a !important;
-}
-html[data-theme][data-yl-skin="hearth"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.ycal-d b.serif, .ycal-d small) {
-  color: #fcd34d !important;
-}
+html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(button.xkw, button.xkw sup) { color: #d8f3dc !important; }
+html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(button.xkw, button.xkw sup) { color: #d8f6ff !important; }
+html[data-theme][data-yl-skin="hearth"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(button.xkw, button.xkw sup) { color: #fde6cf !important; }
+html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.ycal-d b.serif, .ycal-d small) { color: #86efac !important; }
+html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.ycal-d b.serif, .ycal-d small) { color: #fef08a !important; }
+html[data-theme][data-yl-skin="hearth"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.ycal-d b.serif, .ycal-d small) { color: #fcd34d !important; }
 html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.lbl.yreg, .lbl.ytry, .lbl.yprod, .lbl.yag, .lbl.ycs, .lbl.yres, .lbl.ymut, .lbl.yaud) {
-  background: rgba(8, 26, 20, 0.68) !important;
+  background: rgba(8, 26, 20, 0.72) !important;
   color: #e2f5ec !important;
-  border: 1px solid rgba(167, 243, 208, 0.34) !important;
+  border: 1px solid rgba(167, 243, 208, 0.36) !important;
 }
 html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) .lbl.yprod { color: #86efac !important; }
 html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) .lbl.ytry { color: #fde68a !important; }
 html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) .lbl.yag { color: #93c5fd !important; }
 html[data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) .lbl.yreg { color: #fda4af !important; }
 
-/* 5. Ocean (澄澈海光) full high-contrast typography, links, tags, pills & eyebrows */
+/* 6. Ocean (澄澈海光) full high-contrast typography, links, tags, pills & eyebrows */
 html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.tag, .pill, .badge, .ywk-badge, .pd-stat-pill, .tr-cnt-pill, .tr-score-pill, .av-tk-lbl, .pd-tag, .pd-home-chip, .arch-tag, .tr-cat-chip, .alab-badge, .lbl, .alab-diag-k, .ywk-lock) {
-  background: rgba(3, 24, 40, 0.72) !important;
+  background: rgba(3, 24, 40, 0.74) !important;
   color: #ecfbff !important;
-  border: 1px solid rgba(186, 246, 255, 0.38) !important;
+  border: 1px solid rgba(186, 246, 255, 0.40) !important;
 }
 html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.pill, .ywk-badge, .tr-score-pill) {
-  background: rgba(4, 30, 50, 0.78) !important;
+  background: rgba(4, 30, 50, 0.80) !important;
   color: #fef08a !important;
-  border-color: rgba(253, 230, 138, 0.50) !important;
+  border-color: rgba(253, 230, 138, 0.52) !important;
 }
 html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.tr-badge, .av-role-pill) {
-  background: rgba(3, 26, 44, 0.76) !important;
+  background: rgba(3, 26, 44, 0.78) !important;
   color: #e6f9ff !important;
-  border: 1px solid rgba(165, 243, 252, 0.42) !important;
+  border: 1px solid rgba(165, 243, 252, 0.44) !important;
 }
 html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.tr-badge.tr-adv-focus, .tr-badge.tr-adv-prio, .av-role-pill.av-role-founder) {
   color: #fef08a !important;
-  border-color: rgba(253, 230, 138, 0.48) !important;
+  border-color: rgba(253, 230, 138, 0.50) !important;
 }
 html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.tr-badge.tr-mat-prod, .tr-badge.tr-mat-fast, .av-role-pill.av-role-tech) {
   color: #a7f3d0 !important;
-  border-color: rgba(110, 231, 183, 0.48) !important;
+  border-color: rgba(110, 231, 183, 0.50) !important;
 }
 html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.pd-pill, .alab-pill, .chipbar button, .flt button) {
-  background: rgba(3, 24, 40, 0.68) !important;
+  background: rgba(3, 24, 40, 0.70) !important;
   color: #e8f9ff !important;
-  border: 1px solid rgba(165, 243, 252, 0.36) !important;
+  border: 1px solid rgba(165, 243, 252, 0.38) !important;
 }
 html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.pd-pill.on, .alab-pill.on, .chipbar button.on, .flt button.on) {
-  background: rgba(14, 116, 144, 0.86) !important;
+  background: rgba(14, 116, 144, 0.88) !important;
   color: #ffffff !important;
-  border-color: rgba(224, 247, 250, 0.76) !important;
+  border-color: rgba(224, 247, 250, 0.78) !important;
 }
 html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.eyebrow, .pd-home-eyebrow, .tr-eyebrow, .av-badge) {
   color: #fef08a !important;
   text-shadow: 0 1px 10px rgba(2, 20, 36, 0.72) !important;
 }
-html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.meta, .tt, .hc-cat, .wcat, p.sub, .sec-sub, .hero-facts span, .k, .desc, .note, .src, small, em.mk2, span.lock, dt, .alab-list-k, summary) {
-  color: #e0f6ff !important;
+html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.meta, .tt, .hc-cat, .wcat, .sec-sub, .hero-facts span, .k, .desc, .note, .src, small, em.mk2, span.lock, dt, .alab-list-k, summary) {
+  color: #e4f7ff !important;
 }
-html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(a.more, .more, .hero-more summary, a.ext, .hsrcs a) {
+html[data-theme][data-yl-skin="ocean"] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(a.more, .more, .hero-more summary, a.ext, .hsrcs a, .hero a) {
   color: #fef08a !important;
+  text-shadow: 0 1px 8px rgba(2, 20, 36, 0.65) !important;
 }
 </style>
 <canvas id="ylThemeFgCanvas" aria-hidden="true"></canvas>
