@@ -3876,6 +3876,18 @@ html[data-yl-skin="cloudsea"] .hero .sub {
   filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85)) !important;
 }
 
+
+/* 4-phase time-of-day lighting (自动 / 晨 / 午 / 暮 / 夜) */
+html[data-lab-tod="morning"] #ylLabBg { filter: brightness(1.06) saturate(1.06) hue-rotate(-4deg); }
+html[data-lab-tod="noon"]    #ylLabBg { filter: brightness(1.12) saturate(1.10) contrast(1.03); }
+html[data-lab-tod="dusk"]    #ylLabBg { filter: brightness(0.98) saturate(1.14) sepia(0.14) hue-rotate(-6deg); }
+html[data-lab-tod="night"]   #ylLabBg { filter: brightness(0.76) saturate(0.96) contrast(1.08); }
+html[data-lab-tod="night"]   #ylLabBeams { opacity: 0.65; }
+#ylLabTod {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
+  padding-left: 8px; margin-left: 4px; border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+#ylLabTod button { padding: 4px 8px; font-size: 11.5px; }
 </style>
 
 <div id="ylLabBg" aria-hidden="true"></div>
@@ -3885,6 +3897,7 @@ html[data-yl-skin="cloudsea"] .hero .sub {
 <div id="ylLabBar" role="toolbar" aria-label="11 套新主题预览切换">
   <span id="ylLabBadge">11 境预览</span>
   <button type="button" data-lab="goldenpeak"><span class="dot" style="background:#f59e0b"></span>日照金山</button><button type="button" data-lab="jupiter"><span class="dot" style="background:#ea8c55"></span>木星流云</button><button type="button" data-lab="aurora"><span class="dot" style="background:#38bdf8"></span>极地极光</button><button type="button" data-lab="nebula"><span class="dot" style="background:#a78bfa"></span>深空星云</button><button type="button" data-lab="desert"><span class="dot" style="background:#eab308"></span>大漠鎏金</button><button type="button" data-lab="firefly"><span class="dot" style="background:#bef264"></span>萤火夏夜</button><button type="button" data-lab="dunhuang"><span class="dot" style="background:#f59e0b"></span>敦煌飞天</button><button type="button" data-lab="rainwindow"><span class="dot" style="background:#67e8f9"></span>雨窗散景</button><button type="button" data-lab="sakura"><span class="dot" style="background:#f9a8d4"></span>落樱飞雪</button><button type="button" data-lab="lava"><span class="dot" style="background:#f97316"></span>火山熔岩</button><button type="button" data-lab="cloudsea"><span class="dot" style="background:#fdba74"></span>云海破晓</button>
+<span id="ylLabTod" aria-label="日照时段"><button type="button" data-tod="auto" class="on">自动</button><button type="button" data-tod="morning">晨</button><button type="button" data-tod="noon">午</button><button type="button" data-tod="dusk">暮</button><button type="button" data-tod="night">夜</button></span>
 </div>
 <script id="yl-lab11-js">
 (function(){
@@ -3991,7 +4004,25 @@ html[data-yl-skin="cloudsea"] .hero .sub {
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       }
     }
-    rafId = requestAnimationFrame(tick);
+    
+  const todEl = document.getElementById('ylLabTod');
+  function resolveTod(mode) {
+    if (mode !== 'auto') return mode;
+    const h = new Date().getHours();
+    return (h >= 5 && h < 11) ? 'morning' : (h >= 11 && h < 17) ? 'noon' : (h >= 17 && h < 20) ? 'dusk' : 'night';
+  }
+  function setTod(mode) {
+    const eff = resolveTod(mode);
+    document.documentElement.setAttribute('data-lab-tod', eff);
+    todEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tod === mode));
+  }
+  todEl.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-tod]');
+    if (btn) setTod(btn.dataset.tod);
+  });
+  setTod('auto');
+
+  rafId = requestAnimationFrame(tick);
   }
 
   function setTheme(id) {
