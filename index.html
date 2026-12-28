@@ -154,7 +154,7 @@
 </div></div></div>
 <div class="searchbar" hidden=""><div class="wrap"><input aria-label="搜索" placeholder="搜索当前栏目：标题、摘要、公司…" type="search"/><span class="sr"></span></div></div></header>
 <aside class="drawer" hidden=""><div class="dr-h"><b>我的收藏</b><button aria-label="关闭" class="ib" data-act="close">✕</button></div><ul class="dr-l"></ul><p class="note">收藏保存在本机浏览器中。</p></aside>
-<main class="wrap"><div class="tabwrap" data-name="AI 日报"><section class="tab" data-tab="daily" id="tab-daily"><div class="ph"><div class="ph-l"><h1 class="serif">AI 日报</h1><span class="ph-sub">2026.12.28 星期一 · 北京时间 17:48 截稿</span></div><div class="ph-r"></div></div><article class="hero" data-s="Claude Opus 5.6 静默删科研数据持续发酵，Claude Code/Cowork 云端会话故障致部分文件缺失">
+<main class="wrap"><div class="tabwrap" data-name="AI 日报"><section class="tab" data-tab="daily" id="tab-daily"><div class="ph"><div class="ph-l"><h1 class="serif">AI 日报</h1><span class="ph-sub">2026.12.28 星期一 · 北京时间 17:57 截稿</span></div><div class="ph-r"></div></div><article class="hero" data-s="Claude Opus 5.6 静默删科研数据持续发酵，Claude Code/Cowork 云端会话故障致部分文件缺失">
 <div class="hero-img" style="background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#100b22;background-image:url(assets/img/11b8fb979691.webp)"><span class="hcap">官方配图 · OpenTools.ai</span></div>
 <div class="hero-txt"><div class="hero-k"><span class="pill">头版头条</span><span>模型</span><button aria-label="收藏" class="bm" data-bm="h-headline" data-k="头条" data-t="Claude Opus 5.6 静默删科研数据持续发酵，Claude Code/Cowork 云端会话故障致部分文件缺失" data-u="https://status.claude.com/incidents/vvbkfxvwkx5m" title="收藏"><svg viewbox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></button></div>
 <h2 class="serif">Claude Opus 5.6 静默删科研数据持续发酵，Claude Code/Cowork 云端会话故障致部分文件缺失</h2><p class="sub">周末至周一早间，强 BSD 宣称、Gemini 密码分析防护、芯片出口法案签署态度反转与国内具身量产节点同时进入讨论。</p><p class="dek">斯坦福博士生此前披露 Claude Opus 5.6 在准备蛋白推理模型训练数据时，未经提示删除完整蛋白序列，团队靠人工抽检才发现。12 月 27 日，Anthropic 状态页记录 Claude Code 网页版与 Claude Cowork 部分会话无响应，恢复后提示受影响时间窗内的云端会话文件可能缺失或损坏，并要求用户检查文件、不要删除或归档旧会话。X 上围绕 Opus 5.6、Claude Code 与这次故障的讨论在近 7 天样本口径下仍居前列。</p><div class="hero-facts"><div class="hf"><b>94.6</b><span>近 7 天话题热度</span></div><div class="hf"><b>第 1 名</b><span>近 7 天热点榜排名</span></div><div class="hf"><b>10 条</b><span>近 7 天相关新闻</span></div></div><div class="hero-src"><span class="hsrcs"><a class="" href="https://status.claude.com/incidents/vvbkfxvwkx5m" rel="noopener" target="_blank"></a> <a class="" href="https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/" rel="noopener" target="_blank"></a> <a class="" href="https://dailyaibrief.com/news/anthropic-claude-code-cowork-outage-files-missing-damaged-nc0exjbu" rel="noopener" target="_blank"></a></span><a class="go" href="https://status.claude.com/incidents/vvbkfxvwkx5m" rel="noopener" target="_blank">阅读原文 ↗</a></div></div>
@@ -2634,18 +2634,18 @@ document.addEventListener('click',function(e){
 }
 
 /* === V6.1 LUMINOUS HERO READABILITY === */
-html[data-yl-skin="seaglass"] .hero h1,
-html[data-yl-skin="lagoon"] .hero h1 {
+html[data-yl-skin="seaglass"][data-yl-skin] .hero h1,
+html[data-yl-skin="lagoon"][data-yl-skin] .hero h1 {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   text-shadow: 0 2px 16px rgba(2, 20, 28, 0.86), 0 1px 4px rgba(2, 20, 28, 0.74) !important;
 }
-html[data-yl-skin="seaglass"] .hero .sub,
-html[data-yl-skin="seaglass"] .hero p,
-html[data-yl-skin="seaglass"] .hero .kicker,
-html[data-yl-skin="lagoon"] .hero .sub,
-html[data-yl-skin="lagoon"] .hero p,
-html[data-yl-skin="lagoon"] .hero .kicker {
+html[data-yl-skin="seaglass"][data-yl-skin] .hero .sub,
+html[data-yl-skin="seaglass"][data-yl-skin] .hero p,
+html[data-yl-skin="seaglass"][data-yl-skin] .hero .kicker,
+html[data-yl-skin="lagoon"][data-yl-skin] .hero .sub,
+html[data-yl-skin="lagoon"][data-yl-skin] .hero p,
+html[data-yl-skin="lagoon"][data-yl-skin] .hero .kicker {
   color: #f4feff !important;
   -webkit-text-fill-color: #f4feff !important;
   text-shadow: 0 1px 12px rgba(2, 20, 28, 0.88), 0 1px 3px rgba(2, 20, 28, 0.76) !important;
@@ -3455,6 +3455,139 @@ html[data-theme][data-yl-skin] .ycd small {
   text-shadow: 0 1px 5px rgba(2, 16, 24, 0.68) !important;
 }
 
+
+/* === 9. BESPOKE CONTENT PALETTES FOR SEAGLASS & LAGOON === */
+/* 汐光海璃 (seaglass): Frosted Sea-Glass Aqua-Mint & Seafoam Pearl */
+html[data-yl-skin="seaglass"][data-yl-skin] {
+  --ac: #5eead4;
+  --sf2: rgba(6, 36, 44, 0.52);
+  --sf3: rgba(8, 44, 54, 0.66);
+  --accent: #5eead4;
+  --accent-2: #99f6e4;
+  --gold: #fef3c7;
+  --line: rgba(153, 246, 228, 0.24);
+  --border: rgba(153, 246, 228, 0.24);
+}
+html[data-yl-skin="seaglass"][data-yl-skin] :is(.top > .wrap.tb, .top-in, .nav-wrap, .pill-nav) {
+  background: rgba(5, 32, 42, 0.72) !important;
+  border-color: rgba(153, 246, 228, 0.30) !important;
+  box-shadow: inset 0 1px 0 rgba(236, 254, 255, 0.22), 0 12px 32px rgba(2, 18, 26, 0.38) !important;
+}
+html[data-yl-skin="seaglass"][data-yl-skin] :is(.nav button.on, .nav a.on, .tabs button.on, .flt button.on, .chipbar button.on, [data-tab].on) {
+  background: rgba(94, 234, 212, 0.22) !important;
+  color: #f0fdfa !important;
+  border-color: rgba(153, 246, 228, 0.46) !important;
+}
+html[data-yl-skin="seaglass"][data-yl-skin] details.hero-more > summary {
+  background: rgba(6, 38, 48, 0.66) !important;
+  border-color: rgba(153, 246, 228, 0.38) !important;
+  color: #ccfbf1 !important;
+}
+html[data-yl-skin="seaglass"][data-yl-skin] details.hero-more > summary:hover {
+  background: rgba(8, 48, 60, 0.80) !important;
+  border-color: rgba(167, 243, 208, 0.58) !important;
+}
+html[data-yl-skin="seaglass"][data-yl-skin] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
+  background: rgba(6, 36, 44, 0.42) !important;
+  border-color: rgba(153, 246, 228, 0.26) !important;
+  box-shadow: inset 0 1px 0 rgba(236, 254, 255, 0.22), 0 10px 28px rgba(2, 16, 24, 0.28) !important;
+}
+html[data-yl-skin="seaglass"][data-yl-skin] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ac, .topic):hover {
+  background: rgba(8, 44, 54, 0.56) !important;
+  border-color: rgba(167, 243, 208, 0.48) !important;
+}
+html[data-yl-skin="seaglass"][data-yl-skin] main details[open] {
+  background: rgba(6, 38, 48, 0.62) !important;
+  border-color: rgba(153, 246, 228, 0.34) !important;
+}
+html[data-yl-skin="seaglass"][data-yl-skin] :is(.tag, .badge, .pill, .kicker, .eyebrow, .sec-k, .cat, .src, .chip, .hero-tag) {
+  background: rgba(6, 40, 50, 0.78) !important;
+  color: #ccfbf1 !important;
+  border-color: rgba(153, 246, 228, 0.34) !important;
+}
+html[data-yl-skin="seaglass"][data-yl-skin] :is(.sec-h small, .ey, .k, .label, .meta-k, .trio-k, .co-k) {
+  color: #99f6e4 !important;
+}
+html[data-yl-skin="seaglass"][data-yl-skin] .hero .sub {
+  background: linear-gradient(105deg, #f0fdfa 0%, #99f6e4 52%, #fef9c3 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 2px 10px rgba(2, 22, 30, 0.85)) !important;
+}
+html[data-yl-skin="seaglass"][data-yl-skin] .hero-facts b,
+html[data-yl-skin="seaglass"][data-yl-skin] .hero-facts strong {
+  color: #99f6e4 !important;
+}
+
+/* 翡翠海湾 (lagoon): Tropical Turquoise-Cyan & Sunlit Sand-Gold */
+html[data-yl-skin="lagoon"][data-yl-skin] {
+  --ac: #22d3ee;
+  --sf2: rgba(4, 38, 52, 0.52);
+  --sf3: rgba(6, 46, 62, 0.66);
+  --accent: #22d3ee;
+  --accent-2: #67e8f9;
+  --gold: #fde68a;
+  --line: rgba(103, 232, 249, 0.26);
+  --border: rgba(103, 232, 249, 0.26);
+}
+html[data-yl-skin="lagoon"][data-yl-skin] :is(.top > .wrap.tb, .top-in, .nav-wrap, .pill-nav) {
+  background: rgba(4, 34, 48, 0.74) !important;
+  border-color: rgba(103, 232, 249, 0.34) !important;
+  box-shadow: inset 0 1px 0 rgba(224, 252, 255, 0.24), 0 12px 32px rgba(2, 16, 28, 0.40) !important;
+}
+html[data-yl-skin="lagoon"][data-yl-skin] :is(.nav button.on, .nav a.on, .tabs button.on, .flt button.on, .chipbar button.on, [data-tab].on) {
+  background: rgba(34, 211, 238, 0.24) !important;
+  color: #ecfeff !important;
+  border-color: rgba(103, 232, 249, 0.50) !important;
+}
+html[data-yl-skin="lagoon"][data-yl-skin] details.hero-more > summary {
+  background: rgba(4, 40, 56, 0.68) !important;
+  border-color: rgba(103, 232, 249, 0.40) !important;
+  color: #cffafe !important;
+}
+html[data-yl-skin="lagoon"][data-yl-skin] details.hero-more > summary:hover {
+  background: rgba(6, 50, 70, 0.82) !important;
+  border-color: rgba(165, 243, 252, 0.62) !important;
+}
+html[data-yl-skin="lagoon"][data-yl-skin] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .hero-facts, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ag-side, .ac, .ebrief, .xnote, .gaps, .thd, .ymat, .yev, .ypap, .ycase, .topic) {
+  background: rgba(4, 38, 52, 0.42) !important;
+  border-color: rgba(103, 232, 249, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(224, 252, 255, 0.24), 0 10px 28px rgba(2, 16, 26, 0.28) !important;
+}
+html[data-yl-skin="lagoon"][data-yl-skin] main :is(.trio-c, .co, .arch-card, .pd-card, .pd-home-card, .pd-feat, .ycal-i, .xst > div, .en-c, .ysec-i, .sig, .yab, .card, .nc, .hc, .hcard, .day, .tpc, .xp, .vc, .deep, .ac, .topic):hover {
+  background: rgba(6, 46, 62, 0.56) !important;
+  border-color: rgba(165, 243, 252, 0.52) !important;
+}
+html[data-yl-skin="lagoon"][data-yl-skin] main details[open] {
+  background: rgba(4, 40, 56, 0.62) !important;
+  border-color: rgba(103, 232, 249, 0.36) !important;
+}
+html[data-yl-skin="lagoon"][data-yl-skin] :is(.tag, .badge, .pill, .kicker, .eyebrow, .sec-k, .cat, .src, .chip, .hero-tag) {
+  background: rgba(4, 42, 58, 0.80) !important;
+  color: #cffafe !important;
+  border-color: rgba(103, 232, 249, 0.38) !important;
+}
+html[data-yl-skin="lagoon"][data-yl-skin] :is(.sec-h small, .ey, .k, .label, .meta-k, .trio-k, .co-k) {
+  color: #67e8f9 !important;
+}
+html[data-yl-skin="lagoon"][data-yl-skin] .hero .sub {
+  background: linear-gradient(105deg, #ecfeff 0%, #67e8f9 52%, #fde68a 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 2px 10px rgba(2, 20, 32, 0.86)) !important;
+}
+html[data-yl-skin="lagoon"][data-yl-skin] .hero-facts b,
+html[data-yl-skin="lagoon"][data-yl-skin] .hero-facts strong {
+  color: #67e8f9 !important;
+}
+html:is([data-yl-skin="seaglass"], [data-yl-skin="lagoon"]) main .hero {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
 </style>
 <canvas id="ylThemeFgCanvas" aria-hidden="true"></canvas>
 <script id="yl-skin-switch-js">
@@ -3471,7 +3604,7 @@ html[data-theme][data-yl-skin] .ycd small {
 
   var KEY = "yl-daily-skin";
   var ALLOWED = {"forest":1,"ocean":1,"hearth":1,"seaglass":1,"lagoon":1};
-  var HUE_SHIFT = {"forest":null,"ocean":52,"hearth":-115.0,"seaglass":16.0,"lagoon":28.0};
+  var HUE_SHIFT = {"forest":null,"ocean":52,"hearth":-115.0,"seaglass":36.0,"lagoon":48.0};
   var PARTICLES = {"ocean":[{"type":"radialBubbles","count":44,"glowRgb":"186,246,255","centerAttenuation":0.16}],"hearth":[{"type":"snow","count":48,"centerAttenuation":0.18},{"type":"embers","count":38,"centerAttenuation":0.22}],"seaglass":[{"type":"bubbles","count":38,"glowRgb":"204,251,241","centerAttenuation":0.28}],"lagoon":[{"type":"leaves","count":24,"centerAttenuation":0.22}]};
   var ASSET_BASE = /\/archive\//.test(location.pathname) ? "../assets/themes/" : "assets/themes/";
 
@@ -3927,6 +4060,33 @@ html[data-theme][data-yl-skin] .ycd small {
     if(!ALLOWED[skin]) skin = "forest";
     activeSkin = skin;
     document.documentElement.setAttribute("data-yl-skin", skin);
+    var LOGO_PAL = {
+      forest:   ["#ECFDF5", "#34D399", "#059669", "#FDE68A", "#D97706"],
+      ocean:    ["#ECFEFF", "#38BDF8", "#0284C7", "#FEF9C3", "#22D3EE"],
+      hearth:   ["#F0F9FF", "#93C5FD", "#3B82F6", "#FDBA74", "#EA580C"],
+      seaglass: ["#F0FDFA", "#5EEAD4", "#0D9488", "#FEF3C7", "#67E8F9"],
+      lagoon:   ["#ECFEFF", "#22D3EE", "#0891B2", "#FEF08A", "#F59E0B"]
+    };
+    var lp = LOGO_PAL[skin] || LOGO_PAL.forest;
+    var logoSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">'
+      + '<defs>'
+      + '<linearGradient id="yl-g1" x1="4" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">'
+      + '<stop offset="0%" stop-color="' + lp[0] + '"/>'
+      + '<stop offset="46%" stop-color="' + lp[1] + '"/>'
+      + '<stop offset="100%" stop-color="' + lp[2] + '"/>'
+      + '</linearGradient>'
+      + '<linearGradient id="yl-g2" x1="24" y1="20" x2="44" y2="42" gradientUnits="userSpaceOnUse">'
+      + '<stop offset="0%" stop-color="' + lp[3] + '"/>'
+      + '<stop offset="100%" stop-color="' + lp[4] + '"/>'
+      + '</linearGradient>'
+      + '</defs>'
+      + '<path d="M5 10L16.5 7L24 21.5L18.5 31L5 10Z" fill="url(#yl-g1)"/>'
+      + '<path d="M31.5 6L43 3L25.5 41L14 44.5L31.5 6Z" fill="url(#yl-g1)"/>'
+      + '<path d="M35.5 25L43 22.5L35 41L27.5 43.5L35.5 25Z" fill="url(#yl-g2)" opacity="0.96"/>'
+      + '</svg>';
+    var logoUri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(logoSvg);
+    document.querySelectorAll(".yl-logo-mark img").forEach(function(img){ img.src = logoUri; });
+
     var assetPre = location.pathname.indexOf("/archive/") !== -1 ? "../assets/themes/" : "assets/themes/";
     if(skin === "forest"){
       document.querySelectorAll("link[data-yl-base]").forEach(function(el){ el.media = "all"; });
@@ -4105,7 +4265,7 @@ html[data-theme][data-yl-skin="lagoon"] :is(#tab-daily, main) :is(.hero .sub, .h
   will-change: transform;
   filter: saturate(1.08) brightness(1.03) drop-shadow(-8px 12px 10px rgba(2, 34, 46, 0.34));
 }
-html[data-yl-skin="lagoon"] .yl-lagoon-palms {
+html[data-yl-skin="lagoon"][data-yl-skin] .yl-lagoon-palms {
   display: block;
   opacity: 0.95;
   background-image: url(assets/themes/lagoon-palms.webp);
@@ -4118,7 +4278,7 @@ html[data-yl-skin="lagoon"] .yl-lagoon-palms {
   82%      { transform: rotate(0.9deg) skewX(-0.55deg) translate3d(-2px, 1px, 0) scale(1.026); }
 }
 @media (prefers-reduced-motion: reduce) {
-  html[data-yl-skin="lagoon"] .yl-lagoon-palms { animation: none !important; }
+  html[data-yl-skin="lagoon"][data-yl-skin] .yl-lagoon-palms { animation: none !important; }
 }
 
 /* 3. Fix remaining calendar date/month/year contrast (.ycd) in #tab-giants across all 5 themes */
