@@ -18368,7 +18368,7 @@ section.lead:hover::after {
 .yl-skin-fx { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
 .yl-skin-fx[hidden] { display:none !important; }
 /* GPU performance: keep backdrop-filter on sticky topbar/menus only; eliminate 220+ per-frame card blurs over live video */
-main *, .foot, .foot * { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+html[data-theme] main *, html[data-yl-skin] main *, html[data-theme] main .card, html[data-theme] main .hero, html[data-theme] main .co, html[data-theme] main .nc, html[data-theme] main .tpc, html[data-theme] main .hc, html[data-theme] main .xp, html[data-theme] .foot, html[data-theme] .foot * { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
 main .card, main .co, main .nc, main .tpc, main .xp, main .hc, main .day, main .arch-card, main .ycal-i { content-visibility:auto; contain-intrinsic-size:auto 260px; }
 .yl-th-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; opacity:0; transition:opacity .45s ease; transform:translateZ(0); }
 .yl-th-video.ready { opacity:1; }
