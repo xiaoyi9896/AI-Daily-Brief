@@ -99,9 +99,20 @@ function build(R){
     .map((d,i)=>({x:SX,y:SY,ang:d[0]-(m?8:0),len:d[1]*L,wid:d[2]*(m?1.2:1),a:d[3]*G,sp:.5+(i%3)*.1+(m?.2:0),sway:m?3.5:2.2})));
   R.beamColor(B,'255,190,150');
   R.canvas(m?1:.5);
-  const spr=R.sprite('255,214,190');
-  const N=m?16:32, P=[];
-  for(let i=0;i<N;i++)P.push({x:Math.random(),y:rnd(.12,.95),r:m?rnd(3,6):rnd(1.8,4),v:m?rnd(.02,.045):rnd(.006,.016),ph:rnd(0,TAU),f:rnd(.5,1.3)});
+  // floaters: sparse golden dawn light dust drifting along the sunbeams (from the right), plus an occasional small distant bird flock
+  const dustSpr=R.sprite('255,216,150',32,.32);
+  const N=m?14:28, P=[];
+  const beamAng=()=>{ const b=B.list[(Math.random()*B.list.length)|0]; return (b.ang-(m?0:0))*Math.PI/180; };
+  const mkDust=(p,init)=>{ const a=beamAng()+rnd(-.04,.04); p.dx=Math.cos(a); p.dy=Math.sin(a); p.v=(m?rnd(14,26):rnd(10,20));
+    p.r=m?rnd(2.0,3.6):rnd(1.7,3.2); p.ph=rnd(0,TAU); p.f=rnd(.6,1.6);
+    if(init){ p.x=rnd(0,1.05); p.y=rnd(.02,.9); } else { p.x=rnd(.92,1.08); p.y=rnd(.02,.62); } return p; };
+  for(let i=0;i<N;i++)P.push(mkDust({},true));
+  const flock={next:rnd(4,8),cur:null};
+  const birdSpr=(()=>{ // 3 wing poses of a tiny distant bird silhouette (shallow "m" gull shape)
+    const out=[]; for(const pose of [-1,0,1]){ const c=document.createElement('canvas'); c.width=48; c.height=24; const g=c.getContext('2d');
+      g.strokeStyle='rgba(46,34,58,1)'; g.lineWidth=2.2; g.lineCap='round'; g.beginPath();
+      const wy=pose<0?5:pose>0?17:10; g.moveTo(4,wy); g.quadraticCurveTo(14,pose<0?9:pose>0?8:12,24,13); g.quadraticCurveTo(34,pose<0?9:pose>0?8:12,44,wy); g.stroke(); out.push(c); }
+    return out; })();
   let over=null, glow=null, gb;
   const V=a=>'rgba(10,14,32,'+a+')';
   R.layout=()=>{
@@ -122,10 +133,27 @@ function build(R){
     R.full(over);
     g.globalAlpha=.75+.25*Math.sin(t*.45); g.drawImage(glow,gb[0],gb[1],gb[2],gb[3]); g.globalAlpha=1;
     R.beamFrame(B,t,1,0);
+    // birds fly over the distant clouds, drawn before the vignette so they stay soft
+    if(!R.reduced){
+      if(!flock.cur&&t>=flock.next){ const n=3+((Math.random()*3)|0), dir=Math.random()<.6?-1:1, birds=[];
+        for(let i=0;i<n;i++)birds.push({ox:-i*rnd(16,30)*(m?.7:1)*(dir<0?-1:1)+(i?rnd(-6,6):0), oy:i*rnd(-7,9)*(m?.8:1)+(i%2?6:-3), ph:rnd(0,TAU), fs:rnd(5.5,7.5)});
+        flock.cur={t0:t,dir,birds,y:rnd(.09,.22),v:(m?rnd(20,28):rnd(34,46)),dur:0,x0:dir<0?1.08:-.08}; }
+    }
     R.full(vig);
-    for(const p of P){ p.x-=p.v*dt; if(p.x<-.02){p.x=1.02;p.y=rnd(.12,.95);}
-      g.globalAlpha=(m?.4:.25)+.4*(.5+.5*Math.sin(t*p.f+p.ph))*(.4+.6*p.x);
-      g.drawImage(spr,p.x*R.W-p.r,(p.y*R.H)+Math.sin(t*.5+p.ph)*10-p.r,p.r*2,p.r*2); }
+    // golden light dust: drifts along the beam direction, glints
+    for(const p of P){ if(!R.reduced){ p.x+=p.dx*p.v*dt/R.W; p.y+=p.dy*p.v*dt/R.H; }
+      if(p.x<-.05||p.y<-.05||p.y>1.02) mkDust(p,false);
+      const sun=Math.max(0,Math.min(1,(p.x-.25)/.7)); const gl=.5+.5*Math.sin(t*p.f+p.ph);
+      g.globalAlpha=(.14+.56*gl*gl*gl)*(.3+.7*sun)*(m?1.1:1);
+      const r=p.r*(1+.35*gl); g.drawImage(dustSpr,p.x*R.W-r*1.6,p.y*R.H-r*1.6,r*3.2,r*3.2); }
+    const fk=flock.cur;
+    if(fk&&!R.reduced){ const el=t-fk.t0; const x=fk.x0*R.W+fk.dir*fk.v*el;
+      if((fk.dir<0&&x<-.12*R.W)||(fk.dir>0&&x>1.12*R.W)){ flock.cur=null; flock.next=t+rnd(20,40); }
+      else { const bs=m?.8:1;
+        for(const b of fk.birds){ const ph=(t*b.fs+b.ph)%TAU, w=Math.sin(ph); const pose=w>.45?0:w<-.45?2:1;
+          const bx=x+b.ox, by=fk.y*R.H+b.oy+Math.sin(t*.8+b.ph)*2.5, sz=(m?13:17)*bs*1.25;
+          g.globalAlpha=m?.55:.6; g.save(); g.translate(bx,by); if(fk.dir>0)g.scale(-1,1);
+          g.drawImage(birdSpr[pose],-sz/2,-sz/4,sz,sz/2); g.restore(); } } }
     g.globalAlpha=1; };
   R.run(N);
 }
