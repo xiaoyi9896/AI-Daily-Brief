@@ -4250,7 +4250,7 @@ document.addEventListener('click',function(e){
     cur = t;
     document.documentElement.setAttribute('data-theme', 'dark');
     document.documentElement.setAttribute('data-yl-skin', t.id);
-    bgEl.style.backgroundImage = `url(assets/themes-lab/${t.id}.webp)`;
+    bgEl.style.backgroundImage = t.id === 'sakura' ? 'url(assets/themes-lab/sakura-base.webp?v=5)' : `url(assets/themes-lab/${t.id}.webp)`;
     origBgEl.style.background = `radial-gradient(62% 52% at 24% 16%, rgba(${t.acRgb}, 0.34), transparent 62%), radial-gradient(56% 52% at 78% 22%, rgba(${t.gRgb}, 0.24), transparent 66%), linear-gradient(155deg, ${t.bg0} 0%, ${t.bg1} 52%, ${t.bg2} 100%)`;
     buildBeams(t);
     initParticles(t.particle);
@@ -4673,7 +4673,7 @@ const BEAMS=[0,2,4,1,3].map(i=>({x:4+17.2*i+(i%2?5:0),w:[7,10.5,14][i%3],a:-24,g
 
 let W=0,H=0,dpr=1,mobile=false,active=false,raf=0,last=0,clock=0,loaded=false,ready=false;
 let reduced=mq.matches,quality=1,phase='dusk',P=PH.dusk,frozen=null;
-let petals=[],orbs=[],spr=null,orbC=null;
+let petals=[],spr=null;
 let gust=0,gustHold=0,nextGust=7,gustLog=[],crosser=null;
 let perfAcc=0,perfN=0,warm=0;
 
@@ -4733,9 +4733,8 @@ function petalPath(c,s){
   c.quadraticCurveTo(s*.14,-s*1.0,s*.38,-s*.82);
   c.bezierCurveTo(s*.66,-s*.4,s*.5,s*.5,0,s);c.closePath();
 }
-function bake(blur){
-  const N=96,c=mk(N,N),x=c.getContext('2d'),s=N*(blur?.3:.42),t=P.tint;
-  const src=mk(N,N),y=src.getContext('2d');
+function bake(){
+  const N=96,c=mk(N,N),y=c.getContext('2d'),s=N*.42,t=P.tint;
   y.translate(N/2,N/2);petalPath(y,s);
   const gr=y.createLinearGradient(0,-s,0,s);
   gr.addColorStop(0,'rgb('+t[0]+')');gr.addColorStop(.5,'rgb('+t[1]+')');gr.addColorStop(1,'rgb('+t[2]+')');
@@ -4743,21 +4742,14 @@ function bake(blur){
   const sh=y.createRadialGradient(s*.2,-s*.1,0,0,0,s);
   sh.addColorStop(0,'rgba(255,255,255,.35)');sh.addColorStop(1,'rgba(255,255,255,0)');
   petalPath(y,s);y.fillStyle=sh;y.fill();
-  if(!blur){x.drawImage(src,0,0);return c;}
-  // shadow-based blur works everywhere (incl. Safari)
-  x.shadowColor='rgba('+t[1]+',.95)';x.shadowBlur=blur;x.shadowOffsetX=400;x.drawImage(src,-400,0);
-  if('filter' in x){x.clearRect(0,0,N,N);x.shadowColor='transparent';x.filter='blur('+blur/2+'px)';x.drawImage(src,0,0);}
   return c;
 }
 function makeSprites(){
-  spr=[bake(0),bake(3),bake(12)];
-  orbC=mk(64,64);const x=orbC.getContext('2d'),t=P.tint[1],gr=x.createRadialGradient(32,32,0,32,32,32);
-  gr.addColorStop(0,'rgba('+t+',.5)');gr.addColorStop(.6,'rgba('+t+',.38)');gr.addColorStop(1,'rgba('+t+',0)');
-  x.fillStyle=gr;x.fillRect(0,0,64,64);
+  const c=bake();spr=[c,c];
 }
 
-/* layers: 0 far small+crisp, 1 mid, 2 near large+blurred */
-const LY=[{r:[2.6,4],v:[16,26],w:9,a:.72,span:1/.42},{r:[6,9],v:[26,40],w:14,a:.82,span:1/.3},{r:[13,19],v:[42,60],w:26,a:.6,span:1/.3}];
+/* layers: 0 far small, 1 mid; both crisp */
+const LY=[{r:[2.6,4],v:[16,26],w:9,a:.72,span:1/.42},{r:[6,9],v:[26,40],w:14,a:.82,span:1/.42}];
 function spawn(p,l){
   const c=LY[l],m=mobile?.85:1,q=spawnPt();
   return Object.assign(p,{l,x:q[0],y:q[1],side:q[2].dir,r:rnd(c.r[0],c.r[1])*m,vy:rnd(c.v[0],c.v[1])*m,
@@ -4765,11 +4757,9 @@ function spawn(p,l){
     rot:rnd(0,6.28),vr:rnd(-1.3,1.3),fl:rnd(0,6.28),vf:rnd(1.1,2.6),sw:rnd(0,6.28),vs:rnd(.6,1.3),k:rnd(.7,1.3)});
 }
 function build(){
-  petals=[];orbs=[];
-  const n=mobile?[10,7,2]:[22,16,4];
+  petals=[];
+  const n=mobile?[10,7]:[22,16];
   n.forEach((cnt,l)=>{cnt=Math.max(1,Math.round(cnt*quality));for(let i=0;i<cnt;i++){const p=spawn({},l);petals.push(p);}});
-  const no=Math.round((mobile?3:7)*quality);
-  for(let i=0;i<no;i++){const left=i%2==0;orbs.push({x:left?rnd(0,W*.3):rnd(W*.7,W),y:rnd(H*.1,H*.95),r:rnd(14,34)*(mobile?.7:1),ph:rnd(0,6),a:rnd(.12,.24),vx:rnd(3,8)});}
   // pre-roll so the first frame already shows petals drifting off the branches
   const c0=clock;for(let i=0;i<240;i++)stepPetals(.05,0);clock=c0;
 }
@@ -4803,7 +4793,6 @@ function step(dt){
   gust+=((gustHold>0?1:0)-gust)*Math.min(1,dt*(gustHold>0?1.6:.9));
   if(!gustLog.length||clock-gustLog[gustLog.length-1][0]>.1){gustLog.push([clock,gust]);if(gustLog.length>40)gustLog.shift();}
   stepPetals(dt,gust);
-  for(const o of orbs){o.ph+=dt*.5;o.x+=(o.vx*(1+gust*2))*dt;o.y+=Math.sin(o.ph)*3*dt;if(o.x>W+40)o.x=-40;}
 }
 function swayOf(b,t){
   if(reduced)return 0;
@@ -4841,9 +4830,8 @@ function drawPetal(p,a){
 function render(){
   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
   if(reduced||!spr)return;
-  for(const o of orbs){g.globalAlpha=clamp(o.a*P.pet*(.75+.25*Math.sin(o.ph))*zone(o.x),0,1);const r=o.r*dpr;g.drawImage(orbC,o.x*dpr-r,o.y*dpr-r,r*2,r*2);}
   for(const p of petals){if(p.age<=0)continue;
-    const a=LY[p.l].a*P.pet*ss(0,1.4,p.age)*(1-ss(p.life-3,p.life,p.age))*zone(p.x)*(p.l===2&&!mobile?zone(p.x):1);
+    const a=LY[p.l].a*P.pet*ss(0,1.4,p.age)*(1-ss(p.life-3,p.life,p.age))*zone(p.x);
     if(a>.01)drawPetal(p,a);}
   if(crosser)drawPetal(crosser,.95*P.pet*ss(0,.8,crosser.age)*Math.max(.6,zone(crosser.x)));
   g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
@@ -4872,7 +4860,7 @@ function load(){
   loaded=true;
   for(const [i,b] of BEAMS.entries()){b.el=document.createElement('canvas');b.el.className='ylsk-beam'+(b.g?' g':'');beamBox.appendChild(b.el);}
   const set=[[base,'base'],[BR[0].el,'branch-left'],[BR[1].el,'branch-right']];
-  Promise.all(set.map(([el,n])=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{el.style.backgroundImage='url('+A+n+'.webp)';ok();};im.onerror=no;im.src=A+n+'.webp';})))
+  Promise.all(set.map(([el,n])=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{el.style.backgroundImage='url('+A+n+'.webp?v=5)';ok();};im.onerror=no;im.src=A+n+'.webp?v=5';})))
     .then(()=>{ready=true;if(active)root.classList.add('ylsk-ready');}).catch(()=>{});
   makeSprites();resize();fitScrim();
 }
@@ -4898,7 +4886,7 @@ const onMq=()=>{reduced=mq.matches;if(!loaded)return;crosser=null;gust=0;gustHol
 mq.addEventListener?mq.addEventListener('change',onMq):mq.addListener(onMq);
 new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-yl-skin','data-lab-view','data-lab-tod']});
 window.ylSakuraInfo=()=>({active,running:!!raf,ready,phase,reduced,quality,dpr,beams:P.beams,
-  petals:reduced?0:petals.length,layers:[0,1,2].map(l=>reduced?0:petals.filter(p=>p.l===l).length),
+  petals:reduced?0:petals.length,layers:[0,1].map(l=>reduced?0:petals.filter(p=>p.l===l).length),
   periods:BR.map(b=>b.per),sway:BR.map(b=>+(b.ang||0).toFixed(2)),gust:+gust.toFixed(2),crosser:!!crosser});
 /* QA hooks */
 window.ylSakuraPose=o=>{frozen=o||null;if(loaded){pose();render();}return !!active;};
