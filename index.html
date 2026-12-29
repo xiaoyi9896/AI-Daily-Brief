@@ -69,7 +69,8 @@
 <div class="yl-theme-vignette"></div>
 </div>
 <!--ylrw:s--><div class="yl-skin-fx yl-skin-rainwindow" data-skin-fx="rainwindow" aria-hidden="true" hidden><div class="yl-th-backdrop" data-bg="rainwindow-night.webp"></div><div id="ylrw" aria-hidden="true"><canvas id="ylrwBloom"></canvas><div id="ylrwShade"></div><div id="ylrwSky"><div id="ylrwSkyLit"></div><div id="ylrwGlow"></div><canvas id="ylrwBolt"></canvas></div><div id="ylrwFog"></div><canvas id="ylrwGlass"></canvas><canvas id="ylrwRain"></canvas></div></div>
-<!--ylrw:e--><canvas aria-hidden="true" id="ylThemeBgCanvas"></canvas><div class="yl-motes">
+<!--ylrw:e--><!--ylsk:s--><div class="yl-skin-fx yl-skin-sakura" data-skin-fx="sakura" aria-hidden="true" hidden><div id="ylsk" aria-hidden="true"><div id="ylskScene"><div id="ylskBase"></div><div id="ylskGlow"></div><div id="ylsk-brR" class="ylsk-br"></div><div id="ylsk-brL" class="ylsk-br"></div><div id="ylskTint"></div></div><div id="ylskVig"></div><div id="ylskBeams"></div><canvas id="ylskPetals"></canvas></div></div>
+<!--ylsk:e--><canvas aria-hidden="true" id="ylThemeBgCanvas"></canvas><div class="yl-motes">
 <span class="yl-mote" style="left:70%;top:8%;width:3.8px;height:3.8px;--d:15s;--dl:-1s;--op:0.56;"></span>
 <span class="yl-mote" style="left:76%;top:14%;width:2.6px;height:2.6px;--d:17s;--dl:-4s;--op:0.48;"></span>
 <span class="yl-mote" style="left:64%;top:12%;width:4.2px;height:4.2px;--d:19s;--dl:-7s;--op:0.52;"></span>
@@ -133,7 +134,8 @@
 <button data-skin="seaglass" role="menuitem" type="button"><i style="background:radial-gradient(circle at 30% 30%, #ecfeff, #2dd4bf 46%, #059669 78%, #042f2e)"></i><span>汐光海璃</span></button>
 <button data-skin="lagoon" role="menuitem" type="button"><i style="background:radial-gradient(circle at 30% 30%, #a5f3fc, #06b6d4 44%, #0f766e 78%, #042f2e)"></i><span>翡翠海湾</span></button>
 <!--ylrw:s--><button type="button" role="menuitem" data-skin="rainwindow"><i style="background:radial-gradient(circle at 30% 32%, #fde68a, #f59e0b 22%, #3b82f6 58%, #0b1730)"></i><span>雨窗散景</span></button>
-<!--ylrw:e--><div aria-label="光影时段" class="yl-tod-bar" id="ylTodBar" role="group"><span class="yl-tod-lbl" id="ylTodLbl">光影时段</span><div class="yl-tod-pills"><button aria-pressed="true" data-tod="auto" type="button">自动</button><button aria-pressed="false" data-tod="morning" type="button">晨</button><button aria-pressed="false" data-tod="noon" type="button">午</button><button aria-pressed="false" data-tod="dusk" type="button">暮</button><button aria-pressed="false" data-tod="night" type="button">夜</button></div></div><!--ylrw:s--><div class="ylrw-menu"><button type="button" role="menuitemcheckbox" id="ylrwFlashBtn" class="on" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>闪电</span><em id="ylrwFlashState">开</em></button></div><!--ylrw:e-->
+<!--ylrw:e--><!--ylsk:s--><button type="button" role="menuitem" data-skin="sakura"><i style="background:radial-gradient(circle at 30% 32%, #fff1f6, #f7a8c4 34%, #8a4a9c 68%, #2a1a30)"></i><span>落樱飞雪</span></button>
+<!--ylsk:e--><div aria-label="光影时段" class="yl-tod-bar" id="ylTodBar" role="group"><span class="yl-tod-lbl" id="ylTodLbl">光影时段</span><div class="yl-tod-pills"><button aria-pressed="true" data-tod="auto" type="button">自动</button><button aria-pressed="false" data-tod="morning" type="button">晨</button><button aria-pressed="false" data-tod="noon" type="button">午</button><button aria-pressed="false" data-tod="dusk" type="button">暮</button><button aria-pressed="false" data-tod="night" type="button">夜</button></div></div><!--ylrw:s--><div class="ylrw-menu"><button type="button" role="menuitemcheckbox" id="ylrwFlashBtn" class="on" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>闪电</span><em id="ylrwFlashState">开</em></button></div><!--ylrw:e-->
 </div>
 </div></div></div>
 <div class="searchbar" hidden=""><div class="wrap"><input aria-label="搜索" placeholder="搜索当前栏目：标题、摘要、公司…" type="search"/><span class="sr"></span></div></div></header>
@@ -3743,7 +3745,7 @@ html[data-theme] .cloud-in button.xkw:nth-child(10n+10) { color: #bef264 !import
   new MutationObserver(lockDark).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   var KEY = "yl-daily-skin";
-  var ALLOWED = {"forest":1,"ocean":1,"hearth":1,"seaglass":1,"lagoon":1,"rainwindow":1};
+  var ALLOWED = {"forest":1,"ocean":1,"hearth":1,"seaglass":1,"lagoon":1,"rainwindow":1,"sakura":1};
   var HUE_SHIFT = {"forest":null,"ocean":52,"hearth":-115.0,"seaglass":36.0,"lagoon":48.0};
   var PARTICLES = {"ocean":[{"type":"radialBubbles","count":44,"glowRgb":"186,246,255","centerAttenuation":0.16}],"hearth":[{"type":"snow","count":48,"centerAttenuation":0.18},{"type":"embers","count":38,"centerAttenuation":0.22}],"seaglass":[{"type":"bubbles","count":38,"glowRgb":"204,251,241","centerAttenuation":0.28}],"lagoon":[{"type":"leaves","count":24,"centerAttenuation":0.22}]};
   var ASSET_BASE = /\/archive\//.test(location.pathname) ? "../assets/themes/" : "assets/themes/";
@@ -4244,7 +4246,7 @@ html[data-theme] .cloud-in button.xkw:nth-child(10n+10) { color: #bef264 !import
         link = document.createElement("link");
         link.rel = "stylesheet";
         link.setAttribute("data-yl-skin-link", skin);
-        link.href = assetPre + "skin-" + skin + ".css";
+        link.href = assetPre + "skin-" + skin + ".css" + (skin==="sakura"?"?v=85df9045":"");
         link.onload = finishSwap;
         document.head.appendChild(link);
       } else {
@@ -4510,5 +4512,28 @@ html[data-yl-skin="rainwindow"] .yl-skin-menu #ylrwFlashBtn:hover{background:rgb
 #ylrwFlashBtn.on em{background:rgba(147,197,253,.24);color:#93c5fd;box-shadow:inset 0 0 0 1px rgba(147,197,253,.5)}
 #ylrwFlashBtn:disabled{opacity:.55;cursor:default}
 html[data-yl-skin="rainwindow"]{--yl-lg-a1:#FFFFFF;--yl-lg-a2:#93c5fd;--yl-lg-a3:#2563eb;--yl-lg-b1:#FFFFFF;--yl-lg-b2:#fde68a}
-</style><script id="ylrw-boot">(function(){var r=document.documentElement,done=0;function go(){if(done||r.getAttribute('data-yl-skin')!=='rainwindow')return;done=1;var s=document.createElement('script');s.src=(location.pathname.indexOf('/archive/')>=0?'../':'')+'assets/'+'themes/rainwindow-engine.js?v=d47fcaff';document.body.appendChild(s);}new MutationObserver(go).observe(r,{attributes:true,attributeFilter:['data-yl-skin']});go();})();</script><!--ylrw:e-->
+</style><script id="ylrw-boot">(function(){var r=document.documentElement,done=0;function go(){if(done||r.getAttribute('data-yl-skin')!=='rainwindow')return;done=1;var s=document.createElement('script');s.src=(location.pathname.indexOf('/archive/')>=0?'../':'')+'assets/'+'themes/rainwindow-engine.js?v=d47fcaff';document.body.appendChild(s);}new MutationObserver(go).observe(r,{attributes:true,attributeFilter:['data-yl-skin']});go();})();</script><!--ylsk:s-->
+<style id="ylsk-main-css">
+html[data-yl-skin="sakura"][data-theme][data-yl-skin] :is(#tab-hot, #tab-daily) p.why b,
+html[data-yl-skin="sakura"][data-theme][data-yl-skin] :is(#tab-hot, #tab-daily) .hc-heat b,
+html[data-yl-skin="sakura"][data-theme][data-yl-skin] #tab-agent p.et b{color:color-mix(in srgb,var(--c) 20%,#fff)!important}
+html[data-yl-skin="sakura"][data-theme][data-yl-skin] #tab-giants :is(.ycal-d, .ycal-m, .ycal-mo, .ycal-date, .cal-d, .cal-m, .ycal-hd, .ycal-k, .cal-mo, .ycal-tag){color:#fde0b6!important}
+html[data-yl-skin="sakura"][data-theme][data-yl-skin] #tab-giants .ycd :is(b, b.serif, small),html[data-yl-skin="sakura"][data-theme][data-yl-skin] #tab-giants :is(.ycd, .ycd b, .ycd small, .ycal-dt, .ycal-k){color:#fde0b6!important;-webkit-text-fill-color:#fde0b6!important}
+html[data-yl-skin="sakura"][data-theme][data-yl-skin] #tab-giants .ycd small{color:#fff6f9!important;-webkit-text-fill-color:#fff6f9!important}
+html[data-yl-skin="sakura"][data-theme] #co-grid .co > .newb,html[data-yl-skin="sakura"][data-theme][data-yl-skin] #co-grid .co > .newb{background:rgba(74,42,92,.90)!important;color:#fde0b6!important;border-color:rgba(247,168,196,.62)!important}
+/* QA green-scan fix: main-site polish rules force forest greens via html[data-theme]; restate sakura palette */
+html[data-yl-skin="sakura"][data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) .ac-ty{background:rgba(42,26,48,.76)!important;color:#f7e8ef!important}
+html[data-yl-skin="sakura"][data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) .ac-ty svg.ico :is(path,circle,rect,line,polyline){stroke:#f7e8ef!important}
+html[data-yl-skin="sakura"][data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.lbl.yreg, .lbl.ytry, .lbl.yprod, .lbl.yag, .lbl.ycs, .lbl.yres, .lbl.ymut, .lbl.yaud){background:rgba(58,30,64,.72)!important;border-color:rgba(247,168,196,.36)!important}
+html[data-yl-skin="sakura"][data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.lbl.ycs, .lbl.yaud, .lbl.ymut, .lbl.yres){color:#f3e3ea!important}
+html[data-yl-skin="sakura"][data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) .lbl.yprod{color:#f7a8c4!important}
+html[data-yl-skin="sakura"][data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) :is(.rc.up, .sp, i.ydn){color:#ffc9dc!important}
+html[data-yl-skin="sakura"][data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) figcaption{color:#eadde3!important}
+html[data-yl-skin="sakura"][data-theme] :is(#tab-daily, #tab-hot, #tab-giants, #tab-products, #tab-agent, #tab-archive, main) figure.dp-fig figcaption{color:#0f172a!important}
+html[data-yl-skin="sakura"] svg :is(rect,circle,path,ellipse)[fill^="rgba(12,28,18" i],html[data-yl-skin="sakura"] svg :is(rect,circle,path,ellipse)[fill^="rgba(12, 28, 18" i]{fill:rgba(42,26,48,.72)!important}
+html[data-yl-skin="sakura"] svg :is(rect,circle,path,ellipse)[fill^="rgba(22,128,72" i],html[data-yl-skin="sakura"] svg :is(rect,circle,path,ellipse)[fill^="rgba(22, 128, 72" i]{fill:rgba(138,74,156,.45)!important}
+html[data-yl-skin="sakura"] svg :is(rect,circle,path,ellipse)[fill^="rgba(15,118,110" i],html[data-yl-skin="sakura"] svg :is(rect,circle,path,ellipse)[fill^="rgba(15, 118, 110" i]{fill:rgba(109,58,120,.65)!important}
+html[data-yl-skin="sakura"] svg [stroke="#4ade80" i]{stroke:#f7a8c4!important}
+html[data-yl-skin="sakura"] svg [stroke="#6ee7b7" i]{stroke:#f7a8c4!important}
+</style><script id="ylsk-boot">(function(){var r=document.documentElement,done=0;function go(){if(done||r.getAttribute('data-yl-skin')!=='sakura')return;done=1;var s=document.createElement('script');s.src=(location.pathname.indexOf('/archive/')>=0?'../':'')+'assets/'+'themes/sakura-engine.js?v=d423b41c';document.body.appendChild(s);}new MutationObserver(go).observe(r,{attributes:true,attributeFilter:['data-yl-skin']});go();})();</script><!--ylsk:e--><!--ylrw:e-->
 </body></html>
