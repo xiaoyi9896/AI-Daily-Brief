@@ -1,0 +1,23 @@
+{
+ "theme": {
+  "id": "goldenpeak",
+  "name": "日照金山",
+  "desc": "清晨雪峰 × 右侧金顶 × 自左向右的十道金色晨光 × 细雪晶",
+  "dot": "#fbbf24",
+  "bg0": "#0b1326",
+  "bg1": "#192a4d",
+  "bg2": "#101a30",
+  "bg0Rgb": "11,19,38",
+  "bg1Rgb": "25,42,77",
+  "bg2Rgb": "16,26,48",
+  "ac": "#fbbf24",
+  "ac2": "#fde047",
+  "acRgb": "251,191,36",
+  "gRgb": "253,224,71",
+  "beamColor": "rgba(251,191,36, 0.24)",
+  "beamColor2": "rgba(253,224,71, 0.18)",
+  "beamAngle": "-60deg",
+  "beams": 10,
+  "particle": "goldDust"
+ }
+}

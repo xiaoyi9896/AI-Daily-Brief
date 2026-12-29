@@ -1,0 +1,24 @@
+{
+  "theme": {
+    "id": "cloudsea",
+    "origId": "clouds",
+    "name": "云海破晓",
+    "desc": "破晓云海铺满天际 × 远中近三层云浪缓缓漂移 × 右侧晨光扇形漫入轻柔呼吸",
+    "dot": "#fda4af",
+    "bg0": "#0e172a",
+    "bg1": "#263154",
+    "bg2": "#1c1f3b",
+    "bg0Rgb": "14, 23, 42",
+    "bg1Rgb": "38, 49, 84",
+    "bg2Rgb": "28, 31, 59",
+    "ac": "#fda4af",
+    "ac2": "#fed7aa",
+    "acRgb": "253,164,175",
+    "gRgb": "254,215,170",
+    "beamColor": "rgba(253,164,175, 0.24)",
+    "beamColor2": "rgba(254,215,170, 0.18)",
+    "beamAngle": "-20deg",
+    "beams": 6,
+    "particle": "mist"
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "theme": {
+  "id": "aurora",
+  "name": "极地极光",
+  "desc": "极夜星空 × 流动的极光帷幕 × 垂直穿透的极光光束 × 闪烁星点",
+  "dot": "#5eead4",
+  "bg0": "#050a1a",
+  "bg1": "#0d1f3d",
+  "bg2": "#071126",
+  "bg0Rgb": "5,10,26",
+  "bg1Rgb": "13,31,61",
+  "bg2Rgb": "7,17,38",
+  "ac": "#5eead4",
+  "ac2": "#a5b4fc",
+  "acRgb": "94,234,212",
+  "gRgb": "165,180,252",
+  "beamColor": "rgba(94,234,212, 0.24)",
+  "beamColor2": "rgba(165,180,252, 0.18)",
+  "beamAngle": "0deg",
+  "beams": 0,
+  "particle": "stars"
+ }
+}

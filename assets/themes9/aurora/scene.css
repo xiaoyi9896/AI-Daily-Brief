@@ -1,0 +1,10 @@
+html[data-yl9="aurora"] #yl9Host .au-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center bottom;display:block}
+html[data-yl9="aurora"] #yl9Host .au-fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+html[data-theme="dark"][data-yl9="aurora"] #tab-daily .hero-txt :is(.dek,.hero-src,.hero-src a),html[data-theme="dark"][data-yl9="aurora"] main :is(.hero-k>span:not(.pill),.lead-txt,.lead-txt *,.sh>:is(h2,h3,span,p),.ph>.ph-l,.ph>.ph-l *,.pd-sec-head,.pd-sec-head *,.pd-count,.arch-title,.arch-desc,#tab-product .ph :is(.eyebrow,h1,.ph-sub)){text-shadow:0 0 1px rgb(4,8,20),0 0 3px rgba(4,8,20,1),0 0 7px rgba(4,8,20,.95),0 0 12px rgba(4,8,20,.8),0 1px 18px rgba(4,8,20,.6)!important}
+html[data-theme="dark"][data-yl9="aurora"] #tab-daily .hero .sub{filter:drop-shadow(0 0 1px rgb(4,8,20)) drop-shadow(0 0 3px rgba(4,8,20,.95)) drop-shadow(0 2px 10px rgba(4,8,20,.85))!important}
+html[data-theme="dark"][data-yl9="aurora"] #tab-daily .hero h2{filter:drop-shadow(0 0 2px rgba(4,8,20,.95)) drop-shadow(0 2px 10px rgba(4,8,20,.85))!important}
+@media (max-width:767px){html[data-theme="dark"][data-yl9="aurora"] #tab-daily article.hero{background:rgba(4,8,20,0.42)!important}}
+html[data-theme="dark"][data-yl9="aurora"] main :is(.pd-stat-pill,.pd-pill:not(.on),.pd-track-btn:not(.on),.alab-pill:not(.on):not(.active),.tabs button:not(.on),.chipbar button:not(.on),.ycnh-tab:not(.on),.favonly,.seg){background:rgba(4,8,20,.72)!important}
+html[data-theme="dark"][data-yl9="aurora"] main .seg button.on{background:var(--yl9-deep)!important;color:#fff!important}
+html[data-theme="dark"][data-yl9="aurora"] main .trio-c .lab{color:var(--yl9-soft)!important}
+html[data-theme="dark"][data-yl9="aurora"] main .trio-c :is(span,p,b,h3,h4,small){text-shadow:0 0 3px rgba(4,8,20,.95),0 0 8px rgba(4,8,20,.8)!important}

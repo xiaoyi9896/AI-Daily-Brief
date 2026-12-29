@@ -1,0 +1,23 @@
+{
+ "theme": {
+  "id": "jupiter",
+  "name": "木星流云",
+  "desc": "深空星野 × 缓缓自转的木星与光环卫星 × 零星翻滚的陨石碎块",
+  "dot": "#fdba74",
+  "bg0": "#0a0b14",
+  "bg1": "#1f1c2a",
+  "bg2": "#100f1a",
+  "bg0Rgb": "10,11,20",
+  "bg1Rgb": "31,28,42",
+  "bg2Rgb": "16,15,26",
+  "ac": "#fdba74",
+  "ac2": "#fef3c7",
+  "acRgb": "253,186,116",
+  "gRgb": "254,243,199",
+  "beamColor": "rgba(253,186,116, 0.24)",
+  "beamColor2": "rgba(254,243,199, 0.18)",
+  "beamAngle": "0deg",
+  "beams": 0,
+  "particle": "stars"
+ }
+}
