@@ -135,7 +135,7 @@
 <button data-skin="lagoon" role="menuitem" type="button"><i style="background:radial-gradient(circle at 30% 30%, #a5f3fc, #06b6d4 44%, #0f766e 78%, #042f2e)"></i><span>翡翠海湾</span></button>
 <!--ylrw:s--><button type="button" role="menuitem" data-skin="rainwindow"><i style="background:radial-gradient(circle at 30% 32%, #fde68a, #f59e0b 22%, #3b82f6 58%, #0b1730)"></i><span>雨窗散景</span></button>
 <!--ylrw:e--><!--ylsk:s--><button type="button" role="menuitem" data-skin="sakura"><i style="background:radial-gradient(circle at 30% 32%, #fff1f6, #f7a8c4 34%, #8a4a9c 68%, #2a1a30)"></i><span>落樱飞雪</span></button>
-<!--ylsk:e--><div aria-label="光影时段" class="yl-tod-bar" id="ylTodBar" role="group"><span class="yl-tod-lbl" id="ylTodLbl">光影时段</span><div class="yl-tod-pills"><button aria-pressed="true" data-tod="auto" type="button">自动</button><button aria-pressed="false" data-tod="morning" type="button">晨</button><button aria-pressed="false" data-tod="noon" type="button">午</button><button aria-pressed="false" data-tod="dusk" type="button">暮</button><button aria-pressed="false" data-tod="night" type="button">夜</button></div></div>
+<!--ylsk:e--><!--yl8:s--><button type="button" role="menuitem" data-skin="goldenpeak"><i style="background:radial-gradient(circle at 30% 32%,#fff,#fbbf24 34%,#192a4d 78%,#0b1326)"></i><span>日照金山</span></button><button type="button" role="menuitem" data-skin="saturn"><i style="background:radial-gradient(circle at 30% 32%,#fff,#f3d9a4 34%,#1a1612 78%,#07060a)"></i><span>土星流云</span></button><button type="button" role="menuitem" data-skin="aurora"><i style="background:radial-gradient(circle at 30% 32%,#fff,#5eead4 34%,#0d1f3d 78%,#050a1a)"></i><span>极地极光</span></button><button type="button" role="menuitem" data-skin="nebula"><i style="background:radial-gradient(circle at 30% 32%,#fff,#c084fc 34%,#1b1442 78%,#070616)"></i><span>深空星云</span></button><button type="button" role="menuitem" data-skin="desert"><i style="background:radial-gradient(circle at 30% 32%,#fff,#fcd34d 34%,#3f280e 78%,#1b1208)"></i><span>大漠鎏金</span></button><button type="button" role="menuitem" data-skin="firefly"><i style="background:radial-gradient(circle at 30% 32%,#fff,#ccf566 34%,#2a2040 78%,#120e1f)"></i><span>萤火夏夜</span></button><button type="button" role="menuitem" data-skin="cloudsea"><i style="background:radial-gradient(circle at 30% 32%,#fff,#fda4af 34%,#263154 78%,#0e172a)"></i><span>云海破晓</span></button><button type="button" role="menuitem" data-skin="greenwindow"><i style="background:radial-gradient(circle at 30% 32%,#fff,#a3e6a0 34%,#1c3a26 78%,#0a1a12)"></i><span>推窗见绿</span></button><div class="yl-tod-bar" id="yl8ViewBar" role="group" aria-label="场景版本" hidden><span class="yl-tod-lbl">场景版本</span><div class="yl-tod-pills"><button type="button" data-yl8-view="real" aria-pressed="true">实景</button><button type="button" data-yl8-view="orig" aria-pressed="false">实验室</button></div></div><!--yl8:e--><div aria-label="光影时段" class="yl-tod-bar" id="ylTodBar" role="group"><span class="yl-tod-lbl" id="ylTodLbl">光影时段</span><div class="yl-tod-pills"><button aria-pressed="true" data-tod="auto" type="button">自动</button><button aria-pressed="false" data-tod="morning" type="button">晨</button><button aria-pressed="false" data-tod="noon" type="button">午</button><button aria-pressed="false" data-tod="dusk" type="button">暮</button><button aria-pressed="false" data-tod="night" type="button">夜</button></div></div>
 </div>
 </div></div></div>
 <div class="searchbar" hidden=""><div class="wrap"><input aria-label="搜索" placeholder="搜索当前栏目：标题、摘要、公司…" type="search"/><span class="sr"></span></div></div></header>
@@ -3732,7 +3732,31 @@ html[data-theme] .cloud-in button.xkw:nth-child(10n+10) { color: #bef264 !import
 
 </style>
 <canvas aria-hidden="true" id="ylThemeFgCanvas"></canvas>
-<script id="yl-skin-switch-js">
+<!--yl8:s--><style id="yl8-menu-css">#ylSkinMenu:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 4px;width:min(330px,calc(100vw - 24px));max-width:calc(100vw - 16px);box-sizing:border-box;max-height:min(560px,calc(100vh - 110px));max-height:min(560px,calc(100dvh - 110px));overflow-y:auto!important;overflow-x:hidden;overscroll-behavior:contain;z-index:90}#ylSkinMenu>button{min-width:0;white-space:nowrap}#ylSkinMenu>.yl-tod-bar{grid-column:1/-1;position:sticky;bottom:-6px;z-index:2;background:inherit;margin:4px -6px -6px;padding:7px 12px 10px;border-radius:0 0 14px 14px}#ylSkinMenu>.yl-tod-bar[data-yl8-off],#yl8ViewBar[hidden]{display:none!important}#yl8ViewBar .yl-tod-pills{grid-template-columns:1fr 1fr}@media (max-width:600px){#ylSkinMenu:not([hidden]){position:fixed;top:68px;right:12px;left:auto;width:calc(100vw - 24px)}}</style><script id="yl8-boot">(function(){
+var C={"c":"69cd2962","e":"e90f4a66","t":{"goldenpeak":["82e9121c",0,1],"saturn":["f2ae7d2d",0,0],"aurora":["96b12c8d",0,0],"nebula":["b847001c",0,0],"desert":["72ff407a",0,1],"firefly":["56363798",0,1],"cloudsea":["2cb3d4b9",0,1],"greenwindow":["a11bdbc5",1,0]}},r=document.documentElement,B=(location.pathname.indexOf('/archive/')>=0?'../':'')+'assets/'+'themes/';
+var cur=null,common=null,eng=null,links={},OFF=['yl-skin-switch-css','yl-skin-atmosphere','yl-v62-polish'];
+function u(p,v){return B+p+'?v='+v;}
+function css(href,k,v,after){var l=document.createElement('link');l.rel='stylesheet';l.setAttribute(k,v);l.href=href;l.media='not all';
+ l._p=new Promise(function(ok){l.onload=l.onerror=function(){ok();};});
+ if(after)after.after(l);else document.head.appendChild(l);return l;}
+function on(l,y){if(l){l.media=y?'all':'not all';l.disabled=!y;}}
+function main(y){OFF.forEach(function(i){var s=document.getElementById(i);if(s)s.media=y?'':'not all';});}
+function engine(){if(!eng)eng=new Promise(function(ok,no){var s=document.createElement('script');s.src=u('yl9-engine.js',C.e);s.onload=ok;s.onerror=function(){eng=null;s.remove();no();};document.head.appendChild(s);});return eng;}
+function ui(id){var t=C.t[id],bar=document.getElementById('ylTodBar'),vb=document.getElementById('yl8ViewBar');
+ if(bar)bar.toggleAttribute('data-yl8-off',!!t&&!t[1]);if(vb)vb.hidden=!(t&&t[2]);}
+window.yl8={B:B,u:u,cur:function(){return cur;},
+ pre:function(){if(window.yl8E)window.yl8E.stop();},
+ swap:function(id,fin){var t=C.t[id];cur=t?id:null;ui(id);
+  if(!t){if(common){var off=function(){if(!cur){on(common,0);main(1);}};var o=document.querySelector('link[data-yl-skin-link="'+id+'"]');
+    if(id==='forest'||(o&&o.sheet))off();else setTimeout(function(){var n=document.querySelector('link[data-yl-skin-link="'+id+'"]');if(n&&!n.sheet){n.addEventListener('load',off);n.addEventListener('error',off);}else off();},0);}
+   return false;}
+  if(!common)common=css(u('skin-yl9-common.css',C.c),'data-yl8-common','1');
+  var l=links[id]||(links[id]=css(u('skin-'+id+'.css',t[0]),'data-yl-skin-link',id,common));
+  var e=engine();
+  Promise.all([common._p,l._p]).then(function(){if(cur!==id)return;on(common,1);on(l,1);fin();main(0);
+   e.then(function(){if(cur===id)window.yl8E.show(id);},function(){});});
+  return true;}};
+})();</script><!--yl8:e--><script id="yl-skin-switch-js">
 (function(){
   /* Lock dark mode across all themes */
   function lockDark(){
@@ -3745,7 +3769,7 @@ html[data-theme] .cloud-in button.xkw:nth-child(10n+10) { color: #bef264 !import
   new MutationObserver(lockDark).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   var KEY = "yl-daily-skin";
-  var ALLOWED = {"forest":1,"ocean":1,"hearth":1,"seaglass":1,"lagoon":1,"rainwindow":1,"sakura":1,"rainwindow":1,"sakura":1,"rainwindow":1,"sakura":1,"rainwindow":1,"sakura":1,"rainwindow":1,"sakura":1};
+  var ALLOWED = {/*yl8{*/"goldenpeak":1,"saturn":1,"aurora":1,"nebula":1,"desert":1,"firefly":1,"cloudsea":1,"greenwindow":1,/*}yl8*/"forest":1,"ocean":1,"hearth":1,"seaglass":1,"lagoon":1,"rainwindow":1,"sakura":1,"rainwindow":1,"sakura":1,"rainwindow":1,"sakura":1,"rainwindow":1,"sakura":1,"rainwindow":1,"sakura":1};
   var HUE_SHIFT = {"forest":null,"ocean":52,"hearth":-115.0,"seaglass":36.0,"lagoon":48.0};
   var PARTICLES = {"ocean":[{"type":"radialBubbles","count":44,"glowRgb":"186,246,255","centerAttenuation":0.16}],"hearth":[{"type":"snow","count":48,"centerAttenuation":0.18},{"type":"embers","count":38,"centerAttenuation":0.22}],"seaglass":[{"type":"bubbles","count":38,"glowRgb":"204,251,241","centerAttenuation":0.28}],"lagoon":[{"type":"leaves","count":24,"centerAttenuation":0.22}]};
   var ASSET_BASE = /\/archive\//.test(location.pathname) ? "../assets/themes/" : "assets/themes/";
@@ -4199,7 +4223,7 @@ html[data-theme] .cloud-in button.xkw:nth-child(10n+10) { color: #bef264 !import
   }
 
   function apply(skin){
-    if(!ALLOWED[skin]) skin = "forest";
+    if(!ALLOWED[skin]) skin = "forest";/*yl8{*/if(window.yl8)window.yl8.pre();/*}yl8*/
     activeSkin = skin;
     document.documentElement.setAttribute("data-yl-skin", skin);
     var LOGO_PAL = {
@@ -4230,10 +4254,10 @@ html[data-theme] .cloud-in button.xkw:nth-child(10n+10) { color: #bef264 !import
     document.querySelectorAll(".yl-logo-mark img").forEach(function(img){ img.src = logoUri; });
 
     var assetPre = location.pathname.indexOf("/archive/") !== -1 ? "../assets/themes/" : "assets/themes/";
-    if(skin === "forest"){
+    /*yl8{*/if(window.yl8)window.yl8.swap(skin,function(){document.querySelectorAll('link[data-yl-base]').forEach(function(el){el.media='not all';});document.querySelectorAll('link[data-yl-skin-link]').forEach(function(lk){lk.disabled=lk.getAttribute('data-yl-skin-link')!==skin;});});/*}yl8*/if(/*yl8{*/!(window.yl8&&window.yl8.cur())&&/*}yl8*/skin === "forest"){
       document.querySelectorAll("link[data-yl-base]").forEach(function(el){ el.media = "all"; });
       document.querySelectorAll("link[data-yl-skin-link]").forEach(function(lk){ lk.disabled = true; });
-    } else {
+    } else /*yl8{*/if(!(window.yl8&&window.yl8.cur()))/*}yl8*/{
       var link = document.querySelector('link[data-yl-skin-link="' + skin + '"]');
       var finishSwap = function(){
         if(activeSkin !== skin) return;
