@@ -3748,7 +3748,7 @@ html[data-theme] .cloud-in button.xkw:nth-child(10n+10) { color: #bef264 !import
   var ALLOWED = {"forest":1,"ocean":1,"hearth":1,"seaglass":1,"lagoon":1,"rainwindow":1,"sakura":1};
   var HUE_SHIFT = {"forest":null,"ocean":52,"hearth":-115.0,"seaglass":36.0,"lagoon":48.0};
   var PARTICLES = {"ocean":[{"type":"radialBubbles","count":44,"glowRgb":"186,246,255","centerAttenuation":0.16}],"hearth":[{"type":"snow","count":48,"centerAttenuation":0.18},{"type":"embers","count":38,"centerAttenuation":0.22}],"seaglass":[{"type":"bubbles","count":38,"glowRgb":"204,251,241","centerAttenuation":0.28}],"lagoon":[{"type":"leaves","count":24,"centerAttenuation":0.22}]};
-  var ASSET_BASE = /\/archive\//.test(location.pathname) ? "../../assets/themes/" : "../assets/themes/";
+  var ASSET_BASE = /\/archive\//.test(location.pathname) ? "../assets/themes/" : "../assets/themes/";
 
   /* Lossless, reversible DOM & inline-SVG color synchronization */
   function rgbToHsl(r, g, b){
@@ -4229,7 +4229,7 @@ html[data-theme] .cloud-in button.xkw:nth-child(10n+10) { color: #bef264 !import
     var logoUri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(logoSvg);
     document.querySelectorAll(".yl-logo-mark img").forEach(function(img){ img.src = logoUri; });
 
-    var assetPre = location.pathname.indexOf("/archive/") !== -1 ? "../../assets/themes/" : "../assets/themes/";
+    var assetPre = location.pathname.indexOf("/archive/") !== -1 ? "../assets/themes/" : "../assets/themes/";
     if(skin === "forest"){
       document.querySelectorAll("link[data-yl-base]").forEach(function(el){ el.media = "all"; });
       document.querySelectorAll("link[data-yl-skin-link]").forEach(function(lk){ lk.disabled = true; });
