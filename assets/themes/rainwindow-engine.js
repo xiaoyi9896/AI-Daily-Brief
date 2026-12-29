@@ -35,7 +35,7 @@ const root=document.documentElement, box=document.getElementById('ylrw');
 if(!box||window.ylRainInfo) return;
 const $=id=>document.getElementById(id);
 const rainC=$('ylrwRain'), glassC=$('ylrwGlass'), bloomC=$('ylrwBloom'), boltC=$('ylrwBolt');
-const sky=$('ylrwSky'), glow=$('ylrwGlow'), lit=$('ylrwSkyLit'), btn=$('ylrwFlashBtn');
+const sky=$('ylrwSky'), glow=$('ylrwGlow'), lit=$('ylrwSkyLit');
 const rc=rainC.getContext('2d'), gc=glassC.getContext('2d');
 const mq=window.matchMedia('(prefers-reduced-motion: reduce)');
 const R=Math.random, rnd=(a,b)=>a+R()*(b-a), clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -45,10 +45,10 @@ const P={warm:.52,bok:.95,rain:1.08,drop:1,flash:1,tint:'190,215,255'};
 let W=0,H=0,dpr=1,mobile=false,active=false,raf=0,last=0,clock=0;
 const phase='night';
 let reduced=mq.matches, flashOn=true, quality=1;
-try{flashOn=localStorage.getItem('yl_rain_flash')!=='0';}catch(e){}
+const FLASH_EVERY=3;
 let far=[],near=[],beads=[],movers=[],trails=[],orbs=[],sprites=[],orbSpr={};
 let gust=0,gustT=0,gustHold=0,nextGust=6,ang=-12,dens=.86;
-let nextFlash=rnd(20,40), fl=null, spawnT=0, repop=0;
+let nextFlash=FLASH_EVERY, fl=null, spawnT=0, repop=0;
 let perfAcc=0,perfN=0,warm=0,slowN=0;
 
 /* 0 at centre -> 1 at edges */
@@ -245,9 +245,7 @@ function flash(opt){
   return true;}
 window.ylRainFlash=o=>flash(Object.assign({bolt:true},typeof o==='object'?o:{}));
 function stopFlash(){fl=null;sky.style.opacity='0';sky.style.visibility='';}
-function syncBtn(){const on=flashOn&&!reduced;$('ylrwFlashState').textContent=on?'开':'关';btn.classList.toggle('on',on);btn.setAttribute('aria-checked',on?'true':'false');
-  btn.title=reduced?'系统已开启"减少动态效果"，闪电已关闭':'切换远处天际闪电';btn.disabled=reduced;}
-btn.addEventListener('click',e=>{e.stopPropagation();flashOn=!flashOn;try{localStorage.setItem('yl_rain_flash',flashOn?'1':'0');}catch(x){}if(!flashOn)stopFlash();else{nextFlash=clock+rnd(20,40);flash({bolt:true});}syncBtn();});
+function syncBtn(){}
 
 /* ---------- simulation & draw ---------- */
 function step(dt){
@@ -263,7 +261,7 @@ function step(dt){
   for(const o of orbs){o.x+=o.vx*dt;o.y+=o.vy*dt;o.ph+=o.sp*dt;if(o.x<-80||o.x>W+80)o.vx=-o.vx;if(o.y<H*.1||o.y>H*.95)o.vy=-o.vy;}
   stepMovers(dt);
   if(flashOn){
-    if(clock>=nextFlash){nextFlash=clock+rnd(20,40);flash();}
+    if(clock>=nextFlash){nextFlash=clock+FLASH_EVERY;flash();}
     if(fl){if(fl.frozen){fl.hold-=dt;if(fl.hold<=0)stopFlash();}else{fl.t+=dt;if(fl.t>.9)stopFlash();else applyFlash(env(fl.t));}}}
 }
 function streaks(arr,widths,alphas,dx,dy,isNear){
@@ -316,7 +314,7 @@ function halt(){if(raf)cancelAnimationFrame(raf);raf=0;}
 function sync(){
   const on=root.getAttribute('data-yl-skin')==='rainwindow';
   if(on&&!W){img.src=(location.pathname.indexOf('/archive/')>=0?'../':'')+'assets/'+'themes/rainwindow-night.webp';lit.style.backgroundImage='url("'+img.src+'")';makeSprites();refit();}
-  if(on!==active){active=on;if(on){nextFlash=clock+rnd(20,40);start();}else{halt();stopFlash();}}
+  if(on!==active){active=on;if(on){nextFlash=clock+FLASH_EVERY;start();}else{halt();stopFlash();}}
 }
 let rt=0;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(W){gradCache={};refit();}},150);});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){halt();stopFlash();}else start();});
