@@ -4915,4 +4915,41 @@ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-
 new MutationObserver(function(ms){if(!cur)return;var st=RECS.length;ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1||n.hasAttribute('data-rc'))return;n.setAttribute('data-rc','1');if(n.matches(Q))grab(n);n.querySelectorAll(Q).forEach(grab);});});if(RECS.length>st)paint(RECS.slice(st),cur,true);}).observe(document.body,{childList:true,subtree:true});
 document.querySelectorAll(Q).forEach(function(n){n.setAttribute('data-rc','1');});
 sync();})();
-</script></body></html>
+</script><style id="ylsk-no-scrim">
+/* 落樱飞雪：去掉头条与栏目标题后的暗色衬底，改用文字阴影 */
+html[data-yl-skin="sakura"][data-lab-view="real"] #tab-daily .hero-txt::before,
+html[data-yl-skin="sakura"][data-lab-view="real"] #tab-daily .hero-txt::after,
+html[data-yl-skin="sakura"][data-lab-view="real"] main :is(.lead-txt,.sh>:is(h2,h3,span,p),.ph>.ph-l,.pd-sec-head,.pd-count,.arch-title,.arch-desc,#tab-product .ph)::after,
+html[data-yl-skin="sakura"][data-lab-view="real"] main :is(.lead-txt,.sh>:is(h2,h3,span,p),.ph>.ph-l,.pd-sec-head,.pd-count,.arch-title,.arch-desc,#tab-product .ph)::before{content:none!important;display:none!important;background:none!important;box-shadow:none!important}
+html[data-yl-skin="sakura"][data-lab-view="real"] main :is(.lead-txt,.lead-txt *,.sh>:is(h2,h3,span,p),.ph>.ph-l,.pd-sec-head,.pd-count,.arch-title,.arch-desc){text-shadow:0 0 2px rgba(14,4,18,.95),0 0 6px rgba(14,4,18,.85),0 1px 12px rgba(14,4,18,.6)!important}
+html[data-yl-skin="sakura"][data-lab-view="real"] #tab-daily .hero-txt :is(.sub,.dek,.hero-src,.hero-src a){text-shadow:0 0 2px rgba(14,4,18,1),0 0 6px rgba(14,4,18,.9),0 1px 14px rgba(14,4,18,.7)!important}
+/* 原始对比度不足 4.5:1 处：文字提亮至纯白并加强阴影 */
+html[data-yl-skin="sakura"][data-lab-view="real"][data-theme="dark"] #tab-daily .hero-txt .dek{color:#fff!important;text-shadow:0 0 1px #0e0412,0 0 3px rgba(14,4,18,1),0 0 7px rgba(14,4,18,.95),0 0 12px rgba(14,4,18,.8),0 1px 18px rgba(14,4,18,.6)!important}
+html[data-yl-skin="sakura"][data-lab-view="real"][data-theme="dark"] main .sh.ag-lib-sh>h2{color:#fff!important;text-shadow:0 0 1px #0e0412,0 0 3px rgba(14,4,18,1),0 0 7px rgba(14,4,18,.95),0 0 12px rgba(14,4,18,.8),0 1px 18px rgba(14,4,18,.6)!important}
+html[data-yl-skin="sakura"][data-lab-view="real"] main #tab-product .ph :is(.eyebrow,h1,.ph-sub){text-shadow:0 0 2px rgba(14,4,18,.95),0 0 6px rgba(14,4,18,.85),0 1px 12px rgba(14,4,18,.6)!important}
+</style>
+<style id="ylsk-svg-palette">
+/* 落樱飞雪：图表中残留的蓝/青色映射到主题粉紫 */
+html[data-yl-skin="sakura"]{--sk-dg-bg:#2a1a30;--sk-dg-deep:#4a2a5c;--sk-dg-mid:#6d3a78;--sk-dg-vivid:#8a4a9c;--sk-dg-soft:#d3a6f0;--sk-dg-pale:#efdcfa;--sk-dg-ac:var(--lab-ac,#f7a8c4)}
+html[data-yl-skin="sakura"] main :is(.di-svg,.pdg-custom-svg svg,.alab-svg,.pdg-svg) :is([fill="#0c2744" i],[fill="#0f3d3a" i],[fill="#134e4a" i],[fill="#1f2937" i]){fill:var(--sk-dg-bg)!important}
+html[data-yl-skin="sakura"] main :is(.di-svg,.pdg-custom-svg svg,.alab-svg,.pdg-svg) :is([fill="#075985" i],[fill="#0c4a6e" i],[fill="#0f766e" i],[fill="#115e59" i],[fill="#164e63" i],[fill="#1e1b4b" i],[fill="#1e3a5f" i]){fill:var(--sk-dg-deep)!important}
+html[data-yl-skin="sakura"] main :is(.di-svg,.pdg-custom-svg svg,.alab-svg,.pdg-svg) :is([fill="#1e3a8a" i],[fill="#312e81" i]){fill:var(--sk-dg-mid)!important}
+html[data-yl-skin="sakura"] main :is(.di-svg,.pdg-custom-svg svg,.alab-svg,.pdg-svg) :is([fill="#a5b4fc" i],[fill="#a5f3fc" i],[fill="#bfdbfe" i],[fill="#dbeafe" i],[fill="#e0e7ff" i]){fill:var(--sk-dg-pale)!important}
+html[data-yl-skin="sakura"] main :is(.di-svg,.pdg-custom-svg svg,.alab-svg,.pdg-svg) :is([fill="#5eead4" i]){fill:var(--sk-dg-soft)!important}
+html[data-yl-skin="sakura"] main :is(.di-svg,.pdg-custom-svg svg,.alab-svg,.pdg-svg) :is([fill="#14b8a6" i],[fill="#1d4ed8" i],[fill="#2563eb" i],[fill="#2dd4bf" i]){fill:var(--sk-dg-vivid)!important}
+html[data-yl-skin="sakura"] main :is(.di-svg,.pdg-custom-svg svg,.alab-svg,.pdg-svg) :is([stop-color="#162032" i]){stop-color:var(--sk-dg-bg)!important}
+html[data-yl-skin="sakura"] main :is(.di-svg,.pdg-custom-svg svg,.alab-svg,.pdg-svg) :is([stop-color="#0f766e" i]){stop-color:var(--sk-dg-deep)!important}
+html[data-yl-skin="sakura"] main :is(.di-svg,.pdg-custom-svg svg,.alab-svg,.pdg-svg) :is([stop-color="#1e3a8a" i]){stop-color:var(--sk-dg-mid)!important}
+html[data-yl-skin="sakura"] main :is(.di-svg,.pdg-custom-svg svg,.alab-svg,.pdg-svg) :is([stop-color="#5eead4" i],[stop-color="#93c5fd" i]){stop-color:var(--sk-dg-soft)!important}
+html[data-yl-skin="sakura"] main :is(.di-svg,.pdg-custom-svg svg,.alab-svg,.pdg-svg) :is([stop-color="#1d4ed8" i]){stop-color:var(--sk-dg-vivid)!important}
+html[data-yl-skin="sakura"] main :is(.di-svg,.pdg-custom-svg svg,.alab-svg,.pdg-svg) :is([stroke="#155e75" i]){stroke:var(--sk-dg-deep)!important}
+html[data-yl-skin="sakura"] main :is(.di-svg,.pdg-custom-svg svg,.alab-svg,.pdg-svg) :is([stroke="#a5b4fc" i]){stroke:var(--sk-dg-pale)!important}
+html[data-yl-skin="sakura"] main :is(.di-svg,.pdg-custom-svg svg,.alab-svg,.pdg-svg) :is([stroke="#5eead4" i],[stroke="#67e8f9" i],[stroke="#93c5fd" i]){stroke:var(--sk-dg-soft)!important}
+html[data-yl-skin="sakura"] main :is(.di-svg,.pdg-custom-svg svg,.alab-svg,.pdg-svg) :is([stroke="#2dd4bf" i]){stroke:var(--sk-dg-vivid)!important}
+html[data-yl-skin="sakura"] .di-svg .di-card{fill:color-mix(in srgb,var(--sk-dg-ac) 7%,transparent);stroke:color-mix(in srgb,var(--sk-dg-ac) 32%,transparent)}
+html[data-yl-skin="sakura"] .di-svg .di-line{stroke:color-mix(in srgb,var(--sk-dg-ac) 50%,transparent)}
+html[data-yl-skin="sakura"] .di-svg .di-dot[fill="#2563eb" i]{fill:var(--sk-dg-soft)!important}
+html[data-yl-skin="sakura"] .di-svg :is(.di-pulse-1,.di-pulse-2,.di-pulse-3){animation-name:ylskDiPulse}
+@keyframes ylskDiPulse{0%,100%{stroke:rgba(247,168,196,.32);stroke-width:1.2}25%,35%{stroke:rgb(var(--rc98));stroke-width:1.8}}
+</style>
+</body></html>
