@@ -68,7 +68,8 @@
 <div class="yl-th-stage"><div class="yl-th-orb"></div><div class="yl-th-beam b1"></div><div class="yl-th-beam b2"></div><div class="yl-th-beam b3"></div><div class="yl-th-beam b4"></div><div class="yl-th-beam b5"></div><div class="yl-th-beam b6"></div><div class="yl-th-beam b7"></div></div>
 <div class="yl-theme-vignette"></div>
 </div>
-<canvas aria-hidden="true" id="ylThemeBgCanvas"></canvas><div class="yl-motes">
+<!--ylrw:s--><div class="yl-skin-fx yl-skin-rainwindow" data-skin-fx="rainwindow" aria-hidden="true" hidden><div class="yl-th-backdrop" data-bg="rainwindow-night.webp"></div><div id="ylrw" aria-hidden="true"><canvas id="ylrwBloom"></canvas><div id="ylrwShade"></div><div id="ylrwSky"><div id="ylrwSkyLit"></div><div id="ylrwGlow"></div><canvas id="ylrwBolt"></canvas></div><div id="ylrwFog"></div><canvas id="ylrwGlass"></canvas><canvas id="ylrwRain"></canvas></div></div>
+<!--ylrw:e--><canvas aria-hidden="true" id="ylThemeBgCanvas"></canvas><div class="yl-motes">
 <span class="yl-mote" style="left:70%;top:8%;width:3.8px;height:3.8px;--d:15s;--dl:-1s;--op:0.56;"></span>
 <span class="yl-mote" style="left:76%;top:14%;width:2.6px;height:2.6px;--d:17s;--dl:-4s;--op:0.48;"></span>
 <span class="yl-mote" style="left:64%;top:12%;width:4.2px;height:4.2px;--d:19s;--dl:-7s;--op:0.52;"></span>
@@ -131,7 +132,8 @@
 <button data-skin="hearth" role="menuitem" type="button"><i style="background:radial-gradient(circle at 42% 68%,#fef08a,#f97316 42%,#1e3a5f)"></i><span>雪夜炉火</span></button>
 <button data-skin="seaglass" role="menuitem" type="button"><i style="background:radial-gradient(circle at 30% 30%, #ecfeff, #2dd4bf 46%, #059669 78%, #042f2e)"></i><span>汐光海璃</span></button>
 <button data-skin="lagoon" role="menuitem" type="button"><i style="background:radial-gradient(circle at 30% 30%, #a5f3fc, #06b6d4 44%, #0f766e 78%, #042f2e)"></i><span>翡翠海湾</span></button>
-<div aria-label="光影时段" class="yl-tod-bar" id="ylTodBar" role="group"><span class="yl-tod-lbl" id="ylTodLbl">光影时段</span><div class="yl-tod-pills"><button aria-pressed="true" data-tod="auto" type="button">自动</button><button aria-pressed="false" data-tod="morning" type="button">晨</button><button aria-pressed="false" data-tod="noon" type="button">午</button><button aria-pressed="false" data-tod="dusk" type="button">暮</button><button aria-pressed="false" data-tod="night" type="button">夜</button></div></div>
+<!--ylrw:s--><button type="button" role="menuitem" data-skin="rainwindow"><i style="background:radial-gradient(circle at 30% 32%, #fde68a, #f59e0b 22%, #3b82f6 58%, #0b1730)"></i><span>雨窗散景</span></button>
+<!--ylrw:e--><div aria-label="光影时段" class="yl-tod-bar" id="ylTodBar" role="group"><span class="yl-tod-lbl" id="ylTodLbl">光影时段</span><div class="yl-tod-pills"><button aria-pressed="true" data-tod="auto" type="button">自动</button><button aria-pressed="false" data-tod="morning" type="button">晨</button><button aria-pressed="false" data-tod="noon" type="button">午</button><button aria-pressed="false" data-tod="dusk" type="button">暮</button><button aria-pressed="false" data-tod="night" type="button">夜</button></div></div><!--ylrw:s--><div class="ylrw-menu"><button type="button" role="menuitemcheckbox" id="ylrwFlashBtn" class="on" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>闪电</span><em id="ylrwFlashState">开</em></button></div><!--ylrw:e-->
 </div>
 </div></div></div>
 <div class="searchbar" hidden=""><div class="wrap"><input aria-label="搜索" placeholder="搜索当前栏目：标题、摘要、公司…" type="search"/><span class="sr"></span></div></div></header>
@@ -3741,7 +3743,7 @@ html[data-theme] .cloud-in button.xkw:nth-child(10n+10) { color: #bef264 !import
   new MutationObserver(lockDark).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   var KEY = "yl-daily-skin";
-  var ALLOWED = {"forest":1,"ocean":1,"hearth":1,"seaglass":1,"lagoon":1};
+  var ALLOWED = {"forest":1,"ocean":1,"hearth":1,"seaglass":1,"lagoon":1,"rainwindow":1};
   var HUE_SHIFT = {"forest":null,"ocean":52,"hearth":-115.0,"seaglass":36.0,"lagoon":48.0};
   var PARTICLES = {"ocean":[{"type":"radialBubbles","count":44,"glowRgb":"186,246,255","centerAttenuation":0.16}],"hearth":[{"type":"snow","count":48,"centerAttenuation":0.18},{"type":"embers","count":38,"centerAttenuation":0.22}],"seaglass":[{"type":"bubbles","count":38,"glowRgb":"204,251,241","centerAttenuation":0.28}],"lagoon":[{"type":"leaves","count":24,"centerAttenuation":0.22}]};
   var ASSET_BASE = /\/archive\//.test(location.pathname) ? "../../assets/themes/" : "../assets/themes/";
@@ -4490,5 +4492,23 @@ html[data-theme][data-yl-skin="seaglass"] body svg rect, html[data-theme][data-y
 html:is([data-yl-skin="seaglass"], [data-yl-skin="lagoon"]) .alab-card {
   background: transparent !important;
 }
-</style>
+</style><!--ylrw:s-->
+<style id="ylrw-css">html[data-yl-skin="rainwindow"], html[data-yl-skin="rainwindow"] .yl-world{background:#071021 !important}
+html[data-yl-skin="rainwindow"] .yl-forest-canopy, html[data-yl-skin="rainwindow"][data-sun-phase] .yl-forest-canopy{filter:none !important;opacity:1 !important;transform:none !important;mix-blend-mode:normal !important;background:none !important}
+html[data-yl-skin="rainwindow"] .yl-forest-canopy>:not(.yl-skin-rainwindow),
+html[data-yl-skin="rainwindow"] :is(.yl-world-cover,.yl-world-eclipse,.yl-world-glow,.yl-world-stars){display:none !important}
+html[data-yl-skin="rainwindow"] .yl-forest-canopy::before,html[data-yl-skin="rainwindow"] .yl-forest-canopy::after,html[data-yl-skin="rainwindow"] .yl-world::before,html[data-yl-skin="rainwindow"] .yl-world::after{display:none !important}
+html[data-yl-skin="rainwindow"] .yl-skin-menu{background:rgba(9, 18, 38, .95) !important;border-color:rgba(147, 197, 253, .36) !important}
+html[data-yl-skin="rainwindow"] .yl-skin-menu button:hover,html[data-yl-skin="rainwindow"] .yl-skin-menu button[aria-checked="true"]{background:rgba(147, 197, 253, .20) !important;color:#fde68a !important}
+html[data-yl-skin="rainwindow"] #ylTodBar,html[data-yl-skin="rainwindow"] .yl-tod-pills{display:none !important}
+.ylrw-menu{display:none}
+html[data-yl-skin="rainwindow"] .ylrw-menu{display:block;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.12)}
+html[data-yl-skin="rainwindow"] .yl-skin-menu #ylrwFlashBtn{background:transparent !important;color:#e8eefa !important}
+html[data-yl-skin="rainwindow"] .yl-skin-menu #ylrwFlashBtn:hover{background:rgba(147, 197, 253, .20) !important}
+#ylrwFlashBtn svg{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:#fde68a;stroke-width:1.8;stroke-linejoin:round}
+#ylrwFlashBtn em{opacity:1;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.1);color:#cbd5e1}
+#ylrwFlashBtn.on em{background:rgba(147,197,253,.24);color:#93c5fd;box-shadow:inset 0 0 0 1px rgba(147,197,253,.5)}
+#ylrwFlashBtn:disabled{opacity:.55;cursor:default}
+html[data-yl-skin="rainwindow"]{--yl-lg-a1:#FFFFFF;--yl-lg-a2:#93c5fd;--yl-lg-a3:#2563eb;--yl-lg-b1:#FFFFFF;--yl-lg-b2:#fde68a}
+</style><script id="ylrw-boot">(function(){var r=document.documentElement,done=0;function go(){if(done||r.getAttribute('data-yl-skin')!=='rainwindow')return;done=1;var s=document.createElement('script');s.src=(location.pathname.indexOf('/archive/')>=0?'../':'')+'assets/'+'themes/rainwindow-engine.js?v=d47fcaff';document.body.appendChild(s);}new MutationObserver(go).observe(r,{attributes:true,attributeFilter:['data-yl-skin']});go();})();</script><!--ylrw:e-->
 </body></html>
