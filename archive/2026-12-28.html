@@ -5672,7 +5672,7 @@ function fromHash(){var h=location.hash.slice(1);show(TABS.indexOf(h)>=0?h:'dail
 document.addEventListener('click',function(e){var g=e.target.closest('[data-goto]');if(g){e.preventDefault();var t=g.dataset.goto;if(location.hash!=='#'+t)history.pushState(null,'','#'+t);show(t)}});
 addEventListener('popstate',fromHash);fromHash();
 // theme
-$('[data-act=theme]').onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('yl-theme',root.dataset.theme)}catch(e){}};
+var themeBtn=$('[data-act=theme]');if(themeBtn)themeBtn.onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('yl-theme',root.dataset.theme)}catch(e){}};
 // search
 var sb=$('.searchbar'),si=$('.searchbar input'),sr=$('.sr');
 $('[data-act=search]').onclick=function(){sb.hidden=!sb.hidden;if(!sb.hidden)si.focus();else{si.value='';runSearch()}};
