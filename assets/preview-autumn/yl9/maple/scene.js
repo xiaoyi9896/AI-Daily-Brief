@@ -115,7 +115,12 @@ reg('maple',(host,o)=>{
   const mist=document.createElement('div');mist.className='maple-mist';
   const cv=document.createElement('canvas');cv.className='maple-cv';
   const scrim=document.createElement('div');scrim.className='maple-scrim';
-  root.append(bg,grade,mist,scrim,cv);
+  const beamStage=document.createElement('div');beamStage.className='maple-beam-stage';beamStage.setAttribute('aria-hidden','true');
+  // Forest uses six CSS sunbeams; on mobile its whole beam world is hidden, so maple stays lighter with four.
+  for(const n of (o.mobile?[1,2,4,6]:[1,2,3,4,5,6])){
+    const beam=document.createElement('div');beam.className='maple-beam maple-beam-'+n;beamStage.appendChild(beam);
+  }
+  root.append(bg,grade,mist,scrim,beamStage,cv);
   host.appendChild(root);
 
   const g=cv.getContext('2d',{alpha:true});
@@ -130,19 +135,13 @@ reg('maple',(host,o)=>{
     makeGinkgoSprite('#f59e0b','rgba(255,245,205,0.34)'),
     makeGinkgoSprite('#fde047','rgba(255,252,230,0.32)')
   ];
-  const beamSprites={
-    morning:makeBeamSprite(255,236,196),
-    noon:makeBeamSprite(255,244,214),
-    dusk:makeBeamSprite(255,176,84),
-    night:makeBeamSprite(186,214,255)
-  };
   const moteSpr=makeMoteSprite();
 
   const PHASES={
-    morning:{beam:'morning',a:0.72,leaf:0.92},
-    noon:{beam:'noon',a:0.95,leaf:1},
-    dusk:{beam:'dusk',a:1.05,leaf:1},
-    night:{beam:'night',a:0.42,leaf:0.62}
+    morning:{leaf:0.92},
+    noon:{leaf:1},
+    dusk:{leaf:1},
+    night:{leaf:0.62}
   };
   let phase=o.phase||document.documentElement.getAttribute('data-sun-phase')||'dusk';
   if(!PHASES[phase]) phase='dusk';
@@ -151,21 +150,6 @@ reg('maple',(host,o)=>{
   const mob=!!o.mobile;
   const N_LEAVES=mob?12:26;
   const N_MOTES=mob?8:16;
-  // Exactly 6 beams on desktop, 4 on mobile. Placed toward the sides so the reading column stays calm.
-  const beams=(mob?[
-    {x:0.16,w:0.16,len:1.05,ang:0.42,spd:0.085,ph:0.3,a:0.16},
-    {x:0.32,w:0.13,len:0.98,ang:0.36,spd:0.070,ph:1.8,a:0.13},
-    {x:0.68,w:0.13,len:0.98,ang:0.30,spd:0.078,ph:3.4,a:0.13},
-    {x:0.84,w:0.16,len:1.05,ang:0.26,spd:0.090,ph:5.0,a:0.16}
-  ]:[
-    {x:0.10,w:0.085,len:1.12,ang:0.48,spd:0.078,ph:0.2,a:0.17},
-    {x:0.22,w:0.075,len:1.06,ang:0.42,spd:0.066,ph:1.4,a:0.15},
-    {x:0.34,w:0.070,len:1.00,ang:0.36,spd:0.082,ph:2.6,a:0.12},
-    {x:0.66,w:0.070,len:1.00,ang:0.32,spd:0.074,ph:3.8,a:0.12},
-    {x:0.78,w:0.075,len:1.06,ang:0.28,spd:0.064,ph:4.9,a:0.15},
-    {x:0.90,w:0.085,len:1.12,ang:0.24,spd:0.080,ph:5.8,a:0.17}
-  ]);
-
   let leaves=[],motes=[];
   function spawnLeaf(i,randomY){
     const isMaple=i%2===0;
@@ -222,25 +206,9 @@ reg('maple',(host,o)=>{
     T+=dt;
     g.clearRect(0,0,W,H);
     const P=PHASES[phase]||PHASES.dusk;
-    const beamSpr=beamSprites[P.beam];
 
-    g.save();
-    g.globalCompositeOperation='screen';
-    for(let i=0;i<beams.length;i++){
-      const b=beams[i];
-      const sweep=Math.sin(T*b.spd+b.ph)*28;
-      const breath=0.70+0.30*Math.sin(T*(b.spd*1.35)+b.ph*1.6);
-      const bx=b.x*W+sweep;
-      const bw=b.w*W;
-      const bh=b.len*Math.max(H,W*0.72);
-      const cA=centerAtten(bx,0.55);
       g.save();
-      g.translate(bx,-H*0.08);
-      g.rotate(b.ang+Math.sin(T*b.spd*0.55+b.ph)*0.03);
-      g.globalAlpha=Math.min(0.42,b.a*breath*cA*P.a);
-      g.drawImage(beamSpr,-bw*0.5,0,bw,bh);
-      g.restore();
-    }
+    g.globalCompositeOperation='screen';
     for(let i=0;i<motes.length;i++){
       const m=motes[i];
       if(dt>0){
@@ -307,7 +275,7 @@ reg('maple',(host,o)=>{
     else if(!document.hidden){last=0;raf=requestAnimationFrame(loop);}
   }
   function onScroll(){scrollingUntil=performance.now()+110;}
-  const onVis=()=>kick();
+  const onVis=()=>{root.style.setProperty('--maple-play',document.hidden?'paused':'running');kick();};
   const onResize=()=>{resize();if(rm.matches||o.reduced)draw(0);};
   addEventListener('resize',onResize,{passive:true});
   addEventListener('scroll',onScroll,{passive:true});
