@@ -18,6 +18,19 @@ html[data-theme="dark"][data-yl9="maple"] #tab-daily .hero h2{filter:drop-shadow
 html[data-theme="dark"][data-yl9="maple"] :is(section.tab,.eyebrow,.kicker,.sec-k,.cat,.src,.badge){background:transparent!important}
 @media (max-width:767px){html[data-theme="dark"][data-yl9="maple"] #yl9Host .maple-scrim{background:linear-gradient(180deg,rgba(16,8,7,0.52) 0%,rgba(16,8,7,0.44) 45%,rgba(16,8,7,0.50) 100%)}html[data-theme="dark"][data-yl9="maple"] #tab-daily .hero-txt :is(p:not(.sub),.hero-k>span:not(.pill)){text-shadow:0 0 1px rgb(20,11,10),0 0 3px rgba(20,11,10,1),0 0 8px rgba(20,11,10,.95)!important}}
 
+html[data-yl9="maple"] #yl9Host .maple-grade{inset:0;pointer-events:none;transition:background .6s ease,opacity .6s ease}
+html[data-yl9="maple"] #yl9Host .maple-mist{inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease;background:radial-gradient(ellipse 90% 38% at 50% 18%,rgba(232,236,232,.34),transparent 70%),linear-gradient(180deg,rgba(220,228,224,.28),rgba(210,220,214,.10) 38%,transparent 68%)}
+html[data-sun-phase="morning"][data-yl9="maple"] #yl9Host .maple-bg{filter:saturate(.78) brightness(1.02) sepia(.04) hue-rotate(12deg)}
+html[data-sun-phase="morning"][data-yl9="maple"] #yl9Host .maple-grade{background:linear-gradient(180deg,rgba(214,228,232,.22),rgba(232,220,190,.10) 46%,rgba(16,24,28,.16))}
+html[data-sun-phase="morning"][data-yl9="maple"] #yl9Host .maple-mist{opacity:1}
+html[data-sun-phase="noon"][data-yl9="maple"] #yl9Host .maple-bg{filter:saturate(1.08) brightness(1.14) contrast(1.06)}
+html[data-sun-phase="noon"][data-yl9="maple"] #yl9Host .maple-grade{background:linear-gradient(180deg,rgba(255,248,230,.06),transparent 50%,rgba(12,10,8,.12))}
+html[data-sun-phase="dusk"][data-yl9="maple"] #yl9Host .maple-bg{filter:saturate(1.22) brightness(.90) sepia(.28) hue-rotate(-16deg)}
+html[data-sun-phase="dusk"][data-yl9="maple"] #yl9Host .maple-grade{background:linear-gradient(180deg,rgba(255,132,36,.28),rgba(196,72,18,.14) 46%,rgba(36,10,4,.24))}
+html[data-sun-phase="night"][data-yl9="maple"] #yl9Host .maple-bg{filter:brightness(.58) contrast(1.06) saturate(.55) hue-rotate(28deg)}
+html[data-sun-phase="night"][data-yl9="maple"] #yl9Host .maple-grade{background:radial-gradient(ellipse 62% 40% at 74% 6%,rgba(168,204,255,.22),transparent 64%),linear-gradient(180deg,rgba(6,14,38,.38),rgba(4,10,26,.46))}
+@media (prefers-reduced-motion:reduce){html[data-yl9="maple"] #yl9Host .maple-grade,html[data-yl9="maple"] #yl9Host .maple-mist{transition:none!important}}
+
 html[data-theme="dark"][data-yl-skin="maple"][data-yl9-pal] body main :is(.badge,.badge *){color:var(--lab-ac2)!important;-webkit-text-fill-color:var(--lab-ac2)!important}
 html[data-theme="dark"][data-yl-skin="maple"][data-yl9-pal] body nav.dock a.on,html[data-theme="dark"][data-yl-skin="maple"][data-yl9-pal] body nav.dock a.on span{color:var(--pv-dock-on)!important;-webkit-text-fill-color:var(--pv-dock-on)!important}
 html[data-theme="dark"][data-yl-skin="maple"][data-yl9-pal] body nav.dock a.on{--pv-dock-on:#ffc7b8}
