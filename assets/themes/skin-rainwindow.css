@@ -239,6 +239,7 @@ body.all .hero-more .hm-in{display:grid}
 .hd-tl a,.hd-xp a{color:var(--ac2);font-weight:600}
 .hd-xp{margin-top:5px;padding-top:5px;border-top:1px dashed color-mix(in srgb,var(--ln) 65%,transparent)}
 .hd-xp em{font-style:normal;font-size:10.5px;color:var(--mut);margin-right:4px}
+.news-fill-col{display:flex;flex-direction:column;gap:14px;min-width:0}.news-fill-col:not(:has(.nc:not(.hide))){display:none}.news-fill-col .nc{flex:1}.news-fill-col .nc-b{padding:14px 16px 15px}.news-fill-col .nc h3{font-size:15.5px;line-height:1.4;margin:6px 0 5px}.news-fill-col .nc p{font-size:13.5px;line-height:1.55;margin:0 0 8px}
 .empty{border:1px dashed var(--ln);border-radius:14px;padding:22px;color:var(--mut);text-align:center;font-size:14px;background:color-mix(in srgb,var(--sf) 60%,transparent)}
 .lbl{display:inline-block;margin-left:6px;font-size:11px;line-height:1;padding:3px 6px;border-radius:5px;background:color-mix(in srgb,var(--gold) 16%,var(--sf));color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);font-weight:700;vertical-align:1px;white-space:nowrap}
 .dash{color:var(--mut)}
@@ -3074,19 +3075,15 @@ html[data-theme=dark]{background:#070a10!important}
 }
     .di-svg { display: block; width: 100%; height: auto; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
     .di-svg text { stroke: none !important; stroke-width: 0 !important; paint-order: fill; }
-    .di-svg .di-card { fill: rgba(37, 99, 235, 0.06); stroke: rgba(37, 99, 235, 0.28); stroke-width: 1.2; }
-    .di-svg .di-ink { fill: currentColor; }
-    .di-svg .di-sub { fill: currentColor; opacity: 0.76; }
-    .di-svg .di-line { fill: none; stroke: rgba(37, 99, 235, 0.42); stroke-width: 1.5; }
-    .di-svg .di-pulse-1 { animation: diPulse 6s infinite; }
-    .di-svg .di-pulse-2 { animation: diPulse 6s infinite 2s; }
-    .di-svg .di-pulse-3 { animation: diPulse 6s infinite 4s; }
-    .di-svg .di-slide { animation: diSlide 5s ease-in-out infinite alternate; }
-    .di-svg .di-dot { offset-rotate: 0deg; animation: diFlow 2.6s linear infinite; }
-    .di-svg .di-dot-2 { animation-delay: .35s; }
-    .di-svg .di-dot-3 { animation-delay: .7s; }
-    @keyframes diPulse { 0%, 100% { stroke: rgba(37, 99, 235, 0.28); stroke-width: 1.2; } 25%, 35% { stroke: #0f3876; stroke-width: 1.8; } }
-    @keyframes diSlide { 0% { transform: translateX(0px); } 100% { transform: translateX(680px); } }
+    .di-svg .di-ring { fill: none; stroke: #0f3876; stroke-width: 2; stroke-dasharray: 7 8; animation: diDash 14s linear infinite; }
+    .di-svg .di-spin { transform-origin: 460px 128px; animation: diSpin 12s linear infinite; }
+    .di-svg .di-pulse { animation: diPulse 6s ease-in-out infinite; }
+    .di-svg .di-p2 { animation-delay: 2s; }
+    .di-svg .di-p3 { animation-delay: 4s; }
+    .di-svg .di-dot { offset-rotate: 0deg; animation: diFlow 3s linear infinite; }
+    @keyframes diDash { to { stroke-dashoffset: -240; } }
+    @keyframes diSpin { to { transform: rotate(360deg); } }
+    @keyframes diPulse { 0%, 100% { stroke-opacity: 0.45; } 30%, 50% { stroke-opacity: 1; } }
     @keyframes diFlow { from { offset-distance: 0%; } to { offset-distance: 100%; } }
     .sn29-svg { display:block; width:100%; height:auto; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
     .sn29-svg text, .sn29-svg tspan { stroke:none !important; stroke-width:0 !important; }
@@ -3543,6 +3540,9 @@ section.lead:hover::after {
   opacity: 0 !important;
   background: none !important;
 }
+
+
+
 .yl-skin-rainwindow .yl-th-backdrop{position:absolute;inset:-8px;background:center/cover no-repeat;opacity:1;filter:blur(.7px) brightness(.74) saturate(.98) contrast(1.08)}
 #ylrw{position:absolute;inset:0;pointer-events:none;overflow:hidden;contain:strict;--fog:120,150,205;background:radial-gradient(68% 64% at 50% 44%,rgba(4,8,16,.22) 0%,rgba(4,8,16,.14) 55%,rgba(4,8,16,.36) 100%)}
 #ylrw > *{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

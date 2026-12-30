@@ -64,7 +64,7 @@ function build(S){
       gn=fitCanvas(near,W,H,kn); vig=vignette(W,H,.6,.55,.5,[16,11,28],.5); },
     draw(t,dt,force){ if(!force&&t-lastC<.03) return; const w=Math.sin(t*.8)*.7+Math.sin(t*1.9+1)*.3, W=S.W,H=S.H, mo=ok(mist);
       if(force||t-lastC>=.032){ lastC=t; can.style.transform='rotate('+(w*.55).toFixed(3)+'deg) skewX('+(-w*.6).toFixed(3)+'deg)'; }
-            if(!mask&&ok(can)){ const q=canvas(64,64).getContext('2d'); q.drawImage(can,0,0,64,64); const d=q.getImageData(0,0,64,64).data; mask=new Float32Array(4096); for(let i=0;i<4096;i++) mask[i]=Math.min(1,d[i*4+3]/200); }
+            if(!mask&&ok(can)){ const q=canvas(64,64).getContext('2d'); q.drawImage(can,0,0,64,64); try{ const d=q.getImageData(0,0,64,64).data; mask=new Float32Array(4096); for(let i=0;i<4096;i++) mask[i]=Math.min(1,d[i*4+3]/200); }catch(e){ mask=new Float32Array(4096); } }
       gn.clearRect(0,0,W,H);
       if(mo){ gn.globalAlpha=.2; gn.drawImage(mist,M1.x+Math.sin(t*.06)*W*.12,M1.y,M1.w,M1.h); }
       flies(gn,F,t,false);
