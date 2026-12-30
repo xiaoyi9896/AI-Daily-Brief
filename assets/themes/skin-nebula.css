@@ -31,3 +31,7 @@ html[data-theme="dark"][data-yl-skin="nebula"][data-yl9-pal] main .dp-n{color:#c
 html[data-theme="dark"][data-yl-skin="nebula"][data-yl9-pal] main .dp-art.t1{background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.16),transparent 40%),linear-gradient(150deg,#1d3a78,#0d1024 75%)!important}
 html[data-theme="dark"][data-yl-skin="nebula"][data-yl9-pal] main :is(.alab-case-dl dt,.alab-list-k.is-pro){color:#b9c4ff!important}
 
+@media (max-width:767px){
+html[data-theme="dark"][data-yl-skin="nebula"][data-yl9-pal] nav.dock a.on,html[data-theme="dark"][data-yl-skin="nebula"][data-yl9-pal] nav.dock a.on span{--ac:#d8d0ff!important}
+}
+
