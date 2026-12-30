@@ -116,8 +116,8 @@ reg('maple',(host,o)=>{
   const cv=document.createElement('canvas');cv.className='maple-cv';
   const scrim=document.createElement('div');scrim.className='maple-scrim';
   const beamStage=document.createElement('div');beamStage.className='maple-beam-stage';beamStage.setAttribute('aria-hidden','true');
-  // Forest uses six CSS sunbeams; on mobile its whole beam world is hidden, so maple stays lighter with four.
-  for(const n of (o.mobile?[1,2,4,6]:[1,2,3,4,5,6])){
+  // Three CSS sunbeams on both desktop and mobile.
+  for(const n of [1,2,3]){
     const beam=document.createElement('div');beam.className='maple-beam maple-beam-'+n;beamStage.appendChild(beam);
   }
   root.append(bg,grade,mist,scrim,beamStage,cv);
@@ -137,14 +137,8 @@ reg('maple',(host,o)=>{
   ];
   const moteSpr=makeMoteSprite();
 
-  const PHASES={
-    morning:{leaf:0.92},
-    noon:{leaf:1},
-    dusk:{leaf:1},
-    night:{leaf:0.62}
-  };
-  let phase=o.phase||document.documentElement.getAttribute('data-sun-phase')||'dusk';
-  if(!PHASES[phase]) phase='dusk';
+  const PHASES={noon:{leaf:1}};
+  let phase='noon';
 
   let W=1,H=1,dpr=1;
   const mob=!!o.mobile;
@@ -205,7 +199,7 @@ reg('maple',(host,o)=>{
   function draw(dt){
     T+=dt;
     g.clearRect(0,0,W,H);
-    const P=PHASES[phase]||PHASES.dusk;
+    const P=PHASES.noon;
 
       g.save();
     g.globalCompositeOperation='screen';
@@ -283,8 +277,7 @@ reg('maple',(host,o)=>{
   rm.addEventListener('change',kick);
 
   function setPhase(p){
-    if(!PHASES[p])return;
-    phase=p;
+    phase='noon';
     root.setAttribute('data-phase',p);
     if(rm.matches||o.reduced)draw(0);
   }
