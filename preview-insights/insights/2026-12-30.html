@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>托管 Harness 的分界：循环交给 Bedrock，执行留在自己手里 · 霖晨日刊 深度洞察 第 04 期</title>
+<style>
+  :root {
+    color-scheme: light only;
+    --paper: #FAF9F5;
+    --paper-2: #F7F6F1;
+    --card: #FFFFFF;
+    --line: #E2E8F0;
+    --ink: #0F172A;
+    --body: #334155;
+    --muted: #64748B;
+    --blue: #1D4ED8;
+    --blue-soft: #EFF6FF;
+    --teal: #0F766E;
+    --teal-soft: #F0FDFA;
+    --amber: #B45309;
+    --amber-soft: #FFFBEB;
+    --red: #B91C1C;
+    --red-soft: #FEF2F2;
+  }
+  html, body { background: #FAF9F5 !important; color: #334155; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: var(--paper-2); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; color: var(--ink); }
+  .masthead { background: #FFFFFF; border-bottom: 1px solid var(--line); }
+  .masthead-inner { max-width: 1240px; margin: 0 auto; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .back { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .meta { font-size: 13px; color: var(--muted); }
+  main { max-width: 1240px; margin: 0 auto; padding: 36px 28px 56px; }
+  .hero { padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+  .kicker { display: inline-block; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; color: var(--blue); background: var(--blue-soft); border: 1px solid #DBEAFE; border-radius: 999px; padding: 3px 12px; margin-bottom: 14px; }
+  h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.3; color: var(--ink); letter-spacing: -0.01em; font-weight: 700; }
+  .deck { margin: 0; max-width: 980px; font-size: 17px; color: var(--body); }
+  section { margin-bottom: 34px; }
+  h2 { margin: 0 0 14px; font-size: 21px; line-height: 1.4; color: var(--ink); font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  h2::before { content: ""; width: 4px; height: 20px; border-radius: 2px; background: var(--teal); flex: none; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; }
+  .caption { margin-top: 12px; font-size: 14px; line-height: 1.75; color: var(--body); padding-top: 12px; border-top: 1px dashed var(--line); }
+  .caption p { margin: 0 0 8px; }
+  .caption p:last-child { margin: 0; }
+  .caption strong, .prose strong, li strong { color: var(--ink); }
+  svg.fig { display: block; width: 100%; height: auto; }
+  svg text { stroke: none !important; stroke-width: 0 !important; paint-order: fill; font-family: inherit; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  .split > * { min-width: 0; }
+  @media (min-width: 920px) { .split { grid-template-columns: 1.15fr 0.85fr; } }
+  .prose { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; color: var(--body); }
+  .prose p { margin: 0 0 10px; }
+  .prose p:last-child { margin: 0; }
+  pre { margin: 0; background: #0F172A; color: #E2E8F0; border-radius: 12px; padding: 14px 16px; overflow: auto; font-size: 12.5px; line-height: 1.55; }
+  pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
+  .env-table { position: relative; overflow-x: auto; container-type: inline-size; }
+  .env-table td code { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+  @container (max-width: 480px) {
+    .env-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%); white-space: nowrap; }
+    .env-table table, .env-table tbody { display: block; width: 100%; }
+    .env-table tbody tr { display: block; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    .env-table tbody tr:last-child { border-bottom: 0; }
+    .env-table td { display: block; border: 0; padding: 1px 0; line-height: 1.6; }
+    .env-table td:first-child { margin-bottom: 3px; }
+    .env-table td:not(:first-child)::before { content: attr(data-label) "："; color: var(--muted); }
+  }
+  footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); }
+  th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 8px 10px; vertical-align: top; }
+  th { color: var(--ink); background: var(--paper-2); font-weight: 650; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 650; border-radius: 999px; padding: 1px 8px; margin-right: 4px; }
+  .tag-aws { color: #1D4ED8; background: #EFF6FF; }
+  .tag-ex { color: #B45309; background: #FFFBEB; }
+  ul.clean { margin: 0; padding-left: 18px; }
+  ul.clean li { margin: 0 0 8px; }
+  .src { font-size: 14px; }
+  .foot { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+  @media (prefers-color-scheme: dark) {
+    html, body { background: #FAF9F5 !important; color: #334155 !important; }
+  }
+
+  .hl-ring { stroke-dasharray: 8 10; animation: hlDash 18s linear infinite; }
+  .hl-orbit { transform-origin: 560px 248px; animation: hlSpin 16s linear infinite; }
+  .hl-node { animation: hlPulse 8s ease-in-out infinite; }
+  .hl-n2 { animation-delay: 2s; }
+  .hl-n3 { animation-delay: 4s; }
+  .hl-n4 { animation-delay: 6s; }
+  .hl-bar { transform-origin: left center; animation: hlGrow 8s ease-in-out infinite; }
+  .hl-bar2 { animation-delay: 1.2s; }
+  .hl-bar3 { animation-delay: 2.4s; }
+  @keyframes hlDash { to { stroke-dashoffset: -360; } }
+  @keyframes hlSpin { to { transform: rotate(360deg); } }
+  @keyframes hlPulse { 0%, 100% { stroke-width: 1.4; } 12%, 28% { stroke-width: 3; } }
+  @keyframes hlGrow { 0%, 100% { transform: scaleX(0.35); } 40%, 70% { transform: scaleX(1); } }
+
+  .flow-dot { offset-rotate: 0deg; animation: flowMove 3.2s linear infinite; }
+  .flow-dot-b { animation-delay: 1.1s; }
+  @keyframes flowMove { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  .scan { animation: scanX 7s ease-in-out infinite; }
+  @keyframes scanX { 0% { transform: translateX(0); } 100% { transform: translateX(760px); } }
+  .gate { animation: gateOn 9s ease-in-out infinite; }
+  .g2 { animation-delay: 1.5s; }
+  .g3 { animation-delay: 3s; }
+  .g4 { animation-delay: 4.5s; }
+  .g5 { animation-delay: 6s; }
+  .g6 { animation-delay: 7.5s; }
+  @keyframes gateOn { 0%, 100% { opacity: 0.72; } 8%, 18% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hl-ring, .hl-orbit, .hl-node, .hl-bar, .flow-dot, .scan, .gate { animation: none; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="back" href="../../preview-insights.html">← 返回霖晨日刊</a>
+    <div class="meta">深度洞察 · 专题 · 第 04 期 · 凌霜 · 2026-12-30</div>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="kicker">AGENT HARNESS · 托管运行时 · 执行面边界</div>
+    <h1>托管 Harness 的分界：循环交给 Bedrock，执行留在自己手里</h1>
+    <p class="deck">AWS 把 OpenAI Codex 背后的 Agent Loop 做成 Bedrock 上的托管能力。循环、会话和压缩可以交出去；命令能碰到的文件、凭证和网络，以及业务规则由谁执行，仍然要自己划清。</p>
+  </div>
+
+  <section>
+    <h2>图 1. 一条被托管的循环，和一条不跟着搬走的执行面</h2>
+    <div class="card">
+      <svg class="fig" viewBox="0 0 1120 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BMA 托管循环与客户执行面的环形主图">
+        <rect x="0" y="0" width="1120" height="520" fill="#FFFFFF"/>
+        <text x="28" y="32" fill="#0F766E" font-size="13" font-weight="700">HERO LOOP · 单环机制</text>
+        <text x="1092" y="32" text-anchor="end" fill="#64748B" font-size="12">AWS 官方博客 2026-12-28 · 预览版</text>
+
+        <rect x="16" y="52" width="214" height="400" rx="16" fill="#F0FDFA" stroke="#99F6E4"/>
+        <text x="32" y="82" fill="#0F766E" font-size="15" font-weight="700">Bedrock 托管侧</text>
+        <text x="32" y="108" fill="#334155" font-size="13">Agent Loop</text>
+        <text x="32" y="132" fill="#475569" font-size="12.5">调用模型，执行工具，回灌结果</text>
+        <text x="32" y="164" fill="#334155" font-size="13">会话状态</text>
+        <text x="32" y="188" fill="#475569" font-size="12.5">跨小时、跨天保留同一会话</text>
+        <text x="32" y="220" fill="#334155" font-size="13">上下文压缩</text>
+        <text x="32" y="244" fill="#475569" font-size="12.5">历史变长后压进窗口</text>
+        <text x="32" y="276" fill="#334155" font-size="13">子 Agent 编排</text>
+        <text x="32" y="300" fill="#475569" font-size="12.5">可选，配置 multi_agent 打开</text>
+        <text x="32" y="332" fill="#334155" font-size="13">转向与取消</text>
+        <text x="32" y="356" fill="#475569" font-size="12.5">回合中途可改方向，也可取消</text>
+        <rect x="28" y="384" width="190" height="46" rx="8" fill="#FFFFFF" stroke="#99F6E4"/>
+        <text x="123" y="404" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="700">推理与会话状态留在 Bedrock</text>
+        <text x="123" y="422" text-anchor="middle" fill="#475569" font-size="11">请求用 IAM + SigV4，不用 API Key</text>
+
+        <circle cx="560" cy="248" r="148" fill="none" stroke="#CCFBF1" stroke-width="18"/>
+        <circle class="hl-ring" cx="560" cy="248" r="148" fill="none" stroke="#0F766E" stroke-width="2.2"/>
+        <g class="hl-orbit">
+          <circle cx="560" cy="100" r="7" fill="#1D4ED8"/>
+        </g>
+
+        <g class="hl-node">
+          <rect x="468" y="62" width="184" height="52" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
+          <text x="560" y="84" text-anchor="middle" fill="#1D4ED8" font-size="13" font-weight="700">1 · 应用提交消息</text>
+          <text x="560" y="102" text-anchor="middle" fill="#475569" font-size="11.5">创建会话或开启一个回合</text>
+        </g>
+        <g class="hl-node hl-n2">
+          <rect x="716" y="214" width="158" height="68" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
+          <text x="795" y="240" text-anchor="middle" fill="#0F766E" font-size="12.5" font-weight="700">2 · 模型给出下一步</text>
+          <text x="795" y="260" text-anchor="middle" fill="#475569" font-size="11.5">BMA 以会话角色</text>
+          <text x="795" y="276" text-anchor="middle" fill="#475569" font-size="11.5">调用 Bedrock 上的模型</text>
+        </g>
+        <g class="hl-node hl-n3">
+          <rect x="468" y="382" width="184" height="56" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+          <text x="560" y="406" text-anchor="middle" fill="#B45309" font-size="13" font-weight="700">3 · 工具分流执行</text>
+          <text x="560" y="424" text-anchor="middle" fill="#475569" font-size="11.5">本地命令 / 网关 MCP</text>
+        </g>
+        <g class="hl-node hl-n4">
+          <rect x="242" y="214" width="158" height="68" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+          <text x="321" y="240" text-anchor="middle" fill="#0F172A" font-size="12.5" font-weight="700">4 · 结果回到循环</text>
+          <text x="321" y="260" text-anchor="middle" fill="#475569" font-size="11.5">事件直播进度</text>
+          <text x="321" y="276" text-anchor="middle" fill="#475569" font-size="11.5">items 留下耐久记录</text>
+        </g>
+
+        <circle cx="560" cy="248" r="62" fill="#0F766E"/>
+        <text x="560" y="240" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">Codex Harness</text>
+        <text x="560" y="260" text-anchor="middle" fill="#CCFBF1" font-size="12">由 BMA 托管运行</text>
+
+        <rect x="890" y="52" width="214" height="400" rx="16" fill="#FFFBEB" stroke="#FDE68A"/>
+        <text x="906" y="82" fill="#B45309" font-size="15" font-weight="700">客户执行侧</text>
+        <text x="906" y="112" fill="#334155" font-size="13">执行环境可选三种</text>
+        <text x="906" y="136" fill="#475569" font-size="12.5">none / self_hosted /</text>
+        <text x="906" y="156" fill="#475569" font-size="12.5">aws_bedrock_agentcore</text>
+        <text x="906" y="188" fill="#334155" font-size="13">exec server 只向外连</text>
+        <text x="906" y="212" fill="#475569" font-size="12.5">codex exec-server 不接收入站</text>
+        <text x="906" y="244" fill="#334155" font-size="13">本地工具受 allowed_tools 限制</text>
+        <text x="906" y="268" fill="#475569" font-size="12.5">技能文件放在执行环境里</text>
+        <text x="906" y="300" fill="#334155" font-size="13">命令继承环境身份</text>
+        <text x="906" y="324" fill="#475569" font-size="12.5">能读到的文件、凭证、网络</text>
+        <text x="906" y="344" fill="#475569" font-size="12.5">就是这次执行的上限</text>
+        <rect x="902" y="372" width="190" height="58" rx="8" fill="#FFFFFF" stroke="#FDE68A"/>
+        <text x="997" y="396" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">工作区生命周期独立</text>
+        <text x="997" y="416" text-anchor="middle" fill="#475569" font-size="11.5">删除会话不删除已写出的文件</text>
+
+        <text x="560" y="500" text-anchor="middle" fill="#64748B" font-size="12.5">环上的点表示一次回合：提交 → 推理 → 分流执行 → 回灌。左右两栏是这条环被拆开的归属。</text>
+      </svg>
+      <div class="caption">
+        <p><strong>场景。</strong>团队要跑持续数小时、跨天续上的多步任务，又不想自己维护循环、会话存储和上下文压缩。AWS 在 2026-12-28 发布的 Amazon Bedrock Managed Agents for OpenAI（BMA）预览版，把 OpenAI Codex 产品背后的 harness 作为托管能力放在 Bedrock 上。<span class="tag tag-aws">AWS 官方博客</span></p>
+        <p><strong>机制。</strong>应用向区域端点提交会话或消息；BMA 以会话角色调用模型；需要跑命令或本地工具时，把动作交给客户环境里的 exec server；远程 MCP 则走 AgentCore gateway，可以没有执行环境。结果回到模型，直到回合结束。<span class="tag tag-aws">AWS 官方文档</span></p>
+        <p><strong>边界。</strong>托管的是循环、会话历史和压缩，不是执行环境里的权限。文档写明：模型跑出的命令可以读取 exec server 能碰到的文件、网络和凭证。恶意或有缺陷的命令可能借此带出文件或凭证。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>双栏精讲：发票核对说明了什么，没说明什么</h2>
+    <div class="split">
+      <div class="prose">
+        <p><strong>示例，不是生产实测。</strong>AWS 用一张发票讲会话怎么跨回合工作。供应商开出 18,400 美元，对应 400 个显示器支架；采购订单是 400 件、每件 40 美元，合计 16,000 美元，发票高出 2,400 美元，即 15%。Agent 对照发票、订单和到货，发现差异后调用 <code>hold_payment</code>。它不能付款，由人复核。<span class="tag tag-ex">官方示例</span></p>
+        <p>供应商后来改成 16,000 美元。应用只发送新消息。同一会话里，Agent 已经知道上一回合的差额，核对修正后的发票，再调用 <code>clear_hold</code>。付款仍由人做。应用导出需要留存的 items，然后删除会话。</p>
+        <p><strong>技能不是闸门。</strong><code>invoice-policy</code> 用白话写下财务规则：发票、订单、到货要对上；价格高出订单 2% 以上就挂起。博客原句是：技能引导 Agent，并不执行这条规则。真正限制动作的，是财务 API，以及只由 Lambda 从 Secrets Manager 读取的 API key。</p>
+        <p>所以这张图不能读成“托管 harness 已经替财务做了风控”。它说明的是：会话能记住上一回合，记录能事后核对；规则是否被强制，要看规则落在技能文本里，还是落在下游系统里。</p>
+      </div>
+      <div>
+        <pre><code>POST /openai/v1/agents
+  保存模型、指令、工具、IAM 角色
+  返回 agent_id
+
+POST /openai/v1/agents/sessions
+  从 agent_id 开会话
+  会话创建时复制当时的 Agent 配置
+
+POST /openai/v1/agents/sessions/{id}/events
+  发送消息开启回合，或发送 cancel
+  调用立即返回，回合在后台跑
+
+GET  .../sessions/{id}/events   直播进度
+GET  .../sessions/{id}/items    事后读耐久记录
+
+DELETE /openai/v1/agents/sessions/{id}
+  删除会话
+  runtime 与工作区文件仍在，直到另行删除</code></pre>
+      </div>
+    </div>
+    <div class="card env-table" style="margin-top:16px; padding:0;">
+      <table role="table">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader">执行环境</th><th role="columnheader">谁提供</th><th role="columnheader">适合</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell" data-label="执行环境"><code>none</code></td><td role="cell" data-label="谁提供">不提供工作区</td><td role="cell" data-label="适合">对话、结构化输出，或只用网关远程 MCP</td></tr>
+          <tr role="row"><td role="cell" data-label="执行环境"><code>self_hosted</code></td><td role="cell" data-label="谁提供">自有主机、工作区、网络和 exec server</td><td role="cell" data-label="适合">工具或文件只在某台机器上</td></tr>
+          <tr role="row"><td role="cell" data-label="执行环境"><code>aws_bedrock_agentcore</code></td><td role="cell" data-label="谁提供">账户内的 AgentCore runtime</td><td role="cell" data-label="适合">按会话隔离容器，不自己养主机</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>图 2. 一次回合里，动作在哪里落地</h2>
+    <div class="card">
+      <svg class="fig" viewBox="0 0 1120 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一次回合的工具分流">
+        <rect width="1120" height="340" fill="#FFFFFF"/>
+        <rect x="36" y="128" width="180" height="78" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+        <text x="126" y="160" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="700">应用</text>
+        <text x="126" y="182" text-anchor="middle" fill="#475569" font-size="12">SigV4 签名请求</text>
+
+        <path id="p-app" d="M 216 167 L 300 167" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+        <circle class="flow-dot" r="4" fill="#1D4ED8" style="offset-path: path('M 216 167 L 300 167');"/>
+
+        <rect x="300" y="112" width="220" height="110" rx="14" fill="#F0FDFA" stroke="#5EEAD4"/>
+        <text x="410" y="150" text-anchor="middle" fill="#0F766E" font-size="15" font-weight="700">BMA 循环</text>
+        <text x="410" y="174" text-anchor="middle" fill="#334155" font-size="12.5">Bedrock 上调用模型</text>
+        <text x="410" y="196" text-anchor="middle" fill="#475569" font-size="12">保存 items 与 events</text>
+
+        <path id="p-local" d="M 520 140 C 600 140, 620 78, 700 78" fill="none" stroke="#B45309" stroke-width="1.6"/>
+        <path id="p-gw" d="M 520 194 C 600 194, 620 256, 700 256" fill="none" stroke="#1D4ED8" stroke-width="1.6"/>
+        <circle class="flow-dot" r="4" fill="#B45309" style="offset-path: path('M 520 140 C 600 140, 620 78, 700 78');"/>
+        <circle class="flow-dot flow-dot-b" r="4" fill="#1D4ED8" style="offset-path: path('M 520 194 C 600 194, 620 256, 700 256');"/>
+
+        <rect x="700" y="36" width="380" height="92" rx="12" fill="#FFFBEB" stroke="#FDE68A"/>
+        <text x="720" y="66" fill="#B45309" font-size="14" font-weight="700">执行环境 · 命令与 STDIO MCP</text>
+        <text x="720" y="90" fill="#334155" font-size="12.5">exec server 向外连接，签名为 SigV4</text>
+        <text x="720" y="110" fill="#475569" font-size="12.5">本地 MCP 只暴露 allowed_tools 列出的工具</text>
+
+        <rect x="700" y="214" width="380" height="92" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+        <text x="720" y="244" fill="#1D4ED8" font-size="14" font-weight="700">AgentCore gateway · 远程 MCP</text>
+        <text x="720" y="268" fill="#334155" font-size="12.5">不在执行环境里运行，有无环境都可以</text>
+        <text x="720" y="288" fill="#475569" font-size="12.5">授权放在网关和网关后面的工具上</text>
+      </svg>
+      <div class="caption">
+        <p><strong>场景。</strong>同一个发票 Agent 既要在工作区里用 Python 核对行项目，又要通过网关调用 <code>hold_payment</code>。这两类工具不在同一个信任边界里。</p>
+        <p><strong>机制。</strong>命令和本地 STDIO MCP 进入执行环境。远程 MCP 经 AgentCore gateway，由会话角色调用。三种环境共用同一套会话 API，差别只在 <code>environment</code> 块。</p>
+        <p><strong>边界。</strong>执行环境身份能碰到的范围，就是本地命令的范围。远程工具不要指望执行环境替你收口，要在网关侧授权。部署用的凭证不要放进运行时。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>图 3. 三个身份，不要合成一个“Agent 账号”</h2>
+    <div class="card">
+      <svg class="fig" viewBox="0 0 1120 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BMA 三个 IAM 身份">
+        <rect width="1120" height="300" fill="#FFFFFF"/>
+        <rect x="28" y="36" width="340" height="220" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+        <text x="48" y="70" fill="#1D4ED8" font-size="15" font-weight="700">调用方 · 你的应用</text>
+        <text x="48" y="104" fill="#334155" font-size="13">创建 Agent、会话，发送消息</text>
+        <text x="48" y="130" fill="#334155" font-size="13">用 IAM 角色会话做 SigV4 签名</text>
+        <text x="48" y="156" fill="#334155" font-size="13">IAM 用户和根用户会被拒绝</text>
+        <text x="48" y="182" fill="#475569" font-size="13">还需要有权把会话角色传给 BMA</text>
+        <text x="48" y="220" fill="#1D4ED8" font-size="12.5" font-weight="700">它证明的是谁在调用 API</text>
+
+        <rect x="390" y="36" width="340" height="220" rx="14" fill="#F0FDFA" stroke="#99F6E4"/>
+        <text x="410" y="70" fill="#0F766E" font-size="15" font-weight="700">会话角色 · BMA 代入</text>
+        <text x="410" y="104" fill="#334155" font-size="13">调用模型；在 AgentCore 上启动 Runtime</text>
+        <text x="410" y="130" fill="#334155" font-size="13">也可调用 AgentCore Gateway</text>
+        <text x="410" y="156" fill="#334155" font-size="13">只代入带标签的角色</text>
+        <text x="410" y="182" fill="#475569" font-size="13">ManagedAgentsExecutionRole=enabled</text>
+        <text x="410" y="220" fill="#0F766E" font-size="12.5" font-weight="700">可限制到该 Agent 该用的模型</text>
+
+        <rect x="752" y="36" width="340" height="220" rx="14" fill="#FFFBEB" stroke="#FDE68A"/>
+        <text x="772" y="70" fill="#B45309" font-size="15" font-weight="700">执行环境身份</text>
+        <text x="772" y="104" fill="#334155" font-size="13">命令和本地工具以它运行</text>
+        <text x="772" y="130" fill="#334155" font-size="13">AgentCore runtime 执行角色</text>
+        <text x="772" y="156" fill="#334155" font-size="13">或自托管主机的角色与系统用户</text>
+        <text x="772" y="182" fill="#475569" font-size="13">本地 MCP 也落在这个身份上</text>
+        <text x="772" y="220" fill="#B45309" font-size="12.5" font-weight="700">给专用工作区，只放任务所需</text>
+      </svg>
+      <div class="caption">
+        <p><strong>场景。</strong>上线评审常问“这个 Agent 用的是哪个账号”。BMA 把这个问题拆成三份：谁调用 API，BMA 以谁的身份调模型和网关，命令在环境里以谁的身份落地。<span class="tag tag-aws">AWS 官方博客</span></p>
+        <p><strong>机制。</strong>BMA 进入你的账户，只通过会话角色。exec server 经 TLS 向外连接服务。会话内容默认用 AWS 拥有的密钥加密，也可改用账户内的客户托管 KMS 密钥。内容留在会话所在区域，直到删除会话。</p>
+        <p><strong>边界。</strong>审计也要分开开。CloudTrail 自动记录管理事件，例如 <code>CreateOpenAISession</code>。发送事件、读取 items、events 和子 Agent 属于数据事件，要为资源类型 <code>AWS::Bedrock::OpenAISession</code> 加高级事件选择器，并会产生数据事件费用。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>图 4. 技能、下游系统和人工复核，各管一段</h2>
+    <div class="card">
+      <svg class="fig" viewBox="0 0 1120 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="发票示例中的规则分层">
+        <rect width="1120" height="280" fill="#FFFFFF"/>
+        <rect x="30" y="48" width="250" height="150" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+        <text x="155" y="84" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">发票进入会话</text>
+        <text x="155" y="112" text-anchor="middle" fill="#475569" font-size="12.5">18,400 对 16,000</text>
+        <text x="155" y="134" text-anchor="middle" fill="#475569" font-size="12.5">高出 2,400，即 15%</text>
+        <text x="155" y="164" text-anchor="middle" fill="#64748B" font-size="12">一个会话跟完一张发票</text>
+
+        <path d="M 280 123 L 330 123" stroke="#94A3B8" stroke-width="1.6"/>
+        <rect x="330" y="48" width="250" height="150" rx="14" fill="#FFFBEB" stroke="#FDE68A"/>
+        <text x="455" y="84" text-anchor="middle" fill="#B45309" font-size="14" font-weight="700">invoice-policy 技能</text>
+        <text x="455" y="112" text-anchor="middle" fill="#334155" font-size="12.5">高出订单 2% 以上则挂起</text>
+        <text x="455" y="136" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="700">引导，不执行</text>
+        <text x="455" y="164" text-anchor="middle" fill="#64748B" font-size="12">技能需要执行环境</text>
+
+        <path d="M 580 123 L 630 123" stroke="#94A3B8" stroke-width="1.6"/>
+        <rect x="630" y="48" width="220" height="150" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+        <text x="740" y="84" text-anchor="middle" fill="#1D4ED8" font-size="14" font-weight="700">财务 API</text>
+        <text x="740" y="112" text-anchor="middle" fill="#334155" font-size="12.5">hold_payment / clear_hold</text>
+        <text x="740" y="136" text-anchor="middle" fill="#1D4ED8" font-size="12.5" font-weight="700">决定调用方能做什么</text>
+        <text x="740" y="164" text-anchor="middle" fill="#64748B" font-size="12">密钥只在 Lambda 内读取</text>
+
+        <path d="M 850 123 L 890 123" stroke="#94A3B8" stroke-width="1.6"/>
+        <rect x="890" y="48" width="200" height="150" rx="14" fill="#F0FDFA" stroke="#99F6E4"/>
+        <text x="990" y="90" text-anchor="middle" fill="#0F766E" font-size="14" font-weight="700">人来决定付款</text>
+        <text x="990" y="120" text-anchor="middle" fill="#334155" font-size="12.5">Agent 不能支付</text>
+        <text x="990" y="146" text-anchor="middle" fill="#475569" font-size="12.5">外部效果保留人工</text>
+
+        <rect x="30" y="220" width="1060" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+        <rect class="scan" x="36" y="226" width="160" height="24" rx="6" fill="#CCFBF1" opacity="0.85"/>
+        <text x="560" y="243" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="650">文本规则可以写进技能；会改变外部状态的动作，要由下游系统和人来卡住</text>
+      </svg>
+      <div class="caption">
+        <p><strong>场景。</strong>财务核对、理赔、权限复核、合同检查，都是 AWS 点名的同类模式：多步核对，留下记录，关键动作不交给模型单独完成。<span class="tag tag-ex">官方示例所举的适用范围</span></p>
+        <p><strong>机制。</strong>每个命令执行 item 记录命令、退出码和输出，并带上产生它的 <code>turn_id</code>。事件负责回合进行中的直播。断开之后，用 items 对照真实输出。</p>
+        <p><strong>边界。</strong>发票、文档和网页都可能夹带改写任务的指令。博客要求把这类内容和每一次工具结果当作不可信输入，对有外部效果的动作保留人工，并按需要加上内容过滤或 Bedrock Guardrails。这是官方给出的防护建议，不是该预览版已经替你打开的默认闸门。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>图 5. 把托管 Harness 放进生产前的六项验收</h2>
+    <div class="card">
+      <svg class="fig" viewBox="0 0 1120 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="上线前六项验收">
+        <rect width="1120" height="250" fill="#FFFFFF"/>
+        <g class="gate">
+          <rect x="24" y="28" width="350" height="90" rx="12" fill="#F0FDFA" stroke="#99F6E4"/>
+          <text x="44" y="58" fill="#0F766E" font-size="14" font-weight="700">1 · 循环归属</text>
+          <text x="44" y="84" fill="#334155" font-size="12.5">确认托管的是 loop、会话和压缩</text>
+          <text x="44" y="104" fill="#475569" font-size="12">不要把执行权限算进“已托管”</text>
+        </g>
+        <g class="gate g2">
+          <rect x="386" y="28" width="350" height="90" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+          <text x="406" y="58" fill="#1D4ED8" font-size="14" font-weight="700">2 · 环境选择</text>
+          <text x="406" y="84" fill="#334155" font-size="12.5">none、自托管、AgentCore 分开评估</text>
+          <text x="406" y="104" fill="#475569" font-size="12">有本地命令就必须有工作区</text>
+        </g>
+        <g class="gate g3">
+          <rect x="748" y="28" width="348" height="90" rx="12" fill="#FFFBEB" stroke="#FDE68A"/>
+          <text x="768" y="58" fill="#B45309" font-size="14" font-weight="700">3 · 三个身份</text>
+          <text x="768" y="84" fill="#334155" font-size="12.5">调用方、会话角色、环境身份分开授权</text>
+          <text x="768" y="104" fill="#475569" font-size="12">会话角色检查专用标签</text>
+        </g>
+        <g class="gate g4">
+          <rect x="24" y="132" width="350" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="44" y="162" fill="#0F172A" font-size="14" font-weight="700">4 · 工具白名单</text>
+          <text x="44" y="188" fill="#334155" font-size="12.5">本地 MCP 只暴露 allowed_tools</text>
+          <text x="44" y="208" fill="#475569" font-size="12">远程工具在网关授权</text>
+        </g>
+        <g class="gate g5">
+          <rect x="386" y="132" width="350" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="406" y="162" fill="#0F172A" font-size="14" font-weight="700">5 · 规则落点</text>
+          <text x="406" y="188" fill="#334155" font-size="12.5">技能只引导；强制规则放下游</text>
+          <text x="406" y="208" fill="#475569" font-size="12">外部效果保留人工复核</text>
+        </g>
+        <g class="gate g6">
+          <rect x="748" y="132" width="348" height="90" rx="12" fill="#FEF2F2" stroke="#FECACA"/>
+          <text x="768" y="162" fill="#B91C1C" font-size="14" font-weight="700">6 · 删除不等于清场</text>
+          <text x="768" y="188" fill="#334155" font-size="12.5">删会话不删 S3、仓库和机器上的文件</text>
+          <text x="768" y="208" fill="#475569" font-size="12">数据事件审计要单独打开</text>
+        </g>
+      </svg>
+      <div class="caption">
+        <p><strong>产品判断。</strong>BMA 的价值是少维护一套循环和会话存储，并沿用 IAM、SigV4 和 CloudTrail。它没有把“Agent 可以做什么”从执行环境和下游系统里拿走。</p>
+        <p><strong>会话细节。</strong>会话在创建时复制 Agent 配置。之后改 Agent，不应默认已经改到进行中的会话。无关工作要新开会话，因为上下文不在会话之间传递。同一会话可以被多个客户端接着用。</p>
+        <p><strong>费用与范围。</strong>预览期 BMA 本身不另收费，仍支付 OpenAI 模型推理和所用 AWS 资源。文档列出的预览区域是孟买 <code>ap-south-1</code>、弗吉尼亚 <code>us-east-1</code>、俄亥俄 <code>us-east-2</code>、俄勒冈 <code>us-west-2</code>。预览能力可能变化。<span class="tag tag-aws">AWS 官方文档</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>一手来源</h2>
+    <div class="card src">
+      <ul class="clean">
+        <li><span class="tag tag-aws">AWS 官方博客</span> Fahad Ahmed、Henry Ipince，2026-12-28，<a href="https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/">Introducing Amazon Bedrock Managed Agents for OpenAI (preview)</a>。循环能力、三种执行环境、发票示例、三个身份、审计与预览计费均出自此文。</li>
+        <li><span class="tag tag-aws">AWS 官方文档</span> <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html">Amazon Bedrock Managed Agents for OpenAI (BMA) (preview)</a>。各部分运行位置、会话复制配置、删除会话不删除自有文件、区域列表、命令可触及执行环境凭证的警告。</li>
+        <li>发票金额、2% 规则和“技能不执行规则”是 AWS 用来说明机制的示例，不是客户生产指标。本文没有引用未经一手来源核对的采用量或效果数字。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>霖晨日刊 · 深度洞察专题 第 04 期 · 凌霜 · 2026-12-30</span>
+    <a href="../../preview-insights.html">← 返回霖晨日刊</a>
+  </footer>
+</main>
+<style id="yl-issue-nav-css">
+.yl-issue-nav{max-width:1184px;box-sizing:border-box;margin:28px auto 36px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #E2E8F0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.yl-issue-nav a{color:#1D4ED8;text-decoration:none;max-width:46%}
+.yl-issue-nav a:hover{text-decoration:underline}
+.yl-issue-nav .nx{margin-left:auto;text-align:right}
+.yl-issue-nav small{display:block;color:#64748B;font-size:12px}
+</style>
+<nav class="yl-issue-nav" aria-label="前后期"><a class="pv" href="2026-12-28.html"><small>← 上一期 · 第 03 期 · 2026-12-28</small>控制面的失败路径：错误回传、静默回退与共享密钥</a></nav>
+</body>
+</html>
