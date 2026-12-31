@@ -306,6 +306,19 @@ svg text { stroke: none; }
 .mq-num { font-variant-numeric: tabular-nums; }
 .mq-sep { color: #475480; font-size: 12px; }
 .mq-sep:last-child { display: none; }
+/* BACK LINK + REPLAY LABEL */
+.cr-back-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cr-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 999px;
+  border: 1px solid #2c3558; background: #0d1120;
+  color: #dbe3ff; font-size: 13px; font-weight: 700; text-decoration: none;
+}
+.cr-back:hover, .cr-back:focus-visible { border-color: var(--mint); color: #fff; }
+.cr-replay {
+  font-size: 13px; font-weight: 700; color: var(--gold);
+  padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255, 210, 117, 0.35);
+}
 /* RESPONSIVE */
 @media (max-width: 1080px) {
   .row-1, .row-2, .row-3 { grid-template-columns: 1fr; }
@@ -334,6 +347,7 @@ svg text { stroke: none; }
 </head>
 <body>
 <div class="dash-wrap" id="dashRoot" data-active-step="1">
+  <div class="cr-back-row"><a class="cr-back" href="index.html">← 返回日报</a><span class="cr-replay">2026-12-31 期 · 整期回放</span></div>
   <header class="topbar">
     <div class="brand-box">
       <div class="brand-ico" aria-hidden="true">
@@ -350,7 +364,7 @@ svg text { stroke: none; }
       </div>
     </div>
     <div class="title-block">
-      <div class="title-main">译霖 AI 日报 · 生产控制室 <span class="accent">· 2026-12-31 期</span></div>
+      <div class="title-main">译霖 AI 日报 · 生产控制室 <span class="accent">· 2026-12-31 期 · 整期回放</span></div>
       <div class="title-sub">四路数据工位并行写盘 · 墨晨汇总构建与自检 · 知夏 452 态把关推送 · 全页同拍联动</div>
     </div>
     <div class="kpi-strip">
@@ -365,10 +379,10 @@ svg text { stroke: none; }
     <article class="panel" id="panel01" style="--pc:var(--purple)">
       <div class="panel-hd">
         <div class="panel-title"><span class="p-num">01</span><span class="p-name">日报大脑</span><span class="p-desc">六工位围绕共享目录并行协同</span></div>
-        <span class="p-pill">live 3D canvas</span>
+        <span class="p-pill">整期回放</span>
       </div>
       <div class="brain-stage" id="brainStage">
-        <div class="g-legend" id="graphLegend"><div class="g-leg-row" data-gnode="shared" style="--nc:#b49cff"><span class="g-leg-dot"></span><span class="g-leg-name">共享目录</span><span class="g-leg-cnt">4路汇流</span></div><div class="g-leg-row" data-gnode="suran" style="--nc:#ffd275"><span class="g-leg-dot"></span><span class="g-leg-name">苏燃</span><span class="g-leg-cnt">9+121</span></div><div class="g-leg-row" data-gnode="luxingye" style="--nc:#78c5ff"><span class="g-leg-dot"></span><span class="g-leg-name">陆星野</span><span class="g-leg-cnt">15家/82条</span></div><div class="g-leg-row" data-gnode="shenyuan" style="--nc:#5ef2c8"><span class="g-leg-dot"></span><span class="g-leg-name">沈渊</span><span class="g-leg-cnt">35条/8品</span></div><div class="g-leg-row" data-gnode="lingshuang" style="--nc:#f48fb1"><span class="g-leg-dot"></span><span class="g-leg-name">凌霜</span><span class="g-leg-cnt">2篇/8图</span></div><div class="g-leg-row" data-gnode="momo" style="--nc:#ff9482"><span class="g-leg-dot"></span><span class="g-leg-name">墨晨</span><span class="g-leg-cnt">226/226</span></div><div class="g-leg-row" data-gnode="zhixia" style="--nc:#a5f3fc"><span class="g-leg-dot"></span><span class="g-leg-name">知夏</span><span class="g-leg-cnt">452态/62档</span></div><div class="g-leg-foot">四路并行写盘 · 共享目录为核 · 当前工位实时高亮</div></div>
+        <div class="g-legend" id="graphLegend"><div class="g-leg-row" data-gnode="shared" style="--nc:#b49cff"><span class="g-leg-dot"></span><span class="g-leg-name">共享目录</span><span class="g-leg-cnt">4路汇流</span></div><div class="g-leg-row" data-gnode="suran" style="--nc:#ffd275"><span class="g-leg-dot"></span><span class="g-leg-name">苏燃</span><span class="g-leg-cnt">9+121</span></div><div class="g-leg-row" data-gnode="luxingye" style="--nc:#78c5ff"><span class="g-leg-dot"></span><span class="g-leg-name">陆星野</span><span class="g-leg-cnt">15家/82条</span></div><div class="g-leg-row" data-gnode="shenyuan" style="--nc:#5ef2c8"><span class="g-leg-dot"></span><span class="g-leg-name">沈渊</span><span class="g-leg-cnt">35条/8品</span></div><div class="g-leg-row" data-gnode="lingshuang" style="--nc:#f48fb1"><span class="g-leg-dot"></span><span class="g-leg-name">凌霜</span><span class="g-leg-cnt">2篇/8图</span></div><div class="g-leg-row" data-gnode="momo" style="--nc:#ff9482"><span class="g-leg-dot"></span><span class="g-leg-name">墨晨</span><span class="g-leg-cnt">226/226</span></div><div class="g-leg-row" data-gnode="zhixia" style="--nc:#a5f3fc"><span class="g-leg-dot"></span><span class="g-leg-name">知夏</span><span class="g-leg-cnt">452态/62档</span></div><div class="g-leg-foot">四路并行写盘 · 共享目录为核 · 当前工位同步高亮</div></div>
         <canvas id="brainCanvas"></canvas>
         <div class="g-bubble" id="graphBubble">正在初始化控制室节拍…</div>
         <div class="g-meta-br" id="graphMeta">nodes 157 · links 12</div>
