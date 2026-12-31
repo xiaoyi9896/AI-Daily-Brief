@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>工程实战手册</title>
+<!--
+  第 4 套「工程实战手册」升级版动效引擎。
+  内容全部来自 <script type="application/json" id="handbook-data">。
+  团队规则：洞察图在 prefers-reduced-motion 下也必须保持动画，因此这里没有任何减弱动态的停用规则。
+-->
+<style>
+  :root { color-scheme: light only; --paper:#f6f3ec; --ink:#1c1c1c; --muted:#5c584f; --blue:#2f5fe0; --blue-soft:#e7eefc; --yellow:#f6df9a; --line:#d9d3c6; --dark:#1b2433; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background: var(--paper); color: var(--ink); }
+  body { font-family: "Noto Serif CJK SC", "Noto Serif CJK JP", "Songti SC", serif; }
+  svg text { stroke: none; }
+  .page { width: min(1080px, 100%); margin: 0 auto; padding: 18px 28px 28px; background: var(--paper); }
+  .top { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); letter-spacing:.04em; }
+  .logo { width:28px; height:28px; border-radius:50%; border:1.5px solid #222; display:grid; place-items:center; font-size:12px; color:#222; }
+  .top .right { color: var(--blue); letter-spacing:.18em; font-size:12px; }
+  h1 { text-align:center; font-weight:700; font-size:46px; line-height:1.22; margin: 10px 0 6px; letter-spacing:.02em; }
+  .subtitle { text-align:center; color:#444; font-size:16px; margin:0; }
+  .tagline { text-align:center; color:var(--muted); font-size:13px; margin:4px 0 8px; }
+  .progress { height:4px; background:#e4dfd4; position:relative; margin: 6px 0 14px; overflow:hidden; }
+  .progress > i { display:block; height:100%; width:100%; background:var(--blue); transform-origin:left center; transform:scaleX(0.08); transition: transform .7s ease; }
+  .handoff { width:100%; height:auto; display:block; }
+  .caption { font-size:12.5px; color:#3d3a34; line-height:1.55; margin: 6px 0 10px; }
+  .cols { display:grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; align-items:start; }
+  h2 { font-size:18px; margin: 12px 0 6px; font-weight:700; }
+  p { font-size:14px; line-height:1.7; margin: 0 0 8px; }
+  .hl { background-image: linear-gradient(var(--yellow), var(--yellow)); background-repeat:no-repeat; background-position: left center; background-size: 0% 78%; transition: background-size .8s ease; padding: 0 1px; }
+  .hl.on { background-size: 100% 78%; }
+  .keywords { font-size:12.5px; color:#444; }
+  table { width:100%; border-collapse: collapse; font-size:13px; }
+  th, td { text-align:left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+  th { font-weight:600; color:#333; }
+  .timeline td:first-child { white-space:nowrap; }
+  .bar { height:8px; background:#d5dbe8; border-radius:2px; overflow:hidden; }
+  .bar > i { display:block; height:100%; background:#b7c3dc; transform-origin:left center; animation: grow 1.4s ease both; }
+  .bar.accent > i { background: var(--blue); }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .pair { display:grid; grid-template-columns: 1fr 18px 1.15fr; gap:6px; align-items:center; margin: 6px 0; }
+  .card { border:1.4px solid #cfc8ba; background:#fffdf8; border-radius:6px; padding: 6px 8px; transition: border-color .35s ease, background-color .35s ease, box-shadow .35s ease; }
+  .card b { display:block; font-size:14px; }
+  .card span { display:block; font-size:12.5px; color:var(--muted); }
+  .card.on { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 1px var(--blue); }
+  .arrow { text-align:center; color:#666; }
+  .ladder { display:grid; grid-template-columns: 150px 1fr; gap: 8px 12px; align-items:center; }
+  .lvl { border:1.5px solid #222; border-radius:6px; text-align:center; padding: 6px 4px; background:#fffdf8; transition: background-color .4s ease, color .4s ease, border-color .4s ease; }
+  .lvl b { display:block; font-size:16px; letter-spacing:.06em; }
+  .lvl span { font-size:12px; }
+  .lvl.darkbase { background:#1b2433; color:#f4f1ea; }
+  .lvl.on { background:#1b2433; color:#fff; border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
+  .desc { transition: color .35s ease; }
+  .desc b { display:block; font-size:14px; }
+  .desc span { font-size:12.5px; color: inherit; }
+  .desc.on { color: var(--blue); }
+  .desc.on span { color: var(--blue); }
+  .down { text-align:center; color:#444; font-size:12px; line-height:1; }
+  .chart { width:100%; height:auto; display:block; }
+  tr.on td { background: var(--blue-soft); color: #163a9a; transition: background-color .35s ease; }
+  td { transition: background-color .35s ease; }
+  .dec { margin:0; padding:0; list-style:none; }
+  .dec li { font-size:13.5px; line-height:1.55; padding: 3px 6px; border-radius:4px; transition: background-color .35s ease; }
+  .dec li.on { background: var(--blue-soft); }
+  .dec .n { color: var(--blue); font-weight:700; margin-right:4px; }
+  .tree { background: var(--dark); color:#d7deea; border-radius:8px; padding: 10px 12px; font-family: "Noto Sans Mono CJK SC", ui-monospace, monospace; font-size:12.5px; line-height:1.55; }
+  .tree .ln { padding: 0 4px; border-radius:3px; white-space: pre; transition: background-color .35s ease; }
+  .tree .ln.on { background: #2c4ea8; color:#fff; }
+  .tree .gold { color:#e2c27a; }
+  .tree .cm { color:#8ea0b8; }
+  .log { margin-top:8px; background:#121926; color:#c9d4e6; border-radius:8px; height: 92px; overflow:hidden; position:relative; font-family: "Noto Sans Mono CJK SC", ui-monospace, monospace; font-size:12px; }
+  .log .track { position:absolute; left:8px; right:8px; animation: scrollog 16s linear infinite; }
+  .log .ln { padding: 2px 4px; white-space: nowrap; overflow:hidden; text-overflow: ellipsis; }
+  .log .ln.on { color:#9ec0ff; }
+  @keyframes scrollog { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+  @keyframes dashflow { to { stroke-dashoffset: -28; } }
+  .flow { stroke-dasharray: 6 5; animation: dashflow 1.1s linear infinite; }
+  footer.quote { border-top:1px solid #222; margin-top: 16px; padding-top: 12px; text-align:center; }
+  footer.quote .q { font-size:22px; font-weight:700; }
+  footer.quote .n { font-size:13px; color:#444; margin-top:4px; }
+  .legend { display:none; }
+  @media (max-width: 639px) { .legend { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; } .legend span { font-size:13px; border:1px solid #cfc8ba; border-radius:999px; padding:2px 8px; background:#fffdf8; } .legend span.on { border-color:var(--blue); color:var(--blue); background:var(--blue-soft);} }
+  .foot-note { text-align:center; font-size:12px; color:#666; margin-top:8px; }
+  .paused .flow, .paused .log .track, .paused .bar > i { animation-play-state: paused; }
+  @media (max-width: 639px) {
+    .page { padding: 12px 14px 20px; }
+    h1 { font-size: 28px; }
+    .subtitle { font-size: 15px; }
+    .tagline, .top { font-size: 12px; }
+    .cols { grid-template-columns: 1fr; gap: 8px; }
+    p, .keywords, .caption, td, th, .dec li, .desc span, .card b { font-size: 14px; }
+    .card span, .lvl span, .tree, .log { font-size: 12px; }
+    .tree .ln { white-space: pre-wrap; }
+    .ladder { grid-template-columns: 108px 1fr; }
+    .pair { grid-template-columns: 1fr 14px 1fr; }
+    footer.quote .q { font-size: 18px; }
+    .handoff { min-height: 0; }
+  }
+</style>
+<style>.paper-src{max-width:1080px;margin:10px auto 0;padding:10px 24px 28px;font:12.5px/1.6 "Noto Serif SC",serif;color:#333}.paper-src h4{font-size:13px;margin:0 0 4px;letter-spacing:.06em}.paper-src ol{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}.paper-src li{break-inside:avoid;margin:0 0 3px}.paper-src a{color:#1D4ED8;text-decoration:none}.paper-src .sk{font-family:ui-monospace,Menlo,monospace;color:#666}.paper-src .st{color:#777}.paper-nav{max-width:1080px;margin:0 auto;padding:12px 24px 0;display:flex;justify-content:space-between;font:13px/1.4 system-ui,sans-serif}.paper-nav a{color:#1D4ED8;text-decoration:none}@media (max-width:640px){.paper-src ol{columns:1}}</style></head>
+<body><nav class="paper-nav"><a href="https://xiaoyi9896.github.io/AI-Daily-Brief/">← 返回译霖 AI 日报</a><a href="./2026-12-31-google-a2ui-product.html">本期产品设计洞察 →</a></nav>
+<div class="page" id="page"></div>
+<script type="application/json" id="handbook-data">
+{
+  "meta": {
+    "title": "Coupa × Rossum 应付账款落地：按票种治理发票，分级放开自动化",
+    "pageName": "霖晨日刊 · 企业 AI 落地"
+  },
+  "header": {
+    "center": "霖晨日刊 · 企业 AI 落地 · 第 4 套工程实战手册",
+    "right": "2026-12-31"
+  },
+  "title": [
+    "Coupa × Rossum 应付账款落地：",
+    "按票种治理发票，分级放开自动化"
+  ],
+  "subtitle": "合格发票直通，异常找到负责人，付款决策只在客户划定的边界内放开",
+  "tagline": "Coupa 平台能力 · Rossum 通用开发文档单独标注 · 付款批次审批 Agent 计划 2027 年 1 月 · 效果均为企业自报",
+  "stageDuration": 2.6,
+  "handoff": {
+    "viewBox": "0 220 1080 310",
+    "nodes": [
+      {
+        "id": "sup",
+        "label": "供应商与采购团队",
+        "sub": "入驻 · 采购订单 · 主数据",
+        "x": 120,
+        "y": 290,
+        "w": 200,
+        "h": 58
+      },
+      {
+        "id": "idp",
+        "label": "Coupa IDP",
+        "sub": "无模板抽取 · 分类 · 校验编码",
+        "x": 330,
+        "y": 290,
+        "w": 190,
+        "h": 58
+      },
+      {
+        "id": "ap",
+        "label": "AP 人员与网点审批组",
+        "sub": "处理异常与差异",
+        "x": 545,
+        "y": 290,
+        "w": 210,
+        "h": 58
+      },
+      {
+        "id": "navi",
+        "label": "Navi 财务 Agents",
+        "sub": "银行资料核验 · 付款分析与批次",
+        "x": 765,
+        "y": 290,
+        "w": 200,
+        "h": 58
+      },
+      {
+        "id": "fin",
+        "label": "财务团队",
+        "sub": "设定授权边界",
+        "shape": "circle",
+        "x": 975,
+        "y": 290,
+        "w": 84,
+        "h": 84
+      },
+      {
+        "id": "shared",
+        "label": "共享持久状态 · Coupa 寻源到付款数据、政策和审批流程",
+        "sub": "供应商主数据与采购订单 · 发票、编码与匹配结果 · 客户设定的审批边界 · Agent 审计记录",
+        "shape": "dark",
+        "x": 540,
+        "y": 470,
+        "w": 985,
+        "h": 58
+      }
+    ],
+    "edges": [
+      {
+        "d": "M220 290 L233 290"
+      },
+      {
+        "d": "M425 290 L438 290",
+        "label": "异常",
+        "lx": 431,
+        "ly": 276
+      },
+      {
+        "d": "M650 290 L663 290"
+      },
+      {
+        "d": "M865 290 L931 290",
+        "label": "边界",
+        "lx": 898,
+        "ly": 276
+      },
+      {
+        "d": "M120 319 L120 441",
+        "dashed": true,
+        "both": true
+      },
+      {
+        "d": "M330 319 L330 441",
+        "dashed": true,
+        "both": true
+      },
+      {
+        "d": "M545 319 L545 441",
+        "dashed": true,
+        "both": true
+      },
+      {
+        "d": "M765 319 L765 441",
+        "dashed": true,
+        "both": true
+      },
+      {
+        "d": "M975 332 L975 441",
+        "dashed": true,
+        "both": true
+      }
+    ],
+    "caption": "图 1. 角色交接：合格发票可由 Coupa IDP 自动处理，异常才交给 AP 人员与网点审批组；各类角色共享寻源到付款数据、政策和审批流程。[S1][S4][S8][S9]"
+  },
+  "abstract": {
+    "label": "摘要：",
+    "paragraphs": [
+      [
+        {
+          "t": "发票自动化的难点，不在于把纸面文字读出来，而在于判断这张票该和什么核对、交给谁审批。",
+          "hl": "h-abs"
+        },
+        {
+          "t": "Coupa 收购 Rossum 后，把无模板发票识别、按票种匹配查重、供应商对账与付款串入同一平台。"
+        },
+        {
+          "t": "Atlantic Aviation 有 75% 发票无人工干预，Keplr Vision 对账工作量下降 87.5%，均为企业自报。",
+          "hl": "h-res"
+        }
+      ]
+    ],
+    "keywords": "应付账款 · 智能文档处理 · 按票种分流 · 自动化分级 · 付款 Agent"
+  },
+  "sections": {
+    "debate": {
+      "title": "I. 业务背景：多网点分散采购",
+      "paragraphs": [
+        [
+          {
+            "t": "Atlantic Aviation 是美国固定运营基地（FBO）服务商，100 多个服务地点，月发票 9,000 多张。"
+          },
+          {
+            "t": "此前各网点自行管理供应商，「需要就买」，总部难以掌握支出和执行合规。",
+            "hl": "h-gov"
+          }
+        ],
+        [
+          {
+            "t": "由于 ERP 记录交付的方式，燃油发票必须与提单核对；"
+          },
+          {
+            "t": "公用事业和政府发票常缺少唯一编号，存在重复付款风险。",
+            "hl": "h-queue"
+          },
+          {
+            "t": "人工处理曾造成 20 天积压，伴随滞纳金和供应商投诉。"
+          }
+        ],
+        [
+          {
+            "t": "Keplr Vision 每月约 40,000 份单据，此前单点自动化工具未能奏效，"
+          },
+          {
+            "t": "最多需要 8 名 AP 人员人工对账。",
+            "hl": "h-keplr"
+          }
+        ]
+      ]
+    },
+    "limits": {
+      "title": "III. 边界与未公开",
+      "paragraphs": [
+        [
+          {
+            "t": "Coupa 在 2026 年 12 月 17 日博客中引用调查：72% 的受访领导者愿意让 AI Agent 处理交易，但目前已由 Agent 承担此类工作的不足 1%；"
+          },
+          {
+            "t": "53% 表示只有在有保障措施时才愿意。",
+            "hl": "h-trust"
+          }
+        ],
+        [
+          {
+            "t": "官方页面未披露两家客户的合同金额、净 ROI 与投资回收期，也未披露 IDP 统一价目。50 多个 Navi Agent 分处 Early Access、Limited Availability、General Availability，并非全部正式可用。"
+          },
+          {
+            "t": "无编号发票的稳定键与 ERP 写入幂等键为工程推测。",
+            "hl": "h-guess"
+          }
+        ]
+      ]
+    }
+  },
+  "table1": {
+    "label": "表 I",
+    "title": "公开效果（均为企业自报，口径各异）",
+    "columns": [
+      "指标",
+      "数值 %"
+    ],
+    "max": 100,
+    "rows": [
+      {
+        "id": "r-lab",
+        "name": "实验室检测公司 · 发票自动化率",
+        "value": 38.2
+      },
+      {
+        "id": "r-day1",
+        "name": "Atlantic · 首日 non-PO 直通",
+        "value": 40
+      },
+      {
+        "id": "r-75",
+        "name": "Atlantic · 无人工干预",
+        "value": 75,
+        "accent": true
+      },
+      {
+        "id": "r-keplr",
+        "name": "Keplr · 对账工作量下降",
+        "value": 87.5
+      }
+    ]
+  },
+  "patterns": {
+    "title": "II. 产品机制与应付账款中的作用",
+    "leftHeader": "产品机制",
+    "rightHeader": "在工作流中的作用",
+    "rows": [
+      {
+        "id": "p1",
+        "left": {
+          "name": "无模板抽取",
+          "sub": "理解版面与语义"
+        },
+        "right": {
+          "name": "读取不同供应商、格式和语言的发票",
+          "sub": "提取抬头与复杂明细"
+        }
+      },
+      {
+        "id": "p2",
+        "left": {
+          "name": "按票种进入独立队列",
+          "sub": "PO · non-PO · 燃油 · 公用事业 · 政府"
+        },
+        "right": {
+          "name": "燃油发票匹配提单",
+          "sub": "公用事业、政府发票补齐结构化发票号"
+        }
+      },
+      {
+        "id": "p3",
+        "left": {
+          "name": "进入 ERP 前确定性校验",
+          "sub": "业务规则与主数据"
+        },
+        "right": {
+          "name": "防止重复与欺诈",
+          "sub": "有校验错误的文档不导出"
+        }
+      },
+      {
+        "id": "p4",
+        "left": {
+          "name": "异常转交对应网点",
+          "sub": "在 Coupa 内处理"
+        },
+        "right": {
+          "name": "交给申请人处理",
+          "sub": "人工修正用于改进提取"
+        }
+      },
+      {
+        "id": "p5",
+        "left": {
+          "name": "Navi 复用共享交易上下文",
+          "sub": "同一政策与审批流程"
+        },
+        "right": {
+          "name": "银行资料检查、付款分析与批次处理",
+          "sub": "在客户设定范围内工作并留审计记录"
+        }
+      }
+    ]
+  },
+  "ladder": {
+    "title": "IV. 四层方案",
+    "intro": "Atlantic Aviation 没有只替换 OCR：先治理上游，再让发票直通，统一后段，最后向付款延伸。",
+    "levels": [
+      {
+        "id": "l1",
+        "name": "治理上游",
+        "sub": "第一层",
+        "head": "采购与供应商主流程治理",
+        "desc": "端到端部署 Coupa，供应商先入驻并创建采购订单，再开票、付款。"
+      },
+      {
+        "id": "l2",
+        "name": "发票直通",
+        "sub": "第二层",
+        "head": "Coupa IDP 抽取、校验与编码",
+        "desc": "无需为每个供应商维护模板；数据进入 ERP 前按业务规则和主数据校验。"
+      },
+      {
+        "id": "l3",
+        "name": "统一后段",
+        "sub": "第三层",
+        "head": "进入 ERP / Coupa Pay",
+        "desc": "清洗后的数据进入统一的编码、审批和付款流程。"
+      },
+      {
+        "id": "l4",
+        "name": "向付款延伸",
+        "sub": "第四层",
+        "head": "Navi 财务 Agents",
+        "desc": "从创建付款批次起步，计划 2027 年 1 月在客户设定条件内审批付款批次。",
+        "dark": true
+      }
+    ],
+    "note": "图 2. 四层按顺序推进，同一时刻全页只亮当前这一层。[S1][S4][S8][S9]"
+  },
+  "chart": {
+    "title": "V. 不同客户的自动化结果",
+    "ylabel": "%",
+    "ymin": 0,
+    "ymax": 100,
+    "unit": "%",
+    "points": [
+      {
+        "label": "实验室检测",
+        "sub": "自动化率",
+        "value": 38.2
+      },
+      {
+        "label": "Atlantic",
+        "sub": "首日 non-PO",
+        "value": 40
+      },
+      {
+        "label": "Atlantic",
+        "sub": "无人工干预",
+        "value": 75
+      },
+      {
+        "label": "Keplr",
+        "sub": "对账量下降",
+        "value": 87.5
+      }
+    ],
+    "caption": [
+      {
+        "t": "图 3. 各点是不同客户或不同阶段的独立指标，全部为企业自报，不能连成一条增长曲线来读。"
+      },
+      {
+        "t": "同属一家厂商，客户发票自动化率仍有明显差异：38.2% 对 75%。",
+        "hl": "h-gap"
+      }
+    ]
+  },
+  "timeline": {
+    "label": "表 II",
+    "title": "Coupa 付款侧 Agent 时间线",
+    "columns": [
+      "时间",
+      "事件",
+      "状态"
+    ],
+    "rows": [
+      {
+        "id": "t1",
+        "cells": [
+          "2026-01",
+          "创建付款批次的早期 Agent",
+          "已上线"
+        ]
+      },
+      {
+        "id": "t2",
+        "cells": [
+          "2026-09",
+          "Payments Fraud Management Agent 在账户启用前分析银行文件",
+          "已发布"
+        ]
+      },
+      {
+        "id": "t3",
+        "cells": [
+          "2026-11-03",
+          "称有 50 多个专业 Navi Agent",
+          "分级可用"
+        ]
+      },
+      {
+        "id": "t4",
+        "cells": [
+          "2026-12-17",
+          "宣布 Payment Batch Approval Agent",
+          "预告"
+        ]
+      },
+      {
+        "id": "t5",
+        "cells": [
+          "2027-01",
+          "批次审批 Agent；升级版 IDP 读取最多 150 页发票",
+          "计划"
+        ]
+      }
+    ]
+  },
+  "decision": {
+    "title": "VI. 借鉴价值",
+    "items": [
+      {
+        "id": "d1",
+        "lead": "按票种拆解规则，",
+        "text": "而不是只做 OCR：先列每类单据的匹配依据、唯一性标识和审批归属。"
+      },
+      {
+        "id": "d2",
+        "lead": "自动化与上游治理一起做，",
+        "text": "主数据、供应商入驻、采购订单和异常责任人一起纳入范围。"
+      },
+      {
+        "id": "d3",
+        "lead": "分阶段提高自动化档位，",
+        "text": "硬性校验错误在任何档位都阻断导出；关键字段用更严格的阈值并保留抽检（译霖科技建议）。"
+      },
+      {
+        "id": "d4",
+        "lead": "ROI 分口径验收，",
+        "text": "字段识别准确，不等于整张发票可以直通。"
+      },
+      {
+        "id": "d5",
+        "lead": "先自动准备，再授权决策，",
+        "text": "积累审计记录后，再由客户授权低风险批次。"
+      }
+    ],
+    "antipatterns": "Rossum 三档：No automation（默认，复核全部）→ Confidence automation（只复核低置信度或有校验错误的）→ Full automation（无错误可自动导出）；任何档位都不导出仍含校验错误的文档。[S5]"
+  },
+  "tree": {
+    "title": "VII. 配置扫描 · 按票种核对业务规则",
+    "caption": "示意清单，非实际代码仓库；最后一行为 Rossum 通用文档，不代表客户实际配置。",
+    "lines": [
+      {
+        "id": "f0",
+        "text": "Coupa /",
+        "comment": "# 应付账款业务配置",
+        "depth": 0
+      },
+      {
+        "id": "f1",
+        "text": "供应商与采购/",
+        "comment": "# 入驻 · 采购订单 · 主数据",
+        "depth": 1,
+        "branch": "├──"
+      },
+      {
+        "id": "f2",
+        "text": "发票队列/PO",
+        "comment": "# 多行 PO 匹配",
+        "depth": 1,
+        "branch": "├──"
+      },
+      {
+        "id": "f3",
+        "text": "发票队列/non-PO",
+        "comment": "# GL 与税务编码 → 网点审批人",
+        "depth": 1,
+        "branch": "├──"
+      },
+      {
+        "id": "f4",
+        "text": "发票队列/燃油",
+        "comment": "# 匹配提单 → 三位地点代码 → 审批组",
+        "depth": 1,
+        "branch": "├──"
+      },
+      {
+        "id": "f5",
+        "text": "发票队列/公用事业、政府",
+        "comment": "# 补结构化发票号并查重",
+        "depth": 1,
+        "branch": "├──"
+      },
+      {
+        "id": "f6",
+        "text": "rossum/score_threshold",
+        "comment": "# 默认 0.8",
+        "depth": 1,
+        "branch": "└──",
+        "tone": "gold"
+      }
+    ]
+  },
+  "footer": {
+    "quote": "先治理采购，再按票种分流；付款决策，只在客户划定的边界内放开。",
+    "note": "全部效果为企业自报；平台宣传值（提取准确率 98%、最高 98% 无接触）为能力上限，效果取决于发票组合。"
+  },
+  "footnote": "本篇未使用产品截图，全部图示依据下列一手资料绘制。凌霜 · 2026-12-31（北京时间）",
+  "stages": [
+    {
+      "id": "s1",
+      "label": "治理上游",
+      "handoff": [
+        "sup"
+      ],
+      "ladder": "l1",
+      "patterns": [],
+      "timeline": [],
+      "tree": [
+        "f1"
+      ],
+      "decision": [
+        "d2"
+      ],
+      "chart": 0,
+      "highlight": [
+        "h-gov",
+        "h-abs"
+      ],
+      "table1": []
+    },
+    {
+      "id": "s2",
+      "label": "按票种分流",
+      "handoff": [
+        "idp"
+      ],
+      "ladder": "l2",
+      "patterns": [
+        "p1",
+        "p2"
+      ],
+      "timeline": [],
+      "tree": [
+        "f2",
+        "f3",
+        "f4",
+        "f5"
+      ],
+      "decision": [
+        "d1"
+      ],
+      "chart": 1,
+      "highlight": [
+        "h-queue"
+      ],
+      "table1": [
+        "r-day1"
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "校验与直通",
+      "handoff": [
+        "idp"
+      ],
+      "ladder": "l2",
+      "patterns": [
+        "p3"
+      ],
+      "timeline": [],
+      "tree": [
+        "f6"
+      ],
+      "decision": [
+        "d3"
+      ],
+      "chart": 2,
+      "highlight": [
+        "h-res"
+      ],
+      "table1": [
+        "r-75"
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "异常转人工",
+      "handoff": [
+        "ap"
+      ],
+      "ladder": "l3",
+      "patterns": [
+        "p4"
+      ],
+      "timeline": [],
+      "tree": [
+        "f3"
+      ],
+      "decision": [
+        "d4"
+      ],
+      "chart": 3,
+      "highlight": [
+        "h-keplr",
+        "h-gap"
+      ],
+      "table1": [
+        "r-keplr",
+        "r-lab"
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "向付款延伸",
+      "handoff": [
+        "navi"
+      ],
+      "ladder": "l4",
+      "patterns": [
+        "p5"
+      ],
+      "timeline": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "tree": [],
+      "decision": [
+        "d5"
+      ],
+      "chart": 3,
+      "highlight": [
+        "h-guess"
+      ],
+      "table1": []
+    },
+    {
+      "id": "s6",
+      "label": "财务设边界",
+      "handoff": [
+        "fin",
+        "navi"
+      ],
+      "ladder": "l4",
+      "patterns": [
+        "p5"
+      ],
+      "timeline": [
+        "t4",
+        "t5"
+      ],
+      "tree": [],
+      "decision": [
+        "d5"
+      ],
+      "chart": 2,
+      "highlight": [
+        "h-trust"
+      ],
+      "table1": []
+    }
+  ]
+}
+</script>
+<script>
+(function(){
+  var DATA = JSON.parse(document.getElementById("handbook-data").textContent);
+  var page = document.getElementById("page");
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  function runs(arr){
+    if (!arr) return "";
+    if (typeof arr === "string") return esc(arr);
+    return arr.map(function(r){
+      if (typeof r === "string") return esc(r);
+      if (r.hl) return '<span class="hl" data-hl="'+esc(r.hl)+'">'+esc(r.t)+'</span>';
+      return esc(r.t);
+    }).join("");
+  }
+  function paras(list){
+    return (list||[]).map(function(p){ return "<p>"+runs(p)+"</p>"; }).join("");
+  }
+
+  var H = DATA.handoff || {};
+  var nodes = H.nodes || [];
+  var edges = H.edges || [];
+  function nodeBox(n){
+    var w = n.w || (n.shape==="circle"? 78 : 180);
+    var h = n.h || (n.shape==="circle"? 78 : 62);
+    return {x:n.x - w/2, y:n.y - h/2, w:w, h:h};
+  }
+  var svgH = 250;
+  var hand = '<svg class="handoff" viewBox="' + (H.viewBox || '0 220 1080 270') + '" role="img" aria-label="角色交接图">';
+  hand += '<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#222"/></marker></defs>';
+  edges.forEach(function(e){
+    var cls = e.dashed ? "flow" : "";
+    hand += '<path data-edge=' + edges.indexOf(e) + ' d="'+e.d+'" fill="none" stroke="#2a2a2a" stroke-width="1.4" class="'+cls+'" marker-end="url(#arr)"'+(e.both?' marker-start="url(#arr)"':'')+'/>';
+    if (e.label) hand += '<text x="'+e.lx+'" y="'+e.ly+'" text-anchor="middle" font-size="13" fill="#444">'+esc(e.label)+'</text>';
+  });
+  nodes.forEach(function(n){
+    var b = nodeBox(n);
+    hand += '<g class="hn" data-node="'+esc(n.id)+'">';
+    if (n.shape === "circle") {
+      hand += '<circle class="frame" cx="'+n.x+'" cy="'+n.y+'" r="'+(b.w/2)+'" fill="#fffdf8" stroke="#222" stroke-width="1.6"/>';
+      hand += '<text x="'+n.x+'" y="'+(n.y+5)+'" text-anchor="middle" font-size="16" fill="#1c1c1c">'+esc(n.label)+'</text>';
+    } else if (n.shape === "dark") {
+      hand += '<rect class="frame" x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" rx="8" fill="#1b2433" stroke="#1b2433" stroke-width="2"/>';
+      hand += '<text x="'+n.x+'" y="'+(n.y-2)+'" text-anchor="middle" font-size="16" fill="#f7f4ee">'+esc(n.label)+'</text>';
+      if (n.sub) hand += '<text x="'+n.x+'" y="'+(n.y+16)+'" text-anchor="middle" font-size="13" fill="#c9d0dc">'+esc(n.sub)+'</text>';
+    } else {
+      hand += '<rect class="frame" x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" rx="8" fill="#fffdf8" stroke="#222" stroke-width="1.6"/>';
+      if (n.tag) hand += '<text x="'+n.x+'" y="'+(b.y-6)+'" text-anchor="middle" font-size="13" fill="#2f5fe0">'+esc(n.tag)+'</text>';
+      hand += '<text x="'+n.x+'" y="'+(n.y+(n.sub?-2:5))+'" text-anchor="middle" font-size="16" fill="#1c1c1c">'+esc(n.label)+'</text>';
+      if (n.sub) hand += '<text x="'+n.x+'" y="'+(n.y+16)+'" text-anchor="middle" font-size="13" fill="#555">'+esc(n.sub)+'</text>';
+    }
+    hand += '</g>';
+  });
+  hand += '</svg>';
+
+  var t1 = DATA.table1 || {rows:[]};
+  var maxv = 100;
+  (t1.rows||[]).forEach(function(r){ if (r.value > maxv) maxv = r.value; });
+  var table1 = '<div class="caption" style="text-align:center"><b>'+esc(t1.label||"")+'</b><br>'+esc(t1.title||"")+'</div><table><thead><tr><th>'+esc((t1.columns||[])[0]||"")+'</th><th></th><th>'+esc((t1.columns||[])[1]||"")+'</th></tr></thead><tbody>';
+  (t1.rows||[]).forEach(function(r){
+    var pct = Math.max(4, (r.value / (t1.max || 100)) * 100);
+    table1 += '<tr'+(r.id?' data-row="'+esc(r.id)+'"':'')+'><td>'+esc(r.name)+'</td><td style="width:46%"><div class="bar'+(r.accent?" accent":"")+'"><i style="width:'+pct+'%"></i></div></td><td>'+esc(r.value)+'</td></tr>';
+  });
+  table1 += '</tbody></table>';
+
+  var P = DATA.patterns || {rows:[]};
+  var patterns = '<h2>'+esc(P.title||"")+'</h2><div class="pair" style="font-size:12px;color:#2f5fe0"><div>'+esc(P.leftHeader||"")+'</div><div></div><div>'+esc(P.rightHeader||"")+'</div></div>';
+  (P.rows||[]).forEach(function(r){
+    var rights = Array.isArray(r.right) ? r.right : [r.right];
+    var rightHtml = rights.map(function(x){ return '<div class="card" data-pat="'+esc(r.id)+'"><b>'+esc(x.name)+'</b><span>'+esc(x.sub||"")+'</span></div>'; }).join("");
+    patterns += '<div class="pair"><div class="card" data-pat="'+esc(r.id)+'"><b>'+esc(r.left.name)+'</b><span>'+esc(r.left.sub||"")+'</span></div><div class="arrow">→</div><div>'+rightHtml+'</div></div>';
+  });
+  if (P.caption) patterns += '<p class="caption">'+esc(P.caption)+'</p>';
+
+  var L = DATA.ladder || {levels:[]};
+  var ladder = '<h2>'+esc(L.title||"")+'</h2><p>'+esc(L.intro||"")+'</p><div class="ladder">';
+  (L.levels||[]).forEach(function(lv, i){
+    ladder += '<div class="lvl'+(lv.dark?" darkbase":"")+'" data-ladder="'+esc(lv.id)+'"><b>'+esc(lv.name)+'</b><span>'+esc(lv.sub||"")+'</span></div>';
+    ladder += '<div class="desc" data-ladder="'+esc(lv.id)+'"><b>'+esc(lv.head||"")+'</b><span>'+esc(lv.desc||"")+'</span></div>';
+    if (i < L.levels.length-1) ladder += '<div class="down">↓</div><div></div>';
+  });
+  ladder += '</div>';
+  if (L.note) ladder += '<p class="caption">'+esc(L.note)+'</p>';
+
+  var C = DATA.chart || {points:[]};
+  var pts = C.points || [];
+  var cw=500, ch=244, pl=50, pr=30, pt=30, pb=50;
+  var ymin = C.ymin==null?0:C.ymin, ymax = C.ymax==null?100:C.ymax;
+  function cx(i){ return pl + (pts.length<=1?0:i*(cw-pl-pr)/(pts.length-1)); }
+  function cy(v){ return pt + (ymax-v)/(ymax-ymin)*(ch-pt-pb); }
+  var dpath = pts.map(function(p,i){ return (i?"L":"M")+cx(i).toFixed(1)+" "+cy(p.value).toFixed(1); }).join(" ");
+  var chart = '<h2>'+esc(C.title||"")+'</h2><svg class="chart" viewBox="0 0 '+cw+' '+ch+'" role="img">';
+  chart += '<text x="14" y="'+(ch/2)+'" transform="rotate(-90 14 '+(ch/2)+')" text-anchor="middle" font-size="13" fill="#555">'+esc(C.ylabel||"")+'</text>';
+  for (var g=0; g<=3; g++){
+    var gv = ymin + (ymax-ymin)*g/3;
+    var gy = cy(gv);
+    chart += '<line x1="'+pl+'" y1="'+gy+'" x2="'+(cw-pr)+'" y2="'+gy+'" stroke="#e4dfd4"/>';
+    chart += '<text x="'+(pl-6)+'" y="'+(gy+4)+'" text-anchor="end" font-size="13" fill="#666">'+Math.round(gv)+'</text>';
+  }
+  chart += '<path id="cline" d="'+dpath+'" fill="none" stroke="#2f5fe0" stroke-width="2.2" stroke-linecap="round"/>';
+  pts.forEach(function(p,i){
+    chart += '<g class="cp" data-ci="'+i+'"><circle cx="'+cx(i)+'" cy="'+cy(p.value)+'" r="4.5" fill="#2f5fe0"/><text class="cv" x="'+cx(i)+'" y="'+(cy(p.value)-10)+'" text-anchor="middle" font-size="13" fill="#1c1c1c">'+esc(p.value)+(C.unit||"")+'</text>';
+    chart += '<text x="'+cx(i)+'" y="'+(ch-28)+'" text-anchor="middle" font-size="13" fill="#333">'+esc(p.label)+'</text>';
+    chart += '<text x="'+cx(i)+'" y="'+(ch-8)+'" text-anchor="middle" font-size="13" fill="#777">'+esc(p.sub||"")+'</text></g>';
+  });
+  chart += '</svg>';
+  if (C.caption) chart += '<p class="caption">'+runs(C.caption)+'</p>';
+
+  var T = DATA.timeline || {rows:[], columns:[]};
+  var timeline = '<div class="caption" style="text-align:center"><b>'+esc(T.label||"")+'</b> '+esc(T.title||"")+'</div><table class="timeline"><thead><tr>'+(T.columns||[]).map(function(c){return "<th>"+esc(c)+"</th>";}).join("")+'</tr></thead><tbody>';
+  (T.rows||[]).forEach(function(r){
+    timeline += '<tr data-tl="'+esc(r.id)+'">'+(r.cells||[]).map(function(c){return "<td>"+esc(c)+"</td>";}).join("")+'</tr>';
+  });
+  timeline += '</tbody></table>';
+
+  var D = DATA.decision || {items:[]};
+  var decision = '<h2>'+esc(D.title||"")+'</h2><ol class="dec">';
+  (D.items||[]).forEach(function(it, i){
+    decision += '<li data-dec="'+esc(it.id)+'"><span class="n">'+(i+1)+')</span><b>'+esc(it.lead||"")+'</b> '+esc(it.text||"")+'</li>';
+  });
+  decision += '</ol>';
+  if (D.antipatterns) decision += '<p class="caption">'+esc(D.antipatterns)+'</p>';
+
+  var TR = DATA.tree || {lines:[]};
+  var tree = '<h2>'+esc(TR.title||"")+'</h2><div class="tree">';
+  (TR.lines||[]).forEach(function(ln){
+    tree += '<div class="ln'+(ln.tone==="gold"?" gold":"")+'" data-tree="'+esc(ln.id)+'">'+esc((ln.branch? ln.branch+" " : "") + ln.text)+(ln.comment? '  <span class="cm">'+esc(ln.comment)+'</span>' : "")+'</div>';
+  });
+  tree += '</div>';
+  if (TR.caption) tree += '<p class="caption">'+esc(TR.caption)+'</p>';
+
+  var logHtml = "";
+  if (DATA.log && DATA.log.lines && DATA.log.lines.length) {
+    var lines = DATA.log.lines.concat(DATA.log.lines);
+    logHtml = '<div class="caption">'+esc(DATA.log.title||"运行日志")+'</div><div class="log"><div class="track">'+lines.map(function(ln){
+      var text = typeof ln === "string" ? ln : ln.text;
+      var st = typeof ln === "string" ? "" : (ln.stage||"");
+      return '<div class="ln" data-log="'+esc(st)+'">'+esc(text)+'</div>';
+    }).join("")+'</div></div>';
+  }
+
+  var S = DATA.sections || {};
+  var debate = S.debate ? '<h2>'+esc(S.debate.title)+'</h2>'+paras(S.debate.paragraphs) : "";
+  var limits = S.limits ? '<h2>'+esc(S.limits.title)+'</h2>'+paras(S.limits.paragraphs) : "";
+  var abs = DATA.abstract || {};
+
+  page.innerHTML =
+    '<div class="top"><div class="logo">译</div><div>'+esc((DATA.header||{}).center||"")+'</div><div class="right">'+esc((DATA.header||{}).right||"")+'</div></div>'+
+    '<h1>'+(DATA.title||[]).map(esc).join("<br>")+'</h1>'+
+    '<p class="subtitle">'+esc(DATA.subtitle||"")+'</p>'+
+    '<p class="tagline">'+esc(DATA.tagline||"")+'</p>'+
+    '<div class="progress"><i id="prog"></i></div>'+
+    hand +
+    '<div class="legend" id="handoff-legend">'+(nodes.map(function(n){return '<span data-leg=+esc(n.id)+>'+esc(n.label)+(n.sub?' · '+esc(n.sub):'')+'</span>';}).join(''))+'</div>'+
+    '<p class="caption">'+esc(H.caption||"")+'</p>'+
+    '<div class="cols">'+
+      '<div class="left">'+
+        '<p><b>'+esc(abs.label||"摘要：")+'</b>'+ (abs.paragraphs? runs(abs.paragraphs[0]) : "") +'</p>'+
+        (abs.paragraphs||[]).slice(1).map(function(p){return "<p>"+runs(p)+"</p>";}).join("")+
+        (abs.keywords? '<p class="keywords">'+esc(abs.keywords)+'</p>' : "")+
+        debate + table1 + patterns + limits + tree + logHtml +
+      '</div>'+
+      '<div class="right">'+
+        ladder + chart + timeline + decision +
+      '</div>'+
+    '</div>'+
+    '<footer class="quote"><div class="q">'+esc((DATA.footer||{}).quote||"")+'</div><div class="n">'+esc((DATA.footer||{}).note||"")+'</div></footer>'+
+    '<div class="foot-note">'+esc(DATA.footnote||"")+'</div>';
+
+  document.querySelectorAll('.handoff [data-edge]').forEach(function(el){
+    if (edges[+el.getAttribute('data-edge')].arrow === false) el.removeAttribute('marker-end');
+  });
+  document.title = (DATA.meta && DATA.meta.title) || (DATA.title||[]).join("");
+
+  var stages = DATA.stages || [];
+  var idx = 0;
+  var timer = null;
+  var paused = false;
+  var line = document.getElementById("cline");
+  var lineLen = 0;
+  if (line) {
+    lineLen = line.getTotalLength();
+    line.style.strokeDasharray = String(lineLen);
+    line.style.transition = "stroke-dashoffset .8s ease";
+  }
+  function distTo(i){
+    if (!line || pts.length < 2) return 0;
+    var total = 0;
+    for (var k=1; k<=i; k++){
+      var dx = cx(k)-cx(k-1), dy = cy(pts[k].value)-cy(pts[k-1].value);
+      total += Math.sqrt(dx*dx+dy*dy);
+    }
+    return total;
+  }
+  function has(list, id){ return (list||[]).indexOf(id) >= 0; }
+  function apply(i){
+    var st = stages[i];
+    if (!st) return;
+    page.setAttribute("data-stage", st.id);
+    var prog = document.getElementById("prog");
+    if (prog) prog.style.transform = "scaleX(" + ((i+1)/stages.length) + ")";
+    document.querySelectorAll('[data-leg]').forEach(function(el){ el.classList.toggle('on', has(st.handoff, el.getAttribute('data-leg'))); });
+    document.querySelectorAll(".hn").forEach(function(g){
+      var on = has(st.handoff, g.getAttribute("data-node"));
+      var fr = g.querySelector(".frame");
+      if (!fr) return;
+      fr.style.transition = "stroke .35s ease";
+      fr.setAttribute("stroke", on ? "#2f5fe0" : (g.querySelector("rect") && fr.getAttribute("fill")==="#1b2433" ? "#1b2433" : "#222"));
+      fr.setAttribute("stroke-width", on ? "3.2" : "1.6");
+    });
+    document.querySelectorAll("[data-ladder]").forEach(function(el){
+      el.classList.toggle("on", el.getAttribute("data-ladder") === st.ladder);
+    });
+    document.querySelectorAll("[data-pat]").forEach(function(el){
+      el.classList.toggle("on", has(st.patterns, el.getAttribute("data-pat")));
+    });
+    document.querySelectorAll("[data-tl]").forEach(function(el){
+      el.classList.toggle("on", has(st.timeline, el.getAttribute("data-tl")));
+    });
+    document.querySelectorAll("[data-tree]").forEach(function(el){
+      el.classList.toggle("on", has(st.tree, el.getAttribute("data-tree")));
+    });
+    document.querySelectorAll("[data-dec]").forEach(function(el){
+      el.classList.toggle("on", has(st.decision, el.getAttribute("data-dec")));
+    });
+    document.querySelectorAll("[data-row]").forEach(function(el){
+      el.classList.toggle("on", has(st.table1, el.getAttribute("data-row")));
+    });
+    document.querySelectorAll(".hl").forEach(function(el){
+      el.classList.toggle("on", has(st.highlight, el.getAttribute("data-hl")));
+    });
+    document.querySelectorAll("[data-log]").forEach(function(el){
+      el.classList.toggle("on", el.getAttribute("data-log") === st.id);
+    });
+    var ci = st.chart == null ? i : st.chart;
+    if (line) line.style.strokeDashoffset = String(Math.max(0, lineLen - distTo(ci)));
+    document.querySelectorAll(".cp").forEach(function(g){
+      var k = +g.getAttribute("data-ci");
+      var c = g.querySelector("circle");
+      var tx = g.querySelector(".cv");
+      c.style.transition = "transform .45s ease, opacity .45s ease";
+      c.style.transformOrigin = cx(k)+"px "+cy(pts[k].value)+"px";
+      c.style.transform = k===ci ? "scale(1.55)" : "scale(1)";
+      c.style.opacity = k<=ci ? "1" : ".25";
+      tx.style.transition = "transform .45s ease, opacity .45s ease";
+      tx.style.transformOrigin = cx(k)+"px "+cy(pts[k].value)+"px";
+      tx.style.transform = k===ci ? "scale(1.18)" : "scale(1)";
+      tx.style.opacity = k<=ci ? "1" : "0";
+    });
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if (paused || !stages.length) return;
+    var dur = ((stages[idx] && stages[idx].duration) || DATA.stageDuration || 3) * 1000;
+    timer = setTimeout(function(){
+      idx = (idx + 1) % stages.length;
+      apply(idx);
+      schedule();
+    }, dur);
+  }
+  apply(0);
+  schedule();
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(entries){
+      paused = !entries[0].isIntersecting;
+      page.classList.toggle("paused", paused);
+      if (paused) clearTimeout(timer); else schedule();
+    }, {threshold: 0.05}).observe(page);
+  }
+  window.__handbookStage = function(){ return stages[idx] && stages[idx].id; };
+})();
+</script>
+<section class="paper-src"><h4>参考来源 · 一手官方资料</h4><ol><li><span class="sk">[S1]</span> <a href="https://www.coupa.com/customers/atlantic-aviation/" target="_blank" rel="noopener">75% Touchless Invoices &amp; Zero Backlog | Coupa</a> <span class="st">— 官方客户案例页</span></li><li><span class="sk">[S2]</span> <a href="https://get.coupa.com/rs/950-OLU-185/images/26-Atlantic-Aviation-Case-Study.pdf" target="_blank" rel="noopener">Atlantic Aviation Achieves 75% Touchless Invoice Processing</a> <span class="st">— 官方客户案例 PDF</span></li><li><span class="sk">[S3]</span> <a href="https://www.coupa.com/customers/kelpr-vision/" target="_blank" rel="noopener">Keplr Vision Scales Reconciliation with Coupa Native AI</a> <span class="st">— 官方客户案例页</span></li><li><span class="sk">[S4]</span> <a href="https://www.coupa.com/products/intelligent-document-processing/" target="_blank" rel="noopener">Intelligent Document Processing for Finance Teams | Coupa</a> <span class="st">— 官方产品页</span></li><li><span class="sk">[S5]</span> <a href="https://rossum.app/api/docs/openapi/guides/automation/" target="_blank" rel="noopener">Automation | Rossum API</a> <span class="st">— 官方开发文档，Rossum 通用配置</span></li><li><span class="sk">[S6]</span> <a href="https://www.coupa.com/newsroom/global-enterprises-transform-financial-operations-with-coupa-intelligent-document-processing-and-ap-automation/" target="_blank" rel="noopener">Global Enterprises Transform Financial Operations with Coupa IDP and AP Automation</a> <span class="st">— 官方新闻稿 2026-12-08，企业自报</span></li><li><span class="sk">[S7]</span> <a href="https://www.coupa.com/newsroom/coupas-invoice-to-pay-momentum-accelerates-with-record-growth-and-new-ai-agents/" target="_blank" rel="noopener">Coupa’s Invoice-to-Pay Momentum Accelerates with Record Growth and New AI Agents</a> <span class="st">— 官方新闻稿 2026-11-03，企业自报</span></li><li><span class="sk">[S8]</span> <a href="https://www.coupa.com/blog/september-2026-finance-automation/" target="_blank" rel="noopener">Touchless Payments &amp; Fraud AI | Finance Release (Sept 2026)</a> <span class="st">— 官方博客 2026-09-15</span></li><li><span class="sk">[S9]</span> <a href="https://www.coupa.com/blog/trustworthy-agentic-ai-january-2027-release/" target="_blank" rel="noopener">January Release: A Year of Building Trustworthy Agentic AI</a> <span class="st">— 官方博客 2026-12-17</span></li></ol></section></body>
+</html>
