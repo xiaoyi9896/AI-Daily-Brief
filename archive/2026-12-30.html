@@ -212,7 +212,7 @@ html #ylSkinMenu>button[data-skin]{min-width:0;padding-top:6px;padding-bottom:6p
     @keyframes dc1230-spin{to{transform:rotate(360deg)}}
     @keyframes dc1230-flow{from{offset-distance:0%}to{offset-distance:100%}}
     @keyframes dc1230-pulse{0%,100%{stroke-opacity:.4}50%{stroke-opacity:1}}
-    @media (prefers-reduced-motion:reduce){.dc1230 *{animation:none!important}}
+    
   </style>
   <rect width="520" height="340" rx="12" fill="#0a1f15" fill-opacity=".55"/>
   <text x="20" y="30" font-size="13" font-weight="700" fill="#34d399">托管 Harness 的分界</text>
@@ -4747,7 +4747,6 @@ html:is([data-yl-skin="seaglass"],[data-yl-skin="lagoon"])[data-yl-skin] #tab-ho
     sv.setAttribute('data-anim-state', 'paused');
   }
   function play(sv){
-    if (reduce && reduce.matches) { pause(sv); return; }
     try { if (sv.unpauseAnimations) sv.unpauseAnimations(); } catch(e){}
     sv.classList.remove('yl-anim-paused');
     sv.setAttribute('data-anim-state', 'playing');

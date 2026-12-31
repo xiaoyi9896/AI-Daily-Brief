@@ -494,7 +494,7 @@ body.all .hero-more .hm-in{display:grid}
 .sh .tl-ctl{margin-left:0}
 .co-f{grid-template-columns:1fr 1fr}
 .co-f>div:first-child{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){:not(svg):not(svg *){animation:none!important;transition:none!important}}
 @media print{.top,.totop,.drawer,.tl-ctl,.tabs[data-filter],.seg,.ph-r .favonly,.srcsel{display:none!important}
 .tab{display:block!important}
 .pane{display:block!important}
@@ -2259,8 +2259,6 @@ svg text{stroke:none;stroke-width:0}
 .alab-pulse-seq > rect:first-child{animation:alabSeq 4.2s ease-in-out var(--d,0s) infinite}
 .alab-step-seq > rect:first-child{animation:alabSeq 5.0s ease-in-out var(--d,0s) infinite}
 .alab-pulse-shield > rect:first-child{animation:alabShield 3.2s ease-in-out infinite}
-@media (prefers-reduced-motion: reduce){.alab-dash,.alab-dash-rev,.alab-pulse-seq,.alab-step-seq,.alab-pulse-shield{animation:none !important}
-.alab-dot-anim{display:none}}
 .alab-more{margin-top:10px;font-size:12.5px;color:rgb(var(--rc55))}
 .alab-more summary{cursor:pointer;color:rgb(var(--rc26));user-select:none;font-weight:600;padding:4px 2px}
 .alab-more ul{margin:8px 0 0;padding-left:1.15em;line-height:1.6;color:rgb(var(--rc70))}
@@ -2631,8 +2629,6 @@ a.alab-src:hover{border-color:rgba(var(--rc7),.6);background:rgba(var(--rc7),.14
 .pdg-dash-rev{ animation: pdg-dash-rev 2.2s linear infinite; }
 .pdg-pulse-seq{ animation: pdg-seq-pulse 4.4s ease-in-out var(--d, 0s) infinite; }
 .pdg-pulse-gate{ animation: pdg-gate-pulse 3.0s ease-in-out var(--d, 0s) infinite; }
-@media (prefers-reduced-motion: reduce){.pdg-dash, .pdg-dash-rev, .pdg-pulse-seq, .pdg-pulse-gate{ animation: none !important; }
-.pdg-dot{ display: none; }}
 #tab-product .pd-hero-meta{
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px;
 }

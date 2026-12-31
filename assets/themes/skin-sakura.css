@@ -493,7 +493,7 @@ html[data-yl-skin="sakura"] .sh h2{font-size:22px}
 html[data-yl-skin="sakura"] .sh .tl-ctl{margin-left:0}
 html[data-yl-skin="sakura"] .co-f{grid-template-columns:1fr 1fr}
 html[data-yl-skin="sakura"] .co-f>div:first-child{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){html[data-yl-skin="sakura"] *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html[data-yl-skin="sakura"] :not(svg):not(svg *){animation:none!important;transition:none!important}}
 @media print{html[data-yl-skin="sakura"] .top,html[data-yl-skin="sakura"] .totop,html[data-yl-skin="sakura"] .drawer,html[data-yl-skin="sakura"] .tl-ctl,html[data-yl-skin="sakura"] .tabs[data-filter],html[data-yl-skin="sakura"] .seg,html[data-yl-skin="sakura"] .ph-r .favonly,html[data-yl-skin="sakura"] .srcsel{display:none!important}
 html[data-yl-skin="sakura"] .tab{display:block!important}
 html[data-yl-skin="sakura"] .pane{display:block!important}
@@ -1644,8 +1644,6 @@ html[data-yl-skin="sakura"] .alab-dash-rev{animation:alabDashRev 1.6s linear inf
 html[data-yl-skin="sakura"] .alab-pulse-seq > rect:first-child{animation:alabSeq 4.2s ease-in-out var(--d,0s) infinite}
 html[data-yl-skin="sakura"] .alab-step-seq > rect:first-child{animation:alabSeq 5.0s ease-in-out var(--d,0s) infinite}
 html[data-yl-skin="sakura"] .alab-pulse-shield > rect:first-child{animation:alabShield 3.2s ease-in-out infinite}
-@media (prefers-reduced-motion: reduce){html[data-yl-skin="sakura"] .alab-dash,html[data-yl-skin="sakura"] .alab-dash-rev,html[data-yl-skin="sakura"] .alab-pulse-seq,html[data-yl-skin="sakura"] .alab-step-seq,html[data-yl-skin="sakura"] .alab-pulse-shield{animation:none !important}
-html[data-yl-skin="sakura"] .alab-dot-anim{display:none}}
 html[data-yl-skin="sakura"] .alab-more{margin-top:10px;font-size:12.5px;color:rgb(183,162,169)}
 html[data-yl-skin="sakura"] .alab-more summary{cursor:pointer;color:rgb(235,138,175);user-select:none;font-weight:600;padding:4px 2px}
 html[data-yl-skin="sakura"] .alab-more ul{margin:8px 0 0;padding-left:1.15em;line-height:1.6;color:rgb(228,215,220)}
@@ -1826,8 +1824,6 @@ html[data-yl-skin="sakura"] .pdg-dash{animation: pdg-dash-flow 2.4s linear infin
 html[data-yl-skin="sakura"] .pdg-dash-rev{animation: pdg-dash-rev 2.2s linear infinite;}
 html[data-yl-skin="sakura"] .pdg-pulse-seq{animation: pdg-seq-pulse 4.4s ease-in-out var(--d, 0s) infinite;}
 html[data-yl-skin="sakura"] .pdg-pulse-gate{animation: pdg-gate-pulse 3.0s ease-in-out var(--d, 0s) infinite;}
-@media (prefers-reduced-motion: reduce){html[data-yl-skin="sakura"] .pdg-dash,html[data-yl-skin="sakura"] .pdg-dash-rev,html[data-yl-skin="sakura"] .pdg-pulse-seq,html[data-yl-skin="sakura"] .pdg-pulse-gate{animation: none !important;}
-html[data-yl-skin="sakura"] .pdg-dot{display: none;}}
 html[data-yl-skin="sakura"] #tab-product .pd-hero-meta{display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px;}
 html[data-yl-skin="sakura"] #tab-product .pd-stat-pill{display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: rgba(217,79,132,0.11); border: 1px solid rgba(235,138,175,0.28); color: var(--ac);}
 html[data-yl-skin="sakura"][data-theme=light] #tab-product .pd-stat-pill{background: rgba(158,27,77,0.10); border-color: rgba(158,27,77,0.26); color: rgb(98,25,53);}

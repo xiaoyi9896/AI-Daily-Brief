@@ -164,7 +164,7 @@ body.all .hero-more .hm-in{display:grid}
 @media(max-width:600px){.wrap{padding:0 16px}.ph h1{font-size:28px}.tab{padding-top:22px}.hero-img{min-height:220px}.og-inset{width:120px;right:10px;bottom:10px}.hero-txt{padding:22px 20px}.hero h2{font-size:25px}.hero-facts{grid-template-columns:1fr 1fr}.hm-in{grid-template-columns:1fr;padding:6px 20px 20px}
 .trio{grid-template-columns:1fr}.trio-c{display:flex}.trio-img{flex:0 0 120px;aspect-ratio:auto}.side-col{grid-template-columns:1fr}.cos{grid-template-columns:1fr}.stats3{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.hc-sm{grid-column:1/-1}.hc-xl h3{font-size:23px}.hc-md .hc-fig{float:none;width:100%;margin:4px 0 10px}.posts{grid-template-columns:1fr}
 .day ul{padding:0 12px 8px}.day li{grid-template-columns:40px 12px 1fr;}.day li .bm{display:none}.tl-img{display:none}.deep{grid-template-columns:1fr}.dp-art{min-height:130px}.dp-b{padding:18px}.deep h3{font-size:20px}.br{grid-template-columns:92px 1fr 58px}.road{grid-template-columns:1fr}.srcs{columns:1}.deepbar{flex-wrap:wrap}.db-img{flex-basis:100%;height:140px}.sh h2{font-size:22px}.sh .tl-ctl{margin-left:0}.co-f{grid-template-columns:1fr 1fr}.co-f>div:first-child{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){:not(svg):not(svg *){animation:none!important;transition:none!important}}
 @media print{.top,.totop,.drawer,.tl-ctl,.tabs[data-filter],.seg,.ph-r .favonly,.srcsel{display:none!important}.tab{display:block!important}.pane{display:block!important}.co-l li.more{display:grid!important}body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.hc,.nc,.co,.day,.deep,.ac,.card{break-inside:avoid}.side-col,.ag-side{position:static}}
 [hidden]{display:none!important}
 .hc-md .hc-fig{float:none;width:100%;margin:2px 0 10px}.hc-md .hc-img{aspect-ratio:21/9}
@@ -1684,10 +1684,7 @@ svg text{stroke:none;stroke-width:0}
 .alab-pulse-seq > rect:first-child{animation:alabSeq 4.2s ease-in-out var(--d,0s) infinite}
 .alab-step-seq > rect:first-child{animation:alabSeq 5.0s ease-in-out var(--d,0s) infinite}
 .alab-pulse-shield > rect:first-child{animation:alabShield 3.2s ease-in-out infinite}
-@media (prefers-reduced-motion: reduce){
-  .alab-dash,.alab-dash-rev,.alab-pulse-seq,.alab-step-seq,.alab-pulse-shield{animation:none !important}
-  .alab-dot-anim{display:none}
-}
+
 .alab-more{margin-top:10px;font-size:12.5px;color:rgb(var(--rc55))}
 .alab-more summary{cursor:pointer;color:rgb(var(--rc26));user-select:none;font-weight:600;padding:4px 2px}
 .alab-more ul{margin:8px 0 0;padding-left:1.15em;line-height:1.6;color:rgb(var(--rc70))}
@@ -2082,10 +2079,7 @@ a.alab-src:hover{border-color:rgba(var(--rc7),.6);background:rgba(var(--rc7),.14
 .pdg-dash-rev { animation: pdg-dash-rev 2.2s linear infinite; }
 .pdg-pulse-seq { animation: pdg-seq-pulse 4.4s ease-in-out var(--d, 0s) infinite; }
 .pdg-pulse-gate { animation: pdg-gate-pulse 3.0s ease-in-out var(--d, 0s) infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .pdg-dash, .pdg-dash-rev, .pdg-pulse-seq, .pdg-pulse-gate { animation: none !important; }
-  .pdg-dot { display: none; }
-}
+
 #tab-product .pd-hero-meta {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px;
 }

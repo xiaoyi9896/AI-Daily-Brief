@@ -163,7 +163,7 @@ body.all .hero-more .hm-in{display:grid}
 @media(max-width:600px){.wrap{padding:0 16px}.ph h1{font-size:28px}.tab{padding-top:22px}.hero-img{min-height:220px}.og-inset{width:120px;right:10px;bottom:10px}.hero-txt{padding:22px 20px}.hero h2{font-size:25px}.hero-facts{grid-template-columns:1fr 1fr}.hm-in{grid-template-columns:1fr;padding:6px 20px 20px}
 .trio{grid-template-columns:1fr}.trio-c{display:flex}.trio-img{flex:0 0 120px;aspect-ratio:auto}.side-col{grid-template-columns:1fr}.cos{grid-template-columns:1fr}.stats3{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.hc-sm{grid-column:1/-1}.hc-xl h3{font-size:23px}.hc-md .hc-fig{float:none;width:100%;margin:4px 0 10px}.posts{grid-template-columns:1fr}
 .day ul{padding:0 12px 8px}.day li{grid-template-columns:40px 12px 1fr;}.day li .bm{display:none}.tl-img{display:none}.deep{grid-template-columns:1fr}.dp-art{min-height:130px}.dp-b{padding:18px}.deep h3{font-size:20px}.br{grid-template-columns:92px 1fr 58px}.road{grid-template-columns:1fr}.srcs{columns:1}.deepbar{flex-wrap:wrap}.db-img{flex-basis:100%;height:140px}.sh h2{font-size:22px}.sh .tl-ctl{margin-left:0}.co-f{grid-template-columns:1fr 1fr}.co-f>div:first-child{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){:not(svg):not(svg *){animation:none!important;transition:none!important}}
 @media print{.top,.totop,.drawer,.tl-ctl,.tabs[data-filter],.seg,.ph-r .favonly,.srcsel{display:none!important}.tab{display:block!important}.pane{display:block!important}.co-l li.more{display:grid!important}body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.hc,.nc,.co,.day,.deep,.ac,.card{break-inside:avoid}.side-col,.ag-side{position:static}}
 [hidden]{display:none!important}
 .hc-md .hc-fig{float:none;width:100%;margin:2px 0 10px}.hc-md .hc-img{aspect-ratio:21/9}
@@ -1687,10 +1687,6 @@ svg text{stroke:none;stroke-width:0}
 .alab-pulse-seq > rect:first-child{animation:alabSeq 4.2s ease-in-out var(--d,0s) infinite}
 .alab-step-seq > rect:first-child{animation:alabSeq 5.0s ease-in-out var(--d,0s) infinite}
 .alab-pulse-shield > rect:first-child{animation:alabShield 3.2s ease-in-out infinite}
-@media (prefers-reduced-motion: reduce){
-  .alab-dash,.alab-dash-rev,.alab-pulse-seq,.alab-step-seq,.alab-pulse-shield{animation:none !important}
-  .alab-dot-anim{display:none}
-}
 .alab-more{margin-top:10px;font-size:12.5px;color:#9eb6ba}
 .alab-more summary{cursor:pointer;color:#86deef;user-select:none;font-weight:600;padding:4px 2px}
 .alab-more ul{margin:8px 0 0;padding-left:1.15em;line-height:1.6;color:#d5e6e6}
@@ -2085,10 +2081,6 @@ a.alab-src:hover{border-color:rgba(74, 198, 222,.6);background:rgba(74, 198, 222
 .pdg-dash-rev { animation: pdg-dash-rev 2.2s linear infinite; }
 .pdg-pulse-seq { animation: pdg-seq-pulse 4.4s ease-in-out var(--d, 0s) infinite; }
 .pdg-pulse-gate { animation: pdg-gate-pulse 3.0s ease-in-out var(--d, 0s) infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .pdg-dash, .pdg-dash-rev, .pdg-pulse-seq, .pdg-pulse-gate { animation: none !important; }
-  .pdg-dot { display: none; }
-}
 #tab-product .pd-hero-meta {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px;
 }
@@ -3056,186 +3048,6 @@ html[data-theme=dark]{background:#060e11!important}
   background:linear-gradient(135deg, #89e8fe, #4ac6de 65%, #106ab9)!important;
   box-shadow:0 4px 14px rgba(98, 223, 246,.34), 0 0 0 2px rgba(6, 14, 17,.68)!important;
 }
-.hs-coupa text{stroke:none!important;stroke-width:0!important;font-family:inherit}
-.hs-coupa .fl{stroke-dasharray:3 4;animation:hsCoupa 1.8s linear infinite}
-@keyframes hsCoupa{to{stroke-dashoffset:-14}}
-@media (prefers-reduced-motion:reduce){.hs-coupa .fl{animation:none}}
-.hs-a2ui text{stroke:none!important;stroke-width:0!important;font-family:inherit}
-.hs-a2ui .fl{stroke-dasharray:3 4;animation:hsA2ui 1.8s linear infinite}
-@keyframes hsA2ui{to{stroke-dashoffset:-14}}
-@media (prefers-reduced-motion:reduce){.hs-a2ui .fl{animation:none}}
-.coupa31ap{display:block;width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}.coupa31ap text,.coupa31ap tspan{stroke:none!important;stroke-width:0!important}.coupa31ap-flow{stroke-dasharray:6 4;animation:coupa31ap-dash 1.8s linear infinite}.coupa31ap-pulse{animation:coupa31ap-pulse 3.6s ease-in-out infinite}@keyframes coupa31ap-dash{to{stroke-dashoffset:-20}}@keyframes coupa31ap-pulse{0%,100%{stroke-opacity:.6}50%{stroke-opacity:1}}@media(prefers-reduced-motion:reduce){.coupa31ap *{animation:none!important}}
-.coupa31ap{display:block;width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}.coupa31ap text,.coupa31ap tspan{stroke:none!important;stroke-width:0!important}.coupa31ap-flow{stroke-dasharray:6 4;animation:coupa31ap-dash 1.8s linear infinite}.coupa31ap-pulse{animation:coupa31ap-pulse 3.6s ease-in-out infinite}@keyframes coupa31ap-dash{to{stroke-dashoffset:-20}}@keyframes coupa31ap-pulse{0%,100%{stroke-opacity:.6}50%{stroke-opacity:1}}@media(prefers-reduced-motion:reduce){.coupa31ap *{animation:none!important}}
-    .sn29-svg { display:block; width:100%; height:auto; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
-    .sn29-svg text, .sn29-svg tspan { stroke:none !important; stroke-width:0 !important; }
-    .sn29-title { fill:#f1f5f9; font-weight:700; }
-    .sn29-sub { fill:#9eb6ba; }
-    .sn29-flow { stroke-dasharray:6 5; animation:sn29Dash 1.9s linear infinite; }
-    .sn29-flow2 { stroke-dasharray:5 5; animation:sn29Dash 2.6s linear infinite; }
-    .sn29-pulse { animation:sn29Pulse 2.8s ease-in-out infinite; }
-    .sn29-pulse2 { animation:sn29Pulse 2.8s ease-in-out infinite 1.1s; }
-    @keyframes sn29Dash { to { stroke-dashoffset:-22; } }
-    @keyframes sn29Pulse { 0%,100% { opacity:.76; } 50% { opacity:1; } }
-    .pi-cs-svg { display:block; width:100%; height:auto; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
-    .pi-cs-svg text { stroke:none !important; stroke-width:0 !important; }
-    .pi-cs-box { fill:rgba(34, 170, 197,0.06); stroke:rgba(34, 170, 197,0.34); stroke-width:1.3; }
-    .pi-cs-gate { fill:rgba(4, 192, 219,0.10); stroke:rgba(4, 192, 219,0.55); stroke-width:1.5; animation:csPulse 4s ease-in-out infinite; }
-    .pi-cs-ink { fill:currentColor; }
-    .pi-cs-sub { fill:currentColor; opacity:0.72; }
-    .pi-cs-line { fill:none; stroke:rgba(34, 170, 197,0.48); stroke-width:1.8; stroke-dasharray:5 5; animation:csFlow 2.2s linear infinite; }
-    @keyframes csFlow { to { stroke-dashoffset:-20; } }
-    @keyframes csPulse { 0%,100%{stroke-opacity:.5} 50%{stroke-opacity:1} }
-.pi01-svg text { stroke: none !important; stroke-width: 0 !important; font-family: Noto Sans CJK SC, Noto Sans SC, sans-serif; }
-.pi01-svg .flow { stroke-dasharray: 7 9; animation: pi01-dash 1.6s linear infinite; }
-.pi01-svg .flow-slow { stroke-dasharray: 5 10; animation: pi01-dash 3.2s linear infinite; }
-.pi01-svg .flow-fast { stroke-dasharray: 8 7; animation: pi01-dash 0.9s linear infinite; }
-@keyframes pi01-dash { to { stroke-dashoffset: -32; } }
-.pi01-dia { animation: pi01-breathe 2.2s ease-in-out infinite; transform-origin: 292px 150px; transform-box: fill-box; }
-@keyframes pi01-breathe { 0%,100% { filter: drop-shadow(0 0 2px #09d4f7); opacity: .92; } 50% { filter: drop-shadow(0 0 10px #22d7fd); opacity: 1; } }
-.pi01-up { animation: pi01-altA 3.2s ease-in-out infinite; }
-.pi01-dn { animation: pi01-altB 3.2s ease-in-out infinite; }
-@keyframes pi01-altA { 0%,45% { opacity: 1; } 55%,100% { opacity: .78; } }
-@keyframes pi01-altB { 0%,45% { opacity: .78; } 55%,100% { opacity: 1; } }
-.pi01-halo { animation: pi01-halo 2.2s ease-in-out infinite; }
-@keyframes pi01-halo { 0%,100% { opacity: .25; } 50% { opacity: .8; } }
-.pi02-svg text { stroke: none !important; stroke-width: 0 !important; font-family: Noto Sans CJK SC, Noto Sans SC, sans-serif; }
-.pi02-svg .flow { stroke-dasharray: 7 9; animation: pi02-dash 1.6s linear infinite; }
-.pi02-svg .flow-slow { stroke-dasharray: 5 10; animation: pi02-dash 3.2s linear infinite; }
-.pi02-svg .flow-fast { stroke-dasharray: 8 7; animation: pi02-dash 0.9s linear infinite; }
-@keyframes pi02-dash { to { stroke-dashoffset: -32; } }
-.pi02-ring { stroke-dasharray: 10 8; animation: pi02-spin 2.4s linear infinite; }
-@keyframes pi02-spin { to { stroke-dashoffset: -36; } }
-.pi02-bar1 { animation: pi02-scan 4s ease-in-out infinite; }
-.pi02-bar2 { animation: pi02-scan 4s ease-in-out .5s infinite; }
-.pi02-bar3 { animation: pi02-scan 4s ease-in-out 1s infinite; }
-.pi02-bar4 { animation: pi02-scan 4s ease-in-out 1.5s infinite; }
-@keyframes pi02-scan { 0%, 18%, 100% { opacity: .45; } 8% { opacity: 1; } }
-.pi02-core { animation: pi02-pulse 1.8s ease-in-out infinite; }
-@keyframes pi02-pulse { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
-.pi03-svg text { stroke: none !important; stroke-width: 0 !important; font-family: Noto Sans CJK SC, Noto Sans SC, sans-serif; }
-.pi03-svg .flow { stroke-dasharray: 7 9; animation: pi03-dash 1.6s linear infinite; }
-.pi03-svg .flow-slow { stroke-dasharray: 5 10; animation: pi03-dash 3.2s linear infinite; }
-.pi03-svg .flow-fast { stroke-dasharray: 8 7; animation: pi03-dash 0.9s linear infinite; }
-@keyframes pi03-dash { to { stroke-dashoffset: -32; } }
-.pi03-l1 { animation: pi03-layer 3.6s ease-in-out infinite; }
-.pi03-l2 { animation: pi03-layer 3.6s ease-in-out 1.2s infinite; }
-.pi03-l3 { animation: pi03-layer 3.6s ease-in-out 2.4s infinite; }
-@keyframes pi03-layer { 0%,100% { opacity: .78; } 18% { opacity: 1; } 36% { opacity: .78; } }
-.pi03-dot { animation: pi03-elev 3.4s ease-in-out infinite; }
-@keyframes pi03-elev { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-168px); } }
-.pi03-shaft { animation: pi03-shaft 2.4s ease-in-out infinite; }
-@keyframes pi03-shaft { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
-.pi04-svg text { stroke: none !important; stroke-width: 0 !important; font-family: Noto Sans CJK SC, Noto Sans SC, sans-serif; }
-.pi04-svg .flow { stroke-dasharray: 7 9; animation: pi04-dash 1.6s linear infinite; }
-.pi04-svg .flow-slow { stroke-dasharray: 5 10; animation: pi04-dash 3.2s linear infinite; }
-.pi04-svg .flow-fast { stroke-dasharray: 8 7; animation: pi04-dash 0.9s linear infinite; }
-@keyframes pi04-dash { to { stroke-dashoffset: -32; } }
-.pi04-hi { animation: pi04-fast 1.1s linear infinite; stroke-dasharray: 8 7; }
-.pi04-lo { animation: pi04-slow 2.8s linear infinite; stroke-dasharray: 4 7; }
-@keyframes pi04-fast { to { stroke-dashoffset: -30; } }
-@keyframes pi04-slow { to { stroke-dashoffset: -22; } }
-.pi04-r1 { animation: pi04-row 4s ease-in-out infinite; }
-.pi04-r2 { animation: pi04-row 4s ease-in-out .6s infinite; }
-.pi04-r3 { animation: pi04-row 4s ease-in-out 1.2s infinite; }
-.pi04-r4 { animation: pi04-row 4s ease-in-out 1.8s infinite; }
-@keyframes pi04-row { 0%, 20%, 100% { opacity: .4; } 8% { opacity: 1; } }
-.a2ui31prod{display:block;width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}.a2ui31prod text,.a2ui31prod tspan{stroke:none!important;stroke-width:0!important}.a2ui31prod-flow{stroke-dasharray:6 4;animation:a2ui31prod-dash 1.8s linear infinite}.a2ui31prod-pulse{animation:a2ui31prod-pulse 3.6s ease-in-out infinite}@keyframes a2ui31prod-dash{to{stroke-dashoffset:-20}}@keyframes a2ui31prod-pulse{0%,100%{stroke-opacity:.6}50%{stroke-opacity:1}}@media(prefers-reduced-motion:reduce){.a2ui31prod *{animation:none!important}}
-.a2ui31prod{display:block;width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}.a2ui31prod text,.a2ui31prod tspan{stroke:none!important;stroke-width:0!important}.a2ui31prod-flow{stroke-dasharray:6 4;animation:a2ui31prod-dash 1.8s linear infinite}.a2ui31prod-pulse{animation:a2ui31prod-pulse 3.6s ease-in-out infinite}@keyframes a2ui31prod-dash{to{stroke-dashoffset:-20}}@keyframes a2ui31prod-pulse{0%,100%{stroke-opacity:.6}50%{stroke-opacity:1}}@media(prefers-reduced-motion:reduce){.a2ui31prod *{animation:none!important}}
-    .cc29-svg { display:block; width:100%; height:auto; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
-    .cc29-svg text, .cc29-svg tspan { stroke:none !important; stroke-width:0 !important; }
-    .cc29-t { fill:#f1f5f9; font-weight:700; }
-    .cc29-s { fill:#9eb6ba; }
-    .cc29-arc { stroke-dasharray:7 5; animation:cc29Dash 2.0s linear infinite; }
-    .cc29-arc2 { stroke-dasharray:5 5; animation:cc29Dash 3.0s linear infinite; }
-    .cc29-p1 { animation:cc29Pulse 2.8s ease-in-out infinite 0s; }
-    .cc29-p2 { animation:cc29Pulse 2.8s ease-in-out infinite 1.2s; }
-    @keyframes cc29Dash { to { stroke-dashoffset:-24; } }
-    @keyframes cc29Pulse { 0%,100% { opacity:.76; } 50% { opacity:1; } }
-    .pi-wk-svg { display:block; width:100%; height:auto; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
-    .pi-wk-svg text { stroke:none !important; stroke-width:0 !important; }
-    .pi-wk-lane { fill:rgba(34, 170, 197,0.06); stroke:rgba(34, 170, 197,0.32); stroke-width:1.25; }
-    .pi-wk-pin { fill:#04c0db; animation:wkBeat 2.4s ease-in-out infinite; }
-    .pi-wk-ink { fill:currentColor; }
-    .pi-wk-sub { fill:currentColor; opacity:0.74; }
-    .pi-wk-path { fill:none; stroke:rgba(4, 192, 219,0.55); stroke-width:1.6; stroke-dasharray:5 4; animation:wkRun 2.2s linear infinite; }
-    @keyframes wkRun { to { stroke-dashoffset:-18; } }
-    @keyframes wkBeat { 0%,100%{opacity:.75} 50%{opacity:1} }
-.pi05-svg text { stroke: none !important; stroke-width: 0 !important; font-family: Noto Sans CJK SC, Noto Sans SC, sans-serif; }
-.pi05-svg .flow { stroke-dasharray: 7 9; animation: pi05-dash 1.6s linear infinite; }
-.pi05-svg .flow-slow { stroke-dasharray: 5 10; animation: pi05-dash 3.2s linear infinite; }
-.pi05-svg .flow-fast { stroke-dasharray: 8 7; animation: pi05-dash 0.9s linear infinite; }
-@keyframes pi05-dash { to { stroke-dashoffset: -32; } }
-.pi05-fast { stroke-dasharray: 12 8; animation: pi05-dash 0.7s linear infinite; }
-.pi05-slow { stroke-dasharray: 6 10; animation: pi05-dash 2.8s linear infinite; }
-.pi05-shield { animation: pi05-blink 1.8s ease-in-out infinite; }
-@keyframes pi05-blink { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
-.pi05-sync { animation: pi05-sync 2.2s ease-in-out infinite; }
-@keyframes pi05-sync { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
-.pi06-svg text { stroke: none !important; stroke-width: 0 !important; font-family: Noto Sans CJK SC, Noto Sans SC, sans-serif; }
-.pi06-svg .flow { stroke-dasharray: 7 9; animation: pi06-dash 1.6s linear infinite; }
-.pi06-svg .flow-slow { stroke-dasharray: 5 10; animation: pi06-dash 3.2s linear infinite; }
-.pi06-svg .flow-fast { stroke-dasharray: 8 7; animation: pi06-dash 0.9s linear infinite; }
-@keyframes pi06-dash { to { stroke-dashoffset: -32; } }
-.pi06-orbit { stroke-dasharray: 18 14; animation: pi06-rot 2.2s linear infinite; }
-@keyframes pi06-rot { to { stroke-dashoffset: -64; } }
-.pi06-chip { animation: pi06-beat 1.4s ease-in-out infinite; }
-@keyframes pi06-beat { 0%,100% { opacity: .8; } 50% { opacity: 1; } }
-.pi06-n1 { animation: pi06-seq 5s ease-in-out infinite; }
-.pi06-n2 { animation: pi06-seq 5s ease-in-out 1s infinite; }
-.pi06-n3 { animation: pi06-seq 5s ease-in-out 2s infinite; }
-.pi06-n4 { animation: pi06-seq 5s ease-in-out 3s infinite; }
-.pi06-n5 { animation: pi06-seq 5s ease-in-out 4s infinite; }
-@keyframes pi06-seq { 0%, 16%, 100% { opacity: .55; } 8% { opacity: 1; } }
-.pi06-fail { animation: pi06-fail 1.6s ease-in-out infinite; }
-@keyframes pi06-fail { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
-.pi07-svg text { stroke: none !important; stroke-width: 0 !important; font-family: Noto Sans CJK SC, Noto Sans SC, sans-serif; }
-.pi07-svg .flow { stroke-dasharray: 7 9; animation: pi07-dash 1.6s linear infinite; }
-.pi07-svg .flow-slow { stroke-dasharray: 5 10; animation: pi07-dash 3.2s linear infinite; }
-.pi07-svg .flow-fast { stroke-dasharray: 8 7; animation: pi07-dash 0.9s linear infinite; }
-@keyframes pi07-dash { to { stroke-dashoffset: -32; } }
-.pi07-tri { stroke-dasharray: 14 10; animation: pi07-dash 1.8s linear infinite; }
-.pi07-c1 { animation: pi07-col 3.6s ease-in-out infinite; }
-.pi07-c2 { animation: pi07-col 3.6s ease-in-out 1.2s infinite; }
-.pi07-c3 { animation: pi07-col 3.6s ease-in-out 2.4s infinite; }
-@keyframes pi07-col { 0%, 28%, 100% { opacity: .5; } 12% { opacity: 1; } }
-.pi08-svg text { stroke: none !important; stroke-width: 0 !important; font-family: Noto Sans CJK SC, Noto Sans SC, sans-serif; }
-.pi08-svg .flow { stroke-dasharray: 7 9; animation: pi08-dash 1.6s linear infinite; }
-.pi08-svg .flow-slow { stroke-dasharray: 5 10; animation: pi08-dash 3.2s linear infinite; }
-.pi08-svg .flow-fast { stroke-dasharray: 8 7; animation: pi08-dash 0.9s linear infinite; }
-@keyframes pi08-dash { to { stroke-dashoffset: -32; } }
-.pi08-old { animation: pi08-warn 2.4s ease-in-out infinite; }
-@keyframes pi08-warn { 0%,100% { opacity: .55; } 50% { opacity: .9; } }
-.pi08-edge { stroke-dasharray: 8 7; animation: pi08-dash 1.3s linear infinite; }
-.pi08-new { animation: pi08-glow 2s ease-in-out infinite; }
-@keyframes pi08-glow { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
-.pi08-vs { animation: pi08-vs 1.8s ease-in-out infinite; }
-@keyframes pi08-vs { 0%,100% { opacity: .7; } 50% { opacity: 1; } }
-.pi09-svg text { stroke: none !important; stroke-width: 0 !important; font-family: Noto Sans CJK SC, Noto Sans SC, sans-serif; }
-.pi09-svg .flow { stroke-dasharray: 7 9; animation: pi09-dash 1.6s linear infinite; }
-.pi09-svg .flow-slow { stroke-dasharray: 5 10; animation: pi09-dash 3.2s linear infinite; }
-.pi09-svg .flow-fast { stroke-dasharray: 8 7; animation: pi09-dash 0.9s linear infinite; }
-@keyframes pi09-dash { to { stroke-dashoffset: -32; } }
-.pi09-p1 { animation: pi09-cut 3.6s ease-in-out infinite; }
-.pi09-p2 { animation: pi09-cut 3.6s ease-in-out 1.2s infinite; }
-.pi09-p3 { animation: pi09-cut 3.6s ease-in-out 2.4s infinite; }
-@keyframes pi09-cut { 0%, 26%, 100% { opacity: .55; } 10% { opacity: 1; } }
-.pi09-fan { stroke-dasharray: 7 8; animation: pi09-dash 1.5s linear infinite; }
-.pi09-hub { animation: pi09-hub 2s ease-in-out infinite; }
-@keyframes pi09-hub { 0%,100% { opacity: .8; } 50% { opacity: 1; } }
-.pi10-svg text { stroke: none !important; stroke-width: 0 !important; font-family: Noto Sans CJK SC, Noto Sans SC, sans-serif; }
-.pi10-svg .flow { stroke-dasharray: 7 9; animation: pi10-dash 1.6s linear infinite; }
-.pi10-svg .flow-slow { stroke-dasharray: 5 10; animation: pi10-dash 3.2s linear infinite; }
-.pi10-svg .flow-fast { stroke-dasharray: 8 7; animation: pi10-dash 0.9s linear infinite; }
-@keyframes pi10-dash { to { stroke-dashoffset: -32; } }
-.pi10-ray { animation: pi10-ray 2.2s ease-in-out infinite; }
-.pi10-ray2 { animation: pi10-ray 2.2s ease-in-out .35s infinite; }
-@keyframes pi10-ray { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
-.pi10-hub { animation: pi10-hub 2.2s ease-in-out infinite; }
-@keyframes pi10-hub { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
-.pi10-tabA { animation: pi10-tabA 3.2s ease-in-out infinite; }
-.pi10-tabB { animation: pi10-tabB 3.2s ease-in-out infinite; }
-@keyframes pi10-tabA { 0%,46% { opacity: 1; } 54%,100% { opacity: .4; } }
-@keyframes pi10-tabB { 0%,46% { opacity: .4; } 54%,100% { opacity: 1; } }
 html[data-theme=dark] .tnav a.on,
 html[data-theme=dark] .top .tnav a.on{
   background:linear-gradient(135deg, rgba(98, 223, 246,.28), rgba(52, 142, 211,.24))!important;
