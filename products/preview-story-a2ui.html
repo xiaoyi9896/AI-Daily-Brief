@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Google A2UI 1.0：Agent 负责组合界面，宿主守住设计系统 · 霖晨日刊</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light only;--paper:#FAF9F5;--paper2:#F3F0E7;--card:#fff;--line:#E3E0D6;--line2:#CFCBC0;--ink:#191916;--body:#3F3D36;--muted:#66635A;--c1:#1D4ED8;--c1s:#EFF6FF;--c1b:#BFDBFE;--c2:#B45309;--c2s:#FFFBEB;--c2b:#FDE68A;--c3:#047857;--c3s:#ECFDF5;--c3b:#A7F3D0;}
+*{box-sizing:border-box}
+html{color-scheme:light only;scroll-behavior:smooth;background:#FAF9F5!important}
+html,body{background:#FAF9F5!important;color:#191916!important;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--c1);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}
+svg text,svg tspan{stroke:none!important;stroke-width:0!important;fill-opacity:1}
+svg{display:block;width:100%;height:auto}
+img{display:block;max-width:100%;height:auto;filter:none!important}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--paper2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink);overflow-wrap:anywhere}
+.wrap{max-width:1200px;margin:auto;padding:0 28px}
+.mast{background:#fff;border-bottom:1px solid var(--line)}
+.mast .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.back{color:var(--ink);font-weight:650;font-size:13px;border:1px solid var(--line);padding:5px 12px;border-radius:8px;background:var(--paper)}
+.pill{display:inline-flex;align-items:center;font-size:12px;line-height:1.5;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--c1b);background:var(--c1s);color:var(--c1)}
+.pill.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill.plain{background:transparent;color:var(--muted);border:1px dashed var(--line2);font-weight:500}
+h1,h2,h3,h4{color:var(--ink);line-height:1.4;margin:0}
+h1{font-size:36px;letter-spacing:-.02em;margin:14px 0 16px}
+h2{font-size:25px;letter-spacing:-.01em}
+h3{font-size:17px;margin-bottom:8px}
+p{color:var(--body);margin:0 0 10px}
+strong,b{color:var(--ink)}
+.hero{padding:38px 0 24px}
+.deck{font-size:17px;max-width:1000px;line-height:1.8}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--c1)}
+section{margin:38px 0;scroll-margin-top:18px}
+.hero section{margin:0}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line2);padding-bottom:12px;margin-bottom:20px;flex-wrap:wrap}
+.sn{display:inline-block;font:800 16px/1 ui-monospace,monospace;color:var(--c1);margin-right:12px;vertical-align:3px}
+.sub{font-size:13px;color:var(--muted)}
+.lead{font-size:16px;margin-bottom:18px}
+.grid2,.grid3,.grid4{display:grid;gap:14px}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.card p:last-child{margin-bottom:0}
+.card p{font-size:14.5px}
+.mt{margin-top:16px}
+.blue{background:var(--c1s);border-color:var(--c1b)}
+.amber{background:var(--c2s);border-color:var(--c2b)}
+.green{background:var(--c3s);border-color:var(--c3b)}
+.tag{display:inline-block;font-size:11.5px;line-height:1.5;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap;vertical-align:middle;background:var(--c1s);color:var(--c1);border:1px solid var(--c1b)}
+.tag.rep{background:var(--c2s);color:#92400E;border-color:var(--c2b)}
+.tag.na{background:#F3F3F0;color:#57564F;border-color:var(--line2)}
+.tag.inf{background:#fff;color:#9A3412;border:1px dashed #D6A080}
+.tag.ok{background:var(--c3s);color:var(--c3);border-color:var(--c3b)}
+.viz{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
+.cap{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:24px 0 0}
+.toc a{font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--body)}
+.toc a:hover{border-color:var(--c1);color:var(--c1)}
+sup{font-size:11px;line-height:0;margin-left:2px}
+sup a{font-weight:700}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.6}
+th{text-align:left;background:var(--paper2);color:var(--ink);font-weight:750}
+th,td{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--body)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;color:var(--ink)}
+ul,ol{padding-left:21px;margin:8px 0;color:var(--body)}
+li{margin:5px 0}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.flowline{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2);font-size:13px;color:var(--c1);font-weight:650}
+.num{font-size:38px;line-height:1.15;font-weight:800;letter-spacing:-.03em;color:var(--c1);margin:7px 0}
+.kpi{padding:16px 18px}
+.kpi .label{font-size:12.5px;color:var(--muted);font-weight:650}
+.bar{height:7px;background:#EEEEE8;border-radius:10px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--c1);border-radius:10px;transform-origin:left;animation:grow 5s ease-in-out infinite}
+.banner{background:var(--ink);border-radius:16px;padding:30px 34px;margin:38px 0}
+.banner h2,.banner p{color:#fff;margin:0}
+.banner .kicker{color:#fff;margin-bottom:10px}
+.banner p{font-size:20px;line-height:1.6;font-weight:650}
+.sources li{margin:9px 0;font-size:13.5px}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.sv-flow{stroke-dasharray:7 6;animation:dash 1.8s linear infinite}
+.sv-draw{stroke-dasharray:1400;stroke-dashoffset:0;animation:draw 9s ease-in-out infinite}
+.sv-node{animation:nodepulse 8s ease-in-out infinite}
+.sv-dot{animation:pulse 3s ease-in-out infinite}
+@keyframes dash{to{stroke-dashoffset:-26}}
+@keyframes draw{0%{stroke-dashoffset:1400}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:1400}}
+@keyframes nodepulse{0%,100%{stroke-opacity:.65}12%{stroke-opacity:1;stroke-width:2.6}28%{stroke-opacity:.65}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes grow{0%{transform:scaleX(0)}25%,85%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+@keyframes scan{0%,100%{background:#172033}8%{background:#1e3a70}25%{background:#172033}}
+@keyframes sweep{0%,100%{background-color:transparent}20%,70%{background-color:#FEF0C7}}
+.mark{animation:sweep 6s infinite;padding:0 2px}
+@media(prefers-color-scheme:dark){
+ :root,html{color-scheme:light only!important}
+ html,body{background:#FAF9F5!important;color:#191916!important}
+ main,header,.mast,.card,.viz,.tbl,section:not(.banner){color:#191916!important}
+ .card,.viz,.tbl,.shot{background-color:#fff;color:#191916!important}
+ h1,h2,h3,h4,strong,b{color:#191916}
+ p,li,td{color:#3F3D36}
+ .banner h2,.banner p{color:#fff}
+ img{filter:none!important}
+}
+@media(max-width:850px){
+ .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid3{grid-template-columns:1fr}
+ h1{font-size:29px}
+}
+@media(max-width:600px){
+ .wrap{padding:0 14px}
+ .grid2,.grid4{grid-template-columns:1fr}
+ h1{font-size:26px}h2{font-size:21px}
+ .hero{padding-top:24px}
+ .card{padding:15px}.viz{padding:8px}
+ th,td{padding:9px 6px;font-size:12px;overflow-wrap:anywhere}
+ table,tbody,tr{min-width:0}
+ .tag{white-space:normal}
+ .banner{padding:22px 18px}.banner p{font-size:17px}
+ .num{font-size:30px}
+ section{margin:30px 0}
+}
+
+
+
+:root{--c1:#C2410C;--c1s:#FFF7ED;--c1b:#FDBA74;--c2:#64748B;--c2s:#F4F4F5;--c2b:#D4D4D8;--c3:#166534;--c3s:#ECFDF5;--c3b:#A7F3D0}
+.tag.rep{background:#FFFBEB;color:#92400E;border-color:#FDE68A}
+.flow-over{animation:over 2.4s linear infinite}
+@keyframes over{to{stroke-dashoffset:-28}}
+.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.ab .card{padding:22px}
+.ab .new{border:1.5px solid #FDBA74;box-shadow:0 8px 28px rgba(194,65,12,.06)}
+.ab h2{font-size:22px;margin:12px 0 14px}
+.ab .old{background:#F4F3EF}
+.version{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.version .v{border:1px solid var(--line);background:#fff;border-radius:12px;padding:15px}
+.version .vi{display:inline-flex;font-weight:800;font-size:13px;padding:2px 9px;border-radius:6px;background:var(--paper2);margin-bottom:8px}
+.version .gone .vi{text-decoration:line-through;color:#78766D;background:#EEEEEC}
+.version .now{border-color:var(--c1b);background:var(--c1s)}
+.shot{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:12px}
+.shot img{width:100%;border-radius:9px;background:#fff}
+figcaption{padding:12px 6px 3px;font-size:13px;color:var(--muted);display:grid;gap:4px}
+.mech{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.mech h3{margin:0}.mech p{margin:0}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.check{display:grid;grid-template-columns:32px minmax(0,1.6fr) minmax(0,1fr);gap:14px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.tick{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--c1s);color:var(--c1);font-weight:800;font-size:13px}
+.check .bound{border-left:1px dashed var(--line2);padding-left:16px;font-size:13.5px;color:var(--muted)}
+.check h3{font-size:16px}.check p{margin:0;font-size:14px}
+.banner{background:#C2410C}
+@media(max-width:850px){.ab{grid-template-columns:1fr}.version{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.mech{grid-template-columns:1fr;gap:6px}.check{grid-template-columns:28px minmax(0,1fr)}.check .bound{grid-column:2;border:0;padding:0}}
+
+.viz-hint{display:none}
+@media(max-width:700px){
+  .viz-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .viz-scroll>svg{width:1000px!important;max-width:none!important;height:auto}
+  .viz-hint{display:block;margin:0 0 6px;font-size:12px;line-height:1.4;color:#57534e}
+}
+
+</style>
+</head>
+<body data-template="template-7-paradigm-ab-comparison">
+<header class="mast"><div class="wrap">
+<div class="row"><a class="back" href="https://xiaoyi9896.github.io/AI-Daily-Brief/">← 返回译霖 AI 日报</a><span class="pill dark">AI 产品设计洞察</span><span class="pill">Google / A2UI</span></div>
+<div class="row"><span class="pill plain">模板 7 · A/B 范式对比</span><a href="./2026-12-31-coupa-ap-enterprise.html">本期企业 AI 落地 →</a></div>
+</div></header>
+<main class="wrap">
+
+<div class="hero">
+<div class="row"><span class="pill">范式迁移 · 从静态界面到受约束的生成式界面</span><span class="sub">霖晨日刊 · AI 产品设计洞察 · 2026-12-31</span></div>
+<h1>Google A2UI 1.0：Agent 负责组合界面，宿主守住设计系统</h1>
+<p class="deck">Google 于 2026 年 11 月发布开源生成式 UI 协议 A2UI 1.0。它的核心分工很明确：<span class="mark"><b>宿主定义可用组件和动作，Agent 按当前意图组合界面。</b></span><sup><a href="https://a2ui.org/" target="_blank" rel="noopener" title="A2UI — Build delightful, fast, reliable agentic experiences">[S1]</a><a href="https://flutter.dev/blog/a2ui-launch" target="_blank" rel="noopener" title="Announcing A2UI 1.0 and a2ui_flutter | The Flutter Blog">[S2]</a></sup></p>
+<nav class="toc"><a href="#sec-01">01 核心命题与范式判断</a><a href="#sec-02">02 核心机制与交互解剖</a><a href="#sec-03">03 关键权衡与安全护栏</a><a href="#sec-04">04 可迁移的设计模式与适用边界</a></nav>
+</div>
+
+<section id="sec-01">
+<div class="sec-head"><h2><span class="sn">01</span>核心命题与范式判断</h2><span class="sub">Agent 的回答，应从阅读文本变成在设计系统内直接操作</span></div>
+<p class="lead">纯文字回答不利于比较多个选项，也不方便一次修改、确认多个字段。预先写死的组件只能填充数据；让模型直接生成 HTML 和 JavaScript，又难以保持品牌一致性和多端原生体验。</p>
+<p>A2UI 官网把生成式 UI 分为三档：预置组件、基于原生组件目录的组合，以及生成代码。A2UI 选择中间一档：Agent 流式发送带双向绑定的声明式数据，客户端用自己的原生组件渲染。<sup><a href="https://a2ui.org/" target="_blank" rel="noopener" title="A2UI — Build delightful, fast, reliable agentic experiences">[S1]</a><a href="https://a2ui.org/concepts/overview/" target="_blank" rel="noopener" title="Overview: How A2UI Works | A2UI">[S3]</a></sup></p>
+<div class="ab">
+<div class="card old"><span class="kicker" style="color:#66635A">A · 旧范式</span><h2>读完回答，再发一条消息</h2><svg xmlns="http://www.w3.org/2000/svg" class="a2ui31-old" viewBox="0 0 520 250" role="img" aria-label="旧范式：固定界面或纯文字回答的往返循环"><title>旧范式：固定界面或纯文字回答的往返循环</title><defs><marker id="a2ui31-old-arr-78766D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#78766D"/></marker></defs><path d="M354 49H403V161" fill="none" stroke="#78766D" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-old-arr-78766D)"/><path d="M354 49H403V161" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M306 196H217" fill="none" stroke="#78766D" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-old-arr-78766D)"/><path d="M306 196H217" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M117 164V49H163" fill="none" stroke="#78766D" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-old-arr-78766D)"/><path d="M117 164V49H163" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><rect x="166" y="18" width="188" height="62" rx="12" fill="#F4F3EF" stroke="#A1A1AA" stroke-width="1.4" class="sv-node" style="animation-delay:-5.6s"/><text x="260.0" y="45.2" font-size="15" fill="#3F3F46" font-weight="750" text-anchor="middle">用户提出问题</text><text x="260.0" y="62.1" font-size="12" fill="#45433C" font-weight="450" text-anchor="middle">比较选项、修改多个字段</text><rect x="306" y="164" width="194" height="64" rx="12" fill="#F4F3EF" stroke="#A1A1AA" stroke-width="1.4" class="sv-node" style="animation-delay:-4.8s"/><text x="403.0" y="192.2" font-size="15" fill="#3F3F46" font-weight="750" text-anchor="middle">纯文字回答或固定页面</text><text x="403.0" y="209.1" font-size="12" fill="#45433C" font-weight="450" text-anchor="middle">逐项阅读、自行检查</text><rect x="20" y="164" width="194" height="64" rx="12" fill="#F4F3EF" stroke="#A1A1AA" stroke-width="1.4" class="sv-node" style="animation-delay:-4.0s"/><text x="117.0" y="192.2" font-size="15" fill="#3F3F46" font-weight="750" text-anchor="middle">再次发送消息</text><text x="117.0" y="209.1" font-size="12" fill="#45433C" font-weight="450" text-anchor="middle">补充条件、等待回复</text><text x="260" y="119" font-size="14" fill="#57564F" font-weight="700" text-anchor="middle">用户来回追问</text></svg><p>固定页面适合已知流程，但面对临时问题，用户仍要自己查找信息。每次补充条件，都可能变成新一轮对话。</p></div>
+<div class="card new"><span class="kicker">B · A2UI 1.0</span><h2>问题出现，操作界面随之出现</h2><svg xmlns="http://www.w3.org/2000/svg" class="a2ui31-new" viewBox="0 0 520 250" role="img" aria-label="新范式：Agent 按目录组合声明式界面并由宿主渲染"><title>新范式：Agent 按目录组合声明式界面并由宿主渲染</title><defs><marker id="a2ui31-new-arr-166534" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#166534"/></marker><marker id="a2ui31-new-arr-C2410C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker></defs><path d="M354 49H403V161" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-new-arr-C2410C)"/><path d="M354 49H403V161" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M306 196H217" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-new-arr-C2410C)"/><path d="M306 196H217" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M117 164V49H163" fill="none" stroke="#166534" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-new-arr-166534)"/><path d="M117 164V49H163" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><rect x="166" y="18" width="188" height="62" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4" class="sv-node" style="animation-delay:-5.6s"/><text x="260.0" y="45.2" font-size="15" fill="#9A3412" font-weight="750" text-anchor="middle">Agent 描述界面</text><text x="260.0" y="62.1" font-size="12" fill="#45433C" font-weight="450" text-anchor="middle">发送声明式数据</text><rect x="306" y="164" width="194" height="64" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4" class="sv-node" style="animation-delay:-4.8s"/><text x="403.0" y="192.2" font-size="15" fill="#9A3412" font-weight="750" text-anchor="middle">宿主渲染原生组件</text><text x="403.0" y="209.1" font-size="12" fill="#45433C" font-weight="450" text-anchor="middle">遵守组件目录与嵌套规则</text><rect x="20" y="164" width="194" height="64" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.4" class="sv-node" style="animation-delay:-4.0s"/><text x="117.0" y="192.2" font-size="15" fill="#065F46" font-weight="750" text-anchor="middle">用户在界面内操作</text><text x="117.0" y="209.1" font-size="12" fill="#45433C" font-weight="450" text-anchor="middle">本地编辑、计算或提交</text><text x="260" y="119" font-size="14" fill="#C2410C" font-weight="700" text-anchor="middle">在当前界面完成操作</text></svg><p>Agent 只描述界面，宿主渲染原生组件。用户可以在同一处查看结论、做选择并提交。</p></div>
+</div>
+<figure class="shot"><a href="./assets/google-a2ui/a2ui-01-static-vs-generative.webp" target="_blank" rel="noopener"><img src="./assets/google-a2ui/a2ui-01-static-vs-generative.webp" width="1592" height="918" alt="固定界面与生成式界面对比"></a><figcaption><b>图 1 · 固定界面与生成式界面对比</b><span>同一餐饮演示 App 中固定界面与生成式界面的对比：左侧是固定的菜谱列表，含搜索框和分类筛选，用户需自行检查过敏原；右侧 Assistant 根据用户询问甲壳类过敏，显示菜单安全结论、可替换菜谱复选框和「Apply 1 swap」按钮，并注明已排除 3 道含甲壳类的菜谱。</span><a href="https://flutter.dev/blog/a2ui-launch" target="_blank" rel="noopener">官方图片来源 ↗</a></figcaption></figure>
+<div class="viz viz-scroll"><p class="viz-hint">左右滑动查看完整图示</p><svg xmlns="http://www.w3.org/2000/svg" class="a2ui31-stairs" viewBox="0 0 1120 360" role="img" aria-label="界面选型阶梯：保留固定界面，采用目录组合，放弃默认生成可执行代码"><title>界面选型阶梯：保留固定界面，采用目录组合，放弃默认生成可执行代码</title><defs><marker id="a2ui31-stairs-arr-78766D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#78766D"/></marker><marker id="a2ui31-stairs-arr-C2410C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker></defs><path d="M310 253H325V199H337" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-stairs-arr-C2410C)"/><path d="M310 253H325V199H337" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M560 199H575V145H587" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-stairs-arr-C2410C)"/><path d="M560 199H575V145H587" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M810 145H825V91H837" fill="none" stroke="#78766D" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#a2ui31-stairs-arr-78766D)"/><path d="M700 180V211" stroke="#C2410C" stroke-dasharray="3 3"/><text x="24" y="27" font-size="15" fill="#191916" font-weight="750" text-anchor="start">保留什么，舍弃什么 · 按界面可预判程度选择生成方式</text><path d="M64 44V310H1084" fill="none" stroke="#CFCBC0" stroke-width="1.3"/><text x="1080" y="340" font-size="13" fill="#66635A" font-weight="600" text-anchor="end">用户意图越开放 →</text><text x="64" y="340" font-size="12" fill="#66635A" font-weight="500" text-anchor="start">定性示意，非量化数据</text><rect x="90" y="218" width="220" height="70" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.4" class="sv-node" style="animation-delay:-4.8s"/><text x="200.0" y="249.0" font-size="15" fill="#065F46" font-weight="750" text-anchor="middle">保留 · 固定界面</text><text x="200.0" y="266.2" font-size="12.5" fill="#45433C" font-weight="450" text-anchor="middle">标准表单、列表和导航</text><rect x="340" y="164" width="220" height="70" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.4" class="sv-node" style="animation-delay:-4.0s"/><text x="450.0" y="195.0" font-size="15" fill="#065F46" font-weight="750" text-anchor="middle">沉淀 · 注册模板</text><text x="450.0" y="212.2" font-size="12.5" fill="#45433C" font-weight="450" text-anchor="middle">高频且结构稳定的界面</text><rect x="590" y="110" width="220" height="70" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4" class="sv-node" style="animation-delay:-3.2s"/><text x="700.0" y="141.0" font-size="15" fill="#9A3412" font-weight="750" text-anchor="middle">采用 · 目录内组合</text><text x="700.0" y="158.2" font-size="12.5" fill="#45433C" font-weight="450" text-anchor="middle">A2UI 主路径：原生组件</text><rect x="840" y="56" width="220" height="70" rx="12" fill="#F4F3EF" stroke="#A1A1AA" stroke-width="1.4" stroke-dasharray="7 5" class="sv-node" style="animation-delay:-2.4s"/><text x="950.0" y="87.0" font-size="15" fill="#3F3F46" font-weight="750" text-anchor="middle">舍弃 · 默认生成代码</text><text x="950.0" y="104.2" font-size="12.5" fill="#45433C" font-weight="450" text-anchor="middle">避免直接发送可执行脚本</text><text x="950" y="164" font-size="12.5" fill="#57564F" font-weight="500" text-anchor="middle">仅特殊定制区域可作为</text><text x="950" y="184" font-size="12.5" fill="#57564F" font-weight="500" text-anchor="middle">MCP App 嵌入自定义 HTML/JS</text><circle cx="700" cy="220" r="6" fill="#C2410C" class="sv-dot"/><text x="700" y="246" font-size="13" fill="#C2410C" font-weight="700" text-anchor="middle">宿主定义目录，Agent 按需组合</text></svg><div class="cap">阶梯图依据 A2UI 的三档生成方式与决策模型扩展整理。固定界面仍有价值，目录内组合也不排除少量特殊定制。<sup><a href="https://a2ui.org/" target="_blank" rel="noopener" title="A2UI — Build delightful, fast, reliable agentic experiences">[S1]</a><a href="https://flutter.dev/blog/a2ui-launch" target="_blank" rel="noopener" title="Announcing A2UI 1.0 and a2ui_flutter | The Flutter Blog">[S2]</a><a href="https://a2ui.org/concepts/overview/" target="_blank" rel="noopener" title="Overview: How A2UI Works | A2UI">[S3]</a><a href="https://developers.googleblog.com/using-decision-models-with-a2ui/" target="_blank" rel="noopener" title="Using decision models with A2UI - Google Developers Blog">[S6]</a></sup></div></div>
+<p>Flutter 官方明确表示，生成式 UI 不取代应用中的确定性页面。标准表单、列表和导航已经够用时，继续使用固定界面；只有合适的界面取决于开放上下文推理时，生成式 UI 才更有价值。<sup><a href="https://flutter.dev/blog/a2ui-launch" target="_blank" rel="noopener" title="Announcing A2UI 1.0 and a2ui_flutter | The Flutter Blog">[S2]</a></sup></p>
+<div class="version">
+<div class="v gone"><span class="vi">v0.9</span><h3>单目录约束</h3><p class="note">0.9 版每个 surface 只能使用一个目录。<sup><a href="https://a2ui.org/concepts/catalogs/" target="_blank" rel="noopener" title="Catalogs | A2UI">[S4]</a></sup></p></div>
+<div class="v"><span class="vi">2026-10-27</span><h3>A2UI Express</h3><p class="note">发布可切换的推理格式和 A2UI Express。<sup><a href="https://developers.googleblog.com/fast-reliable-a2ui/" target="_blank" rel="noopener" title="Fast, reliable A2UI, with swappable inference formats - Google Developers Blog">[S5]</a></sup></p></div>
+<div class="v now"><span class="vi">v1.0 · 2026-11</span><h3>多目录组合</h3><p class="note">1.0 允许同一 surface 混用多个目录；Flutter 于 11 月 17 日宣布 a2ui_flutter（原名 genui）。<sup><a href="https://flutter.dev/blog/a2ui-launch" target="_blank" rel="noopener" title="Announcing A2UI 1.0 and a2ui_flutter | The Flutter Blog">[S2]</a><a href="https://a2ui.org/concepts/catalogs/" target="_blank" rel="noopener" title="Catalogs | A2UI">[S4]</a></sup></p></div>
+<div class="v"><span class="vi">2026-12-21</span><h3>决策模型扩展</h3><p class="note">发布实验扩展包 a2ui-agent-experimental。<sup><a href="https://developers.googleblog.com/using-decision-models-with-a2ui/" target="_blank" rel="noopener" title="Using decision models with A2UI - Google Developers Blog">[S6]</a></sup></p></div>
+</div>
+<p>产品团队不必提前画完所有对话页面，但仍要定义组件目录、组件如何组合、哪些操作提交到后端，以及生成失败时展示什么。<b>设计对象从单张页面，扩展为可复用的交互契约。</b></p>
+</section>
+
+<section id="sec-02">
+<div class="sec-head"><h2><span class="sn">02</span>核心机制与交互解剖</h2><span class="sub">目录协商、布局与数据分离、分层交互、级联生成</span></div>
+
+<div class="card" style="padding-top:4px;padding-bottom:4px">
+<div class="mech"><div><span class="kicker">MECHANISM 01</span><h3>Catalog 是双方契约</h3></div><div><p>目录包含组件、函数和 Markdown 使用说明。会话开始时，渲染器通过 <code>supportedCatalogIds</code> 告知支持的目录；Agent 创建 surface 时选择默认目录，没有匹配目录也可以不发送界面。官方基础目录含 <b>18 个通用组件和 14 个函数</b>，涵盖布局、展示和输入等类别。<sup><a href="https://a2ui.org/concepts/overview/" target="_blank" rel="noopener" title="Overview: How A2UI Works | A2UI">[S3]</a><a href="https://a2ui.org/concepts/catalogs/" target="_blank" rel="noopener" title="Catalogs | A2UI">[S4]</a></sup></p><p class="mt">A2UI 1.0 允许同一 surface 混用多个目录，因此核心设计团队可以维护通用组件，各业务团队独立发布专业组件。<sup><a href="https://a2ui.org/concepts/catalogs/" target="_blank" rel="noopener" title="Catalogs | A2UI">[S4]</a></sup></p></div></div>
+<div class="mech"><div><span class="kicker">MECHANISM 02</span><h3>布局与数据分离</h3></div><div><p>服务端 SDK 根据目录生成提示指令和语法规则，并用编译器校验模型输出。消息通过 AG-UI、A2A、MCP 或 WebSockets 等传输：<code>createSurface</code> 创建界面区域，<code>updateComponents</code> 发送组件，<code>updateDataModel</code> 发送数据。组件以扁平列表保存，父组件通过 ID 引用子组件，客户端从 <code>root</code> 还原层级并渲染原生控件。1.0 也允许创建 surface 时直接附带初始组件和数据。<sup><a href="https://flutter.dev/blog/a2ui-launch" target="_blank" rel="noopener" title="Announcing A2UI 1.0 and a2ui_flutter | The Flutter Blog">[S2]</a><a href="https://a2ui.org/concepts/overview/" target="_blank" rel="noopener" title="Overview: How A2UI Works | A2UI">[S3]</a></sup></p></div></div>
+</div>
+
+<h3 style="margin:26px 0 12px"><span class="kicker">MECHANISM 03</span> 用户操作分为三条路径</h3>
+<div class="viz viz-scroll"><p class="viz-hint">左右滑动查看完整图示</p><svg xmlns="http://www.w3.org/2000/svg" class="a2ui31-inter" viewBox="0 0 1120 330" role="img" aria-label="A2UI 用户操作的三条交互路径"><title>A2UI 用户操作的三条交互路径</title><defs><marker id="a2ui31-inter-arr-166534" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#166534"/></marker><marker id="a2ui31-inter-arr-78766D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#78766D"/></marker><marker id="a2ui31-inter-arr-C2410C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker></defs><path d="M214 165H250V62H287" fill="none" stroke="#166534" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-inter-arr-166534)"/><path d="M214 165H250V62H287" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M480 62H533" fill="none" stroke="#166534" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-inter-arr-166534)"/><path d="M480 62H533" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M786 62H839" fill="none" stroke="#166534" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-inter-arr-166534)"/><path d="M786 62H839" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M214 165H250V164H287" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-inter-arr-C2410C)"/><path d="M214 165H250V164H287" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M480 164H533" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-inter-arr-C2410C)"/><path d="M480 164H533" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M786 164H839" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-inter-arr-C2410C)"/><path d="M786 164H839" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M214 165H250V266H287" fill="none" stroke="#78766D" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-inter-arr-78766D)"/><path d="M214 165H250V266H287" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M480 266H533" fill="none" stroke="#78766D" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-inter-arr-78766D)"/><path d="M480 266H533" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M786 266H839" fill="none" stroke="#78766D" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-inter-arr-78766D)"/><path d="M786 266H839" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><rect x="24" y="124" width="190" height="82" rx="12" fill="#1C2434" stroke="#1C2434" stroke-width="1.4" class="sv-node" style="animation-delay:-5.6s"/><text x="119.0" y="160.8" font-size="15" fill="#FFFFFF" font-weight="750" text-anchor="middle">用户操作原生界面</text><text x="119.0" y="178.4" font-size="13" fill="#E5E7EB" font-weight="450" text-anchor="middle">同一 surface</text><rect x="290" y="24" width="190" height="76" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.4" class="sv-node" style="animation-delay:-4.8s"/><text x="385.0" y="67.6" font-size="16" fill="#065F46" font-weight="750" text-anchor="middle">本地编辑</text><rect x="536" y="24" width="250" height="76" rx="12" fill="#FFFFFF" stroke="#A8A69C" stroke-width="1.4" class="sv-node" style="animation-delay:-4.0s"/><text x="661.0" y="66.9" font-size="14" fill="#191916" font-weight="750" text-anchor="middle">更新 surface 本地数据模型</text><rect x="842" y="24" width="254" height="76" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.4" class="sv-node" style="animation-delay:-3.2s"/><text x="969.0" y="58.0" font-size="15" fill="#065F46" font-weight="750" text-anchor="middle">不向 Agent 发送消息</text><text x="969.0" y="75.2" font-size="12.5" fill="#45433C" font-weight="450" text-anchor="middle">所有绑定控件原地刷新</text><rect x="290" y="126" width="190" height="76" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4" class="sv-node" style="animation-delay:-6.4s"/><text x="385.0" y="169.6" font-size="16" fill="#9A3412" font-weight="750" text-anchor="middle">确定性后端计算</text><rect x="536" y="126" width="250" height="76" rx="12" fill="#FFFFFF" stroke="#A8A69C" stroke-width="1.4" class="sv-node" style="animation-delay:-5.6s"/><text x="661.0" y="168.9" font-size="14" fill="#191916" font-weight="750" text-anchor="middle">callAgentFunction</text><rect x="842" y="126" width="254" height="76" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4" class="sv-node" style="animation-delay:-4.8s"/><text x="969.0" y="160.0" font-size="15" fill="#9A3412" font-weight="750" text-anchor="middle">结果写回原卡片</text><text x="969.0" y="177.2" font-size="12.5" fill="#45433C" font-weight="450" text-anchor="middle">后端计算，不经过大语言模型</text><rect x="290" y="228" width="190" height="76" rx="12" fill="#FFFFFF" stroke="#A8A69C" stroke-width="1.4" class="sv-node" style="animation-delay:-1.6s"/><text x="385.0" y="271.6" font-size="16" fill="#191916" font-weight="750" text-anchor="middle">提交或开放追问</text><rect x="536" y="228" width="250" height="76" rx="12" fill="#FFFFFF" stroke="#A8A69C" stroke-width="1.4" class="sv-node" style="animation-delay:-0.8s"/><text x="661.0" y="270.9" font-size="14" fill="#191916" font-weight="750" text-anchor="middle">action 携带当前数据上下文</text><rect x="842" y="228" width="254" height="76" rx="12" fill="#FFFFFF" stroke="#A8A69C" stroke-width="1.4" class="sv-node" style="animation-delay:-6.4s"/><text x="969.0" y="262.0" font-size="15" fill="#191916" font-weight="750" text-anchor="middle">Agent 生成新的回应</text><text x="969.0" y="279.2" font-size="12.5" fill="#45433C" font-weight="450" text-anchor="middle">需要重新推理时开启新模型轮次</text></svg><div class="cap">本地编辑不发消息；确定性计算不经过大语言模型；只有提交或开放追问才触发 Agent 重新处理。<sup><a href="https://flutter.dev/blog/a2ui-launch" target="_blank" rel="noopener" title="Announcing A2UI 1.0 and a2ui_flutter | The Flutter Blog">[S2]</a><a href="https://a2ui.org/concepts/overview/" target="_blank" rel="noopener" title="Overview: How A2UI Works | A2UI">[S3]</a></sup></div></div>
+<p>第一，用户调整数量等绑定字段时，只更新 surface 本地数据模型，所有绑定该值的控件原地刷新。第二，1.0 新增的 <code>callAgentFunction</code> 直接调用后端确定性函数，结果写回原卡片。第三，按钮可发送带当前数据上下文的 <code>action</code>；点击图表追问原因等开放问题，会开启新的模型轮次。<sup><a href="https://flutter.dev/blog/a2ui-launch" target="_blank" rel="noopener" title="Announcing A2UI 1.0 and a2ui_flutter | The Flutter Blog">[S2]</a><a href="https://a2ui.org/concepts/overview/" target="_blank" rel="noopener" title="Overview: How A2UI Works | A2UI">[S3]</a></sup></p>
+<figure class="shot"><a href="./assets/google-a2ui/a2ui-02-callagent-function.webp" target="_blank" rel="noopener"><img src="./assets/google-a2ui/a2ui-02-callagent-function.webp" width="1604" height="924" alt="开放追问与确定性函数调用的分流"></a><figcaption><b>图 2 · 开放追问与确定性函数调用的分流</b><span>左侧深色手机演示界面显示投资组合柱状图和 10,000 美元草稿订单；右侧上半部分说明点击图表柱会触发新的 LLM 轮次并生成新界面，下半部分说明调整数量时通过 callAgentFunction 调用后端确定性函数，原地更新权重、手续费和剩余现金。</span><a href="https://flutter.dev/blog/a2ui-launch" target="_blank" rel="noopener">官方图片来源 ↗</a></figcaption></figure>
+
+<div class="grid2 mt">
+<div class="card"><span class="kicker">MECHANISM 04</span><h3>推理格式与传输协议解耦</h3><p>模型可输出更紧凑的 A2UI Express，由 SDK 确定性编译为标准 A2UI JSON 消息。开发者也可接入自定义格式，目录和渲染器保持不变。服务端宏可让模型只给出记录 ID，再由代码读取业务数据填入界面。<sup><a href="https://developers.googleblog.com/fast-reliable-a2ui/" target="_blank" rel="noopener" title="Fast, reliable A2UI, with swappable inference formats - Google Developers Blog">[S5]</a></sup></p><p class="mt"><span class="tag rep">企业自报</span> Google 称，相比直接生成 JSON，Express 生成同类界面所需 token 最多减少到三分之一，延迟最多降低为三分之一。两项均为上限。<sup><a href="https://developers.googleblog.com/fast-reliable-a2ui/" target="_blank" rel="noopener" title="Fast, reliable A2UI, with swappable inference formats - Google Developers Blog">[S5]</a></sup></p></div>
+<div class="card"><span class="kicker">MECHANISM 05</span><h3>决策模型优先，低置信度回退</h3><p>2026 年 12 月的实验扩展让决策模型回答是否需要界面、选哪个模板等结构化问题。<code>DecisionCascadeRouter</code> 在调用大模型前运行，模板匹配默认阈值为 <b>0.7</b>；<code>DecisionFormat</code> 填充已注册模板；<code>ProseSurfaceUpgrader</code> 可在不改动原提示词的情况下，为纯文本回答补充卡片。<sup><a href="https://developers.googleblog.com/using-decision-models-with-a2ui/" target="_blank" rel="noopener" title="Using decision models with A2UI - Google Developers Blog">[S6]</a></sup></p><p class="mt">决策模型只能从给定选项中选择，概率不足时回退到 A2UI Express 或纯文本。<sup><a href="https://developers.googleblog.com/using-decision-models-with-a2ui/" target="_blank" rel="noopener" title="Using decision models with A2UI - Google Developers Blog">[S6]</a></sup></p></div>
+</div>
+<div class="viz viz-scroll"><p class="viz-hint">左右滑动查看完整图示</p><svg xmlns="http://www.w3.org/2000/svg" class="a2ui31-flow" viewBox="0 0 1120 550" role="img" aria-label="A2UI 生成式界面生成、校验与回退流程图"><title>A2UI 生成式界面生成、校验与回退流程图</title><defs><marker id="a2ui31-flow-arr-166534" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#166534"/></marker><marker id="a2ui31-flow-arr-78766D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#78766D"/></marker><marker id="a2ui31-flow-arr-C2410C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker></defs><path d="M254 57H307" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-flow-arr-C2410C)"/><path d="M254 57H307" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M540 57H593" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-flow-arr-C2410C)"/><path d="M540 57H593" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M826 57H879" fill="none" stroke="#78766D" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-flow-arr-78766D)"/><path d="M826 57H879" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M711 90V141" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-flow-arr-C2410C)"/><path d="M711 90V141" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M596 182H543" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-flow-arr-C2410C)"/><path d="M596 182H543" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M826 182H879" fill="none" stroke="#78766D" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#a2ui31-flow-arr-78766D)"/><path d="M425 220V306H593" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-flow-arr-C2410C)"/><path d="M425 220V306H593" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M989 220V306H829" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-flow-arr-C2410C)"/><path d="M989 220V306H829" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M711 342V379" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-flow-arr-C2410C)"/><path d="M711 342V379" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M596 418H543" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-flow-arr-C2410C)"/><path d="M596 418H543" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M310 418H257" fill="none" stroke="#166534" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a2ui31-flow-arr-166534)"/><path d="M310 418H257" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.7" stroke-dasharray="3 25" class="flow-over" pointer-events="none"/><path d="M425 454V494H989V457" fill="none" stroke="#78766D" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#a2ui31-flow-arr-78766D)"/><rect x="24" y="24" width="230" height="66" rx="12" fill="#F4F3EF" stroke="#A1A1AA" stroke-width="1.4" class="sv-node" style="animation-delay:-5.6s"/><text x="139.0" y="52.8" font-size="15" fill="#3F3F46" font-weight="750" text-anchor="middle">客户端声明支持的目录</text><text x="139.0" y="70.4" font-size="13" fill="#45433C" font-weight="450" text-anchor="middle">supportedCatalogIds</text><rect x="310" y="24" width="230" height="66" rx="12" fill="#FFFFFF" stroke="#A8A69C" stroke-width="1.4" class="sv-node" style="animation-delay:-4.8s"/><text x="425.0" y="52.8" font-size="15" fill="#191916" font-weight="750" text-anchor="middle">用户提出请求</text><text x="425.0" y="70.4" font-size="13" fill="#45433C" font-weight="450" text-anchor="middle">宿主应用接收当前意图</text><rect x="596" y="24" width="230" height="66" rx="12" fill="#1C2434" stroke="#1C2434" stroke-width="1.4" class="sv-node" style="animation-delay:-4.0s"/><text x="711.0" y="52.8" font-size="15" fill="#FFFFFF" font-weight="750" text-anchor="middle">是否需要生成界面？</text><text x="711.0" y="70.4" font-size="13" fill="#E5E7EB" font-weight="450" text-anchor="middle">决策模型可先做判断</text><rect x="882" y="24" width="214" height="66" rx="12" fill="#F4F3EF" stroke="#A1A1AA" stroke-width="1.4" class="sv-node" style="animation-delay:-3.2s"/><text x="989.0" y="52.8" font-size="15" fill="#3F3F46" font-weight="750" text-anchor="middle">纯文本回答</text><text x="989.0" y="70.4" font-size="13" fill="#45433C" font-weight="450" text-anchor="middle">无需界面时直接回答</text><text x="852" y="46" font-size="12" fill="#78766D" font-weight="700" text-anchor="middle">否</text><rect x="596" y="144" width="230" height="76" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4" stroke-dasharray="7 5" class="sv-node" style="animation-delay:-6.4s"/><text x="711.0" y="178.2" font-size="15" fill="#9A3412" font-weight="750" text-anchor="middle">DecisionCascadeRouter</text><text x="711.0" y="195.1" font-size="12" fill="#45433C" font-weight="450" text-anchor="middle">实验扩展 · 模板匹配阈值 0.7</text><text x="735" y="122" font-size="12" fill="#C2410C" font-weight="700" text-anchor="middle">是</text><rect x="310" y="144" width="230" height="76" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4" stroke-dasharray="7 5" class="sv-node" style="animation-delay:-4.8s"/><text x="425.0" y="177.8" font-size="15" fill="#9A3412" font-weight="750" text-anchor="middle">DecisionFormat</text><text x="425.0" y="195.4" font-size="13" fill="#45433C" font-weight="450" text-anchor="middle">填充已注册模板与数据</text><rect x="882" y="144" width="214" height="76" rx="12" fill="#FFFFFF" stroke="#A8A69C" stroke-width="1.4" class="sv-node" style="animation-delay:-4.0s"/><text x="989.0" y="177.8" font-size="15" fill="#191916" font-weight="750" text-anchor="middle">A2UI Express</text><text x="989.0" y="195.4" font-size="13" fill="#45433C" font-weight="450" text-anchor="middle">大模型生成界面描述</text><text x="567" y="170" font-size="11.5" fill="#C2410C" font-weight="700" text-anchor="middle">匹配</text><text x="852" y="170" font-size="11.5" fill="#78766D" font-weight="700" text-anchor="middle">回退</text><rect x="596" y="270" width="230" height="72" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4" class="sv-node" style="animation-delay:-1.6s"/><text x="711.0" y="301.8" font-size="15" fill="#9A3412" font-weight="750" text-anchor="middle">Agent SDK 编译与校验</text><text x="711.0" y="319.4" font-size="13" fill="#45433C" font-weight="450" text-anchor="middle">编译为标准 A2UI JSON 消息</text><rect x="596" y="382" width="230" height="72" rx="12" fill="#FFFFFF" stroke="#A8A69C" stroke-width="1.4" class="sv-node" style="animation-delay:-5.6s"/><text x="711.0" y="405.8" font-size="15" fill="#191916" font-weight="750" text-anchor="middle">传输界面消息</text><text x="711.0" y="422.3" font-size="11.5" fill="#45433C" font-weight="450" text-anchor="middle">createSurface / updateComponents</text><text x="711.0" y="439.8" font-size="11.5" fill="#45433C" font-weight="450" text-anchor="middle">updateDataModel</text><rect x="310" y="382" width="230" height="72" rx="12" fill="#1C2434" stroke="#1C2434" stroke-width="1.4" class="sv-node" style="animation-delay:-4.8s"/><text x="425.0" y="413.8" font-size="15" fill="#FFFFFF" font-weight="750" text-anchor="middle">客户端校验</text><text x="425.0" y="431.4" font-size="13" fill="#E5E7EB" font-weight="450" text-anchor="middle">检查组件与嵌套规则</text><rect x="24" y="382" width="230" height="72" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.4" class="sv-node" style="animation-delay:-4.0s"/><text x="139.0" y="413.8" font-size="15" fill="#065F46" font-weight="750" text-anchor="middle">宿主应用渲染原生组件</text><text x="139.0" y="431.4" font-size="13" fill="#45433C" font-weight="450" text-anchor="middle">通过客户端校验</text><rect x="882" y="382" width="214" height="72" rx="12" fill="#F4F3EF" stroke="#A1A1AA" stroke-width="1.4" stroke-dasharray="7 5" class="sv-node" style="animation-delay:-3.2s"/><text x="989.0" y="413.8" font-size="15" fill="#3F3F46" font-weight="750" text-anchor="middle">不渲染错误组件</text><text x="989.0" y="431.4" font-size="13" fill="#45433C" font-weight="450" text-anchor="middle">向 Agent 返回错误</text><text x="282" y="407" font-size="11.5" fill="#166534" font-weight="700" text-anchor="middle">通过</text><text x="711" y="515" font-size="12.5" fill="#57564F" font-weight="600" text-anchor="middle">未通过：客户端不渲染错误组件，并向 Agent 返回错误</text></svg><div class="cap">虚线框中的决策模型环节来自 2026 年 12 月实验扩展；未启用该扩展时，可由大模型生成 A2UI Express。上图只呈现主要路径。<sup><a href="https://flutter.dev/blog/a2ui-launch" target="_blank" rel="noopener" title="Announcing A2UI 1.0 and a2ui_flutter | The Flutter Blog">[S2]</a><a href="https://a2ui.org/concepts/overview/" target="_blank" rel="noopener" title="Overview: How A2UI Works | A2UI">[S3]</a><a href="https://developers.googleblog.com/fast-reliable-a2ui/" target="_blank" rel="noopener" title="Fast, reliable A2UI, with swappable inference formats - Google Developers Blog">[S5]</a><a href="https://developers.googleblog.com/using-decision-models-with-a2ui/" target="_blank" rel="noopener" title="Using decision models with A2UI - Google Developers Blog">[S6]</a></sup></div></div>
+<figure class="shot"><a href="./assets/google-a2ui/a2ui-03-gallery.png" target="_blank" rel="noopener"><img src="./assets/google-a2ui/a2ui-03-gallery.png" width="1662" height="927" alt="复用原生组件的 A2UI 界面示例"></a><figcaption><b>图 3 · 复用原生组件的 A2UI 界面示例</b><span>A2UI 官网组件展示图：包含航班状态、任务卡片、咖啡订单、播放列表、食谱、邮件撰写、用户资料和软件购买表单等卡片，展示不同用途的界面如何复用原生展示、表单输入和确认按钮组件。</span><a href="https://a2ui.org/" target="_blank" rel="noopener">官方图片来源 ↗</a></figcaption></figure>
+</section>
+
+<section id="sec-03">
+<div class="sec-head"><h2><span class="sn">03</span>关键权衡与安全护栏</h2><span class="sub">官方公开事实、工程推测与企业自报数据分开看</span></div>
+<div class="grid2">
+<div class="card"><div class="row"><h3>表达自由度与设计系统一致性</h3><span class="tag ">官方公开</span></div><p>A2UI 1.0 用 <code>allowedParents</code> 和 <code>allowedChildren</code> 限制组件嵌套。规则既写入模型提示，也在客户端构建控件前执行。Flutter 客户端遇到非法层级时不会崩溃或渲染破损界面，而是向 Agent 返回 <code>UNALLOWED_PARENT</code> 或 <code>UNALLOWED_CHILD</code> 错误。代价是 Agent 无法展示目录之外的全新视觉形式；特殊定制区域可通过 MCP App 嵌入自定义 HTML/JS。<sup><a href="https://flutter.dev/blog/a2ui-launch" target="_blank" rel="noopener" title="Announcing A2UI 1.0 and a2ui_flutter | The Flutter Blog">[S2]</a><a href="https://a2ui.org/concepts/overview/" target="_blank" rel="noopener" title="Overview: How A2UI Works | A2UI">[S3]</a><a href="https://a2ui.org/concepts/catalogs/" target="_blank" rel="noopener" title="Catalogs | A2UI">[S4]</a></sup></p></div>
+<div class="card"><div class="row"><h3>不传可执行代码，仍需管理函数权限</h3><span class="tag ">官方公开</span></div><p>Agent 只发送客户端已知的组件类型和属性，不发送原始 HTML、CSS 或可执行脚本。1.0 支持 Agent 通过 <code>callRendererFunction</code> 调用已授权的客户端函数。组件或函数缺少目录 ID、且 surface 没有默认目录时，渲染器会拒绝，而不会自行回退。<sup><a href="https://flutter.dev/blog/a2ui-launch" target="_blank" rel="noopener" title="Announcing A2UI 1.0 and a2ui_flutter | The Flutter Blog">[S2]</a><a href="https://a2ui.org/concepts/overview/" target="_blank" rel="noopener" title="Overview: How A2UI Works | A2UI">[S3]</a><a href="https://a2ui.org/concepts/catalogs/" target="_blank" rel="noopener" title="Catalogs | A2UI">[S4]</a></sup></p><p class="mt"><span class="tag inf">工程推测</span> 目录校验只能保证界面结构合法。付款、删除等高风险动作，服务端仍需按当前用户身份再次鉴权，并为重复提交设置幂等键。</p></div>
+<div class="card"><div class="row"><h3>速度、一致性与长尾需求</h3><span class="tag rep">企业自报</span></div><p>Google 在 16 个结构化界面上的测试中，<code>DecisionFormat</code> 与 A2UI Express 的通过率同为 <b>93.8%</b>，前者输入 token 减少为后者的十二分之一。<sup><a href="https://developers.googleblog.com/using-decision-models-with-a2ui/" target="_blank" rel="noopener" title="Using decision models with A2UI - Google Developers Blog">[S6]</a></sup></p><div class="grid2" style="margin:14px 0"><div><div class="sub">DecisionFormat 通过率</div><div class="num">93.8%</div></div><div><div class="sub">A2UI Express 通过率</div><div class="num">93.8%</div></div></div><p>受控生成只能产出预先定义的布局。高频、形态固定的界面适合模板化；长尾需求交给 Express。官方建议利用回退记录判断下一批应沉淀为模板或宏的界面。<sup><a href="https://developers.googleblog.com/using-decision-models-with-a2ui/" target="_blank" rel="noopener" title="Using decision models with A2UI - Google Developers Blog">[S6]</a></sup></p></div>
+<div class="card"><div class="row"><h3>表单校验与模糊业务规则</h3><span class="tag ">官方公开</span></div><p>目录可为输入组件添加检查条件和错误消息。对难以用正则表达的语义规则，12 月扩展支持服务端决策谓词；官方示例中，字段不通过时标红并禁用按钮。客户端只发送文本，规则保留在服务端，并由限流器限制每个会话的调用次数。<sup><a href="https://developers.googleblog.com/using-decision-models-with-a2ui/" target="_blank" rel="noopener" title="Using decision models with A2UI - Google Developers Blog">[S6]</a></sup></p><p class="mt"><span class="tag inf">译霖建议</span> 语义判断带有概率性，应让用户看到原因，修改后重试。</p></div>
+</div>
+
+<div class="card mt"><div class="row"><h3>版本、实验功能与数据边界</h3><span class="tag ">官方公开</span></div><p>0.9 版每个 surface 只能使用一个目录；1.0 的部分属性改用 <code>@</code> 前缀，迁移时需要核对版本。<code>a2ui-agent-experimental</code> 仍是实验扩展，Flutter 的 <code>genkit_a2ui</code> 中间件在发布时为预览版。Solid Software 的医疗演示中，Agent 只能选择组件，不能修改底层临床数据，说明只读展示与可写操作可以分开授权。<sup><a href="https://flutter.dev/blog/a2ui-launch" target="_blank" rel="noopener" title="Announcing A2UI 1.0 and a2ui_flutter | The Flutter Blog">[S2]</a><a href="https://a2ui.org/concepts/catalogs/" target="_blank" rel="noopener" title="Catalogs | A2UI">[S4]</a><a href="https://developers.googleblog.com/using-decision-models-with-a2ui/" target="_blank" rel="noopener" title="Using decision models with A2UI - Google Developers Blog">[S6]</a></sup></p></div>
+<div class="card mt" style="border-style:dashed"><div class="row"><h3>尚待验证的底层实现</h3><span class="tag inf">工程推测</span></div><p>本次资料未详细说明跨会话历史中的旧 surface 如何随目录升级迁移，也未详细说明同一 surface 多设备并发编辑如何处理冲突。落地前建议进一步评估目录版本兼容、界面历史快照和提交动作的审计记录。</p></div>
+</section>
+
+<section id="sec-04">
+<div class="sec-head"><h2><span class="sn">04</span>可迁移的设计模式与适用边界</h2><span class="sub">面向 BA、产品经理与企业级产品设计团队</span></div>
+<div class="check"><div class="tick">✓</div><div><span class="kicker">Static → Template → Compose</span><h3>按界面可预判程度分级</h3><p>先判断固定页面是否足够；高频且结构稳定的需求做成注册模板；只有开放式、组合多变的需求才让大模型组合组件。BA 可在需求文档中为每个用户意图标注等级。</p></div><div class="bound"><b>适用边界</b><br>企业后台、移动 App、智能助手。标准流程已能处理时，保留固定界面。</div></div><div class="check"><div class="tick">✓</div><div><span class="kicker">Catalog as PRD</span><h3>共同维护组件契约</h3><p>为每个组件写清用途、必填字段、可用父级和子级、触发动作及只读或可写属性。先开放通用基础组件，再按业务域增加专业目录。</p></div><div class="bound"><b>适用边界</b><br>适用于已有设计系统、接入多个 Agent 或覆盖 Web 与移动端的产品。避免一次暴露过多组件。</div></div><div class="check"><div class="tick">✓</div><div><span class="kicker">Local Edit / Deterministic Call / Agent Action</span><h3>把微调与确认提交分开</h3><p>输入和筛选在本地即时更新；金额、库存等确定性计算调用后端函数；改变目标或需要解释时才发起新一轮对话。最终提交按钮使用明确文案，并携带当前表单数据。</p></div><div class="bound"><b>适用边界</b><br>报价调整、筛选比较、计划编辑、审批确认等多次修改、一次提交的界面。</div></div><div class="check"><div class="tick">✓</div><div><span class="kicker">Data Grounding</span><h3>模型选结构，系统填数值</h3><p>让模型只返回对象 ID 和组件选择，由服务端从业务系统读取数值并绑定到数据模型。敏感数据默认使用只读组件，修改动作单独授权。</p></div><div class="bound"><b>适用边界</b><br>财务数字、订单状态、库存、报表等对数据准确性敏感的界面。</div></div><div class="check"><div class="tick">✓</div><div><span class="kicker">Fallback-Driven Template Mining</span><h3>用回退日志迭代界面</h3><p>记录选择模板、回退自由生成、退回纯文本和校验失败的原因，周期性把高频回退需求沉淀为新模板。建议跟踪任务完成率、首次可见时间、用户修改次数和回退率。</p></div><div class="bound"><b>适用边界</b><br>适用于已上线的对话式或生成式界面产品。上述验收指标组合为译霖科技建议。</div></div>
+<p class="note">适用边界：流程固定、用户需要稳定位置记忆的页面，继续使用确定性界面；需要完全自由的特殊视觉形式时，A2UI 的目录约束会限制表达。实验性决策扩展也不宜直接视为正式版能力。</p>
+</section>
+<div class="banner"><div class="kicker">TAKEAWAY</div><p>不要让 Agent 重写整个前端。把组件和动作的边界交给宿主，把按需组合的自由交给 Agent。</p></div>
+
+<section id="sources"><div class="sec-head"><h2><span class="sn">SRC</span>参考来源</h2><span class="sub">一手官方资料</span></div><ol class="sources"><li id="source-1"><a href="https://a2ui.org/" target="_blank" rel="noopener">A2UI — Build delightful, fast, reliable agentic experiences</a> <span class="sub">— 一手官方产品主页与界面图源</span></li><li id="source-2"><a href="https://flutter.dev/blog/a2ui-launch" target="_blank" rel="noopener">Announcing A2UI 1.0 and a2ui_flutter | The Flutter Blog</a> <span class="sub">— 一手官方发布博客（2026-11-17）</span></li><li id="source-3"><a href="https://a2ui.org/concepts/overview/" target="_blank" rel="noopener">Overview: How A2UI Works | A2UI</a> <span class="sub">— 一手官方文档</span></li><li id="source-4"><a href="https://a2ui.org/concepts/catalogs/" target="_blank" rel="noopener">Catalogs | A2UI</a> <span class="sub">— 一手官方文档</span></li><li id="source-5"><a href="https://developers.googleblog.com/fast-reliable-a2ui/" target="_blank" rel="noopener">Fast, reliable A2UI, with swappable inference formats - Google Developers Blog</a> <span class="sub">— 一手官方博客（2026-10-27）</span></li><li id="source-6"><a href="https://developers.googleblog.com/using-decision-models-with-a2ui/" target="_blank" rel="noopener">Using decision models with A2UI - Google Developers Blog</a> <span class="sub">— 一手官方博客（2026-12-21）</span></li></ol></section>
+<footer><a class="back" href="https://xiaoyi9896.github.io/AI-Daily-Brief/">← 返回译霖 AI 日报</a><span>霖晨日刊 · 凌霜 · 2026-12-31（北京时间）</span></footer>
+</main>
+<!--nl-story-->
+<style id="nl-story-css">
+/* 整页叙事层（story layer）· 凌霜 2026-12-31 · 不加任何关停动画的减弱动态规则 */
+:root{--nl-hl:rgba(255,214,10,.55);--nl-accent:var(--c1,#1D4ED8)}
+.nl-on .nl-beat{transition:opacity .6s ease,box-shadow .6s ease,transform .6s ease}
+.nl-on .nl-sec.nl-act .nl-beat{opacity:.5}
+.nl-on .nl-sec.nl-act .nl-beat.nl-cur{opacity:1;box-shadow:0 0 0 2px var(--nl-accent),0 10px 28px rgba(0,0,0,.08);transform:translateY(-2px)}
+.nl-on .nl-sec .sec-head h2 .sn{transition:background .5s,color .5s;border-radius:6px;padding:2px 6px;margin-left:-6px}
+.nl-on .nl-sec.nl-act .sec-head h2 .sn{background:var(--nl-accent);color:#fff}
+.nl-mk{background-image:linear-gradient(transparent 55%,var(--nl-hl) 55%);background-repeat:no-repeat;background-size:0% 100%;transition:background-size .9s cubic-bezier(.4,0,.2,1);border-radius:2px}
+.nl-cur .nl-mk{background-size:100% 100%}
+.nl-cur mark.nl-mk,.nl-cur .nl-num.nl-mk{color:var(--ink,#191916)}
+.nl-rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.92);border:1px solid #E3E0D6;border-radius:12px;padding:8px 6px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.nl-rail button{all:unset;cursor:pointer;font:700 12px/1 ui-monospace,Menlo,monospace;color:#66635A;width:30px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:7px;position:relative}
+.nl-rail button.done{color:var(--nl-accent)}
+.nl-rail button.act{background:var(--nl-accent);color:#fff}
+.nl-rail button.act::after{content:"";position:absolute;left:3px;right:3px;bottom:2px;height:2px;background:rgba(255,255,255,.8);transform-origin:left;animation:nl-prog var(--nl-dur,3s) linear infinite}
+@keyframes nl-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:900px){.nl-rail{top:auto;bottom:10px;right:50%;transform:translateX(50%);flex-direction:row;padding:5px 6px}.nl-rail button{width:28px;height:24px}}
+</style>
+<script id="nl-story-js">
+/* 整页叙事层 · 当前小节随滚动切换；小节内的段落按顺序逐块点亮，关键句与数字加荧光底色，循环往复 */
+(function(){
+  var BEAT_MS=3200;
+  var secs=[].slice.call(document.querySelectorAll('section[id^="sec-"]'));
+  if(!secs.length) return;
+  document.documentElement.classList.add('nl-on');
+  var SEL='.mech,.card,.viz,figure,table,.lead,blockquote,.callout,.kpi,.stat,.quote,.check,.rung,.step,.tile,.item,.panel,.box';
+  var skip=/^(A|SUP|CODE|SCRIPT|STYLE|SVG|TEXT|TSPAN|BUTTON)$/;
+  var numRe=/(约?\d[\d,，.]*\s?(?:%|％|倍|万|亿|天|小时|分钟|秒|个|页|家|项|条|种|人|名|国|美元|欧元|ms|MB|GB|k|K))/g;
+  function markNums(el){
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      for(var p=n.parentNode;p&&p!==el;p=p.parentNode){if(skip.test(p.nodeName.toUpperCase())||p.classList&&p.classList.contains('nl-num'))return 2;}
+      return /\d/.test(n.nodeValue)?1:2;}});
+    var list=[],n;while(n=w.nextNode())list.push(n);
+    list.forEach(function(t){
+      var s=t.nodeValue;numRe.lastIndex=0;if(!numRe.test(s))return;
+      var f=document.createDocumentFragment(),last=0;numRe.lastIndex=0;var m;
+      while(m=numRe.exec(s)){
+        
+        f.appendChild(document.createTextNode(s.slice(last,m.index)));
+        var sp=document.createElement('span');sp.className='nl-num';sp.textContent=m[0];f.appendChild(sp);last=m.index+m[0].length;}
+      f.appendChild(document.createTextNode(s.slice(last)));t.parentNode.replaceChild(f,t);});
+  }
+  function markLead(p){
+    if(p.querySelector('.nl-key'))return;
+    var t=null,w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT,null),n;
+    while(n=w.nextNode()){var ok=true;for(var q=n.parentNode;q&&q!==p;q=q.parentNode){if(skip.test(q.nodeName.toUpperCase())){ok=false;break;}}
+      if(ok&&n.nodeValue.trim().length>6){t=n;break;}}
+    if(!t)return;var s=t.nodeValue,k=s.search(/[。；！？]/);var end=k>0?k+1:Math.min(s.length,42);
+    if(end>60)end=s.slice(0,60).search(/[，、：]/)>0?s.slice(0,60).lastIndexOf('，')+1||60:60;
+    var a=s.slice(0,end),lead=a.match(/^\s*/)[0];if(a.trim().length<6)return;
+    var sp=document.createElement('span');sp.className='nl-key';sp.textContent=a.slice(lead.length);
+    var f=document.createDocumentFragment();if(lead)f.appendChild(document.createTextNode(lead));f.appendChild(sp);f.appendChild(document.createTextNode(s.slice(end)));t.parentNode.replaceChild(f,t);
+  }
+  var model=secs.map(function(sec){
+    sec.classList.add('nl-sec');
+    var cand=[].slice.call(sec.querySelectorAll(SEL)).filter(function(el){
+      if(el.closest('svg'))return false;
+      if(el.querySelector('.mech'))return false;
+      var p=el.parentElement&&el.parentElement.closest(SEL);
+      return !(p&&sec.contains(p)&&!p.querySelector('.mech'));});
+    [].slice.call(sec.children).forEach(function(c){if(c.tagName==='P'&&!c.classList.contains('lead'))cand.push(c);});
+    cand.sort(function(a,b){return a.compareDocumentPosition(b)&2?1:-1;});
+    if(cand.length<2){cand=[].slice.call(sec.children).filter(function(c){return !c.classList.contains('sec-head')&&c.tagName!=='H2';});}
+    if(!cand.length) cand=[sec];
+    cand.forEach(function(b,i){
+      b.classList.add('nl-beat');
+      var ps=b.tagName==='P'?[b]:[].slice.call(b.querySelectorAll('p,li,td,.flowline'));
+      ps.forEach(markNums);
+      ps.filter(function(p){return p.tagName==='P'&&!p.closest('svg')&&!p.classList.contains('viz-hint')&&!p.classList.contains('cap');}).slice(0,2).forEach(markLead);
+      var mks=[].slice.call(b.querySelectorAll('.nl-key,b,strong,mark,.nl-num')).filter(function(x){return !x.closest('svg')&&!x.closest('sup');});
+      mks.slice(0,14).forEach(function(x,j){x.classList.add('nl-mk');x.style.transitionDelay=(0.25+j*0.22).toFixed(2)+'s';});
+    });
+    return {sec:sec,beats:cand};
+  });
+  var rail=document.createElement('nav');rail.className='nl-rail';rail.setAttribute('aria-label','小节进度');
+  rail.style.setProperty('--nl-dur',BEAT_MS+'ms');
+  model.forEach(function(m,i){var b=document.createElement('button');var sn=m.sec.querySelector('.sn');
+    b.textContent=sn?sn.textContent.trim():String(i+1).padStart(2,'0');b.title=(m.sec.querySelector('h2')||{}).textContent||'';
+    b.onclick=function(){m.sec.scrollIntoView({behavior:'smooth',block:'start'});go(i,true);};rail.appendChild(b);m.btn=b;});
+  document.body.appendChild(rail);
+  var cur=-1,beat=0,timer=null,manualUntil=0;
+  function paint(){
+    model.forEach(function(m,i){
+      m.sec.classList.toggle('nl-act',i===cur);
+      m.btn.classList.toggle('act',i===cur);m.btn.classList.toggle('done',i<cur);
+      m.beats.forEach(function(b,j){b.classList.toggle('nl-cur',i===cur&&j===beat);});});
+  }
+  function go(i,manual){if(manual)manualUntil=Date.now()+1200;if(i===cur)return;cur=i;beat=0;paint();}
+  function tick(){if(cur<0)return;var m=model[cur];beat=(beat+1)%m.beats.length;paint();}
+  function pick(){
+    if(Date.now()<manualUntil)return;
+    var vh=window.innerHeight,best=0,bi=0;
+    model.forEach(function(m,i){var r=m.sec.getBoundingClientRect();var vis=Math.min(r.bottom,vh*0.85)-Math.max(r.top,vh*0.1);
+      if(vis>best){best=vis;bi=i;}});
+    go(bi);
+  }
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(pick);},{passive:true});
+  window.addEventListener('resize',pick);
+  pick();if(cur<0)go(0);
+  timer=setInterval(tick,BEAT_MS);
+})();
+</script>
+<!--/nl-story-->
+</body>
+</html>
