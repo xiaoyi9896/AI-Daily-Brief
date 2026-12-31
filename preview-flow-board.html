@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>一份 AI 日报的诞生：六个 Bot 的早班 · 横版全流程看板</title>
+<style>
+  :root{
+    --bg:#f4f0e8; --ink:#1d1b18; --muted:#7d766b; --line:#e3dccf; --card:#fffdf9;
+    --mono:"Noto Sans Mono CJK SC", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans:"Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --hand:"Ma Shan Zheng","Liu Jian Mao Cao","Kaiti SC", cursive;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);color-scheme:light only}
+  svg text{stroke:none}
+  #viewport{width:100vw;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+  #board{position:relative;width:1600px;height:900px;flex:none;transform-origin:center center;background:
+    radial-gradient(1200px 500px at 20% -10%, #fbf8f2, transparent 70%), var(--bg);overflow:hidden}
+
+  /* ---------- header ---------- */
+  .head{position:absolute;left:36px;right:36px;top:12px;height:112px;display:flex;justify-content:space-between;align-items:flex-start}
+  .kicker{font:600 13px/1 var(--mono);letter-spacing:.12em;color:#9a8f7d;margin-bottom:8px}
+  h1{margin:0;font-size:44px;line-height:1.05;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+  .eggword{position:relative;display:inline-block}
+  .eggword .strike{position:absolute;left:-4px;right:-4px;top:56%;height:4px;border-radius:3px;background:#e5484d;transform-origin:left center;transform:scaleX(var(--strike,0))}
+  .eggword.struck{color:#8a8175}
+  .repl{display:inline-block;font-family:var(--hand);font-weight:400;color:#e5484d;font-size:52px;margin-left:10px;clip-path:inset(0 calc((1 - var(--write,0))*100%) 0 0);transform:rotate(-4deg) translateY(4px)}
+  .sub{margin-top:10px;font:500 15px/1 var(--mono);color:#6f675c;display:flex;gap:0;align-items:center;white-space:nowrap}
+  .sub span+span::before{content:"·";margin:0 10px;color:#b3a995}
+  .sub .eggnote{color:#e5484d;font-family:var(--hand);font-size:20px;opacity:var(--write,0)}
+  .right{display:flex;align-items:center;gap:14px;padding-top:6px}
+  .avatars{display:flex;gap:7px}
+  .av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.06), inset 0 0 0 2px rgba(255,255,255,.55);transition:transform .4s, filter .4s;position:relative}
+  .av small{position:absolute;top:38px;left:50%;transform:translateX(-50%);font-size:12px;color:#6f675c;font-weight:600;white-space:nowrap}
+  .av.on{transform:translateY(-3px) scale(1.12);box-shadow:0 0 0 3px #fff, 0 0 0 5px currentColor}
+  .brand{display:flex;flex-direction:column;align-items:center;gap:3px;margin-left:6px}
+  .brand .mark{width:54px;height:54px;border-radius:16px;background:#1c1b19;color:#f6efe2;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px}
+  .brand span{font-size:12px;color:#6f675c;font-weight:700}
+
+  /* ---------- stages ---------- */
+  .stages{position:absolute;left:28px;right:28px;top:136px;height:524px;grid-template-rows:minmax(0,1fr);display:grid;grid-template-columns:2.2fr 1.05fr 1.25fr 1.2fr;gap:26px}
+  .col{min-height:0;position:relative;border-radius:18px;border:2px solid var(--c-line);background:var(--c-bg);padding:12px 12px 10px;display:flex;flex-direction:column;min-width:0;
+       transition:opacity .6s, transform .6s, box-shadow .6s, border-color .6s, filter .6s;opacity:.55;filter:saturate(.35)}
+  .col.past{opacity:.9;filter:saturate(.8)}
+  .col.current{opacity:1;filter:none;border-width:3.5px;border-color:var(--c);transform:translateY(-6px);box-shadow:0 14px 30px -14px var(--c-shadow), 0 0 0 4px var(--c-ring)}
+  .col.finale{opacity:1;filter:none;border-color:var(--c);box-shadow:0 0 0 3px var(--c-ring)}
+  .col[data-color=amber]{--c:#d99a1e;--c-bg:#fdf6e3;--c-line:#ecdcb0;--c-ring:rgba(217,154,30,.18);--c-shadow:rgba(217,154,30,.55);--c-soft:#f8e9bf}
+  .col[data-color=violet]{--c:#7c6cf0;--c-bg:#f4f1fd;--c-line:#d9d2f6;--c-ring:rgba(124,108,240,.18);--c-shadow:rgba(124,108,240,.55);--c-soft:#e6e0fb}
+  .col[data-color=green]{--c:#2f9e6b;--c-bg:#eef8f2;--c-line:#c5e6d3;--c-ring:rgba(47,158,107,.18);--c-shadow:rgba(47,158,107,.55);--c-soft:#d5efe0}
+  .col[data-color=blue]{--c:#3b82c4;--c-bg:#eef4fb;--c-line:#c9dcf0;--c-ring:rgba(59,130,196,.18);--c-shadow:rgba(59,130,196,.55);--c-soft:#d8e7f6}
+  .col[data-color=teal]{--c:#1f9a8a;--c-bg:#edf8f6;--c-line:#c2e5df;--c-ring:rgba(31,154,138,.18);--c-shadow:rgba(31,154,138,.55);--c-soft:#d3efea}
+  .colhead{display:flex;align-items:center;gap:9px;margin-bottom:10px;min-height:40px}
+  .num{width:32px;height:32px;border-radius:50%;background:#b9b2a6;color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;flex:none;transition:background .5s}
+  .past .num,.current .num,.finale .num{background:var(--c)}
+  .colhead h2{margin:0;font-size:21px;font-weight:800;line-height:1.1;white-space:nowrap}
+  .colhead .cs{font-size:12.5px;color:#7d766b;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .colhead .txt{min-width:0}
+  .arrow{position:absolute;top:50%;right:-25px;width:24px;height:14px;pointer-events:none;z-index:3}
+  .arrow path{fill:none;stroke:#b9ad98;stroke-width:2;stroke-dasharray:5 4}
+  .arrow.lit path{stroke:var(--c,#8a7f6c);animation:dash 1.2s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-18}}
+  .body{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+
+  /* reveal helpers */
+  .rv{opacity:calc(.18 + .82*var(--p,0));transform:translateY(calc((1 - var(--p,0))*8px));transition:none}
+  .col.past .rv,.col.finale .rv{--p:1}
+
+  /* lanes */
+  .lanes{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;flex:1;min-height:0}
+  .lane{background:var(--card);border:1.5px solid #eadfc8;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:5px;min-width:0;position:relative;overflow:hidden}
+  .lane::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lc)}
+  .lane .top{display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+  .lane .bav{width:24px;height:24px;border-radius:50%;background:var(--lc);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+  .lane .nm{font-weight:800;font-size:16px;white-space:nowrap}
+  .lane .rl{font-size:12px;color:#8a8175;white-space:nowrap}
+  .lane .tm{margin-left:auto;font:700 12.5px var(--mono);color:var(--lc);background:#faf6ee;border:1px solid #eee3cf;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .chip{font:700 12px var(--mono);border-radius:999px;padding:2px 8px;white-space:nowrap;border:1px solid transparent}
+  .chip.working{background:#fff3d6;color:#9a6a00;border-color:#f1dca4}
+  .chip.verifying{background:#e6eefe;color:#3457b2;border-color:#c9d7f7}
+  .chip.done{background:#def3e6;color:#1f7a4d;border-color:#b9e3ca}
+  .chip.queued{background:#f1ede5;color:#8a8175;border-color:#e3dccf}
+  .steps{display:flex;flex-direction:column;gap:3px}
+  .step{display:flex;gap:6px;align-items:baseline;font-size:13px;line-height:1.22;color:#3d3830}
+  .step b{font:700 12px var(--mono);color:#6f675c;flex:none}
+  .step i{font-style:normal;color:#2f9e6b;font-weight:800;margin-left:auto;opacity:var(--p,0)}
+  .stats{display:flex;flex-wrap:wrap;gap:4px 6px}
+  .stat{background:#faf7f1;border:1px solid #eee6d8;border-radius:8px;padding:2px 7px;font-size:12px;color:#6f675c;white-space:nowrap}
+  .stat b{font:800 15px var(--mono);color:var(--ink);margin-right:3px}
+  .bar{height:6px;border-radius:4px;background:#efe8db;overflow:hidden;margin-top:auto}
+  .bar i{display:block;height:100%;width:calc(var(--bp,0)*100%);background:var(--lc);border-radius:4px}
+  .lf{font:500 12px var(--mono);color:#8a8175;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .colfoot{font-size:12px;color:#8a8175;text-align:center;padding-top:2px}
+
+  .lane{gap:3px;padding:6px 9px 5px 12px}
+  .lane .bar{display:none}
+  .lane .lf{display:none}
+  
+  .lane>*{flex:none}
+  .mretry{display:none}
+  .col{overflow:hidden}
+  .down{display:none}
+  .stat{padding:1px 6px}
+  .bigcheck{padding:2px 0}
+  .bigcheck b{font-size:32px}
+  .card{padding:7px 10px}
+  .body{gap:6px}
+  .lane .top{display:grid;grid-template-columns:24px auto 1fr;grid-template-rows:auto auto;column-gap:7px;row-gap:3px;align-items:center}
+  .lane .top .bav{grid-column:1;grid-row:1 / span 2}
+  .lane .top > div{grid-column:2;grid-row:1 / span 2}
+  .lane .top .tm{grid-column:3;grid-row:1;justify-self:end;margin-left:0}
+  .lane .top .chip{grid-column:3;grid-row:2;justify-self:end}
+  .sub .eggnote{position:absolute;left:0;top:-24px;white-space:nowrap}
+  .sub{position:relative}
+  /* generic cards */
+  .card{background:var(--card);border:1.5px solid #e6dfd2;border-radius:12px;padding:9px 10px}
+  .card h3{margin:0 0 5px;font-size:14px;font-weight:800}
+  .mono{font-family:var(--mono)}
+  .owner{display:flex;align-items:center;gap:8px}
+  .owner .bav{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .owner .nm{font-weight:800;font-size:17px}
+  .owner .rl{font-size:12px;color:#8a8175}
+  .timepill{display:inline-block;font:700 13px var(--mono);color:var(--c);background:#fff;border:1.5px solid var(--c-line);border-radius:999px;padding:3px 9px}
+  .flist{display:flex;flex-direction:column;gap:4px}
+  .flist div{font:500 12.5px var(--mono);background:#faf7f1;border:1px solid #eee6d8;border-radius:7px;padding:3px 7px;display:flex;justify-content:space-between}
+  .flist div span{color:#2f9e6b;font-weight:800;opacity:var(--p,0)}
+  .bigcheck{display:flex;align-items:baseline;gap:6px;justify-content:center;padding:6px 0}
+  .bigcheck b{font:900 40px var(--mono);color:var(--c);letter-spacing:-.02em}
+  .bigcheck span{font-size:14px;color:#5f584d;font-weight:700}
+  .note{font-size:12.5px;color:#7d766b;line-height:1.45}
+  .down{align-self:center;color:var(--c);font-size:16px;line-height:1;opacity:.8}
+
+  /* checks */
+  .stack{display:flex;flex-direction:column;gap:6px}
+  .layer{border-radius:10px;padding:6px 10px;color:#fff;position:relative;transition:filter .4s, transform .4s, box-shadow .4s;filter:saturate(.4) brightness(1.08);opacity:.6}
+  .layer .lt{font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+  .layer .lx{font-size:12px;opacity:.95;margin-top:1px}
+  .layer.on{filter:none;opacity:1;transform:translateX(3px);box-shadow:0 6px 14px -8px rgba(0,0,0,.45)}
+  .layer .lk{opacity:0;font-weight:900}
+  .layer.on .lk{opacity:1}
+  .layer[data-tone=green]{background:#2f9e6b}
+  .layer[data-tone=blue]{background:#3b82c4}
+  .layer[data-tone=amber]{background:#d9a21e}
+  .layer[data-tone=orange]{background:#e07b39}
+  .layer[data-tone=rose]{background:#d9577a}
+  .diawrap{display:flex;align-items:center;justify-content:center;position:relative;height:86px;margin-top:2px}
+  .diamond{width:78px;height:78px;transform:rotate(45deg);border:2px solid #8a8175;background:#fffdf9;border-radius:8px;transition:border-color .3s, box-shadow .3s}
+  .diamond.flash{border-color:#e5484d;box-shadow:0 0 0 5px rgba(229,72,77,.18)}
+  .diamond.ok{border-color:#2f9e6b;box-shadow:0 0 0 5px rgba(47,158,107,.18)}
+  .dlabel{position:absolute;font-weight:800;font-size:14px;text-align:center}
+  .dlabel small{display:block;font:700 12px var(--mono);color:#8a8175}
+  .yes{position:absolute;right:4px;top:6px;font:800 12px var(--mono);color:#2f9e6b}
+  .no{position:absolute;left:2px;bottom:4px;font:800 12px var(--mono);color:#e5484d}
+  .retry{font-size:12px;color:#c2373b;text-align:center;font-weight:700}
+
+  /* ship */
+  .fixsep{border-top:1.5px dashed var(--c-line);padding-top:8px;margin-top:2px}
+  .commit{background:#1f2328;color:#e6edf3;border-radius:12px;padding:10px 12px}
+  .commit .h{font:800 26px var(--mono);color:#7ee2b8}
+  .commit .t{font-size:13px;margin-top:2px;color:#c9d1d9}
+  .commit .f{font:600 12px var(--mono);color:#8b949e;margin-top:4px}
+  .bignum{text-align:center;background:#fff;border:1.5px solid var(--c-line);border-radius:14px;padding:10px 6px}
+  .bignum b{display:block;font:900 54px/1 var(--mono);color:var(--c)}
+  .bignum .u{font-weight:800;font-size:16px}
+  .bignum .l{font-size:12.5px;color:#6f675c;margin-top:3px}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+  .tags span{font-size:12.5px;font-weight:700;border:1.5px solid var(--c);color:var(--c);border-radius:999px;padding:2px 9px;background:#fff}
+  .outer{border:1.5px dashed var(--c-line);border-radius:12px;padding:7px 10px;text-align:center}
+  .outer b{display:block;font-size:13px}
+  .outer span{font-size:12px;color:#7d766b}
+
+
+  /* compact ship column: two pushes in one column */
+  .col[data-type=ship] .body{gap:6px}
+  .col[data-type=ship] .commit{padding:7px 11px}
+  .col[data-type=ship] .commit .h{font-size:22px}
+  .col[data-type=ship] .commit .t{font-size:12.5px}
+  @media (max-width:699px){.col[data-type=ship] .commit .t{font-size:13px}}
+  .col[data-type=ship] .card{padding:7px 10px}
+  .col[data-type=ship] .fixsep{padding-top:6px;margin-top:0}
+  .col[data-type=ship] .bignum{padding:5px 6px;display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap}
+  .col[data-type=ship] .bignum b{display:inline;font-size:34px}
+  .col[data-type=ship] .bignum .l{flex-basis:100%;margin-top:0}
+  /* wires */
+  #wires{position:absolute;inset:0;width:1600px;height:900px;pointer-events:none;z-index:4;overflow:visible}
+  #wires .retryline{fill:none;stroke:#e5484d;stroke-width:2.2;stroke-dasharray:7 6;opacity:0;transition:opacity .5s}
+  #wires .retryline.show{opacity:.95;animation:dash 1s linear infinite}
+  #wires .flow{fill:none;stroke:#c9bda6;stroke-width:2;stroke-dasharray:6 6;animation:dash 1.6s linear infinite}
+  #wires .lbl{font:700 12px var(--mono);fill:#c2373b}
+
+  /* bottom */
+  .bottom{position:absolute;left:28px;right:28px;top:682px;height:212px;display:grid;grid-template-columns:1fr 560px;gap:18px}
+  .shared{border:1.5px dashed #ddd3c1;border-radius:16px;padding:8px 12px 10px;display:flex;flex-direction:column;background:rgba(255,253,249,.55)}
+  .sh-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .sh-head b{font-size:18px;font-weight:900}
+  .sh-head span{font-size:12.5px;color:#8a8175}
+  .sh-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;flex:1;min-height:0}
+  .sh{background:var(--card);border:1.5px solid #e6dfd2;border-radius:12px;padding:8px 9px;transition:opacity .5s, border-color .5s, box-shadow .5s, transform .5s;opacity:.62;min-width:0;overflow:hidden}
+  .sh.on{opacity:1;border-color:#7c6cf0;box-shadow:0 0 0 3px rgba(124,108,240,.16), 0 8px 18px -12px rgba(124,108,240,.6);transform:translateY(-3px)}
+  .sh .ic{width:24px;height:24px;border-radius:7px;background:#f1ece2;display:flex;align-items:center;justify-content:center;margin-bottom:4px;color:#6f675c}
+  .sh.on .ic{background:#ece8fd;color:#6a59e0}
+  .sh h4{margin:0;font-size:14px;font-weight:800}
+  .sh .pth{font:600 12px var(--mono);color:#8a6d3b;margin:1px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sh ul{margin:0;padding:0;list-style:none;font:500 12px/1.42 var(--mono);color:#5f584d}
+  .sh li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .term{background:#15171c;border-radius:14px;color:#d6dbe3;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 24px -16px #000}
+  .term .th{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid #262a33;font:700 12px var(--mono)}
+  .term .th .dot{width:9px;height:9px;border-radius:50%;background:#7c6cf0}
+  .term .th .tt{color:#fff;letter-spacing:.1em}
+  .term .th .ts{color:#8b93a3;font-weight:500}
+  .term .th .stg{margin-left:auto;color:#7ee2b8}
+  .term .tb{flex:1;position:relative;padding:6px 10px;font:500 12.5px/1.55 var(--mono);overflow:hidden}
+  .tl{display:flex;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:4px;padding:0 4px;position:relative}
+  .tl .n{color:#5d6575;flex:none;width:18px;text-align:right}
+  .tl.old{color:#7d8595}
+  .tl.cur{color:#f1f3f7}
+  .tl.hl{background:#2b2550}
+  .tl .tx{overflow:hidden;text-overflow:ellipsis}
+  .cursor{display:inline-block;width:7px;height:13px;background:#7ee2b8;vertical-align:-2px;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .foot{display:none;position:absolute;left:28px;right:500px;top:880px;font-size:12px;line-height:1.3;color:#9a9183;text-align:left;white-space:nowrap}
+  .finale-badge{position:absolute;right:236px;left:auto;top:30px;transform:translate(-50%,-50%) scale(var(--fs,.6));opacity:var(--fo,0);background:#1c1b19;color:#f6efe2;border-radius:999px;padding:6px 16px;font-weight:800;font-size:14px;z-index:6;white-space:nowrap;transition:none}
+  .finale-badge span{color:#9fe3c5;font-weight:600;margin-left:8px;font-family:var(--mono);font-size:12.5px}
+  .progress{position:absolute;left:0;bottom:0;height:4px;background:linear-gradient(90deg,#d99a1e,#7c6cf0,#3b82c4,#2f9e6b,#1f9a8a);width:calc(var(--gp,0)*100%)}
+
+  @media (max-width:699px){
+    .av small,.brand span,.lane .rl,.lane .tm,.chip,.lf,.colfoot,.note,.layer .lx,.outer span,.retry,.rl,.yes,.no,.dlabel small,.bignum .l,.sh .pth,.sh ul,.kicker,.foot{font-size:13px!important}
+    .lane .bav{font-size:13px}
+  }
+  /* ---------- phone ---------- */
+  @media (max-width:699px){
+    #viewport{height:auto;overflow:visible;display:block}
+    #board{width:100%;height:auto;transform:none!important;padding:16px 12px 28px;overflow:visible}
+    .head{position:static;height:auto;flex-direction:column;gap:10px}
+    .kicker{font-size:13px}
+    h1{font-size:28px;white-space:normal;line-height:1.2}
+    .repl{font-size:34px}
+    .sub{flex-wrap:wrap;white-space:normal;font-size:13px;row-gap:4px}
+    .sub span+span::before{margin:0 6px}
+    .right{padding-top:8px}
+    .av{width:32px;height:32px;font-size:14px}
+    .av small{font-size:13px;top:35px}
+    .brand span{font-size:13px}
+    .flist div,.commit .f,.tags span,.sh-head span,.finale-badge span,.bignum .l,.note{font-size:13px!important}
+    .brand .mark{width:42px;height:42px;font-size:20px}
+    .stages{position:static;height:auto;display:flex;flex-direction:column;gap:30px;margin-top:34px}
+    .col{opacity:.7;padding:12px}
+    .col.current{transform:none}
+    .colhead h2{font-size:22px}
+    .colhead .cs{font-size:13.5px;white-space:normal}
+    .arrow{top:auto;bottom:-27px;right:auto;left:50%;transform:translateX(-50%) rotate(90deg)}
+    .lanes{grid-template-columns:1fr;grid-template-rows:none} .lane{display:flex;flex-direction:column}
+    .lane .nm{font-size:17px}
+    .lane .rl,.lane .tm,.chip,.lf,.colfoot,.note,.layer .lx,.outer span,.retry{font-size:13px}
+    .step{font-size:14px}
+    .step b{font-size:13px}
+    .stat{font-size:13px}
+    .diawrap{height:96px}
+    .bottom{position:static;height:auto;display:flex;flex-direction:column;margin-top:18px}
+    .sh-cards{grid-template-columns:1fr 1fr}
+    .sh h4{font-size:15px}
+    .sh .pth,.sh ul{font-size:13px}
+    .sh ul{line-height:1.55}
+    .term .tb{font-size:13px;line-height:1.6;height:250px}
+    .tl{white-space:normal}
+    .tl .tx{white-space:normal}
+    .term .th{font-size:13px}
+    .foot{display:block;position:static;text-align:left;margin-top:12px;font-size:13px;white-space:normal}
+    .finale-badge{white-space:normal;max-width:100%}
+    .finale-badge{top:auto;right:auto;position:static;display:inline-block;transform:none;margin-top:14px;opacity:var(--fo,0)}
+    #wires{display:none}
+    .mretry{display:none!important;color:#c2373b;font-size:13px;font-weight:700;border-left:3px dashed #e5484d;padding-left:8px;margin-top:4px}
+    .col.current .mretry, .col.past .mretry, .col.finale .mretry{display:block}
+  }
+
+  /* Review fixes: readable desktop text and room for every current-stage log */
+  @media (min-width:700px){
+    h1{line-height:1.2}
+    .sub{margin-top:6px;line-height:1.3}
+    .kicker{margin-bottom:6px}
+    .avatars{gap:12px}
+    .colhead{margin-bottom:7px;min-height:36px}
+    .col{padding:10px 12px 8px}
+    .body{gap:5px}
+    .card{padding:6px 10px}
+    .card h3{margin-bottom:4px}
+    .timepill{padding:2px 9px}
+    .flist{gap:3px}
+    .flist div{padding:2px 7px}
+    .col[data-type=build] .owner .bav{width:26px;height:26px}
+    .bigcheck{padding:0}
+    .bigcheck b{font-size:32px;line-height:1.15}
+    .stack{gap:4px}
+    .layer{padding:4px 10px}
+    .diawrap{height:96px;margin-top:2px}
+    .diamond{width:222px;height:96px;transform:none;border:0;border-radius:0;background:#8a8175;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);position:relative;box-shadow:none!important}
+    .diamond::before{content:"";position:absolute;inset:3px 5px;background:#fffdf9;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+    .diamond.flash{background:#e5484d}
+    .diamond.ok{background:#2f9e6b}
+    .dlabel{width:126px;line-height:1.2}
+    .retry{position:relative;z-index:5;align-self:center;background:var(--c-bg);padding:0 5px}
+    .dlabel small{white-space:nowrap}
+    .col[data-type=ship] .body{gap:4px}
+    .col[data-type=ship] .commit{padding:5px 11px}
+    .col[data-type=ship] .commit .h{font-size:21px;line-height:1.15}
+    .col[data-type=ship] .commit .t{margin-top:1px}
+    .col[data-type=ship] .commit .f{margin-top:2px}
+    .col[data-type=ship] .fixsep{padding-top:4px}
+    .col[data-type=ship] .card{padding:5px 10px}
+    .col[data-type=ship] .card .bar{margin-top:4px!important}
+    .col[data-type=ship] .bignum{padding:3px 6px}
+    .col[data-type=ship] .bignum b{font-size:30px}
+    .lane{padding-top:5px;padding-bottom:4px}
+    .lane .stats{margin-top:10px}
+    .lane .top{grid-template-columns:24px minmax(0,1fr) auto;column-gap:6px}
+    .sh{padding:6px 9px}
+    .sh .ic{width:20px;height:20px;margin-bottom:3px}
+    .sh ul{line-height:1.35}
+    .shared{padding:7px 12px 9px}
+    .term .th{padding:5px 12px}
+    .term .tb{padding:5px 10px 8px;font-size:12.5px;line-height:15.5px}
+    .tl,.tl .tx{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+    .tl{flex:none}
+  }
+  @media (max-width:699px){
+    .head{height:auto}
+    .sh li,.sh .pth{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+    .term .tb{height:auto;min-height:250px}
+    .tl .tx{overflow-wrap:anywhere;min-width:0}
+  }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="board">
+  <div class="head">
+    <div>
+      <div class="kicker" id="kicker"></div>
+      <h1 id="title"></h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="right"><div class="avatars" id="avatars"></div><div class="brand" id="brand"></div></div>
+  </div>
+  <div class="finale-badge" id="finaleBadge"></div>
+  <div class="stages" id="stages"></div>
+  <svg id="wires" aria-hidden="true"></svg>
+  <div class="bottom">
+    <div class="shared"><div class="sh-head"><b id="shTitle"></b><span id="shSub"></span></div><div class="sh-cards" id="shCards"></div></div>
+    <div class="term"><div class="th"><span class="dot"></span><span class="tt" id="tTitle"></span><span class="ts" id="tSub"></span><span class="stg" id="tStage"></span></div><div class="tb" id="tBody"></div></div>
+  </div>
+  <div class="foot" id="foot"></div>
+  <div class="progress" id="progress"></div>
+</div></div>
+
+<script type="application/json" id="board-data">
+{
+  "meta": {
+    "pageTitle": "一份 AI 日报的诞生：六个 Bot 的早班 · 横版全流程看板",
+    "issue": "2026-12-31",
+    "timezone": "Asia/Shanghai",
+    "stageSeconds": 4,
+    "finaleSeconds": 4
+  },
+  "header": {
+    "kicker": "译霖科技 · 霖晨日刊幕后",
+    "titleParts": [
+      "一份 AI 日报的",
+      "诞生",
+      "：六个 Bot 的早班"
+    ],
+    "subtitle": [
+      "2026-12-31 这期",
+      "北京时间",
+      "06:19 开工",
+      "08:48 上线",
+      "交接只靠共享目录里的文件"
+    ],
+    "avatars": [
+      {
+        "name": "凌霜",
+        "color": "#8b7cf6"
+      },
+      {
+        "name": "陆星野",
+        "color": "#e0a526"
+      },
+      {
+        "name": "沈渊",
+        "color": "#3b82c4"
+      },
+      {
+        "name": "苏燃",
+        "color": "#e0679a"
+      },
+      {
+        "name": "墨晨",
+        "color": "#2f9e6b"
+      },
+      {
+        "name": "知夏",
+        "color": "#e06a4f"
+      }
+    ],
+    "brand": {
+      "mark": "日",
+      "label": "霖晨日刊"
+    }
+  },
+  "easterEgg": {
+    "enabled": true,
+    "stage": 4,
+    "replacement": "接力",
+    "note": "六个 Bot 接力，交接只靠文件"
+  },
+  "finale": {
+    "label": "全流程完成",
+    "note": "06:19 开工 → 08:48 上线 → 09:42 动图修复"
+  },
+  "stages": [
+    {
+      "id": "collect",
+      "title": "数据采集",
+      "subtitle": "四路并行 · 各自写进共享目录",
+      "color": "amber",
+      "type": "lanes",
+      "lanes": [
+        {
+          "bot": "凌霜",
+          "role": "产品洞察",
+          "time": "06:19 开工",
+          "color": "#8b7cf6",
+          "steps": [
+            {
+              "t": "06:19",
+              "text": "开工 · 选题 Coupa×Rossum / Google A2UI 1.0"
+            },
+            {
+              "t": "06:33",
+              "text": "两篇洞察落盘 → 通知知夏审核"
+            }
+          ],
+          "stats": [
+            {
+              "v": 2,
+              "label": "篇产品洞察"
+            },
+            {
+              "v": 2,
+              "label": "套模板"
+            }
+          ],
+          "files": "product-insights/ · 详情图 3 + 5 张"
+        },
+        {
+          "bot": "陆星野",
+          "role": "巨头与模型",
+          "time": "06:27 交齐",
+          "color": "#d99a1e",
+          "steps": [
+            {
+              "t": "06:27",
+              "text": "15 家公司卡片更新完成"
+            },
+            {
+              "t": "06:28",
+              "text": "19 份数据文件校验通过"
+            }
+          ],
+          "stats": [
+            {
+              "v": 15,
+              "label": "家公司"
+            },
+            {
+              "v": 11,
+              "label": "家有新动态"
+            },
+            {
+              "v": 82,
+              "label": "条近 7 天"
+            },
+            {
+              "v": 45,
+              "label": "条榜单 3×15"
+            },
+            {
+              "v": 39,
+              "label": "条发布日历"
+            }
+          ],
+          "files": "company-models/ · 19 份校验通过"
+        },
+        {
+          "bot": "沈渊",
+          "role": "技术动态",
+          "time": "06:30 计划触发",
+          "color": "#3b82c4",
+          "steps": [
+            {
+              "t": "06:41",
+              "text": "技术动态写盘"
+            },
+            {
+              "t": "06:42",
+              "text": "两篇产品洞察技术分析写盘"
+            }
+          ],
+          "stats": [
+            {
+              "v": 35,
+              "label": "条精选"
+            },
+            {
+              "v": 15,
+              "label": "个来源"
+            },
+            {
+              "v": 2,
+              "label": "篇技术深读"
+            },
+            {
+              "v": 8,
+              "label": "条本周 Agent 产品"
+            }
+          ],
+          "files": "架构实验室沿用 12-30 的 8 张图"
+        },
+        {
+          "bot": "苏燃",
+          "role": "AI 热点",
+          "time": "07:25 计划开工",
+          "color": "#d9578f",
+          "steps": [
+            {
+              "t": "07:38",
+              "text": "内容定稿，排出 TOP9"
+            },
+            {
+              "t": "07:44",
+              "text": "131 项自检全过，落盘"
+            }
+          ],
+          "stats": [
+            {
+              "v": 9,
+              "label": "条 TOP9"
+            },
+            {
+              "v": 121,
+              "label": "条一周精选"
+            },
+            {
+              "v": 17,
+              "label": "条国内动态"
+            },
+            {
+              "v": 33,
+              "label": "个词云词"
+            },
+            {
+              "v": 6,
+              "label": "条热议"
+            },
+            {
+              "v": 10,
+              "label": "条大咖观点"
+            }
+          ],
+          "files": "ai-hotspots/ · 131 项自检全过"
+        }
+      ],
+      "footer": "四路按真实时间排序，各自并行 · 架构实验室沿用 12-30 的 8 张图",
+      "shared": [
+        "dir",
+        "routine"
+      ],
+      "log": [
+        "06:19 凌霜 开始 · 选题 Coupa×Rossum 应付账款 / Google A2UI 1.0",
+        "06:27 15 家公司卡片更新完成，11 家今天有新动态，近 7 天共 82 条",
+        "06:27 LMArena 三个榜单各前 15 名已刷新",
+        "06:27 发布日历 39 条：待发布 28 条，近 7 天已发布 11 条",
+        "06:27 「接下来关注」6 条逐条复查，发布时间均无变化",
+        "06:28 19 份数据文件校验通过，STATUS.md 已写好",
+        "06:33 凌霜 两篇详情页 + 卡片图落盘 → 通知知夏审核",
+        "06:41 沈渊 技术动态写盘：精选 35 条、来源 15 个、技术深读 2 篇",
+        "06:42 沈渊 产品洞察技术底座分析写盘：Coupa × Rossum、Google A2UI",
+        "07:38 苏燃 内容定稿，排出 TOP9",
+        "07:44 苏燃 自检通过，数据文件落盘"
+      ]
+    },
+    {
+      "id": "build",
+      "title": "墨晨构建",
+      "subtitle": "读全部数据 · 16 套主题",
+      "color": "violet",
+      "type": "build",
+      "owner": {
+        "bot": "墨晨",
+        "role": "排版 · 构建页面"
+      },
+      "time": "08:06 前完成构建交审",
+      "inputs": [
+        "product-insights/",
+        "company-models/",
+        "agent-tech/",
+        "ai-hotspots/"
+      ],
+      "output": {
+        "file": "publish/site/index.html",
+        "note": "archive/2026-12-31.html"
+      },
+      "checks": {
+        "passed": 226,
+        "total": 226,
+        "label": "自测通过"
+      },
+      "notes": [],
+      "shared": [
+        "dir",
+        "templates"
+      ],
+      "log": [
+        "墨晨 读 /workspace/shared/ 下各站数据",
+        "墨晨 16 套主题一起构建 → publish/site/",
+        "墨晨 自测 226/226 通过",
+        "墨晨 08:06 前完成构建交审"
+      ]
+    },
+    {
+      "id": "review",
+      "title": "知夏审核",
+      "subtitle": "点击测试 · 退回修改 · 复审",
+      "color": "blue",
+      "type": "checks",
+      "owner": {
+        "bot": "知夏",
+        "role": "审核与推送"
+      },
+      "time": "08:06 开始点击测试",
+      "layers": [
+        {
+          "title": "点击测试",
+          "text": "08:06 开始 · 6 套主题 452 个状态",
+          "tone": "green"
+        },
+        {
+          "title": "首轮结果",
+          "text": "446 个通过 · 6 个失败",
+          "tone": "blue"
+        },
+        {
+          "title": "失败重测",
+          "text": "6 个失败单独重测 63/63 通过",
+          "tone": "amber"
+        },
+        {
+          "title": "洞察复审",
+          "text": "凌霜洞察首轮被退回 3 处 · 改完复审通过",
+          "tone": "orange"
+        },
+        {
+          "title": "头条配图",
+          "text": "3 个来源无原图 · 保留 AI 示意图并标注",
+          "tone": "rose"
+        }
+      ],
+      "diamond": {
+        "label": "通过了吗？",
+        "yes": "是",
+        "no": "否",
+        "retry": "退回修改 → 复审通过"
+      },
+      "counter": {
+        "value": 452,
+        "label": "个页面状态"
+      },
+      "shared": [
+        "qa",
+        "templates"
+      ],
+      "log": [
+        "08:06 知夏 开始全量真实点击检查",
+        "知夏 452 个页面状态，446 个通过",
+        "知夏 6 个失败单独重测 63/63 全部通过",
+        "知夏 退回 3 处 → 凌霜 重画首页小图、补 MECHANISM 03 → 复审通过",
+        "知夏 头条配图：3 个来源都没有原图，保留 AI 示意图"
+      ]
+    },
+    {
+      "id": "ship",
+      "title": "上线",
+      "subtitle": "08:48 上线 · 09:42 动图修复",
+      "color": "green",
+      "type": "ship",
+      "time": "08:48 推送上线",
+      "commit": {
+        "hash": "b26f2ac",
+        "text": "发布当日日报",
+        "files": 62,
+        "unit": "个文件"
+      },
+      "verify": "约 40 秒后核对线上 md5，7 个关键文件全部一致",
+      "shared": [
+        "repo",
+        "templates"
+      ],
+      "log": [
+        "08:48 知夏 推送上线：提交 b26f2ac，62 个文件",
+        "08:48 约 40 秒后核对线上 md5，7 个关键文件全部一致",
+        "09:42 知夏 修复推送：提交 4de1562",
+        "09:42 洞察图在开启减弱动态效果时也照常播放",
+        "09:42 16 套主题在减弱动态效果开和关两种设置下都测过"
+      ],
+      "fix": {
+        "time": "09:42 修复推送",
+        "commit": {
+          "hash": "4de1562",
+          "text": "动图修复：减弱动态效果下也照常播放"
+        },
+        "big": {
+          "value": 16,
+          "unit": "套主题",
+          "label": "减弱动态效果开 / 关都测过"
+        },
+        "notes": [
+          "洞察图都在动",
+          "页面无报错"
+        ],
+        "outer": {
+          "title": "第二天",
+          "text": "06:19 起，六个 Bot 再跑一遍"
+        }
+      }
+    }
+  ],
+  "shared": {
+    "title": "Shared",
+    "subtitle": "共享基础设施 · 每一站都从这里读写",
+    "cards": [
+      {
+        "id": "dir",
+        "icon": "dir",
+        "title": "共享数据目录",
+        "path": "/workspace/shared",
+        "lines": [
+          "product-insights/ · 凌霜",
+          "company-models/ · 陆星野",
+          "agent-tech/ · 沈渊",
+          "ai-hotspots/ · 苏燃"
+        ]
+      },
+      {
+        "id": "routine",
+        "icon": "clock",
+        "title": "例行任务",
+        "path": "按计划触发",
+        "lines": [
+          "凌霜 周二、四 06:19",
+          "沈渊 工作日 06:30（计划）",
+          "苏燃 07:25（计划）",
+          "陆星野 06:15 左右（计划）"
+        ]
+      },
+      {
+        "id": "qa",
+        "icon": "check",
+        "title": "测试脚本",
+        "path": "qa/qa.sh",
+        "lines": [
+          "发布前检查入口",
+          "452 个页面状态",
+          "226/226 自测 · 墨晨"
+        ]
+      },
+      {
+        "id": "templates",
+        "icon": "grid",
+        "title": "模板库",
+        "path": "insight-templates/",
+        "lines": [
+          "11 套洞察动态模板",
+          "凌霜维护",
+          "按题材择优"
+        ]
+      },
+      {
+        "id": "repo",
+        "icon": "repo",
+        "title": "发布仓库",
+        "path": "xiaoyi9896/ai-daily",
+        "lines": [
+          "b26f2ac · 08:48 上线",
+          "4de1562 · 09:42 修复",
+          "推送只由知夏来做"
+        ]
+      }
+    ]
+  },
+  "terminal": {
+    "title": "LOG",
+    "subtitle": "各站真实运行记录 · 北京时间",
+    "source": "daily-process/"
+  },
+  "footer": "时间均为北京时间，取自 2026-12-31 这期各站的真实文件时间、运行记录和 git 提交 · 周四架构实验室沿用 12-30 的 8 张图"
+}
+</script>
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('board-data').textContent || '{}');
+  if (!D.stages) return;
+  const $ = (s, r=document) => r.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const clamp = (x,a=0,b=1) => Math.max(a, Math.min(b, x));
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = x => 1 - Math.pow(1 - x, 3);
+  const stages = D.stages, N = stages.length;
+  const stageSec = (D.meta && D.meta.stageSeconds) || 4;
+  const finSec = (D.meta && D.meta.finaleSeconds) || 4;
+  const LOOP = N * stageSec + finSec;
+  if (D.meta && D.meta.pageTitle) document.title = D.meta.pageTitle;
+
+  // ---------- header ----------
+  const H = D.header || {};
+  $('#kicker').textContent = H.kicker || '';
+  const tp = H.titleParts || [H.title || ''];
+  $('#title').innerHTML = tp.map((t,i) => i === 1 && tp.length > 1 ? '<span class="eggword" id="eggword">' + esc(t) + '<span class="strike"></span></span>' : esc(t)).join('') + '<span class="repl" id="repl"></span>';
+  const egg = D.easterEgg || {};
+  $('#repl').textContent = egg.replacement || '';
+  $('#sub').innerHTML = (H.subtitle || []).map(s => '<span>' + esc(s) + '</span>').join('') + (egg.note ? '' : '');
+  $('#avatars').innerHTML = (H.avatars || []).map(a => '<div class="av" data-name="' + esc(a.name) + '" style="background:' + esc(a.color) + ';color:' + esc(a.color) + '"><span style="color:#fff">' + esc(a.name.slice(-1)) + '</span><small>' + esc(a.name) + '</small></div>').join('');
+  if (H.brand) $('#brand').innerHTML = '<div class="mark">' + esc(H.brand.mark) + '</div><span>' + esc(H.brand.label) + '</span>';
+  if (D.finale) $('#finaleBadge').innerHTML = esc(D.finale.label) + (D.finale.note ? '<span>' + esc(D.finale.note) + '</span>' : '');
+
+  // ---------- stages ----------
+  const chip = (cls, txt) => '<span class="chip ' + cls + '">' + txt + '</span>';
+  function laneHTML(l, i){
+    return '<div class="lane rv" data-lane="' + i + '" style="--lc:' + esc(l.color) + '">' +
+      '<div class="top"><div class="bav">' + esc(l.bot.slice(-1)) + '</div><div><div class="nm">' + esc(l.bot) + '</div><div class="rl">' + esc(l.role) + '</div></div>' +
+      '<span class="tm">' + esc(l.time) + '</span><span class="chip queued" data-chip>排队</span></div>' +
+      '<div class="steps">' + (l.steps || []).map(s => '<div class="step rv" data-step><b>' + esc(s.t) + '</b><span>' + esc(s.text) + '</span><i>✓</i></div>').join('') + '</div>' +
+      '<div class="stats">' + (l.stats || []).map(s => '<span class="stat"><b data-count="' + (+s.v) + '">0</b>' + esc(s.label) + '</span>').join('') + '</div>' +
+      '<div class="bar showbar"><i></i></div>' +
+      (l.files ? '<div class="lf">' + esc(l.files) + '</div>' : '') + '<div class="bar"><i></i></div>' +
+    '</div>';
+  }
+  function bodyHTML(s){
+    if (s.type === 'lanes') return '<div class="lanes">' + s.lanes.map(laneHTML).join('') + '</div>' + (s.footer ? '<div class="colfoot lf-foot">' + esc(s.footer) + '</div>' : '');
+    const owner = s.owner ? '<div class="card owner rv" data-rv="0"><div class="bav">' + esc(s.owner.bot.slice(-1)) + '</div><div><div class="nm">' + esc(s.owner.bot) + '</div><div class="rl">' + esc(s.owner.role) + '</div></div></div>' : '';
+    if (s.type === 'build') return owner +
+      '<div class="rv" data-rv="0"><span class="timepill">' + esc(s.time) + '</span></div>' +
+      '<div class="card rv" data-rv="1"><h3>读取共享目录</h3><div class="flist">' + (s.inputs || []).map(f => '<div>' + esc(f) + '<span>✓</span></div>').join('') + '</div></div>' +
+      '<div class="down">▼</div>' +
+      '<div class="card rv" data-rv="2"><h3>构建产物</h3><div class="flist"><div>' + esc(s.output.file) + '<span>✓</span></div><div>' + esc(s.output.note) + '<span>✓</span></div></div>' +
+        '<div class="bar" style="margin-top:7px"><i style="background:var(--c)"></i></div></div>' +
+      '<div class="card rv" data-rv="3"><div class="bigcheck"><b><span data-count="' + s.checks.passed + '">0</span>/' + s.checks.total + '</b><span>' + esc(s.checks.label) + '</span></div></div>' +
+      ((s.notes || []).length ? '<div class="note rv" data-rv="3">' + s.notes.map(esc).join('<br>') + '</div>' : '');
+    if (s.type === 'checks') return '<div class="rv" data-rv="0"><span class="timepill">' + esc(s.time) + '</span></div>' +
+      '<div class="stack">' + s.layers.map((L,i) => '<div class="layer" data-layer="' + i + '" data-tone="' + esc(L.tone) + '"><div class="lt"><span>' + (i+1) + ' · ' + esc(L.title) + '</span><span class="lk">✓</span></div><div class="lx">' + esc(L.text) + '</div></div>').join('') + '</div>' +
+      '<div class="diawrap rv" data-rv="1"><span class="yes">' + esc(s.diamond.yes) + ' ✓</span><div class="diamond" id="diamond"></div><div class="dlabel">' + esc(s.diamond.label) + '<small>' + esc(s.counter.value) + ' ' + esc(s.counter.label) + '</small></div><span class="no">' + esc(s.diamond.no) + '</span></div>' +
+      '<div class="retry rv" data-rv="2">' + esc(s.diamond.retry) + '</div><div class="mretry">↩ ' + esc(s.diamond.retry) + '（红色虚线回流）</div>';
+    if (s.type === 'ship') return '<div class="rv" data-rv="0"><span class="timepill">' + esc(s.time) + '</span></div>' +
+      '<div class="commit rv" data-rv="1"><div class="h">' + esc(s.commit.hash) + '</div><div class="t">' + esc(s.commit.text) + '</div><div class="f"><span data-count="' + s.commit.files + '">0</span> ' + esc(s.commit.unit) + '</div></div>' +
+      '<div class="card rv" data-rv="2"><h3>线上核对</h3><div class="note" style="font-size:13px;color:#3d3830">' + esc(s.verify) + '</div><div class="bar" style="margin-top:7px"><i style="background:var(--c)"></i></div></div>' +
+      (s.fix ? '<div class="rv fixsep" data-rv="3"><span class="timepill">' + esc(s.fix.time) + '</span></div>' +
+      '<div class="commit rv" data-rv="3"><div class="h">' + esc(s.fix.commit.hash) + '</div><div class="t">' + esc(s.fix.commit.text) + '</div></div>' +
+      '<div class="bignum rv" data-rv="4"><b data-count="' + s.fix.big.value + '">0</b><span class="u">' + esc(s.fix.big.unit) + '</span><div class="l">' + esc(s.fix.big.label) + '</div></div>' +
+      '<div class="tags rv" data-rv="4">' + (s.fix.notes || []).map(n => '<span>' + esc(n) + '</span>').join('') + '</div>' : '');
+    if (s.type === 'fix') return '<div class="rv" data-rv="0"><span class="timepill">' + esc(s.time) + '</span></div>' +
+      '<div class="commit rv" data-rv="1"><div class="h">' + esc(s.commit.hash) + '</div><div class="t">' + esc(s.commit.text) + '</div></div>' +
+      '<div class="bignum rv" data-rv="2"><b data-count="' + s.big.value + '">0</b><span class="u">' + esc(s.big.unit) + '</span><div class="l">' + esc(s.big.label) + '</div></div>' +
+      '<div class="tags rv" data-rv="3">' + (s.notes || []).map(n => '<span>' + esc(n) + '</span>').join('') + '</div>' +
+      (s.outer ? '<div class="outer rv" data-rv="3"><b>' + esc(s.outer.title) + '</b><span>' + esc(s.outer.text) + '</span></div>' : '');
+    return '';
+  }
+  $('#stages').innerHTML = stages.map((s,i) => '<section class="col" data-i="' + i + '" data-type="' + esc(s.type) + '" data-color="' + esc(s.color) + '">' +
+    '<div class="colhead"><div class="num">' + (i+1) + '</div><div class="txt"><h2>' + esc(s.title) + '</h2><div class="cs">' + esc(s.subtitle || '') + '</div></div></div>' +
+    '<div class="body">' + bodyHTML(s) + '</div>' +
+    (i < N - 1 ? '<svg class="arrow" viewBox="0 0 24 14"><path d="M1 7 H19 M14 2 L20 7 L14 12"/></svg>' : '') +
+    '</section>').join('');
+
+  // ---------- shared + terminal ----------
+  const S = D.shared || {cards:[]};
+  $('#shTitle').textContent = S.title || 'Shared';
+  $('#shSub').textContent = S.subtitle || '';
+  const icons = {
+    dir: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h6l2 2h10v11H3z"/></svg>',
+    clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>',
+    grid: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
+    repo: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 7.5v9M18 11.5c0 4-6 3-12 5"/></svg>'
+  };
+  $('#shCards').innerHTML = S.cards.map(c => '<div class="sh" data-id="' + esc(c.id) + '"><div class="ic">' + (icons[c.icon] || icons.dir) + '</div><h4>' + esc(c.title) + '</h4><div class="pth">' + esc(c.path) + '</div><ul>' + (c.lines || []).map(l => '<li>' + esc(l) + '</li>').join('') + '</ul></div>').join('');
+  const T = D.terminal || {};
+  $('#tTitle').textContent = T.title || 'LOG';
+  $('#tSub').textContent = T.subtitle || '';
+  $('#foot').textContent = D.footer || '';
+
+  const cols = [...document.querySelectorAll('.col')];
+  const stageOwners = [['凌霜','陆星野','沈渊','苏燃'], ['墨晨'], ['知夏'], ['知夏']];
+
+  // ---------- wires (retry path) ----------
+  const wires = $('#wires');
+  function layoutWires(){
+    if (innerWidth < 700) return;
+    const board = $('#board').getBoundingClientRect();
+    const sc = board.width / 1600;
+    const rel = el => { const r = el.getBoundingClientRect(); return { l:(r.left-board.left)/sc, t:(r.top-board.top)/sc, r:(r.right-board.left)/sc, b:(r.bottom-board.top)/sc, cx:(r.left+r.width/2-board.left)/sc, cy:(r.top+r.height/2-board.top)/sc }; };
+    const dia = $('#diamond'); if (!dia) return;
+    const d = rel(dia), review = rel(cols[2]), build = rel(cols[Math.max(0, 1)]);
+    const y = Math.max(review.b, build.b) + 10;
+    const x0 = d.cx, y0 = d.b + 2;
+    const xt = build.cx;
+    const path = 'M' + x0 + ' ' + y0 + ' V' + y + ' H' + (xt + 8);
+    wires.innerHTML = '<path class="retryline" id="retryline" d="' + path + '"/><path d="M' + (xt+9) + ' ' + (y-5) + ' L' + (xt+2) + ' ' + y + ' L' + (xt+9) + ' ' + (y+5) + '" fill="none" stroke="#e5484d" stroke-width="2.2" class="retryline" id="retryhead"/>';
+  }
+
+  // ---------- clock ----------
+  const params = new URLSearchParams(location.search);
+  const fixedT = params.has('t') ? parseFloat(params.get('t')) : null;
+  const t0 = performance.now();
+  let lastKey = '';
+
+  const chipText = { queued: '排队', working: '进行中', verifying: '核对中', done: '完成' };
+  function setChip(el, state){ if (!el) return; el.className = 'chip ' + state; el.textContent = chipText[state] || state; }
+
+  function render(t){
+    t = ((t % LOOP) + LOOP) % LOOP;
+    const finale = t >= N * stageSec;
+    const cur = finale ? N : Math.floor(t / stageSec);
+    const p = finale ? 1 : (t - cur * stageSec) / stageSec;
+    document.documentElement.dataset.stage = finale ? 'finale' : String(cur + 1);
+    document.documentElement.dataset.t = t.toFixed(2);
+
+    cols.forEach((c, i) => {
+      c.classList.toggle('current', !finale && i === cur);
+      c.classList.toggle('past', !finale && i < cur);
+      c.classList.toggle('finale', finale);
+      const arrow = c.querySelector('.arrow');
+      if (arrow) arrow.classList.toggle('lit', finale || i < cur || i === cur);
+      const active = finale || i < cur;
+      const lp = (!finale && i === cur) ? p : (active ? 1 : 0);
+      // generic reveals
+      c.querySelectorAll('[data-rv]').forEach(el => {
+        const k = +el.dataset.rv;
+        el.style.setProperty('--p', active ? 1 : ease(seg(lp, k * 0.16, k * 0.16 + 0.22)).toFixed(3));
+      });
+      c.querySelectorAll('.bar i').forEach(b => { b.style.setProperty('--bp', active ? 1 : ease(seg(lp, 0.1, 0.9)).toFixed(3)); });
+      // counters
+      c.querySelectorAll('[data-count]').forEach(el => {
+        const v = +el.dataset.count;
+        const f = active ? 1 : ease(seg(lp, 0.15, 0.85));
+        el.textContent = Math.round(v * f);
+      });
+      // lanes
+      const lanes = [...c.querySelectorAll('.lane')];
+      lanes.forEach((ln, j) => {
+        const n = lanes.length;
+        const a = j * (0.62 / n), b = a + 0.36;
+        const q = active ? 1 : ease(seg(lp, a, a + 0.12));
+        ln.style.setProperty('--p', q.toFixed(3));
+        const prog = active ? 1 : seg(lp, a, b);
+        ln.querySelector('.bar i').style.setProperty('--bp', ease(prog).toFixed(3));
+        ln.querySelectorAll('[data-count]').forEach(el => { el.textContent = Math.round(+el.dataset.count * ease(prog)); });
+        const steps = [...ln.querySelectorAll('[data-step]')];
+        steps.forEach((st, k) => { st.style.setProperty('--p', active ? 1 : seg(prog, 0.35 + k * 0.3, 0.5 + k * 0.3).toFixed(3)); });
+        let state = 'queued';
+        if (active || prog >= 1) state = 'done';
+        else if (prog > 0.55) state = 'verifying';
+        else if (prog > 0) state = 'working';
+        setChip(ln.querySelector('[data-chip]'), state);
+      });
+      // check stack
+      const layers = [...c.querySelectorAll('.layer')];
+      layers.forEach((L, k) => {
+        const on = active || lp > 0.1 + k * 0.13;
+        L.classList.toggle('on', on);
+      });
+      const dia = c.querySelector('.diamond');
+      if (dia) {
+        dia.classList.toggle('flash', !active && lp > 0.62 && lp < 0.8);
+        dia.classList.toggle('ok', active || lp >= 0.8);
+      }
+    });
+
+    // retry line visible during review and after
+    const showRetry = finale || cur > 2 || (cur === 2 && p > 0.6);
+    wires.querySelectorAll('.retryline').forEach(el => el.classList.toggle('show', showRetry));
+
+    // shared
+    const ids = finale ? S.cards.map(c => c.id) : (stages[cur].shared || []);
+    document.querySelectorAll('.sh').forEach(el => el.classList.toggle('on', ids.includes(el.dataset.id)));
+
+    // avatars
+    const owners = finale ? null : stageOwners[cur];
+    document.querySelectorAll('.av').forEach(el => el.classList.toggle('on', finale || (owners && owners.includes(el.dataset.name))));
+
+    // easter egg
+    const eggStage = (egg.stage || N) - 1;
+    let strike = 0, write = 0;
+    if (egg.enabled && (finale || cur > eggStage || (cur === eggStage && p > 0.25))) {
+      const base = (!finale && cur === eggStage) ? p : 1;
+      strike = (!finale && cur === eggStage) ? seg(base, 0.25, 0.5) : 1;
+      write = (!finale && cur === eggStage) ? seg(base, 0.5, 0.85) : 1;
+    }
+    const ew = $('#eggword');
+    if (ew) { ew.style.setProperty('--strike', strike.toFixed(3)); ew.classList.toggle('struck', strike > 0.5); }
+    $('#repl').style.setProperty('--write', write.toFixed(3));
+    $('#sub').style.setProperty('--write', write.toFixed(3));
+
+    // finale badge
+    const fb = $('#finaleBadge');
+    const fo = finale ? ease(seg((t - N * stageSec) / finSec, 0, 0.25)) : 0;
+    fb.style.setProperty('--fo', fo.toFixed(3));
+    fb.style.setProperty('--fs', (0.8 + 0.2 * fo).toFixed(3));
+    $('#progress').style.setProperty('--gp', (t / LOOP).toFixed(4));
+
+    // terminal
+    renderTerminal(cur, p, finale, t);
+  }
+
+  function renderTerminal(cur, p, finale, t){
+    const body = $('#tBody');
+    const mobile = innerWidth < 700;
+    const maxLines = 9;
+    let lines = [];
+    let n = 0;
+    const upto = finale ? N - 1 : cur;
+    for (let i = 0; i < upto; i++) (stages[i].log || []).forEach(l => lines.push({ text: l, old: true, n: ++n }));
+    const curLines = stages[upto].log || [];
+    const frac = finale ? 1 : p;
+    const shown = finale ? curLines.length : Math.min(curLines.length, Math.floor(frac / 0.82 * curLines.length) + 1);
+    const within = finale ? 1 : clamp((frac / 0.82 * curLines.length) - (shown - 1));
+    curLines.slice(0, shown).forEach((l, k) => {
+      const last = k === shown - 1 && !finale;
+      const txt = last ? l.slice(0, Math.ceil(l.length * ease(within))) : l;
+      lines.push({ text: txt, old: finale, cur: !finale, hl: k === shown - 1, typing: last && within < 1, n: ++n });
+    });
+    // Keep every log entry belonging to the current stage visible.
+    const currentCount = finale ? 0 : curLines.length;
+    lines = lines.slice(-Math.max(maxLines, currentCount));
+    const key = lines.map(l => l.text + l.hl).join('|') + upto + finale;
+    if (key === lastKey) return;
+    lastKey = key;
+    body.innerHTML = lines.map(l => '<div class="tl ' + (l.old ? 'old' : 'cur') + (l.hl ? ' hl' : '') + '"><span class="n">' + String(l.n).padStart(2, '0') + '</span><span class="tx">' + esc(l.text) + (l.typing ? '<span class="cursor"></span>' : '') + '</span></div>').join('');
+    $('#tStage').textContent = finale ? '✓ ' + ((D.finale && D.finale.label) || 'done') : (upto + 1) + '/' + N + ' ' + stages[upto].title;
+  }
+
+  function fit(){
+    const board = $('#board');
+    if (innerWidth < 700) { board.style.transform = ''; return; }
+    const s = Math.min(innerWidth / 1600, innerHeight / 900);
+    board.style.transform = 'scale(' + s + ')';
+  }
+  function frame(now){
+    const t = fixedT !== null ? fixedT : (now - t0) / 1000;
+    render(t);
+    requestAnimationFrame(frame);
+  }
+  fit(); layoutWires();
+  addEventListener('resize', () => { fit(); layoutWires(); lastKey = ''; });
+  requestAnimationFrame(frame);
+  window.__board = { render, LOOP, stageSec };
+})();
+</script>
+</body>
+</html>
