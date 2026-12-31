@@ -3056,16 +3056,16 @@ html[data-theme=dark]{background:#110c06!important}
   background:linear-gradient(135deg, #fde68a, #de8c4a 65%, #b98f10)!important;
   box-shadow:0 4px 14px rgba(245,197,99,.34), 0 0 0 2px rgba(17, 12, 6,.68)!important;
 }
-    .sn29-svg { display:block; width:100%; height:auto; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
-    .sn29-svg text, .sn29-svg tspan { stroke:none !important; stroke-width:0 !important; }
-    .sn29-title { fill:#f1f5f9; font-weight:700; }
-    .sn29-sub { fill:#baaa9e; }
-    .sn29-flow { stroke-dasharray:6 5; animation:sn29Dash 1.9s linear infinite; }
-    .sn29-flow2 { stroke-dasharray:5 5; animation:sn29Dash 2.6s linear infinite; }
-    .sn29-pulse { animation:sn29Pulse 2.8s ease-in-out infinite; }
-    .sn29-pulse2 { animation:sn29Pulse 2.8s ease-in-out infinite 1.1s; }
-    @keyframes sn29Dash { to { stroke-dashoffset:-22; } }
-    @keyframes sn29Pulse { 0%,100% { opacity:.76; } 50% { opacity:1; } }
+.hs-coupa text{stroke:none!important;stroke-width:0!important;font-family:inherit}
+.hs-coupa .fl{stroke-dasharray:3 4;animation:hsCoupa 1.8s linear infinite}
+@keyframes hsCoupa{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.hs-coupa .fl{animation:none}}
+.hs-a2ui text{stroke:none!important;stroke-width:0!important;font-family:inherit}
+.hs-a2ui .fl{stroke-dasharray:3 4;animation:hsA2ui 1.8s linear infinite}
+@keyframes hsA2ui{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.hs-a2ui .fl{animation:none}}
+.coupa31ap{display:block;width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}.coupa31ap text,.coupa31ap tspan{stroke:none!important;stroke-width:0!important}.coupa31ap-flow{stroke-dasharray:6 4;animation:coupa31ap-dash 1.8s linear infinite}.coupa31ap-pulse{animation:coupa31ap-pulse 3.6s ease-in-out infinite}@keyframes coupa31ap-dash{to{stroke-dashoffset:-20}}@keyframes coupa31ap-pulse{0%,100%{stroke-opacity:.6}50%{stroke-opacity:1}}@media(prefers-reduced-motion:reduce){.coupa31ap *{animation:none!important}}
+.coupa31ap{display:block;width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}.coupa31ap text,.coupa31ap tspan{stroke:none!important;stroke-width:0!important}.coupa31ap-flow{stroke-dasharray:6 4;animation:coupa31ap-dash 1.8s linear infinite}.coupa31ap-pulse{animation:coupa31ap-pulse 3.6s ease-in-out infinite}@keyframes coupa31ap-dash{to{stroke-dashoffset:-20}}@keyframes coupa31ap-pulse{0%,100%{stroke-opacity:.6}50%{stroke-opacity:1}}@media(prefers-reduced-motion:reduce){.coupa31ap *{animation:none!important}}
     .sn29-svg { display:block; width:100%; height:auto; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
     .sn29-svg text, .sn29-svg tspan { stroke:none !important; stroke-width:0 !important; }
     .sn29-title { fill:#f1f5f9; font-weight:700; }
@@ -3139,16 +3139,8 @@ html[data-theme=dark]{background:#110c06!important}
 .pi04-r3 { animation: pi04-row 4s ease-in-out 1.2s infinite; }
 .pi04-r4 { animation: pi04-row 4s ease-in-out 1.8s infinite; }
 @keyframes pi04-row { 0%, 20%, 100% { opacity: .4; } 8% { opacity: 1; } }
-    .cc29-svg { display:block; width:100%; height:auto; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
-    .cc29-svg text, .cc29-svg tspan { stroke:none !important; stroke-width:0 !important; }
-    .cc29-t { fill:#f1f5f9; font-weight:700; }
-    .cc29-s { fill:#baaa9e; }
-    .cc29-arc { stroke-dasharray:7 5; animation:cc29Dash 2.0s linear infinite; }
-    .cc29-arc2 { stroke-dasharray:5 5; animation:cc29Dash 3.0s linear infinite; }
-    .cc29-p1 { animation:cc29Pulse 2.8s ease-in-out infinite 0s; }
-    .cc29-p2 { animation:cc29Pulse 2.8s ease-in-out infinite 1.2s; }
-    @keyframes cc29Dash { to { stroke-dashoffset:-24; } }
-    @keyframes cc29Pulse { 0%,100% { opacity:.76; } 50% { opacity:1; } }
+.a2ui31prod{display:block;width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}.a2ui31prod text,.a2ui31prod tspan{stroke:none!important;stroke-width:0!important}.a2ui31prod-flow{stroke-dasharray:6 4;animation:a2ui31prod-dash 1.8s linear infinite}.a2ui31prod-pulse{animation:a2ui31prod-pulse 3.6s ease-in-out infinite}@keyframes a2ui31prod-dash{to{stroke-dashoffset:-20}}@keyframes a2ui31prod-pulse{0%,100%{stroke-opacity:.6}50%{stroke-opacity:1}}@media(prefers-reduced-motion:reduce){.a2ui31prod *{animation:none!important}}
+.a2ui31prod{display:block;width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}.a2ui31prod text,.a2ui31prod tspan{stroke:none!important;stroke-width:0!important}.a2ui31prod-flow{stroke-dasharray:6 4;animation:a2ui31prod-dash 1.8s linear infinite}.a2ui31prod-pulse{animation:a2ui31prod-pulse 3.6s ease-in-out infinite}@keyframes a2ui31prod-dash{to{stroke-dashoffset:-20}}@keyframes a2ui31prod-pulse{0%,100%{stroke-opacity:.6}50%{stroke-opacity:1}}@media(prefers-reduced-motion:reduce){.a2ui31prod *{animation:none!important}}
     .cc29-svg { display:block; width:100%; height:auto; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
     .cc29-svg text, .cc29-svg tspan { stroke:none !important; stroke-width:0 !important; }
     .cc29-t { fill:#f1f5f9; font-weight:700; }
