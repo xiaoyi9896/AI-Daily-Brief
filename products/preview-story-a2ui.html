@@ -249,10 +249,9 @@ figcaption{padding:12px 6px 3px;font-size:13px;color:var(--muted);display:grid;g
 p.nl-beat{padding:10px 14px;border-radius:10px}
 .mech.nl-beat{padding-left:14px;padding-right:14px;border-radius:10px}
 .nl-on .nl-beat{transition:opacity .6s ease,box-shadow .6s ease,transform .6s ease}
-.nl-on .nl-sec.nl-act .nl-beat{opacity:.5}
-.nl-on .nl-sec.nl-act .nl-beat.nl-cur{opacity:1;box-shadow:0 0 0 2px var(--nl-accent),0 10px 28px rgba(0,0,0,.08);transform:translateY(-2px)}
+.nl-on .nl-beat.nl-cur{opacity:1;box-shadow:0 0 0 2px var(--nl-accent),0 10px 28px rgba(0,0,0,.08);transform:translateY(-2px)}
 .nl-on .nl-sec .sec-head h2 .sn{transition:background .5s,color .5s;border-radius:6px;padding:2px 6px;margin-left:-6px}
-.nl-on .nl-sec.nl-act .sec-head h2 .sn{background:var(--nl-accent);color:#fff}
+.nl-on .nl-sec.nl-act .sec-head h2 .sn,.nl-on .nl-sec.nl-pulse .sec-head h2 .sn{background:var(--nl-accent);color:#fff}
 .nl-mk{background-image:linear-gradient(transparent 55%,var(--nl-hl) 55%);background-repeat:no-repeat;background-size:0% 100%;transition:background-size .9s cubic-bezier(.4,0,.2,1);border-radius:2px}
 .nl-cur .nl-mk{background-size:100% 100%}
 .nl-cur mark.nl-mk,.nl-cur .nl-num.nl-mk{color:var(--ink,#191916)}
@@ -265,7 +264,7 @@ p.nl-beat{padding:10px 14px;border-radius:10px}
 @media (max-width:900px){.nl-rail{top:auto;bottom:10px;right:50%;transform:translateX(50%);flex-direction:row;padding:5px 6px}.nl-rail button{width:28px;height:24px}}
 </style>
 <script id="nl-story-js">
-/* 整页叙事层 · 当前小节随滚动切换；小节内的段落按顺序逐块点亮，关键句与数字加荧光底色，循环往复 */
+/* 整页叙事层 · 同一个节拍带动整页：每一节同时按顺序逐块点亮，关键句与数字刷荧光底色，不置灰、不依赖滚动；右侧进度条只做导航 */
 (function(){
   var BEAT_MS=3200;
   var secs=[].slice.call(document.querySelectorAll('section[id^="sec-"]'));
@@ -326,15 +325,15 @@ p.nl-beat{padding:10px 14px;border-radius:10px}
     b.textContent=sn?sn.textContent.trim():String(i+1).padStart(2,'0');b.title=(m.sec.querySelector('h2')||{}).textContent||'';
     b.onclick=function(){m.sec.scrollIntoView({behavior:'smooth',block:'start'});go(i,true);};rail.appendChild(b);m.btn=b;});
   document.body.appendChild(rail);
-  var cur=-1,beat=0,timer=null,manualUntil=0;
+  var cur=-1,beat=0,step=0,timer=null,manualUntil=0;
   function paint(){
     model.forEach(function(m,i){
       m.sec.classList.toggle('nl-act',i===cur);
       m.btn.classList.toggle('act',i===cur);m.btn.classList.toggle('done',i<cur);
-      m.beats.forEach(function(b,j){b.classList.toggle('nl-cur',i===cur&&j===beat);});});
+      m.beats.forEach(function(b,j){b.classList.toggle('nl-cur',j===(step%m.beats.length));});});
   }
-  function go(i,manual){if(manual)manualUntil=Date.now()+1200;if(i===cur)return;cur=i;beat=0;paint();}
-  function tick(){if(cur<0)return;var m=model[cur];beat=(beat+1)%m.beats.length;paint();}
+  function go(i,manual){if(manual)manualUntil=Date.now()+1200;if(i===cur)return;cur=i;paint();}
+  function tick(){step++;paint();}
   function pick(){
     if(Date.now()<manualUntil)return;
     var vh=window.innerHeight,best=0,bi=0;
