@@ -102,48 +102,39 @@
 </style>
 </head>
 <body>
-<div class="behind-issue" style="text-align:center;font-size:14px;padding:10px 12px 0;color:var(--blue);background:var(--paper)">这是 2026-12-31 那一期的真实记录</div><div class="page" id="page"></div>
+<div class="behind-issue" style="text-align:center;font-size:14px;padding:10px 12px 0;color:var(--blue);background:var(--paper)">这是 2027-01-01 那一期的真实记录</div><div class="page" id="page"></div>
 <script type="application/json" id="handbook-data">
 {
   "meta": {
     "title": "一份 AI 日报的诞生：六个 Bot 的早班",
-    "issue": "2026-12-31",
+    "issue": "2027-01-01",
     "sources": {
-      "lingshuang": "/workspace/shared/daily-process/2026-12-31/lingshuang.json",
-      "luxingye": "/workspace/shared/daily-process/2026-12-31/luxingye.json",
-      "shenyuan": "/workspace/shared/daily-process/2026-12-31/shenyuan.json",
-      "suran": "/workspace/shared/daily-process/2026-12-31/suran.json",
-      "zhixia": "/workspace/shared/daily-process/2026-12-31/zhixia.json"
+      "lingshuang": "/workspace/shared/daily-process/2027-01-01/lingshuang.json",
+      "luxingye": "/workspace/shared/daily-process/2027-01-01/luxingye.json",
+      "shenyuan": "/workspace/shared/daily-process/2027-01-01/shenyuan.json",
+      "suran": "/workspace/shared/daily-process/2027-01-01/suran.json",
+      "zhixia": null
     },
-    "momo_source": "/workspace/ai-daily/qa/reports/qa-20261231-080152.json"
+    "momo_source": "/workspace/ai-daily/qa/reports/qa-20270101-080427.json"
   },
   "header": {
     "center": "译霖科技 · 霖晨日刊幕后",
-    "right": "2026-12-31"
+    "right": "2027-01-01"
   },
   "title": [
     "一份 AI 日报的诞生：",
     "六个 Bot 的早班"
   ],
-  "subtitle": "从 06:19 开工到 08:48 上线，每一步都落在共享目录里",
-  "tagline": "这是 2026-12-31 那一期的真实记录 · 四个数据工位并行写入共享目录，再汇入墨晨构建、知夏审核上线",
+  "subtitle": "今日数据已写入共享目录，等待知夏审核，尚未上线",
+  "tagline": "这是 2027-01-01 那一期的真实记录 · 四个数据工位并行写入共享目录，再汇入墨晨构建、知夏审核上线",
   "stageDuration": 2,
   "handoff": {
     "nodes": [
       {
         "id": "lingshuang",
         "label": "凌霜",
-        "sub": "06:19 开始",
+        "sub": "06:29 开始",
         "x": 140,
-        "y": 253,
-        "w": 190,
-        "h": 54
-      },
-      {
-        "id": "luxingye",
-        "label": "陆星野",
-        "sub": "06:27 交齐",
-        "x": 405,
         "y": 253,
         "w": 190,
         "h": 54
@@ -151,8 +142,8 @@
       {
         "id": "shenyuan",
         "label": "沈渊",
-        "sub": "06:41 写盘",
-        "x": 670,
+        "sub": "06:42 写盘",
+        "x": 405,
         "y": 253,
         "w": 190,
         "h": 54
@@ -160,7 +151,16 @@
       {
         "id": "suran",
         "label": "苏燃",
-        "sub": "07:38 定稿",
+        "sub": "07:52 定稿",
+        "x": 670,
+        "y": 253,
+        "w": 190,
+        "h": 54
+      },
+      {
+        "id": "luxingye",
+        "label": "陆星野",
+        "sub": "07:57 交齐",
         "x": 935,
         "y": 253,
         "w": 190,
@@ -169,7 +169,7 @@
       {
         "id": "momo",
         "label": "墨晨",
-        "sub": "08:06 前完成构建交审",
+        "sub": "08:05 QA 完成",
         "x": 272,
         "y": 378,
         "w": 230,
@@ -178,7 +178,7 @@
       {
         "id": "zhixia",
         "label": "知夏",
-        "sub": "08:06 审核 · 08:48 推送",
+        "sub": "待审核，尚未推送",
         "x": 590,
         "y": 378,
         "w": 230,
@@ -247,9 +247,10 @@
       },
       {
         "d": "M705 378 L859 378",
-        "label": "上线",
+        "label": "待上线",
         "lx": 782,
-        "ly": 366
+        "ly": 366,
+        "dashed": true
       },
       {
         "d": "M272 411 L272 458",
@@ -260,7 +261,7 @@
         "ly": 439
       }
     ],
-    "caption": "图 1. 四个数据工位并行开工，按真实时间排列：06:19 凌霜开始，06:27 陆星野交齐，06:41 沈渊写盘，07:38 苏燃定稿（07:44 自检落盘并交接）。四路产出写入共享目录，汇入墨晨；墨晨在 08:06 前完成构建交审，知夏 08:06 开始审核、08:48 推送上线，交给译哥阅读。",
+    "caption": "图 1. 四个数据工位并行开工，按真实时间排列：06:29 凌霜开始，06:42 沈渊写盘，07:52 苏燃定稿，07:57 陆星野交齐。四路产出写入共享目录，汇入墨晨；墨晨08:05 QA 完成，知夏尚未审核推送。",
     "viewBox": "0 220 1080 310"
   },
   "abstract": {
@@ -286,10 +287,10 @@
       "paragraphs": [
         [
           {
-            "t": "凌霜 06:19 开始，06:33 两篇产品洞察详情页落盘。"
+            "t": "凌霜 06:29 开始，06:33 一篇深度洞察详情页落盘。"
           },
           {
-            "t": "知夏首轮退回 3 处（首页小图沿用旧三格、手机上宽图看不清、A2UI 缺 MECHANISM 03），修改后复审通过，随 08:48 的提交 b26f2ac 上线。",
+            "t": "待知夏审核。",
             "hl": "h-ling"
           }
         ]
@@ -300,14 +301,7 @@
       "paragraphs": [
         [
           {
-            "t": "同一天 09:42 又推了一次修复（提交 4de1562）："
-          },
-          {
-            "t": "洞察与架构实验室动图不再受减弱动态效果影响。",
-            "hl": "h-fix"
-          },
-          {
-            "t": "周四不出新期，沿用 12-30 那期的 8 张图。"
+            "t": "架构实验室新增 Memory 新期。"
           }
         ]
       ]
@@ -333,11 +327,6 @@
         "value": 15
       },
       {
-        "id": "o-prod",
-        "name": "产品洞察（周二、四）",
-        "value": 2
-      },
-      {
         "id": "o-deep",
         "name": "深度洞察（周一、三、五）",
         "value": 1
@@ -359,18 +348,40 @@
         "id": "p-ling",
         "left": {
           "name": "凌霜",
-          "sub": "06:19 开始 · 06:33 落盘"
+          "sub": "06:29 开始 · 06:33 落盘"
         },
         "right": {
-          "name": "产品洞察两篇",
-          "sub": "product-insights/pages/2026-12-31-*.html、index.json"
+          "name": "深度洞察一篇",
+          "sub": "deep-insight/pages/2027-01-01.html、ai-daily/insights/2027-01-01.html、deep-insight/covers/2027-01-01.svg、deep-insight/latest.json、archive-index.json"
+        }
+      },
+      {
+        "id": "p-shen",
+        "left": {
+          "name": "沈渊",
+          "sub": "06:42 写盘"
+        },
+        "right": {
+          "name": "Agent 技术动态",
+          "sub": "daily-2027-01-01.json、sections-2027-01-01.json"
+        }
+      },
+      {
+        "id": "p-su",
+        "left": {
+          "name": "苏燃",
+          "sub": "07:27 开始 · 07:52 定稿"
+        },
+        "right": {
+          "name": "热点 TOP9",
+          "sub": "07:52 自检 151/151 通过，数据文件落盘"
         }
       },
       {
         "id": "p-lu",
         "left": {
           "name": "陆星野",
-          "sub": "06:27 交齐"
+          "sub": "07:57 交齐"
         },
         "right": {
           "name": "15 家公司卡片",
@@ -378,47 +389,25 @@
         }
       },
       {
-        "id": "p-shen",
-        "left": {
-          "name": "沈渊",
-          "sub": "06:30 计划触发 · 06:41 写盘"
-        },
-        "right": {
-          "name": "Agent 技术动态",
-          "sub": "daily-2026-12-31.json、sections-2026-12-31.json"
-        }
-      },
-      {
-        "id": "p-su",
-        "left": {
-          "name": "苏燃",
-          "sub": "07:25 计划开工 · 07:38 定稿"
-        },
-        "right": {
-          "name": "热点 TOP9",
-          "sub": "07:44 自检 131/131 通过，数据文件落盘"
-        }
-      },
-      {
         "id": "p-mo",
         "left": {
           "name": "墨晨",
-          "sub": "08:06 前完成构建交审"
+          "sub": "08:05 QA 完成"
         },
         "right": {
           "name": "16 套主题一起构建",
-          "sub": "QA 226/226 通过"
+          "sub": "QA 54/54 通过"
         }
       },
       {
         "id": "p-zhi",
         "left": {
           "name": "知夏",
-          "sub": "08:06 开始点击检查 · 08:48 推送"
+          "sub": "待审核，尚未推送"
         },
         "right": {
           "name": "审核与推送",
-          "sub": "提交 b26f2ac"
+          "sub": "尚未提交"
         }
       }
     ],
@@ -447,7 +436,7 @@
         "name": "构建",
         "sub": "16 套主题",
         "head": "16 套主题",
-        "desc": "墨晨读全部数据，16 套主题一起构建，08:06 前完成构建交审。"
+        "desc": "墨晨读全部数据，16 套主题一起构建。"
       },
       {
         "id": "ship",
@@ -468,34 +457,34 @@
     "unit": "",
     "points": [
       {
-        "label": "06:19",
+        "label": "06:29",
         "sub": "凌霜",
         "value": 1
       },
       {
-        "label": "06:27",
-        "sub": "陆星野",
+        "label": "06:42",
+        "sub": "沈渊",
         "value": 2
       },
       {
-        "label": "06:41",
-        "sub": "沈渊",
+        "label": "07:52",
+        "sub": "苏燃",
         "value": 3
       },
       {
-        "label": "07:38",
-        "sub": "苏燃",
+        "label": "07:57",
+        "sub": "陆星野",
         "value": 4
       },
       {
-        "label": "08:06 前",
+        "label": "08:05",
         "sub": "墨晨",
         "value": 6
       },
       {
-        "label": "08:48",
+        "label": "待审核",
         "sub": "知夏",
-        "value": 6
+        "value": 5
       }
     ],
     "caption": [
@@ -522,26 +511,17 @@
         "id": "t-ling",
         "cells": [
           "凌霜",
-          "06:19",
-          "产品洞察两篇，06:33 落盘",
-          "两篇详情页 + index.json"
-        ]
-      },
-      {
-        "id": "t-lu",
-        "cells": [
-          "陆星野",
-          "06:27 交齐",
-          "15 家公司卡片和即将发布清单",
-          "19 个 JSON"
+          "06:29",
+          "深度洞察一篇，06:33 落盘",
+          "一篇详情页 + index.json"
         ]
       },
       {
         "id": "t-shen",
         "cells": [
           "沈渊",
-          "06:30 计划触发",
-          "06:41 技术动态写盘",
+          "06:34 开工",
+          "06:42 技术动态写盘",
           "35 条精选 · 8 条产品动态"
         ]
       },
@@ -549,27 +529,36 @@
         "id": "t-su",
         "cells": [
           "苏燃",
-          "07:25 计划开工",
-          "07:38 定稿 TOP9，07:44 自检落盘",
-          "TOP9 · 一周精选 121 · 自检 131/131"
+          "07:27 开始",
+          "07:52 定稿 TOP9，07:52 自检落盘",
+          "TOP9 · 一周精选 164 · 自检 151/151"
+        ]
+      },
+      {
+        "id": "t-lu",
+        "cells": [
+          "陆星野",
+          "07:57 交齐",
+          "15 家公司卡片和即将发布清单",
+          "19 个 JSON"
         ]
       },
       {
         "id": "t-mo",
         "cells": [
           "墨晨",
-          "08:06 前",
-          "完成构建交审",
-          "QA 226/226"
+          "08:05 QA 完成",
+          "08:05 QA 完成",
+          "QA 54/54"
         ]
       },
       {
         "id": "t-zhi",
         "cells": [
           "知夏",
-          "08:48",
-          "审核后推送上线",
-          "提交 b26f2ac"
+          "待审核",
+          "等待审核与推送",
+          "尚未提交"
         ]
       }
     ]
@@ -603,7 +592,7 @@
         "text": ""
       }
     ],
-    "antipatterns": "审核记录：08:06 开始全量真实点击检查，452 个页面状态里 446 个通过；6 个失败单独重测 63/63 全部通过。"
+    "antipatterns": ""
   },
   "tree": {
     "title": "VII. 共享目录",
@@ -615,36 +604,36 @@
       },
       {
         "id": "f-prod",
-        "text": "product-insights/",
-        "comment": "# 凌霜 · 06:19",
-        "depth": 1,
-        "branch": "├──"
-      },
-      {
-        "id": "f-co",
-        "text": "company-models/",
-        "comment": "# 陆星野 · 06:27",
+        "text": "deep-insight/pages/2027-01-01.html",
+        "comment": "# 凌霜 · 06:29",
         "depth": 1,
         "branch": "├──"
       },
       {
         "id": "f-agent",
         "text": "agent-tech/",
-        "comment": "# 沈渊 · 06:41",
+        "comment": "# 沈渊 · 06:42",
         "depth": 1,
         "branch": "├──"
       },
       {
         "id": "f-hot",
         "text": "ai-hotspots/",
-        "comment": "# 苏燃 · 07:44",
+        "comment": "# 苏燃 · 07:52",
+        "depth": 1,
+        "branch": "├──"
+      },
+      {
+        "id": "f-co",
+        "text": "company-models/",
+        "comment": "# 陆星野 · 07:57",
         "depth": 1,
         "branch": "├──"
       },
       {
         "id": "f-deep",
         "text": "deep-insight/",
-        "comment": "# 凌霜 · 一三五 06:23",
+        "comment": "# 凌霜",
         "depth": 1,
         "branch": "└──"
       },
@@ -662,58 +651,66 @@
     "title": "运行日志（陆星野 · company-models/STATUS.md）",
     "lines": [
       {
-        "stage": "s2",
-        "text": "06:27 15 家公司卡片更新完成，11 家今天有新动态，近 7 天共 82 条"
-      },
-      {
-        "stage": "s2",
-        "text": "06:27 LMArena 三个榜单各前 15 名已刷新，快照存入 history/leaderboard-2026-12-31.json"
-      },
-      {
-        "stage": "s2",
-        "text": "06:27 发布日历 39 条：待发布 28 条，近 7 天已发布 11 条"
-      },
-      {
-        "stage": "s2",
-        "text": "06:27 「接下来关注」6 条逐条复查，发布时间均无变化"
-      },
-      {
-        "stage": "s2",
-        "text": "06:28 19 份数据文件校验通过，STATUS.md 已写好"
-      },
-      {
-        "stage": "s1",
-        "text": "06:19 凌霜 开始 · 选题 Coupa×Rossum 应付账款 / Google A2UI 1.0"
-      },
-      {
-        "stage": "s1",
-        "text": "06:33 凌霜 两篇详情页 + 卡片图落盘 → 通知知夏审核"
-      },
-      {
-        "stage": "s3",
-        "text": "06:30 沈渊 例行任务计划触发；06:41 技术动态写盘：精选资料 35 条、来源 15 个、技术深读 2 篇"
+        "stage": "s4",
+        "text": "06:19 开始增量刷新 15 家公司卡片"
       },
       {
         "stage": "s4",
-        "text": "07:25 苏燃 例行任务计划触发；07:38 内容定稿，排出 TOP9；07:44 自检 131/131 通过，数据文件落盘"
+        "text": "06:28 15 家公司卡片更新完成，7 家今天有新动态，近 7 天共 88 条"
+      },
+      {
+        "stage": "s4",
+        "text": "06:28 LMArena 三个榜单各前 15 名已核对，与前一日相同，快照存入 history/leaderboard-2027-01-01.json"
+      },
+      {
+        "stage": "s4",
+        "text": "06:28 发布日历 41 条：待发布 28 条，近 7 天已发布 13 条"
+      },
+      {
+        "stage": "s4",
+        "text": "06:28 「接下来关注」6 条逐条复查，首页条目未更换，发布时间均无实质变化"
+      },
+      {
+        "stage": "s4",
+        "text": "06:28 19 份数据文件校验通过，STATUS.md 已写好"
+      },
+      {
+        "stage": "s4",
+        "text": "07:57 补入 12 月 31 日下午见报的三条：Anthropic 设备检测拟议集体诉讼、Google Flash API 优惠价到期、腾讯总办新年全员信。近 7 天改为 91 条，今日有新增的公司改为 9 家"
+      },
+      {
+        "stage": "s1",
+        "text": "06:29 凌霜 开始 · 选题 共享 MCP 记忆上集群（CNCF 2026-12-29，ClickHouse Mohammad Lareb Zafar）"
+      },
+      {
+        "stage": "s1",
+        "text": "06:33 凌霜 详情页、首页动图与 JSON 落盘 → 待通知知夏审核"
+      },
+      {
+        "stage": "s2",
+        "text": "06:42 技术动态写盘：精选资料 35 条、来源 14 个、技术深读 2 篇"
+      },
+      {
+        "stage": "s3",
+        "text": "07:52 内容定稿，排出 TOP9；07:52 自检 151/151 通过，数据文件落盘"
       },
       {
         "stage": "s6",
-        "text": "08:48 知夏 推送上线：提交 b26f2ac，62 个文件"
+        "text": "知夏待审核，尚未推送"
       }
     ]
   },
   "footer": {
     "quote": "数据是原料，模板是语法，审核是最后一道门。",
-    "note": "09:42 修复推送：提交 4de1562。洞察图在开启减弱动态效果时也照常播放。"
+    "note": ""
   },
-  "footnote": "这是 2026-12-31 那一期的真实记录。时间与数字取自这一期的工位记录、QA 报告和 git 提交；标「计划」的是计划时间，不是实际记录。",
+  "footnote": "这是 2027-01-01 那一期的真实记录。时间与数字取自这一期的工位记录、QA 报告和 git 提交；标「计划」的是计划时间，不是实际记录。",
   "stages": [
     {
       "id": "s1",
       "duration": 2,
       "chart": 0,
-      "label": "凌霜 · 06:19",
+      "label": "凌霜 · 06:29",
       "handoff": [
         "lingshuang"
       ],
@@ -741,35 +738,7 @@
       "id": "s2",
       "duration": 2,
       "chart": 1,
-      "label": "陆星野 · 06:27 交齐",
-      "handoff": [
-        "luxingye"
-      ],
-      "ladder": "collect",
-      "patterns": [
-        "p-lu"
-      ],
-      "timeline": [
-        "t-lu"
-      ],
-      "tree": [
-        "f-co"
-      ],
-      "decision": [
-        "d1"
-      ],
-      "highlight": [
-        "h-abs"
-      ],
-      "table1": [
-        "o-co"
-      ]
-    },
-    {
-      "id": "s3",
-      "duration": 2,
-      "chart": 2,
-      "label": "沈渊 · 06:30 计划 / 06:41 写盘",
+      "label": "沈渊 · 06:42",
       "handoff": [
         "shenyuan"
       ],
@@ -791,10 +760,10 @@
       ]
     },
     {
-      "id": "s4",
+      "id": "s3",
       "duration": 2,
-      "chart": 3,
-      "label": "苏燃 · 07:25 计划 / 07:38 定稿",
+      "chart": 2,
+      "label": "苏燃 · 07:52",
       "handoff": [
         "suran"
       ],
@@ -819,8 +788,36 @@
       ]
     },
     {
+      "id": "s4",
+      "duration": 2,
+      "chart": 3,
+      "label": "陆星野 · 07:57 交齐",
+      "handoff": [
+        "luxingye"
+      ],
+      "ladder": "collect",
+      "patterns": [
+        "p-lu"
+      ],
+      "timeline": [
+        "t-lu"
+      ],
+      "tree": [
+        "f-co"
+      ],
+      "decision": [
+        "d1"
+      ],
+      "highlight": [
+        "h-abs"
+      ],
+      "table1": [
+        "o-co"
+      ]
+    },
+    {
       "id": "s5",
-      "label": "墨晨 · 08:06 前完成构建交审",
+      "label": "墨晨 · 08:05 QA 完成",
       "duration": 2,
       "handoff": [
         "momo"
@@ -848,7 +845,7 @@
     },
     {
       "id": "s6",
-      "label": "知夏 · 08:48",
+      "label": "知夏 · 待审核",
       "duration": 2,
       "handoff": [
         "zhixia",
