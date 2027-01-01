@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Managed Agents：把「大脑」和「手」拆开 · 霖晨日刊 · Anthropic 工程笔记</title>
+<style>
+:root{color-scheme:light only;--paper:#FAF9F5;--paper2:#F3F0E6;--paper3:#EAE5D6;--card:#fff;--line:#E4E2D8;--line2:#D0CCBE;--ink:#18181B;--body:#3F3F46;--muted:#66635A;--c1:#C2410C;--c1s:#FFF7ED;--c1b:#FDBA74;--old:#52525B;--olds:#F4F3EF;--oldb:#D4D4D8;--c3:#1D4ED8;--c3s:#EFF6FF;--c3b:#BFDBFE}
+html{color-scheme:light only;scroll-behavior:smooth;background:#FAF9F5!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--body);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 26px}
+a{color:var(--c1)}
+.mast{padding:14px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.back{color:var(--ink);font-weight:650;font-size:13px;border:1px solid var(--line2);padding:5px 12px;border-radius:8px;background:var(--paper);text-decoration:none}
+.pill{display:inline-flex;align-items:center;font-size:12px;line-height:1.5;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--c1b);background:var(--c1s);color:var(--c1)}
+.pill.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.pill.plain{background:#fff;border-color:var(--line2);color:var(--muted)}
+.hero{padding:18px 0 8px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--c1)}
+h1{font-size:34px;line-height:1.3;margin:8px 0;color:var(--ink)}
+h2{margin:0;color:var(--ink);font-size:20px}
+h3{font-size:16px;margin:12px 0 6px;color:var(--ink)}
+.deck{font-size:16px;line-height:1.8;margin:8px 0}
+.mt{margin-top:10px}
+.cover{margin:14px 0 0}
+.cover img{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--line)}
+.cover figcaption,.ofig figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.cover figcaption{text-align:center}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.kpi .label{font-size:12px;color:var(--muted);line-height:1.5}
+.kpi .num{font-size:22px;font-weight:800;color:var(--ink);margin:2px 0;line-height:1.25}
+.kpi .num.tc{color:var(--c1)}
+.kpi .num.bl{color:var(--c3)}
+.viz{border:1px solid var(--line);border-radius:14px;padding:10px;margin:14px 0;background:#fff}
+.viz-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.viz-scroll svg.anat{display:block;width:1100px;min-width:1100px;max-width:none;height:auto}
+.viz-hint{font-size:12px;color:var(--muted);margin:0 0 4px}
+.cap{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin:8px 0 0;padding-top:8px;line-height:1.6}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toc a{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--body);text-decoration:none}
+section{margin:22px 0}
+.sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line2);padding-bottom:6px;margin-bottom:10px;flex-wrap:wrap}
+.sec-head .sub{font-size:13px;color:var(--muted)}
+.sn{font-weight:800;color:var(--c1);margin-right:6px}
+.lead{font-size:15.5px;margin:0 0 10px}
+p{margin:0 0 8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.card p{font-size:14px}
+.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.ab .card{padding:16px 18px}
+.ab .old{background:var(--olds);border-top:4px solid #71717A}
+.ab .new{border:1.5px solid var(--c1b);border-top:4px solid var(--c1)}
+.ab-pill{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.ab .old .ab-pill{background:#E4E4E7;color:#3F3F46}
+.ab .new .ab-pill{background:var(--c1s);color:var(--c1);border:1px solid var(--c1b)}
+.ab h3{font-size:18px;margin:0 0 8px}
+.ab-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.ab-list li{display:flex;gap:8px;align-items:flex-start}
+.ab-mark{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;margin-top:3px}
+.ab .old .ab-mark{background:#D4D4D8;color:#27272A}
+.ab .new .ab-mark{background:var(--c1);color:#fff}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.55}
+th,td{padding:7px 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--paper2);color:var(--ink);font-weight:700}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--paper2);padding:0 4px;border-radius:4px;color:var(--ink);overflow-wrap:anywhere}
+.ofig{margin:12px 0 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.ofig img{display:block;width:100%;height:auto;border-radius:6px}
+.ofig.narrow img{max-width:760px;margin:0 auto}
+.ofig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.banner{background:var(--ink);border-radius:14px;padding:16px 20px;margin:14px 0}
+.banner p{color:#fff;margin:0;font-size:18px;line-height:1.6;font-weight:650}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.sources{padding-left:22px}
+.sources li{margin:7px 0;font-size:13.5px}
+footer{border-top:1px solid var(--line);padding:16px 0 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+sup{font-size:12px;line-height:0;margin-left:2px}
+svg text,svg tspan{stroke:none!important;stroke-width:0!important;fill-opacity:1}
+@keyframes ma-dash{from{stroke-dashoffset:28}to{stroke-dashoffset:0}}
+@keyframes ma-travel{0%{offset-distance:0%}100%{offset-distance:100%}}
+@keyframes ma-pulse{0%,100%{stroke-width:1.6}50%{stroke-width:3.2}}
+.ma-flow{stroke-dasharray:7 7;animation:ma-dash 1.1s linear infinite}
+.ma-dot{offset-rotate:0deg;animation:ma-travel var(--dur,4.5s) linear infinite}
+.ma-pulse{animation:ma-pulse 2.4s ease-in-out infinite}
+@media (max-width:760px){.grid2,.grid3,.ofig-grid,.kpi-strip,.ab{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+<style data-paper-skin>
+body{font-size:13.5px!important;line-height:1.68!important;background:#FAF9F5!important}
+.wrap{max-width:1120px!important;padding:0 26px!important}
+.mast{background:transparent!important;border:0!important}
+.mast .wrap{padding-top:10px!important;padding-bottom:0!important}
+.mast .back{border:0!important;background:none!important;padding:0!important;color:var(--c1)!important;font-weight:500!important}
+.mast .pill{font-size:12px!important;padding:1px 8px!important}
+h1,h2,h3,.banner p,.tbl-no,.fig-no{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,Georgia,serif!important}
+.hero{padding:10px 0 8px!important;text-align:center;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.hero .kicker{font-weight:500!important;letter-spacing:.14em!important;color:var(--muted)!important;font-size:12px!important}
+.hero h1{font-size:34px!important;line-height:1.3!important;margin:8px auto 8px!important;max-width:900px;font-weight:800;letter-spacing:.01em!important}
+.hero .deck{font-size:14px!important;line-height:1.75!important;max-width:820px;margin:0 auto 6px!important;text-align:justify}
+.hero .abs{color:var(--ink)}
+.hero .row{justify-content:center}
+.hero .pill{font-size:12px!important;padding:1px 8px!important}
+.viz{border:0!important;border-top:1px solid var(--line2)!important;border-bottom:1px solid var(--line2)!important;border-radius:0!important;padding:8px 0!important;margin:10px 0!important;background:transparent!important}
+.cap{font-size:12px!important;border-top:0!important;margin-top:4px!important;padding-top:2px!important;line-height:1.6!important}
+.fig-no{color:var(--ink);margin-right:4px}
+.toc{justify-content:center;gap:4px 14px!important;margin:8px 0 6px!important}
+.toc a{border:0!important;background:none!important;padding:0!important;font-size:12px!important;color:var(--muted)!important}
+main.wrap{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:30px;align-items:start}
+main.wrap>*{grid-column:1/-1;min-width:0}
+main.wrap>section.half{grid-column:auto}
+section{margin:12px 0!important}
+.sec-head{border-bottom:1px solid var(--ink)!important;padding-bottom:4px!important;margin-bottom:8px!important;gap:8px!important}
+.sec-head h2{font-size:18px!important}
+.sec-head .sub{font-size:12px!important}
+.sn{font:700 17px/1 "Noto Serif SC",Georgia,serif!important;color:var(--ink)!important;margin-right:8px!important;vertical-align:0!important}
+h3{font-size:14.5px!important;margin-bottom:3px!important}
+p{margin:0 0 6px!important}
+.lead{font-size:13.5px!important;margin-bottom:8px!important}
+.card{border-radius:3px!important;padding:9px 11px!important;border-color:var(--line)!important}
+.card p,.card li{font-size:13px!important}
+.grid2,.grid3,.grid4{gap:8px!important}
+.mt{margin-top:8px!important}
+.kpi{padding:7px 10px!important}
+.kpi .label{font-size:12px!important}
+.num{font-size:22px!important;margin:1px 0!important}
+.kpi p{font-size:12px!important}
+.flowline{margin-top:6px!important;padding-top:5px!important;font-size:12px!important}
+table{font-size:12.5px!important;line-height:1.55!important}
+th,td{padding:6px 8px!important}
+.tbl{border-radius:0!important;border-left:0!important;border-right:0!important;border-top:1.5px solid var(--ink)!important;border-bottom:1.5px solid var(--ink)!important}
+th{background:transparent!important;border-bottom:1px solid var(--ink)!important}
+.tbl-no{font-size:12.5px;font-weight:700;color:var(--ink);text-align:center;margin:8px 0 3px}
+.banner{border-radius:0!important;padding:14px 20px!important;margin:12px 0!important;text-align:center}
+.banner p{font-size:17px!important}
+.note{font-size:12px!important;margin-top:6px!important}
+.viz-hint{font-size:12px!important;margin:0!important}
+section.half .grid3,section.half .grid4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#sources ol{columns:2;column-gap:28px}
+#sources li{break-inside:avoid;margin:3px 0!important;font-size:12px!important}
+sup,sup a,.tag,code{font-size:12px!important}
+footer{padding:10px 0 20px!important;font-size:12px!important}
+@media (max-width:760px){main.wrap{grid-template-columns:minmax(0,1fr)}main.wrap>section.half{grid-column:1/-1}.hero h1{font-size:25px!important}#sources ol{columns:1}section .grid3,section .grid4{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style></head>
+<body data-paper-skin="1" data-template="模板 7 · 新旧范式 A/B 对比单页">
+<header class="mast"><div class="wrap">
+<div class="row"><a class="back" href="https://xiaoyi9896.github.io/AI-Daily-Brief/">← 返回霖晨日刊</a><span class="pill dark">Anthropic 工程笔记</span><span class="pill">2027-01-02</span></div>
+<div class="row mt"><span class="pill tpl">模板 7 · 新旧范式 A/B 对比</span><span class="pill plain">原文 2026-04-08</span><span class="pill plain">顺序下一篇</span></div>
+</div></header>
+<main class="wrap">
+<div class="hero"><div class="kicker">霖晨日刊 · Anthropic 工程笔记 · 2027-01-02</div>
+<h1>Managed Agents：<br>把「大脑」和「手」拆开</h1>
+<p class="deck"><b class="abs">摘要：</b>外壳会把「Claude 自己做不到什么」写进实现，而这些假设会随模型进步过时。Anthropic 把 Agent 的会话、外壳和沙箱虚拟成少数接口：大脑是 Claude 及其外壳，手是执行动作的沙箱和工具，会话是事件的追加日志。三者各自失败、各自替换，接口本身不预设大脑和手的数量与位置。<sup><a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener">[原文]</a></sup></p>
+<div class="row mt"><span class="pill">Agents</span><span class="pill plain">Claude Developer Platform</span><span class="pill plain">Context engineering</span><span class="pill plain">原文发布 2026-04-08</span></div>
+<figure class="cover"><img src="assets/managed-agents/cover-og.jpg" alt="原文封面：玫瑰色背景上，绿色横条与蓝色竖条交叠成网格" width="1200" height="630"><figcaption>原文封面图（Anthropic 官方 og:image）。</figcaption></figure>
+<div class="kpi-strip">
+<div class="kpi" data-nl-step="5"><div class="label">p50 首 token 延迟 TTFT · 官方自报</div><div class="num tc">约降 60%</div><div class="label">大脑与手解耦后，容器只在需要时才由大脑通过工具调用开通</div></div>
+<div class="kpi" data-nl-step="5"><div class="label">p95 首 token 延迟 TTFT · 官方自报</div><div class="num tc">降超 90%</div><div class="label">不需要马上用沙箱的会话，不必先等容器开通</div></div>
+<div class="kpi" data-nl-step="2"><div class="label">被虚拟化的 Agent 组件</div><div class="num bl">3 个</div><div class="label">会话、外壳、沙箱；各自的实现可以替换，而不牵动另外两个</div></div>
+<div class="kpi" data-nl-step="3"><div class="label">原文接口表列出的组件</div><div class="num">6 项</div><div class="label">Session、Orchestration、Harness、Sandbox、Resources、Tools</div></div>
+</div>
+</div>
+
+<div class="viz">
+<p class="viz-hint">左右滑动查看完整对比图</p>
+<div class="viz-scroll">
+<svg class="anat" viewBox="0 0 1100 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="新旧范式对比：左侧旧做法把会话、外壳和沙箱放进同一个容器；右侧新做法把大脑、手和会话日志拆成独立接口">
+<defs>
+<marker id="ma-blu" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#1D4ED8"/></marker>
+<marker id="ma-new" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#C2410C"/></marker>
+</defs>
+<rect x="4" y="4" width="1092" height="672" rx="12" fill="#FAF9F5" stroke="#D0CCBE"/>
+<text x="24" y="36" font-size="18" font-weight="800" fill="#18181B">A/B · 同一个容器，还是稳定接口</text>
+<text x="1076" y="36" text-anchor="end" font-size="13" fill="#66635A">左：旧做法　右：Managed Agents</text>
+
+<rect x="20" y="54" width="500" height="604" rx="12" fill="#F4F3EF" stroke="#A1A1AA" stroke-width="1.4"/>
+<text x="40" y="84" font-size="16" font-weight="800" fill="#3F3F46">A · 旧做法：养宠物</text>
+<text x="40" y="108" font-size="13" fill="#52525B">会话、外壳、沙箱共用一个容器</text>
+
+<g data-nl-step="1">
+<rect x="48" y="128" width="444" height="300" rx="12" fill="#FFFFFF" stroke="#52525B" stroke-width="1.8" class="ma-pulse"/>
+<text x="270" y="156" text-anchor="middle" font-size="15" font-weight="800" fill="#3F3F46">单个容器 · 宠物</text>
+<rect x="68" y="176" width="124" height="108" rx="8" fill="#F4F3EF" stroke="#A1A1AA"/>
+<text x="130" y="214" text-anchor="middle" font-size="15" font-weight="800" fill="#18181B">会话</text>
+<text x="130" y="240" text-anchor="middle" font-size="12" fill="#3F3F46">状态在容器里</text>
+<rect x="208" y="176" width="124" height="108" rx="8" fill="#F4F3EF" stroke="#A1A1AA"/>
+<text x="270" y="214" text-anchor="middle" font-size="15" font-weight="800" fill="#18181B">外壳</text>
+<text x="270" y="240" text-anchor="middle" font-size="12" fill="#3F3F46">调用 Claude</text>
+<rect x="348" y="176" width="124" height="108" rx="8" fill="#F4F3EF" stroke="#A1A1AA"/>
+<text x="410" y="210" text-anchor="middle" font-size="15" font-weight="800" fill="#18181B">沙箱</text>
+<text x="410" y="234" text-anchor="middle" font-size="12" fill="#3F3F46">生成的代码</text>
+<text x="410" y="254" text-anchor="middle" font-size="12" fill="#3F3F46">与凭证同处</text>
+<path d="M192 230 H208" stroke="#52525B" stroke-width="2" class="ma-flow"/>
+<path d="M332 230 H348" stroke="#52525B" stroke-width="2" class="ma-flow"/>
+<text x="270" y="322" text-anchor="middle" font-size="13" fill="#3F3F46">文件编辑是直接系统调用，没有服务边界</text>
+<text x="270" y="348" text-anchor="middle" font-size="13" fill="#52525B">容器一失败，会话就丢了</text>
+<text x="270" y="374" text-anchor="middle" font-size="13" fill="#52525B">容器无响应，只能把它救回来</text>
+<circle r="5" fill="#52525B" class="ma-dot" style="offset-path:path('M130 300 H410');--dur:3.6s"/>
+</g>
+
+<g data-nl-step="1">
+<rect x="48" y="448" width="444" height="186" rx="10" fill="#FFFFFF" stroke="#D4D4D8"/>
+<text x="68" y="478" font-size="14" font-weight="800" fill="#3F3F46">耦合带来的问题</text>
+<text x="68" y="506" font-size="13" fill="#3F3F46">唯一窗口是 WebSocket 事件流</text>
+<text x="68" y="530" font-size="13" fill="#3F3F46">外壳故障、丢包、容器离线，表现相同</text>
+<text x="68" y="554" font-size="13" fill="#3F3F46">进容器开 shell，容器里常有用户数据</text>
+<text x="68" y="578" font-size="13" fill="#3F3F46">客户要连自己的 VPC：对等互联，</text>
+<text x="68" y="602" font-size="13" fill="#3F3F46">或在客户环境里运行我们的外壳</text>
+</g>
+
+<rect x="540" y="54" width="540" height="604" rx="12" fill="#FFFDFB" stroke="#C2410C" stroke-width="1.6"/>
+<text x="560" y="84" font-size="16" font-weight="800" fill="#C2410C">B · 新做法：拆开大脑和手</text>
+<text x="560" y="108" font-size="13" fill="#9A3412">各自是接口，可独立失败、独立替换</text>
+
+<g data-nl-step="3">
+<rect x="560" y="128" width="150" height="150" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+<text x="635" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#1D4ED8">会话日志</text>
+<text x="635" y="184" text-anchor="middle" font-size="12" fill="#1E3A8A">追加写入</text>
+<text x="635" y="206" text-anchor="middle" font-size="12" fill="#1E3A8A">在外壳之外</text>
+<text x="635" y="232" text-anchor="middle" font-size="12" fill="#1E3A8A">getSession(id)</text>
+<text x="635" y="254" text-anchor="middle" font-size="12" fill="#1E3A8A">emitEvent(id, event)</text>
+</g>
+
+<g data-nl-step="2">
+<rect x="736" y="128" width="156" height="150" rx="10" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.8"/>
+<text x="814" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#C2410C">大脑</text>
+<text x="814" y="182" text-anchor="middle" font-size="13" fill="#9A3412">Claude + 外壳</text>
+<text x="814" y="208" text-anchor="middle" font-size="12" fill="#7C2D12">已离开容器</text>
+<text x="814" y="232" text-anchor="middle" font-size="12" fill="#7C2D12">wake(sessionId)</text>
+<text x="814" y="256" text-anchor="middle" font-size="12" fill="#7C2D12">无状态，可重启</text>
+</g>
+
+<g data-nl-step="2">
+<rect x="916" y="128" width="144" height="150" rx="10" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.6"/>
+<text x="988" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#C2410C">手</text>
+<text x="988" y="182" text-anchor="middle" font-size="13" fill="#9A3412">沙箱和工具</text>
+<text x="988" y="208" text-anchor="middle" font-size="12" fill="#7C2D12">容器变成牛群</text>
+<text x="988" y="232" text-anchor="middle" font-size="12" fill="#7C2D12">execute(name, input)</text>
+<text x="988" y="254" text-anchor="middle" font-size="12" fill="#7C2D12">→ string</text>
+</g>
+
+<path d="M710 188 H736" fill="none" stroke="#1D4ED8" stroke-width="2" class="ma-flow" marker-end="url(#ma-blu)"/>
+<path d="M892 188 H916" fill="none" stroke="#C2410C" stroke-width="2" class="ma-flow" marker-end="url(#ma-new)"/>
+<circle r="5" fill="#1D4ED8" class="ma-dot" style="offset-path:path('M710 188 H736');--dur:2.2s"/>
+<circle r="5" fill="#C2410C" class="ma-dot" style="offset-path:path('M892 176 H916');--dur:2.6s"/>
+<circle r="5" fill="#C2410C" class="ma-dot" style="offset-path:path('M916 206 H892');--dur:2.6s"/>
+
+<g data-nl-step="4">
+<rect x="560" y="304" width="500" height="132" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
+<text x="580" y="332" font-size="14" font-weight="800" fill="#1D4ED8">安全边界：凭证不进入沙箱</text>
+<text x="580" y="358" font-size="13" fill="#1E3A8A">Git：初始化时用仓库令牌克隆，并写入本地 remote</text>
+<text x="580" y="382" font-size="13" fill="#1E3A8A">自定义工具：OAuth 令牌放在沙箱外的保险库</text>
+<text x="580" y="406" font-size="13" fill="#1E3A8A">Claude 经专用代理调用 MCP；外壳始终不知道任何凭证</text>
+</g>
+
+<g data-nl-step="5">
+<rect x="560" y="456" width="500" height="178" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.4"/>
+<text x="580" y="484" font-size="14" font-weight="800" fill="#C2410C">许多大脑，许多手</text>
+<text x="580" y="510" font-size="13" fill="#7C2D12">容器只在需要时由大脑通过工具调用开通</text>
+<text x="580" y="534" font-size="13" fill="#7C2D12">编排层从会话日志取出待处理事件后，即可开始推理</text>
+<text x="580" y="558" font-size="13" fill="#7C2D12">p50 TTFT 约降 60%，p95 降超 90%（官方自报）</text>
+<text x="580" y="582" font-size="13" fill="#7C2D12">每只手都是 execute(name, input) → string</text>
+<text x="580" y="606" font-size="13" fill="#7C2D12">手不绑在某个大脑上，大脑之间可以互传手</text>
+</g>
+</svg>
+</div>
+<p class="cap"><b class="fig-no">图 1.</b> 动态架构图。左侧是旧做法：会话、外壳和沙箱同处一个容器，容器成了不能丢的宠物。右侧是 Managed Agents：大脑、手和会话日志拆成接口，凭证留在沙箱之外。流动虚线与沿线圆点表示调用与事件传递，打开页面即循环。</p>
+</div>
+<nav class="toc" aria-label="目录">
+<a href="#sec-01">I. 外壳里的假设会过时</a>
+<a href="#sec-02">II. 不要养宠物</a>
+<a href="#sec-03">III. 把大脑和手拆开</a>
+<a href="#sec-04">IV. 会话不是上下文窗口</a>
+<a href="#sec-05">V. 许多大脑，许多手</a>
+<a href="#sec-06">VI. 面向尚未想到的程序</a>
+<a href="#sec-07">VII. 原文与一手链接</a>
+</nav>
+
+<section class="half" id="sec-01">
+<div class="sec-head"><h2><span class="sn">I.</span>外壳里的假设会过时</h2><span class="sub">虚拟化会话、外壳与沙箱</span></div>
+<p class="lead" data-nl-step="1">工程博客反复讨论如何构建有效的 Agent，以及如何为长时间运行的工作设计外壳。一条共同线索是：外壳编码了关于「Claude 自己做不到什么」的假设。这些假设需要经常被质疑，因为它们会随模型进步而过时。</p>
+<p>原文举了一个例子。先前的工作发现，Claude Sonnet 4.5 在感觉上下文上限临近时会提前收尾，这种行为有时被称为「上下文焦虑」（context anxiety）。当时的处理是在外壳里加入上下文重置。同一套外壳用到 Claude Opus 4.5 上，这种行为已经消失，重置成了不再起作用的负担。</p>
+<p>作者预期外壳还会继续演化。因此他们做了 Managed Agents：Claude Platform 上的托管服务，代为运行长周期 Agent，依靠一小组旨在比任何具体实现都更长久的接口，也包括今天正在运行的实现。</p>
+<p>这是一个老问题：如何为「尚未想到的程序」设计系统。操作系统把硬件虚拟成进程、文件这类足够一般的抽象。抽象比硬件活得久。<code>read()</code> 不关心底下是 1970 年代的磁盘组还是现代 SSD。上层抽象保持稳定，底下的实现可以自由更换。</p>
+<p>Managed Agents 沿用同一模式，把 Agent 的组件虚拟化：会话是迄今发生的一切所形成的追加日志；外壳是调用 Claude、并把 Claude 的工具调用路由到相应基础设施的循环；沙箱是 Claude 可以运行代码、编辑文件的执行环境。每一部分的实现都可以替换，而不扰动另外两部分。他们坚持的是这些接口的形状，而不是接口背后跑什么。</p>
+<figure class="ofig narrow"><img src="assets/managed-agents/fig-01.png" alt="原文图：中央 Harness 分别连接 Session、Sandbox、Tools + Resources / MCP 与 Orchestration" width="1080" height="1080"><figcaption>原文配图。中央是 Harness，左侧 Session，右侧 Sandbox，上方 Tools + Resources / MCP，下方 Orchestration。实线与虚线箭头表示组件之间的往来。</figcaption></figure>
+</section>
+
+<section class="half" id="sec-02">
+<div class="sec-head"><h2><span class="sn">II.</span>不要养宠物</h2><span class="sub">A · 旧做法：全部组件放进同一个容器</span></div>
+<p class="lead" data-nl-step="1">一开始，所有 Agent 组件都放在单个容器里，会话、Agent 外壳和沙箱共享一个环境。这样做有好处：文件编辑是直接的系统调用，也不必设计服务边界。</p>
+<div class="ab">
+<div class="card old" data-nl-step="1">
+<span class="ab-pill">A · 旧范式</span>
+<h3>一个容器装下全部组件</h3>
+<ul class="ab-list">
+<li><span class="ab-mark">A</span><span>会话、外壳、沙箱共享环境。容器成了有名字、需要亲手照料、丢不起的宠物。</span></li>
+<li><span class="ab-mark">A</span><span>容器失败，会话就丢失。容器无响应，就得把它救回来。</span></li>
+<li><span class="ab-mark">A</span><span>唯一的观察窗口是 WebSocket 事件流，分不清故障出在外壳、事件流丢包，还是容器离线。</span></li>
+<li><span class="ab-mark">A</span><span>工程师只能进入容器打开 shell；容器里往往还有用户数据，等于缺少可用的调试手段。</span></li>
+<li><span class="ab-mark">A</span><span>外壳假定 Claude 处理的东西都和它在同一个容器里。客户要把 Claude 接到自己的 VPC 时，只能与我们的网络做对等互联，或者在自己的环境里运行我们的外壳。</span></li>
+</ul>
+</div>
+<div class="card new" data-nl-step="2">
+<span class="ab-pill">B · 新范式</span>
+<h3>大脑、手、会话日志各自成接口</h3>
+<ul class="ab-list">
+<li><span class="ab-mark">B</span><span>大脑指 Claude 及其外壳，手是执行动作的沙箱和工具，会话是会话事件的日志。每个接口对另外两者只做很少假设。</span></li>
+<li><span class="ab-mark">B</span><span>外壳离开容器，像调用其他工具一样调用容器：<code>execute(name, input) → string</code>。容器变成可互换的牛群。</span></li>
+<li><span class="ab-mark">B</span><span>容器死了，外壳把失败当作工具调用错误交回 Claude。若 Claude 决定重试，可用标准配方 <code>provision({resources})</code> 重新初始化一个容器。</span></li>
+<li><span class="ab-mark">B</span><span>会话日志在外壳之外，外壳里没有任何东西需要在崩溃后存活。新外壳用 <code>wake(sessionId)</code> 启动，用 <code>getSession(id)</code> 取回事件日志，从最后一个事件继续。</span></li>
+<li><span class="ab-mark">B</span><span>Agent 循环期间，外壳用 <code>emitEvent(id, event)</code> 写入会话，留下持久的事件记录。</span></li>
+</ul>
+</div>
+</div>
+<p class="note">宠物与牛群的比喻来自原文：宠物是有名字、被亲手照料、不能失去的个体，牛群则可以互换。</p>
+</section>
+
+<section id="sec-03">
+<div class="sec-head"><h2><span class="sn">III.</span>把大脑和手拆开</h2><span class="sub">B · 接口、恢复与安全边界</span></div>
+<p class="lead" data-nl-step="2">解法是把「大脑」（Claude 及其外壳）同时从「手」（执行动作的沙箱和工具）和「会话」（会话事件日志）上拆开。每一部分都成为对其他部分假设很少的接口，并且可以独立失败或被替换。</p>
+<h3>外壳离开容器</h3>
+<p data-nl-step="2">大脑与手解耦之后，外壳不再住在容器里。它调用容器的方式，与调用任何其他工具相同：<code>execute(name, input) → string</code>。容器于是成为牛群。容器死掉时，外壳把这次失败当作工具调用错误，传回给 Claude。如果 Claude 决定重试，就可以用标准配方 <code>provision({resources})</code> 重新初始化一个新容器。不必再把失败的容器救活。</p>
+<h3>从外壳故障中恢复</h3>
+<p data-nl-step="3">外壳本身也成了牛群。会话日志位于外壳之外，外壳里没有什么必须在崩溃后幸存。外壳失败时，可以重新启动一个，调用 <code>wake(sessionId)</code>，再用 <code>getSession(id)</code> 取回事件日志，从最后一个事件恢复。在 Agent 循环中，外壳通过 <code>emitEvent(id, event)</code> 写入会话，以保留持久的事件记录。</p>
+<figure class="ofig"><img src="assets/managed-agents/fig-02.png" alt="原文接口表：Session、Orchestration、Harness、Sandbox、Resources、Tools 的伪代码接口及可由什么实现满足" width="1640" height="1596"><figcaption>原文配图：各组件的接口（伪代码），以及什么样的实现可以满足该接口。</figcaption></figure>
+<div class="tbl-no">表 I</div><div class="tbl">
+<table>
+<thead><tr><th>组件</th><th>接口（伪代码）</th><th>可由什么满足</th></tr></thead>
+<tbody>
+<tr data-nl-step="3"><td>Session</td><td><code>getSession(session_id) → (Session, Event[])</code><br><code>getEvents(session_id) → PendingEvent[]</code> // not yet processed<br><code>emitEvent(id, event)</code></td><td>任何追加日志：可从任意事件点按顺序消费，并接受幂等追加。例如 Postgres、SQLite、内存数组等。</td></tr>
+<tr data-nl-step="3"><td>Orchestration</td><td><code>wake(session_id) → void</code></td><td>任何能用一个 ID 调用函数、并在失败时重试的调度器。例如 cron 任务、队列消费者、while 循环等。</td></tr>
+<tr data-nl-step="2"><td>Harness</td><td><code>yield Effect&lt;T&gt; → EffectResult&lt;T&gt;</code></td><td>任何产出 effect、并把进度追加到 Session 的循环。</td></tr>
+<tr data-nl-step="2"><td>Sandbox</td><td><code>provision({resources})</code><br><code>execute(name, input) → String</code></td><td>任何可配置一次、再作为工具多次调用的执行器。例如本地进程、远程容器等。</td></tr>
+<tr data-nl-step="2"><td>Resources</td><td><code>[{source_ref, mount_path}]</code></td><td>容器能按引用取回的任何持久存储。例如 Filestore、GCS、git remote、S3。</td></tr>
+<tr data-nl-step="5"><td>Tools</td><td><code>{name, description, input_schema}</code></td><td>任何能用名称和输入形状描述的能力。例如 MCP server、自定义工具等。</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">上表按原文接口图逐项转写。接口形状是原文给出的约定，不限定背后的具体实现。</p>
+<h3>安全边界</h3>
+<p data-nl-step="4">在耦合设计里，Claude 生成的任何不可信代码，都和凭证运行在同一个容器中。一次提示注入只需说服 Claude 读取自己的环境。攻击者拿到这些令牌后，可以拉起新的、不受限制的会话，并把工作委派给它们。把权限收窄是显而易见的缓解，但这又编码了一种关于「Claude 拿着受限令牌做不到什么」的假设，而 Claude 正在变得越来越聪明。结构性的修复，是确保令牌永远无法从 Claude 所生成代码运行的沙箱中被触及。</p>
+<p data-nl-step="4">原文用了两种模式。认证可以和资源绑在一起，也可以放在沙箱之外的保险库里。对 Git，他们在沙箱初始化期间用该仓库的访问令牌克隆仓库，并把它接入本地 git remote。沙箱内的 git push 和 pull 可以工作，Agent 自己从不经手这个令牌。对自定义工具，他们支持 MCP，并把 OAuth 令牌存在安全保险库中。Claude 通过专用代理调用 MCP 工具；代理接收与该会话关联的令牌，再从保险库取出对应凭证，去调用外部服务。外壳始终不知道任何凭证。</p>
+</section>
+<section class="half" id="sec-04">
+<div class="sec-head"><h2><span class="sn">IV.</span>会话不是 Claude 的上下文窗口</h2><span class="sub">会话日志作为窗口之外的上下文对象</span></div>
+<p class="lead" data-nl-step="3">长周期任务常常超过 Claude 的上下文窗口。常见处理办法，都包含对「保留什么」的不可逆决定。压缩（compaction）让 Claude 保存一份上下文窗口的摘要；记忆工具让 Claude 把上下文写入文件，从而跨会话学习。这还可以配合上下文裁剪，选择性地去掉旧的工具结果或思考块这类 token。</p>
+<p>不可逆地选择保留或丢弃上下文，可能导致失败。很难知道未来的回合会需要哪些 token。如果消息经过压缩步骤被改写，外壳会把已压缩的消息从 Claude 的上下文窗口中移除；只有它们被另行存储时，才可能恢复。先前的研究探索过把上下文存成位于上下文窗口之外的对象。例如，上下文可以是 REPL 里的一个对象，由 LLM 通过写代码来过滤或切片，以程序方式访问。</p>
+<figure class="ofig narrow"><img src="assets/managed-agents/fig-03.png" alt="原文图：Session 与 Harness 之间，Events 流向 Harness，getEvents 从 Harness 指向 Session" width="760" height="200"><figcaption>原文配图。Session 把 Events 交给 Harness；Harness 用 getEvents 向 Session 取回事件。</figcaption></figure>
+<p data-nl-step="3">在 Managed Agents 中，会话提供同样的好处，充当位于 Claude 上下文窗口之外的上下文对象。但上下文并不存在沙箱或 REPL 里，而是持久地存放在会话日志中。接口 <code>getEvents()</code> 允许大脑通过选取事件流的位置切片来询问上下文。这个接口可以灵活使用：大脑可以从上次停止阅读的地方接着读，也可以回退到某个时刻之前的几个事件，查看事情如何发生，或者在某个具体动作之前重读上下文。</p>
+<p>取回的事件也可以先在外壳中变换，再送入 Claude 的上下文窗口。这些变换可以是外壳所编码的任何处理，包括为了提高提示缓存命中率而做的上下文组织，以及上下文工程。他们把「会话中可恢复的上下文存储」和「外壳中任意的上下文管理」分开，因为无法预测未来的模型需要哪种具体的上下文工程。接口把上下文管理推到外壳里，只保证会话是持久的，并且可供询问。</p>
+</section>
+
+<section class="half" id="sec-05">
+<div class="sec-head"><h2><span class="sn">V.</span>许多大脑，许多手</h2><span class="sub">按需开通容器，手成为可传递的工具</span></div>
+<h3>许多大脑</h3>
+<p class="lead" data-nl-step="5">把大脑和手拆开，解决了最早的一批客户抱怨之一。团队想让 Claude 处理他们自己 VPC 里的资源时，唯一的路径是与我们的网络做对等互联，因为装着外壳的容器假定每项资源都在它旁边。外壳不再位于容器中之后，这个假定就消失了。</p>
+<p>同一处改动也带来性能收益。最初把大脑放进容器，意味着许多大脑就需要同样多的容器。对每一个大脑，容器开通之前都不能开始推理；每个会话都要预先支付完整的容器准备成本。每个会话，即使永远不会碰到沙箱，也要克隆仓库、启动进程、从服务器取回待处理事件。</p>
+<p>这段空等体现在首 token 时间（time-to-first-token，TTFT）上：会话从接受工作到产出第一个响应 token 所等待的时间。TTFT 是用户感受最明显的延迟。</p>
+<p data-nl-step="5">大脑与手解耦后，容器只在需要时才由大脑通过工具调用开通，调用形式是 <code>execute(name, input) → string</code>。因此，不需要马上用到容器的会话，不必等待容器。编排层从会话日志取出待处理事件之后，推理就可以开始。采用这一架构后，p50 TTFT 下降约 60%，p95 下降超过 90%（官方自报）。扩展到许多大脑，只是启动许多无状态外壳，并且只在需要时才把它们连到手。</p>
+<h3>许多手</h3>
+<p>他们也希望每个大脑能连接许多手。实际上，这意味着 Claude 必须对许多执行环境进行推理，并决定把工作送到哪里，这比在单个 shell 里操作更难。一开始把大脑放在单个容器里，是因为更早的模型还做不到这一点。随着智能提升，单个容器反而成了限制：那个容器失败时，大脑伸进去的每一只手的状态都会丢失。</p>
+<p data-nl-step="5">拆开之后，每只手都是一个工具，<code>execute(name, input) → string</code>：传入名称和输入，返回一个字符串。这个接口支持任何自定义工具、任何 MCP 服务器，以及他们自己的工具。外壳并不知道沙箱是容器、手机，还是 Pokémon 模拟器。而且因为没有哪只手绑在某个大脑上，大脑之间可以互相传递手。</p>
+<figure class="ofig narrow"><img src="assets/managed-agents/fig-04.png" alt="原文图：多个 Harness 与多个 Sandbox 之间以虚线和实线箭头相连" width="668" height="243"><figcaption>原文配图。多份 Harness 与多份 Sandbox 并置，中间以虚线箭头和实线箭头相连。</figcaption></figure>
+</section>
+
+<section class="half" id="sec-06">
+<div class="sec-head"><h2><span class="sn">VI.</span>面向尚未想到的程序</h2><span class="sub">meta-harness：对接口有主张，对实现无预设</span></div>
+<p class="lead">他们面对的挑战是一个老问题：如何为「尚未想到的程序」设计系统。操作系统能延续数十年，是因为把硬件虚拟成了足够一般的抽象，足以容纳当时还不存在的程序。Managed Agents 的目标，是容纳未来的外壳、沙箱，或 Claude 周围的其他组件。</p>
+<p>Managed Agents 是同一精神下的 meta-harness，并不预设 Claude 未来需要哪一种具体外壳。它是一套通用接口，允许许多不同的外壳。例如，Claude Code 是他们在许多任务中广泛使用的优秀外壳。他们也展示过，面向特定任务的 Agent 外壳在狭窄领域里表现出色。Managed Agents 可以容纳其中任何一种，并随时间跟上 Claude 的智能。</p>
+<p>Meta-harness 的设计，意味着对 Claude 周围的接口有主张：他们预期 Claude 需要能够操作状态（会话），并执行计算（沙箱）。他们也预期 Claude 需要能够扩展到许多大脑和许多手。接口被设计成能在长时间跨度上可靠、安全地运行这些能力。但他们不对 Claude 需要的大脑或手的数量、位置做任何假设。</p>
+<div class="banner"><p>对接口的形状有主张，对接口背后运行什么没有主张。</p></div>
+<p class="note">原文作者：Lance Martin、Gabe Cemaj、Michael Cohen。</p>
+</section>
+
+<section class="half" id="sec-07">
+<div class="sec-head"><h2><span class="sn">VII.</span>原文与一手链接</h2><span class="sub">只列原文及其正文中给出的链接</span></div>
+<ol class="sources" id="sources">
+<li><a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener">Scaling Managed Agents: Decoupling the brain from the hands · Anthropic Engineering · 2026-04-08</a></li>
+<li><a href="https://platform.claude.com/docs/en/managed-agents/overview" target="_blank" rel="noopener">Claude Managed Agents · overview · Claude 文档</a></li>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents · Anthropic</a></li>
+<li><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Effective harnesses for long-running agents · Anthropic</a></li>
+<li><a href="https://www.anthropic.com/engineering/harness-design-long-running-apps" target="_blank" rel="noopener">Harness design for long-running application development · Anthropic</a></li>
+<li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents · Anthropic</a></li>
+<li><a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" target="_blank" rel="noopener">The Bitter Lesson · Rich Sutton</a></li>
+<li><a href="http://www.catb.org/esr/writings/taoup/html/ch03s01.html" target="_blank" rel="noopener">The Art of Unix Programming · programs as yet unthought of</a></li>
+<li><a href="https://cloudscaling.com/blog/cloud-computing/the-history-of-pets-vs-cattle/" target="_blank" rel="noopener">The History of Pets vs Cattle · Cloudscaling</a></li>
+<li><a href="https://arxiv.org/pdf/2512.24601" target="_blank" rel="noopener">arXiv:2512.24601 · 原文引用的上下文对象研究</a></li>
+</ol>
+<p class="note">文中数字均来自原文，标注为官方自报。接口表按原文配图转写。本页未引入原文以外的评测。</p>
+<p>原文链接：<a href="https://www.anthropic.com/research/managed-agents" target="_blank" rel="noopener">https://www.anthropic.com/research/managed-agents</a></p>
+</section>
+
+<footer><span>霖晨日刊 · Anthropic 工程笔记 · 2027-01-02</span><span>模板 7 · 新旧范式 A/B 对比</span></footer>
+</main>
+<!--nl-story-->
+<style id="nl-story-css">
+/* 整页叙事层（story layer）· 凌霜 2026-12-31 · 不加任何关停动画的减弱动态规则 */
+:root{--nl-hl:rgba(255,214,10,.55);--nl-accent:var(--c1,#1D4ED8)}
+
+p.nl-beat{padding:10px 14px;border-radius:10px}
+.mech.nl-beat{padding-left:14px;padding-right:14px;border-radius:10px}
+.nl-on .nl-beat{transition:opacity .6s ease,box-shadow .6s ease,transform .6s ease}
+.nl-on .nl-beat.nl-cur{opacity:1;box-shadow:0 0 0 2px var(--nl-accent),0 10px 28px rgba(0,0,0,.08);transform:translateY(-2px)}
+.nl-on .nl-sec .sec-head h2 .sn{transition:background .5s,color .5s;border-radius:6px;padding:2px 6px;margin-left:-6px}
+.nl-on .nl-sec.nl-act .sec-head h2 .sn,.nl-on .nl-sec.nl-pulse .sec-head h2 .sn{background:var(--nl-accent);color:#fff}
+.nl-mk{background-image:linear-gradient(transparent 55%,var(--nl-hl) 55%);background-repeat:no-repeat;background-size:0% 100%;transition:background-size .9s cubic-bezier(.4,0,.2,1);border-radius:2px}
+.nl-cur .nl-mk{background-size:100% 100%}
+.nl-cur mark.nl-mk,.nl-cur .nl-num.nl-mk{color:var(--ink,#191916)}
+.nl-rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.92);border:1px solid #E3E0D6;border-radius:12px;padding:8px 6px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.nl-rail button{all:unset;cursor:pointer;font:700 12px/1 ui-monospace,Menlo,monospace;color:#66635A;width:30px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:7px;position:relative}
+.nl-rail button.done{color:var(--nl-accent)}
+.nl-rail button.act{background:var(--nl-accent);color:#fff}
+.nl-rail button.act::after{content:"";position:absolute;left:3px;right:3px;bottom:2px;height:2px;background:rgba(255,255,255,.8);transform-origin:left;animation:nl-prog var(--nl-dur,3s) linear infinite}
+@keyframes nl-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:900px){.nl-rail{top:auto;bottom:10px;right:50%;transform:translateX(50%);flex-direction:row;padding:5px 6px}.nl-rail button{width:28px;height:24px}}
+
+/* 跨节联动高亮 */
+.nl-step-on.nl-mk{background-size:100% 100%}
+tr.nl-step-on>td,tr.nl-step-on>th{background:var(--nl-hl)!important;transition:background .5s}
+svg .nl-step-on{filter:drop-shadow(0 0 6px var(--nl-accent))}
+svg .nl-step-on rect,svg rect.nl-step-on,svg circle.nl-step-on,svg .nl-step-on circle{stroke:var(--nl-accent);stroke-width:2.5px}
+svg [data-nl-step]{transition:filter .5s}
+</style>
+<script id="nl-story-js">
+/* 整页叙事层 · 同一个节拍带动整页：每一节同时按顺序逐块点亮，关键句与数字刷荧光底色，不置灰、不依赖滚动；右侧进度条只做导航 */
+(function(){
+  var BEAT_MS=3200;
+  var secs=[].slice.call(document.querySelectorAll('section[id^="sec-"]'));
+  if(!secs.length) return;
+  document.documentElement.classList.add('nl-on');
+  var SEL='.mech,.card,.viz,figure,table,.lead,blockquote,.callout,.kpi,.stat,.quote,.check,.rung,.step,.tile,.item,.panel,.box';
+  var skip=/^(A|SUP|CODE|SCRIPT|STYLE|SVG|TEXT|TSPAN|BUTTON)$/;
+  var numRe=/(约?\d[\d,，.]*\s?(?:%|％|倍|万|亿|天|小时|分钟|秒|个|页|家|项|条|种|人|名|国|美元|欧元|ms|MB|GB|k|K))/g;
+  function markNums(el){
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      for(var p=n.parentNode;p&&p!==el;p=p.parentNode){if(skip.test(p.nodeName.toUpperCase())||p.classList&&p.classList.contains('nl-num'))return 2;}
+      return /\d/.test(n.nodeValue)?1:2;}});
+    var list=[],n;while(n=w.nextNode())list.push(n);
+    list.forEach(function(t){
+      var s=t.nodeValue;numRe.lastIndex=0;if(!numRe.test(s))return;
+      var f=document.createDocumentFragment(),last=0;numRe.lastIndex=0;var m;
+      while(m=numRe.exec(s)){
+        
+        f.appendChild(document.createTextNode(s.slice(last,m.index)));
+        var sp=document.createElement('span');sp.className='nl-num';sp.textContent=m[0];f.appendChild(sp);last=m.index+m[0].length;}
+      f.appendChild(document.createTextNode(s.slice(last)));t.parentNode.replaceChild(f,t);});
+  }
+  function markLead(p){
+    if(p.querySelector('.nl-key'))return;
+    var t=null,w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT,null),n;
+    while(n=w.nextNode()){var ok=true;for(var q=n.parentNode;q&&q!==p;q=q.parentNode){if(skip.test(q.nodeName.toUpperCase())){ok=false;break;}}
+      if(ok&&n.nodeValue.trim().length>6){t=n;break;}}
+    if(!t)return;var s=t.nodeValue,k=s.search(/[。；！？]/);var end=k>0?k+1:Math.min(s.length,42);
+    if(end>60)end=s.slice(0,60).search(/[，、：]/)>0?s.slice(0,60).lastIndexOf('，')+1||60:60;
+    var a=s.slice(0,end),lead=a.match(/^\s*/)[0];if(a.trim().length<6)return;
+    var sp=document.createElement('span');sp.className='nl-key';sp.textContent=a.slice(lead.length);
+    var f=document.createDocumentFragment();if(lead)f.appendChild(document.createTextNode(lead));f.appendChild(sp);f.appendChild(document.createTextNode(s.slice(end)));t.parentNode.replaceChild(f,t);
+  }
+  var model=secs.map(function(sec){
+    sec.classList.add('nl-sec');
+    var cand=[].slice.call(sec.querySelectorAll(SEL)).filter(function(el){
+      if(el.closest('svg'))return false;
+      if(el.querySelector('.mech'))return false;
+      var p=el.parentElement&&el.parentElement.closest(SEL);
+      return !(p&&sec.contains(p)&&!p.querySelector('.mech'));});
+    [].slice.call(sec.children).forEach(function(c){if(c.tagName==='P'&&!c.classList.contains('lead'))cand.push(c);});
+    cand.sort(function(a,b){return a.compareDocumentPosition(b)&2?1:-1;});
+    if(cand.length<2){cand=[].slice.call(sec.children).filter(function(c){return !c.classList.contains('sec-head')&&c.tagName!=='H2';});}
+    if(!cand.length) cand=[sec];
+    cand.forEach(function(b,i){
+      b.classList.add('nl-beat');
+      var ps=b.tagName==='P'?[b]:[].slice.call(b.querySelectorAll('p,li,td,.flowline'));
+      ps.forEach(markNums);
+      ps.filter(function(p){return p.tagName==='P'&&!p.closest('svg')&&!p.classList.contains('viz-hint')&&!p.classList.contains('cap');}).slice(0,2).forEach(markLead);
+      var mks=[].slice.call(b.querySelectorAll('.nl-key,b,strong,mark,.nl-num')).filter(function(x){return !x.closest('svg')&&!x.closest('sup');});
+      mks.slice(0,14).forEach(function(x,j){x.classList.add('nl-mk');x.style.transitionDelay=(0.25+j*0.22).toFixed(2)+'s';});
+    });
+    return {sec:sec,beats:cand};
+  });
+  var rail=document.createElement('nav');rail.className='nl-rail';rail.setAttribute('aria-label','小节进度');
+  rail.style.setProperty('--nl-dur',BEAT_MS+'ms');
+  model.forEach(function(m,i){var b=document.createElement('button');var sn=m.sec.querySelector('.sn');
+    b.textContent=sn?sn.textContent.trim():String(i+1).padStart(2,'0');b.title=(m.sec.querySelector('h2')||{}).textContent||'';
+    b.onclick=function(){m.sec.scrollIntoView({behavior:'smooth',block:'start'});go(i,true);};rail.appendChild(b);m.btn=b;});
+  document.body.appendChild(rail);
+  var cur=-1,beat=0,step=0,timer=null,manualUntil=0;
+  function paint(){
+    model.forEach(function(m,i){
+      m.sec.classList.toggle('nl-act',i===cur);
+      m.btn.classList.toggle('act',i===cur);m.btn.classList.toggle('done',i<cur);
+      m.beats.forEach(function(b,j){b.classList.toggle('nl-cur',j===(step%m.beats.length));});});
+  }
+  function go(i,manual){if(manual)manualUntil=Date.now()+1200;if(i===cur)return;cur=i;paint();}
+  /* 跨节联动：作者给正文句子、图中节点、表格行、关键数字标 data-nl-step="1..N"，同一步的元素全页一起高亮、一起切换 */
+  var stepEls=[].slice.call(document.querySelectorAll('[data-nl-step]'));
+  var maxStep=stepEls.reduce(function(a,e){return Math.max(a,parseInt(e.getAttribute('data-nl-step'))||0);},0);
+  function paintSteps(){if(!maxStep)return;var s=(step%maxStep)+1;
+    stepEls.forEach(function(e){var on=(parseInt(e.getAttribute('data-nl-step'))===s);
+      if(e instanceof SVGElement){e.classList.toggle('nl-step-on',on);}else{e.classList.toggle('nl-step-on',on);if(on&&!e.classList.contains('nl-mk')&&/^(SPAN|B|STRONG|MARK|EM)$/.test(e.tagName))e.classList.add('nl-mk');}});}
+  var _paint=paint;paint=function(){_paint();paintSteps();};
+  function tick(){step++;paint();}
+  function pick(){
+    if(Date.now()<manualUntil)return;
+    var vh=window.innerHeight,best=0,bi=0;
+    model.forEach(function(m,i){var r=m.sec.getBoundingClientRect();var vis=Math.min(r.bottom,vh*0.85)-Math.max(r.top,vh*0.1);
+      if(vis>best){best=vis;bi=i;}});
+    go(bi);
+  }
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(pick);},{passive:true});
+  window.addEventListener('resize',pick);
+  pick();if(cur<0)go(0);paint();
+  timer=setInterval(tick,BEAT_MS);
+})();
+</script>
+<!--/nl-story-->
+<style id="mobile-rail-top-css">@media (max-width:900px){.nl-rail{position:static!important;top:auto!important;bottom:auto!important;right:auto!important;transform:none!important;width:fit-content;max-width:calc(100% - 32px);box-sizing:border-box;flex-wrap:wrap;justify-content:center;margin:10px auto 0}}</style>
+<script id="mobile-rail-top">(function(){var r=document.querySelector(".nl-rail");if(!r)return;var m=window.matchMedia("(max-width:900px)");function place(){if(m.matches){document.body.insertBefore(r,document.body.firstChild);}else{document.body.appendChild(r);}}place();if(m.addEventListener)m.addEventListener("change",place);})();</script>
+</body>
+</html>
